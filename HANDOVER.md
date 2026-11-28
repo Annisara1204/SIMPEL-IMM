@@ -19,7 +19,8 @@ Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMP
 - Verifikasi lokal: `npm run check` 94 tes lolos (0 error), `npm run build` lolos, `npm run test:sql` 9/9 lolos. QA browser: 22 bukti → 8 cocok/14 tidak cocok; 6 kode, 24 kutipan, 33 draf; setujui dan tolak draf berhasil; finalisasi tanpa draf tersetujui ditolak dengan pesan eksplisit; Kader dan Observer dialihkan dari URL langsung; Instruktur koordinator melihat tautan di Evaluasi tanpa menu global.
 - Data produksi ditarik read-only ke `/tmp/opencode/imm-prod-evidence-20261128.json` (647 bukti, 237 indikator, 59 peserta, 85 aspek; hanya `public.assessment_ratings`, `participants`, `rubric_*`). Validasi offline: 422/647 cocok, 225 tidak cocok (mayoritas teks "tidak terlihat"). Berkas lokal tidak masuk git dan wajib dihapus setelah QA.
 - Akun QA lokal sementara `qa-local-admin@imm-observer.invalid` dibuat di Supabase lokal untuk QA (kredensial tidak disimpan di repo). Tidak ada penulisan ke database produksi selama pengujian.
-- **Belum selesai saat ditulis:** deploy ke produksi dan pencatatan hasil smoke.
+- Deploy selesai: commit `636d0f0` di-push dan di-deploy 28 November 2026 pukul 23:48 CST. Backup `/home/ubuntu/imm-deploy-backups/20261128-234659/`. Migrasi terpasang di produksi; verifikasi baca saja menemukan 4 tabel, 10 policy, 4 kolom, tanpa grant `anon` dan tanpa baris run. Smoke 14 halaman 200, pm2 online, hash env tidak berubah.
+- Berkas data produksi lokal `/tmp/opencode/imm-prod-evidence-20261128.json` dan skrip validasi `/tmp/opencode/validate-evidence.ts` dihapus setelah QA. Tidak ada data produksi yang masuk git.
 
 ## Status produksi — satu versi
 

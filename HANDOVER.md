@@ -21,6 +21,7 @@ Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMP
 - Akun QA lokal sementara `qa-local-admin@imm-observer.invalid` dibuat di Supabase lokal untuk QA (kredensial tidak disimpan di repo). Tidak ada penulisan ke database produksi selama pengujian.
 - Deploy selesai: commit `636d0f0` di-push dan di-deploy 28 November 2026 pukul 23:48 CST. Backup `/home/ubuntu/imm-deploy-backups/20261128-234659/`. Migrasi terpasang di produksi; verifikasi baca saja menemukan 4 tabel, 10 policy, 4 kolom, tanpa grant `anon` dan tanpa baris run. Smoke 14 halaman 200, pm2 online, hash env tidak berubah.
 - Berkas data produksi lokal `/tmp/opencode/imm-prod-evidence-20261128.json` dan skrip validasi `/tmp/opencode/validate-evidence.ts` dihapus setelah QA. Tidak ada data produksi yang masuk git.
+- Tindak lanjut 29 November 2026: pengguna melaporkan dropdown versi rubrik kosong. Kegiatan HKI ternyata memiliki 7 versi di produksi; penyebabnya adalah atribut `required` pada select versi yang memblokir tombol "Tampilkan". Perbaikan di `app/dashboard/analisis-bukti/page.tsx` (commit `971e388`): atribut dihapus dan petunjuk dua langkah ditambahkan. QA lokal membuktikan tombol kini memuat 7 versi. Deploy dari worktree bersih `/tmp/opencode/imm-clean-deploy` agar pekerjaan lain yang belum ter-commit tidak ikut ter-upload; backup `/home/ubuntu/imm-deploy-backups/20261129-001647/`.
 
 ## Status produksi — satu versi
 

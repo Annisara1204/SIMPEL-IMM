@@ -17,7 +17,7 @@ Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMP
 - Diubah: `lib/evaluation-autofill.ts` (sumber cadangan untuk enam kolom), `app/dashboard/evaluasi/page.tsx` (mengirim bukti mentah dan indikator rendah), `tests/evaluation-autofill.test.ts` (tiga penguji baru), `BLUEPRINT.md` tidak diubah karena aturan persetujuan tetap berlaku.
 - Penanda `[DRAF OTOMATIS]` tetap dipakai dan dibuang saat draf disimpan/difinalisasi. Rekomendasi yang dihasilkan otomatis tetap harus ditinjau dan disetujui koordinator sebelum masuk rapor.
 - Verifikasi: `npm run check` 121 tes lolos, `npm run build` lolos. QA browser: peserta dengan enam kolom kosong menjadi 6/6 terisi; bukti pendukung berisi baris "Observer: bukti"; catatan pembahasan berisi teks status; rekomendasi ringkas berisi draf deterministik tanpa angka skor. Kolom yang sudah berisi "ok" tidak ditimpa.
-- **Deploy belum dijalankan saat ditulis.** Tidak ada migrasi baru.
+- Deploy selesai 29 November 2026 pukul 07:23 CST sebagai commit `be7b55e`. Backup `/home/ubuntu/imm-deploy-backups/20261129-072241/`. Tanpa migrasi baru, pm2 restart ke-62 online, hash env tetap `0e854f9c`, 11 halaman smoke 200, tidak ada 5xx baru, Git server sejajar. QA produksi dengan Instruktur MoT: enam kolom terisi dan teks "ok" pada Kekuatan tidak ditimpa.
 
 ## Sesi 29 November 2026 — Pengingat kesiapan data
 

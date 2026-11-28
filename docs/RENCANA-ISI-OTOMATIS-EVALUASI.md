@@ -1,7 +1,7 @@
 # Rencana — Isi otomatis form Evaluasi Kolektif
 
-**Tanggal:** 28 November 2026
-**Status:** Diimplementasi dan diuji lokal. Belum di-deploy saat ditulis.
+**Tanggal:** 28 November 2026 (pembaruan 29 November 2026)
+**Status:** Diimplementasi, diuji lokal, dan di-deploy 29 November 2026 pukul 01:39 CST. Rincian deploy ada di `docs/STATUS-PRODUKSI-SATU-VERSI.md` §1.
 
 ## Keputusan pemilik
 
@@ -30,14 +30,15 @@ Aturan ini mengikuti `BLUEPRINT.md:65,67-68,100`: koordinator yang memutuskan, r
 2. `app/dashboard/evaluasi/page.tsx` menghitung saran dari data yang sudah dimuat, menambah satu query untuk draf bukti tersetujui, lalu mengirim saran sebagai prop ke `EvaluationDecisionForm`.
 3. `components/evaluation-decision-form.tsx` merender form kedua berisi tombol "Isi otomatis (draf)" dan hidden input untuk enam saran. Form utama tidak diubah strukturnya.
 4. `app/dashboard/evaluasi/actions.ts` → `autofillEvaluationNotes` membaca draf, mengisi hanya kolom kosong, mencatat `updated_by`, lalu `revalidatePath`. RLS tetap membatasi penulisan ke draf berstatus `draft`.
-5. `stripAutofillMarker` dipakai saat menyimpan draf dan saat finalisasi, sehingga penanda tidak masuk snapshot atau rapor.
+5. `stripAutofillMarker` dipakai saat menyimpan draf dan saat finalisasi, sehingga penanda tidak masuk snapshot atau rapor. `stripAutofillMarkers` melakukan hal yang sama untuk setiap baris bukti pendukung.
+6. **Pembaruan 29 November 2026:** bila baris draf belum ada, aksi membuat baris draf kosong lebih dulu memakai `upsert` pada kunci `(event_id, participant_id, rubric_version_id)` dengan `status='draft'` dan `updated_by` akun yang berwenang, lalu mengisi kolom kosong. Ini menangani kasus peserta yang belum menekan "Simpan draf evaluasi". Evaluasi yang sudah `finalized` tetap ditolak, dan peserta dari kegiatan lain ditolak sebelum baris dibuat. `planAutofillUpdates` di `lib/evaluation-autofill.ts` memusatkan aturan "hanya kolom kosong" supaya dapat diuji tanpa basis data.
 
 ## Pengujian
 
-- `tests/evaluation-autofill.test.ts`: enam penguji, terdaftar di `npm run test:phase6`.
-- `npm run check` exit 0 dengan 106 tes lolos. `npm run build` exit 0.
+- `tests/evaluation-autofill.test.ts`: sebelas penguji, terdaftar di `npm run test:phase6`, termasuk draf baru kosong, teks koordinator tidak ditimpa, dan pembuangan penanda pada bukti pendukung.
+- `npm run check` exit 0 dengan 111 tes lolos. `npm run build` exit 0.
 - QA browser lokal pada draf evaluasi: Kekuatan yang sudah berisi "o" tetap "o"; Area pengembangan, Kesimpulan kolektif terisi berpenanda draf; Bukti pendukung dan Rekomendasi ringkas tetap kosong karena belum ada sumber tersetujui; Catatan pembahasan kosong karena tidak ada catatan moderasi. Setelah "Simpan draf evaluasi", penanda hilang dari basis data. Klik kedua tidak mengubah isi.
 
 ## Deploy
 
-Selesai di-deploy 29 November 2026 pukul 00:56 CST sebagai commit `17102a3`. Tidak ada migrasi basis data baru; hanya kode aplikasi. Backup `/home/ubuntu/imm-deploy-backups/20261129-005531/`. QA produksi memakai akun Instruktur MoT.
+Deploy telah disetujui pemilik dan dijalankan 29 November 2026 pukul 01:39 CST dari direktori produksi. Backup `/home/ubuntu/imm-deploy-backups/20261129-013909/`. Tidak ada migrasi basis data baru; hanya kode aplikasi. QA browser dengan akun belum dilakukan setelah deploy, hanya smoke halaman dan bundel.

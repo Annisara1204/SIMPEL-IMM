@@ -112,3 +112,60 @@ export function stripAutofillMarker(value: string): string {
     ? value.slice(AUTOFILL_MARKER.length)
     : value;
 }
+
+/** Bukti pendukung disimpan sebagai daftar baris, bukan satu teks. */
+export function stripAutofillMarkers(values: string[]): string[] {
+  return values.map(stripAutofillMarker);
+}
+
+/** Kolom draf yang boleh disentuh tombol isi otomatis. */
+export type EvaluationAutofillTarget = {
+  strengths?: string | null;
+  development_areas?: string | null;
+  evidence_references?: unknown;
+  discussion_notes?: string | null;
+  collective_summary?: string | null;
+  recommendation_summary?: string | null;
+};
+
+export type AutofillUpdate = Record<string, string | string[]>;
+
+const TEXT_FIELDS = [
+  ["strengths", "strengths", 5000],
+  ["development_areas", "developmentAreas", 5000],
+  ["discussion_notes", "discussionNotes", 10000],
+  ["collective_summary", "collectiveSummary", 10000],
+  ["recommendation_summary", "recommendationSummary", 5000],
+] as const;
+
+/**
+ * Rencana pembaruan draf: hanya kolom kosong yang diisi. Dipakai baik untuk
+ * draf yang sudah ada maupun draf baru yang sengaja dibuat kosong.
+ * Keputusan kelulusan dan alasannya tidak pernah masuk.
+ */
+export function planAutofillUpdates(
+  current: EvaluationAutofillTarget,
+  suggestions: Partial<AutofillSuggestions>,
+): AutofillUpdate {
+  const updates: AutofillUpdate = {};
+  for (const [column, key, limit] of TEXT_FIELDS) {
+    if (String(current[column] ?? "").trim()) continue;
+    const suggestion = String(suggestions[key] ?? "").trim();
+    if (suggestion) updates[column] = suggestion.slice(0, limit);
+  }
+  const existingReferences = Array.isArray(current.evidence_references)
+    ? current.evidence_references.filter(
+        (item): item is string =>
+          typeof item === "string" && item.trim().length > 0,
+      )
+    : [];
+  if (!existingReferences.length) {
+    const references = String(suggestions.evidenceReferences ?? "")
+      .split(/\r?\n/)
+      .map((item) => item.trim())
+      .filter(Boolean)
+      .slice(0, 30);
+    if (references.length) updates.evidence_references = references;
+  }
+  return updates;
+}

@@ -6,9 +6,21 @@ import { uuidPattern } from "@/lib/validation";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { asRow } from "@/lib/relations";
+import { asRow, asRows, firstRelated } from "@/lib/relations";
 import { requireModerator } from "@/lib/authorization";
+import {
+  buildMaterialRecap,
+  type MaterialRecapItem,
+  type MaterialRecapVersion,
+} from "@/lib/material-recap";
 import type { ReportSnapshotData } from "@/lib/supabase-rows";
+
+type MaterialVersionRow = {
+  id: string;
+  version: number;
+  rubric_materials?: { name: string } | { name: string }[] | null;
+  rubric_assessment_types?: { name: string } | { name: string }[] | null;
+};
 
 async function currentUser() {
   const supabase = await createClient();
@@ -181,6 +193,123 @@ export async function loadReportSnapshots(
       if (snapshot) result[row.id] = snapshot;
     }
   }
+  return result;
+}
+
+/**
+ * Rekap nilai per materi untuk PDF. Angka final diambil dari snapshot
+ * Published; materi lain dihitung dari agregat penilaian dan diberi status
+ * sementara. Tidak pernah mengirim bukti, catatan privat, atau skor mentah.
+ */
+export async function loadMaterialRecaps(
+  eventId: string,
+  participantIds: string[],
+): Promise<Record<string, MaterialRecapItem[]>> {
+  if (!uuidPattern.test(eventId)) throw new Error("Kegiatan tidak valid.");
+  const ids = [
+    ...new Set(participantIds.filter((id) => uuidPattern.test(id))),
+  ].slice(0, 200);
+  if (!ids.length) return {};
+  const { supabase } = await currentUser();
+  const { data: allowed, error: allowedError } = await supabase.rpc(
+    "is_assessment_moderator",
+    { target_event_id: eventId },
+  );
+  if (allowedError || allowed !== true)
+    throw new Error(
+      "Rekap materi kegiatan ini tidak dapat dibuka oleh akun Anda.",
+    );
+  await assertEventActive(supabase, eventId);
+  const [
+    { data: versionsRaw },
+    { data: summaryRows, error: summaryError },
+    { data: policy },
+    { data: publications },
+  ] = await Promise.all([
+    supabase
+      .from("rubric_versions")
+      .select(
+        "id,version,stage,status,rubric_materials(name),rubric_assessment_types(name)",
+      )
+      .eq("event_id", eventId)
+      .eq("status", "active")
+      .eq("stage", "training"),
+    supabase.rpc("get_event_assessment_summary", {
+      target_event_id: eventId,
+      target_participant_id: null,
+    }),
+    supabase
+      .from("assessment_scoring_policies")
+      .select("minimum_coverage")
+      .eq("id", true)
+      .maybeSingle(),
+    supabase
+      .from("assessment_report_publications")
+      .select("snapshot_id,published_at")
+      .eq("event_id", eventId)
+      .in("participant_id", ids),
+  ]);
+  if (summaryError)
+    throw new Error("Rekap penilaian belum tersedia untuk kegiatan ini.");
+  const versions: MaterialRecapVersion[] = asRows<MaterialVersionRow>(
+    versionsRaw,
+    (row) => typeof row.id === "string" && typeof row.version === "number",
+  ).map((row) => ({
+    id: row.id,
+    version: Number(row.version),
+    name: firstRelated(row.rubric_materials)?.name ?? "Materi",
+    typeName: firstRelated(row.rubric_assessment_types)?.name ?? null,
+  }));
+  const snapshotIds = [
+    ...new Set(
+      [...(publications ?? [])]
+        .sort(
+          (a, b) =>
+            new Date(b.published_at ?? 0).getTime() -
+            new Date(a.published_at ?? 0).getTime(),
+        )
+        .map((item) => String(item.snapshot_id ?? ""))
+        .filter((id) => uuidPattern.test(id)),
+    ),
+  ];
+  const { data: publishedSnapshots } = snapshotIds.length
+    ? await supabase
+        .from("assessment_snapshots")
+        .select("id,participant_id,rubric_version_ids,snapshot_data")
+        .in("id", snapshotIds)
+    : { data: [] };
+  const finals = new Map<
+    string,
+    {
+      rubric_version_ids: string[] | null;
+      snapshot_data: ReportSnapshotData | null;
+    }[]
+  >();
+  for (const row of publishedSnapshots ?? []) {
+    const participantId = String(row.participant_id ?? "");
+    if (!ids.includes(participantId)) continue;
+    const snapshot = asRow<ReportSnapshotData>(
+      row.snapshot_data,
+      (value) => "schemaVersion" in value || "aspects" in value,
+    );
+    const list = finals.get(participantId) ?? [];
+    list.push({
+      rubric_version_ids: Array.isArray(row.rubric_version_ids)
+        ? row.rubric_version_ids.map(String)
+        : null,
+      snapshot_data: snapshot,
+    });
+    finals.set(participantId, list);
+  }
+  const minimumCoverage = Number(policy?.minimum_coverage ?? 80);
+  const result: Record<string, MaterialRecapItem[]> = {};
+  for (const participantId of ids)
+    result[participantId] = buildMaterialRecap({
+      summaryRows: summaryRows ?? [],
+      versions,
+      minimumCoverage,
+      finalSnapshots: finals.get(participantId) ?? [],
+    });
   return result;
 }
 

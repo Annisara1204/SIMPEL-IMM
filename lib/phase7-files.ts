@@ -1,9 +1,11 @@
 import type { ReportSnapshotData } from "./supabase-rows";
+import type { MaterialRecapItem } from "./material-recap.ts";
 import { categorizeScore } from "./scoring.ts";
 import { scoreOutOf100 } from "./score-derivation.ts";
 import { decisionLabel } from "./decision-labels.ts";
 
 export type ReportFileData = {
+  participantId?: string | null;
   participant: {
     display_name: string;
     student_number?: string | null;
@@ -34,6 +36,8 @@ export type ReportFileData = {
     score: number | null;
     aspects: { name: string; score: number | null }[];
   }[];
+  /** Rekap semua materi aktif; Final atau Sementara. */
+  materialRecap?: MaterialRecapItem[];
   eventSummary?: boolean;
   summaryText?: string;
   versionInfo?: string[];
@@ -383,8 +387,62 @@ function reportRows(report: ReportFileData): DrawRow[] {
     rows.push({ kind: "space", height: 6 });
   } else if ((report.materialHistory ?? []).length === 1) {
     text(
-      "Grafik rata-rata per materi belum tersedia karena hanya satu materi yang diterbitkan.",
+      "Grafik rata-rata per materi belum tersedia karena hanya satu materi yang diterbitkan. Lihat REKAP NILAI PER MATERI di bawah.",
     );
+  }
+
+  if (!report.eventSummary && report.materialRecap?.length) {
+    heading("REKAP NILAI PER MATERI");
+    rows.push({
+      kind: "tableHead",
+      cols: [
+        { x: 40, lines: ["MATERI"] },
+        { x: 245, lines: ["NILAI (0-100)"] },
+        { x: 335, lines: ["STATUS"] },
+        { x: 410, lines: ["ASPEK"] },
+      ],
+      keepWithNext: true,
+    });
+    for (const item of report.materialRecap) {
+      rows.push({
+        kind: "tableRow",
+        cols: [
+          cell(item.label, 32),
+          {
+            x: 245,
+            lines: [
+              item.score === null
+                ? "Belum tersedia"
+                : `${item.score.toFixed(1)}/100`,
+            ],
+          },
+          {
+            x: 335,
+            lines: [item.status === "final" ? "Final" : "Sementara"],
+          },
+          {
+            x: 410,
+            lines: item.aspects.length
+              ? item.aspects
+                  .slice(0, 2)
+                  .map(
+                    (aspect) =>
+                      `${aspect.name}: ${
+                        aspect.score === null
+                          ? "—"
+                          : `${aspect.score.toFixed(0)}/100`
+                      }`,
+                  )
+              : ["—"],
+          },
+        ],
+      });
+    }
+    text(
+      "Nilai sementara dihitung dari penilaian terkini; bukan hasil resmi dan tidak mengubah snapshot.",
+      8,
+    );
+    rows.push({ kind: "space", height: 6 });
   }
 
   if (report.eventSummary) {

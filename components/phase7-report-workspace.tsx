@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   auditReportExport,
+  loadMaterialRecaps,
   loadReportSnapshots,
 } from "@/app/dashboard/laporan/actions";
 import {
@@ -352,6 +353,13 @@ export function Phase7ReportWorkspace(props: Props) {
     await loadSnapshots(
       bulkRows.map((row) => row.snapshot_id).filter((id): id is string => !!id),
     );
+    const eventId = event?.id ?? String(participantReport?.event?.id ?? "");
+    const recaps = eventId
+      ? await loadMaterialRecaps(
+          eventId,
+          bulkRows.map((row) => row.participant_id),
+        )
+      : {};
     return bulkRows
       .map((row) => {
         const report = toReport(
@@ -362,7 +370,10 @@ export function Phase7ReportWorkspace(props: Props) {
         );
         if (!report || !row.snapshot_id) return report;
         const full = fullSnapshots.current[row.snapshot_id];
-        return full ? { ...report, snapshotData: full } : report;
+        const materialRecap = recaps[row.participant_id] ?? [];
+        return full
+          ? { ...report, snapshotData: full, materialRecap }
+          : { ...report, materialRecap };
       })
       .filter((item): item is ReportFileData => !!item);
   }
@@ -415,6 +426,17 @@ export function Phase7ReportWorkspace(props: Props) {
           ];
         });
         finalReport = { ...finalReport, materialHistory };
+        const eventIdForRecap =
+          event?.id ?? String(participantReport?.event?.id ?? "");
+        if (eventIdForRecap && report.participantId) {
+          const recaps = await loadMaterialRecaps(eventIdForRecap, [
+            report.participantId,
+          ]);
+          finalReport = {
+            ...finalReport,
+            materialRecap: recaps[report.participantId] ?? [],
+          };
+        }
       }
       const reportEventId =
         event?.id ?? String(participantReport?.event?.id ?? "");
@@ -1231,6 +1253,7 @@ function toReport(
 ): ReportFileData | null {
   if (!row.snapshot_data) return null;
   return {
+    participantId: row.participant_id,
     participant: {
       display_name: row.display_name,
       student_number: row.student_number,

@@ -10,13 +10,31 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
 
+## Sesi 29 November 2026 — Rekap nilai per materi di rapor
+
+- Permintaan user aplikasi: rapor tidak memuat rekap per materi, Peribadahan tidak ikut terhitung, dan isian yang sudah diisi tidak tampak berubah. Keputusan pemilik: tampilkan **semua materi dengan label status** (Final/Sementara), bukan hanya yang final.
+- Pekerjaan dilakukan di salinan `/tmp/opencode/imm-material-recap`, **bukan** di direktori produksi. Produksi belum diubah dan tidak ada penulisan data.
+- Berkas baru: `lib/material-recap.ts`, `tests/material-recap.test.ts`, `docs/RENCANA-REKAP-MATERI-RAPOR.md`.
+- Diubah: `app/dashboard/laporan/actions.ts` (Server Action `loadMaterialRecaps`, akses hanya Admin/koordinator berwenang), `components/phase7-report-workspace.tsx` (rekap dipasang saat PDF satuan maupun ZIP), `lib/phase7-files.ts` (bagian `REKAP NILAI PER MATERI`), `tests/phase7-files.test.ts`, `package.json`, `BLUEPRINT.md`.
+- Aturan: versi dengan snapshot Published memakai angka final terbaru; versi lain memakai agregat penilaian dan diberi status Sementara. Aspek Peribadahan tidak disatukan dengan enam aspek umum. Tanpa migrasi/RPC baru — memakai RPC dan tabel yang sudah ada.
+- Verifikasi: `npm run check` exit 0 (115 tes lolos: 14 + 17 + 53 + 31), `npm run build` exit 0. **Deploy terkontrol disetujui pemilik** dan dijalankan 29 November 2026 pukul 02:38 CST dari salinan kerja ke produksi: backup `/home/ubuntu/imm-deploy-backups/20261129-023753/` (aplikasi + env + dump DB 1621 entri dan `auth` 291 entri, keduanya diverifikasi `pg_restore -l`), rsync tanpa `--delete` dan tanpa `node_modules`/`.env*`, build ID `eXUqtY6rFL_wHww-W6P5S`, `pm2 restart imm --update-env` (restart ke-59, pid `2838931`, online). Smoke 14 halaman 200 di 3000 dan 8080; bundel memuat `REKAP NILAI PER MATERI`; env `0e854f9c` mode 600; log error tidak bertambah; 5xx `0`. Belum ada QA browser dengan akun setelah deploy; tidak ada migrasi basis data.
+- Cara uji setelah deploy: buka Laporan & Rapor → unduh satu PDF peserta yang beberapa materinya belum final → harus ada `REKAP NILAI PER MATERI` dengan baris AIK (Final) dan Peribadahan (Sementara) beserta aspeknya; ZIP massal juga memuat bagian yang sama.
+
+## Sesi 29 November 2026 — Isi otomatis membuat draf evaluasi
+
+- Masalah: tombol "Isi otomatis (draf)" mengira draf sudah ada karena saran dihitung dari agregat. Bila belum ada baris `collective_evaluations`, aksi lama menolak dengan pesan "Draf evaluasi tidak tersedia atau sudah terkunci."
+- Keputusan pemilik: tombol membuat baris draf bila belum ada, lalu mengisi hanya kolom kosong. Tidak menyentuh keputusan kelulusan/alasan; evaluasi final tetap ditolak.
+- Diubah: `lib/evaluation-autofill.ts` (`planAutofillUpdates`, `stripAutofillMarkers`), `app/dashboard/evaluasi/actions.ts` (cek peserta, `upsert` draf bila belum ada, penghapusan penanda pada bukti pendukung saat simpan/finalisasi), `components/evaluation-decision-form.tsx` (petunjuk), `tests/evaluation-autofill.test.ts`, `BLUEPRINT.md`, `docs/RENCANA-ISI-OTOMATIS-EVALUASI.md`.
+- Verifikasi: `npm run check` exit 0 (111 tes lolos, 0 error lint), `npm run build` exit 0. **Deploy terkontrol disetujui pemilik** dan dijalankan 29 November 2026 pukul 01:39 CST dari direktori produksi `/home/ubuntu/imm-app` (bukan repositori Git, jadi tanpa commit): backup `/home/ubuntu/imm-deploy-backups/20261129-013909/` berisi aplikasi + env + dump DB penuh (1621 entri) dan dump `auth` (291 entri), keduanya diverifikasi `pg_restore -l`. `pm2 restart imm --update-env` → restart ke-58, pid `2640742`, online. Smoke 14 halaman 200 di port 3000 dan 8080; bundel server memuat petunjuk baru; monitoring 5xx `0`; log error tidak bertambah; hash env `0e854f9c` mode 600 tidak berubah. Belum ada QA browser dengan akun setelah deploy; tidak ada migrasi baru; tidak ada penulisan data produksi. Rollback: pulihkan `app/` dari backup di atas, `npm run build`, lalu `pm2 restart imm --update-env` (jangan memakai `git reset`; direktori ini bukan repo).
+- Cara uji di lokal: buka Evaluasi Kolektif untuk peserta yang belum punya draf (misalnya agregat 62,0/100) → tekan "Isi otomatis (draf)" → kolom kosong terisi berpenanda draf, pesan "draf tidak tersedia" tidak muncul; tekan sekali lagi → isi tidak berubah; "Simpan draf evaluasi" → penanda hilang termasuk pada bukti pendukung.
+
 ## Sesi 28 November 2026 — Isi otomatis Evaluasi Kolektif
 
 - Keputusan pemilik: tombol mengisi hanya kolom kosong; enam kolom narratif; keputusan dan alasan tetap manual; bukti pendukung memakai sumber tersederhana (draf tersetujui bila ada).
 - Berkas baru: `lib/evaluation-autofill.ts`, `tests/evaluation-autofill.test.ts`, `docs/RENCANA-ISI-OTOMATIS-EVALUASI.md`.
 - Diubah: `app/dashboard/evaluasi/page.tsx` (saran dari agregat, moderasi, rekomendasi tersetujui, draf bukti tersetujui), `components/evaluation-decision-form.tsx` (form kedua dengan tombol), `app/dashboard/evaluasi/actions.ts` (aksi isi dan penghapus penanda saat simpan/finalisasi), `BLUEPRINT.md`, `package.json`.
 - Verifikasi: `npm run check` 106 tes lolos, `npm run build` lolos. QA browser: kolom berisi tidak ditimpa, draf terisi, penanda hilang setelah simpan, klik kedua idempoten.
-- Deploy selesai 29 November 2026 pukul 00:56 CST dengan commit `17102a3`. Backup `/home/ubuntu/imm-deploy-backups/20261129-005531/`. Tanpa migrasi baru. Smoke 15 halaman 200, pm2 online restart ke-57, hash env tidak berubah, tidak ada 5xx baru. QA produksi dengan Instruktur MoT membuktikan tombol tidak menimpa kolom berisi "-", dan mengisi kolom kosong dengan penanda draf. QA menulis draf ke peserta simulasi produksi `ae24362a-933a-4ede-80a6-fdef7dbc36c7`.
+- Deploy pertama selesai 29 November 2026 pukul 00:56 CST sebagai commit `17102a3` (backup `/home/ubuntu/imm-deploy-backups/20261129-005531/`). Pembaruan lanjutan di produksi 29 November 01:39 CST dicatat di bagian "Isi otomatis membuat draf evaluasi". Tidak ada migrasi baru.
 
 ## Sesi 28 November 2026 — Peringkat Peserta
 

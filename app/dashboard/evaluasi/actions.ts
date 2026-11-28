@@ -11,7 +11,11 @@ import {
 } from "@/lib/phase6-scoring";
 import { buildEvaluationPlan } from "@/lib/evaluation-planning";
 import { buildLowScoreRecommendations } from "@/lib/phase6-recommendations";
-import { stripAutofillMarker } from "@/lib/evaluation-autofill";
+import {
+  planAutofillUpdates,
+  stripAutofillMarker,
+  stripAutofillMarkers,
+} from "@/lib/evaluation-autofill";
 import { asRows, relatedRows } from "@/lib/relations";
 import { requireModerator } from "@/lib/authorization";
 import { validateDecisionRationale } from "@/lib/finalize-validation";
@@ -300,13 +304,13 @@ async function saveCollectiveEvaluationImpl(formData: FormData) {
     throw new Error("Peserta tidak ditemukan pada kegiatan ini.");
   if (current?.status === "finalized")
     throw new Error("Evaluasi telah difinalisasi dan dikunci.");
-  const evidenceReferences = String(
-    formData.get("evidenceReferencesText") ?? "",
-  )
-    .split(/\r?\n/)
-    .map((value) => value.trim())
-    .filter(Boolean)
-    .slice(0, 30);
+  const evidenceReferences = stripAutofillMarkers(
+    String(formData.get("evidenceReferencesText") ?? "")
+      .split(/\r?\n/)
+      .map((value) => value.trim())
+      .filter(Boolean)
+      .slice(0, 30),
+  );
   const fields = {
     event_id: eventId,
     participant_id: participantId,
@@ -576,11 +580,13 @@ function parseFinalizeFormData(
       eventId,
       participantId,
       rubricVersionId,
-      evidenceReferences: String(formData.get("evidenceReferencesText") ?? "")
-        .split(/\r?\n/)
-        .map((value) => value.trim())
-        .filter(Boolean)
-        .slice(0, 30),
+      evidenceReferences: stripAutofillMarkers(
+        String(formData.get("evidenceReferencesText") ?? "")
+          .split(/\r?\n/)
+          .map((value) => value.trim())
+          .filter(Boolean)
+          .slice(0, 30),
+      ),
       strengths: stripAutofillMarker(
         String(formData.get("strengths") ?? "").trim(),
       ).slice(0, 5000),
@@ -990,11 +996,13 @@ async function finalizeAllEvaluationsImpl(formData: FormData) {
       eventId,
       participantId: evaluation.participant_id as string,
       rubricVersionId: evaluation.rubric_version_id as string,
-      evidenceReferences: Array.isArray(evaluation.evidence_references)
-        ? evaluation.evidence_references.filter(
-            (item): item is string => typeof item === "string",
-          )
-        : [],
+      evidenceReferences: stripAutofillMarkers(
+        Array.isArray(evaluation.evidence_references)
+          ? evaluation.evidence_references.filter(
+              (item): item is string => typeof item === "string",
+            )
+          : [],
+      ),
       strengths: String(evaluation.strengths ?? ""),
       developmentAreas: String(evaluation.development_areas ?? ""),
       discussionNotes: String(evaluation.discussion_notes ?? ""),
@@ -1034,6 +1042,9 @@ export async function saveAssessmentModeration(formData: FormData) {
   );
 }
 
+const DRAFT_EVALUATION_FIELDS =
+  "id,status,strengths,development_areas,evidence_references,discussion_notes,collective_summary,recommendation_summary";
+
 async function autofillEvaluationNotesImpl(formData: FormData) {
   const eventId = String(formData.get("eventId") ?? "");
   const participantId = String(formData.get("participantId") ?? "");
@@ -1045,51 +1056,69 @@ async function autofillEvaluationNotesImpl(formData: FormData) {
   )
     throw new Error("Kegiatan, peserta, atau jenis penilaian tidak valid.");
   const { supabase, userId } = await requireModerator(eventId);
-  const { data: current, error: readError } = await supabase
-    .from("collective_evaluations")
-    .select(
-      "id,status,strengths,development_areas,evidence_references,discussion_notes,collective_summary,recommendation_summary",
-    )
-    .eq("event_id", eventId)
-    .eq("participant_id", participantId)
-    .eq("rubric_version_id", rubricVersionId)
-    .maybeSingle();
+  const [{ data: participant }, { data: existing, error: readError }] =
+    await Promise.all([
+      supabase
+        .from("participants")
+        .select("id,event_id")
+        .eq("id", participantId)
+        .maybeSingle(),
+      supabase
+        .from("collective_evaluations")
+        .select(DRAFT_EVALUATION_FIELDS)
+        .eq("event_id", eventId)
+        .eq("participant_id", participantId)
+        .eq("rubric_version_id", rubricVersionId)
+        .maybeSingle(),
+    ]);
+  if (participant?.event_id !== eventId)
+    throw new Error("Peserta tidak ditemukan pada kegiatan ini.");
   if (readError) throw new Error("Draf evaluasi gagal dibaca.");
-  if (!current || current.status !== "draft")
-    throw new Error("Draf evaluasi tidak tersedia atau sudah terkunci.");
+  if (existing && existing.status !== "draft")
+    throw new Error(
+      "Evaluasi sudah difinalisasi dan tidak dapat diisi otomatis.",
+    );
+
+  // Saran tombol dihitung dari agregat, jadi baris draf mungkin belum ada.
+  // Buat draf kosong lebih dulu; RLS hanya mengizinkan penulisan oleh
+  // koordinator berwenang dan hanya pada baris berstatus draft.
+  let current = existing;
+  if (!current) {
+    const { data: created, error: createError } = await supabase
+      .from("collective_evaluations")
+      .upsert(
+        {
+          event_id: eventId,
+          participant_id: participantId,
+          rubric_version_id: rubricVersionId,
+          status: "draft",
+          updated_by: userId,
+        },
+        { onConflict: "event_id,participant_id,rubric_version_id" },
+      )
+      .select(DRAFT_EVALUATION_FIELDS)
+      .single();
+    if (createError || !created) throw new Error("Draf evaluasi gagal dibuat.");
+    if (created.status !== "draft")
+      throw new Error(
+        "Evaluasi sudah difinalisasi dan tidak dapat diisi otomatis.",
+      );
+    current = created;
+  }
 
   const values = current as unknown as Record<string, unknown>;
-  const updates: Record<string, unknown> = { updated_by: userId };
-  const textFields: [column: string, key: string, limit: number][] = [
-    ["strengths", "strengths", 5000],
-    ["development_areas", "developmentAreas", 5000],
-    ["discussion_notes", "discussionNotes", 10000],
-    ["collective_summary", "collectiveSummary", 10000],
-    ["recommendation_summary", "recommendationSummary", 5000],
-  ];
-  for (const [column, key, limit] of textFields) {
-    if (String(values[column] ?? "").trim()) continue;
-    const suggestion = String(formData.get(key) ?? "").trim();
-    if (suggestion) updates[column] = suggestion.slice(0, limit);
-  }
-  const existingReferences = Array.isArray(values.evidence_references)
-    ? values.evidence_references.filter(
-        (item): item is string =>
-          typeof item === "string" && item.trim().length > 0,
-      )
-    : [];
-  if (!existingReferences.length) {
-    const references = String(formData.get("evidenceReferences") ?? "")
-      .split(/\r?\n/)
-      .map((item) => item.trim())
-      .filter(Boolean)
-      .slice(0, 30);
-    if (references.length) updates.evidence_references = references;
-  }
-  if (Object.keys(updates).length === 1) return;
+  const columnUpdates = planAutofillUpdates(values, {
+    strengths: String(formData.get("strengths") ?? ""),
+    developmentAreas: String(formData.get("developmentAreas") ?? ""),
+    evidenceReferences: String(formData.get("evidenceReferences") ?? ""),
+    discussionNotes: String(formData.get("discussionNotes") ?? ""),
+    collectiveSummary: String(formData.get("collectiveSummary") ?? ""),
+    recommendationSummary: String(formData.get("recommendationSummary") ?? ""),
+  });
+  if (!Object.keys(columnUpdates).length) return;
   const { error } = await supabase
     .from("collective_evaluations")
-    .update(updates)
+    .update({ ...columnUpdates, updated_by: userId })
     .eq("id", current.id);
   if (error) throw new Error("Draf otomatis gagal disimpan.");
   revalidatePath("/dashboard/evaluasi");

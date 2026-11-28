@@ -3,7 +3,9 @@ import test from "node:test";
 import {
   AUTOFILL_MARKER,
   buildAutofillSuggestions,
+  planAutofillUpdates,
   stripAutofillMarker,
+  stripAutofillMarkers,
   type AutofillInput,
 } from "../lib/evaluation-autofill.ts";
 
@@ -89,4 +91,58 @@ test("penanda draf dihapus saat disimpan", () => {
     "Teks siap pakai.",
   );
   assert.equal(stripAutofillMarker("Teks koordinator."), "Teks koordinator.");
+});
+
+test("draf baru yang kosong menerima seluruh saran", () => {
+  const suggestions = buildAutofillSuggestions(base);
+  assert.deepEqual(planAutofillUpdates({}, suggestions), {
+    strengths: suggestions.strengths,
+    development_areas: suggestions.developmentAreas,
+    discussion_notes: suggestions.discussionNotes,
+    collective_summary: suggestions.collectiveSummary,
+    recommendation_summary: suggestions.recommendationSummary,
+    evidence_references: [suggestions.evidenceReferences],
+  });
+});
+
+test("teks koordinator tidak ditimpa saat draf dibuat otomatis", () => {
+  const suggestions = buildAutofillSuggestions(base);
+  const updates = planAutofillUpdates(
+    {
+      strengths: "Catatan koordinator",
+      evidence_references: ["Bukti lama"],
+    },
+    suggestions,
+  );
+  assert.equal(updates.strengths, undefined);
+  assert.equal(updates.evidence_references, undefined);
+  assert.equal(updates.development_areas, suggestions.developmentAreas);
+});
+
+test("referensi bukti dipisah per baris dan dibatasi", () => {
+  const references = Array.from({ length: 35 }, (_, i) => `Bukti ${i + 1}`);
+  const updates = planAutofillUpdates(
+    {},
+    { evidenceReferences: `  ${references[0]}  \n\n${references[1]}\n` },
+  );
+  assert.deepEqual(updates.evidence_references, ["Bukti 1", "Bukti 2"]);
+  const limited = planAutofillUpdates(
+    {},
+    { evidenceReferences: references.join("\n") },
+  );
+  assert.equal(limited.evidence_references?.length, 30);
+});
+
+test("tanpa saran tidak ada kolom yang diubah", () => {
+  assert.deepEqual(planAutofillUpdates({}, {}), {});
+});
+
+test("penanda pada bukti pendukung ikut dibuang saat disimpan", () => {
+  assert.deepEqual(
+    stripAutofillMarkers([
+      `${AUTOFILL_MARKER}Peserta aktif.`,
+      "Catatan koordinator.",
+    ]),
+    ["Peserta aktif.", "Catatan koordinator."],
+  );
 });

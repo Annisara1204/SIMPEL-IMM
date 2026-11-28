@@ -82,7 +82,8 @@ export function EvaluationDecisionForm({
             Isi otomatis (draf)
           </button>
           <p className="evaluation-hint">
-            Hanya kolom yang masih kosong yang diisi. Teks berawalan DRAF
+            Bila draf evaluasi belum ada, tombol ini membuat draf kosong lebih
+            dulu. Hanya kolom yang masih kosong yang diisi. Teks berawalan DRAF
             OTOMATIS wajib diperiksa sebelum disimpan atau difinalisasi.
             Keputusan kelulusan dan alasannya tidak diisi otomatis.
           </p>

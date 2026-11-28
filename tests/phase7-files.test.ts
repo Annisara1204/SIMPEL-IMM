@@ -203,6 +203,45 @@ test("PDF menampilkan grafik rata-rata nilai per materi", async () => {
   assert.ok(content.includes("[3 3] 0 d"), "Garis rata-rata tidak digambar");
 });
 
+test("PDF memuat rekap semua materi berlabel status", async () => {
+  const withRecap = {
+    ...sample,
+    materialRecap: [
+      {
+        label: "Pelatihan v1 · AIK",
+        score: 62,
+        status: "final" as const,
+        aspects: [{ name: "Disiplin & tanggung jawab", score: 70 }],
+      },
+      {
+        label: "Pelatihan v1 · Peribadahan",
+        score: 70,
+        status: "provisional" as const,
+        aspects: [
+          { name: "Nilai Hafalan", score: 60 },
+          { name: "Nilai Keibadahan", score: 80 },
+        ],
+      },
+    ],
+  };
+  const content = new TextDecoder().decode(
+    new Uint8Array(await createReportPdf(withRecap).arrayBuffer()),
+  );
+  for (const section of [
+    "REKAP NILAI PER MATERI",
+    "Pelatihan v1",
+    "Peribadahan",
+    "Nilai Hafalan",
+    "Nilai Keibadahan",
+    "Sementara",
+    "Final",
+    "62.0/100",
+    "70.0/100",
+    "bukan hasil resmi",
+  ])
+    assert.ok(content.includes(section), `Bagian tidak ditemukan: ${section}`);
+});
+
 test("PDF menampilkan radar aspek dan fokus indikator terendah", async () => {
   const withRadar = {
     ...sample,

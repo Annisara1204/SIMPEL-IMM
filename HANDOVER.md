@@ -10,6 +10,14 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
 
+## Sesi 29 November 2026 — Pulihkan perubahan produksi ke Git dan pasang Git di server
+
+- Pemilik mengubah aplikasi langsung di produksi saat ada permintaan mendesak. Pemeriksaan checksum menemukan 15 berkas berubah dan 3 berkas baru di server yang belum ada di repo lokal.
+- Dua set perubahan: (1) 01:39 CST perbaikan isi otomatis evaluasi agar tombol membuat draf bila belum ada; (2) 02:38 CST fitur rekap nilai per materi di rapor. Keduanya sudah di-deploy di server dengan restart ke-58 dan ke-59, tanpa migrasi basis data baru.
+- Perubahan berhasil dipulihkan ke repo lokal, diverifikasi `npm run check` 115 tes lolos dan `npm run build` lolos, lalu di-commit sebagai `7e5cfed` dan di-push ke `origin/main`. Tidak ada perubahan yang hilang.
+- Server produksi kini menjadi repositori Git: branch `main`, remote `origin` ke GitHub, identitas lokal `IMM Operator <operator@imm-observer.invalid>`, `git status` bersih kecuali berkas cadangan lama `HANDOVER.md.bak-2026-11-13-1430`. Hash `.env.production` tetap `0e854f9c` mode 600.
+- Repo lokal mendapat remote `prod` ke `/home/ubuntu/imm-app` dengan kunci SSH produksi, sehingga `git fetch prod` bisa menarik perubahan darurat dari server. Panduan lengkap di `docs/PANDUAN-GIT-PRODUKSI.md`.
+
 ## Sesi 29 November 2026 — Rekap nilai per materi di rapor
 
 - Permintaan user aplikasi: rapor tidak memuat rekap per materi, Peribadahan tidak ikut terhitung, dan isian yang sudah diisi tidak tampak berubah. Keputusan pemilik: tampilkan **semua materi dengan label status** (Final/Sementara), bukan hanya yang final.

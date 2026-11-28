@@ -399,6 +399,29 @@ export default async function CollectiveEvaluationPage({
       approvedEvidenceDraft?.edited_text ??
       approvedEvidenceDraft?.draft_text ??
       null,
+    rawEvidence: sourceRatings
+      .filter((rating) => String(rating.evidence ?? "").trim())
+      .map((rating) => ({
+        observerName: rating.observer_name ?? "Observer",
+        evidence: String(rating.evidence ?? ""),
+      })),
+    lowIndicators: indicatorAggregates
+      .filter(
+        (item) =>
+          typeof item.average === "number" &&
+          Number.isFinite(item.average) &&
+          item.average < 3,
+      )
+      .map((item) => ({
+        indicatorId: item.indicatorId,
+        indicatorName:
+          indicatorNames.get(item.indicatorId) ?? "indikator kompetensi",
+        aspectName:
+          planned.find((row) => row.competencyIndicatorId === item.indicatorId)
+            ?.aspectName ?? "Aspek",
+        scopeKey: item.scopeKey,
+        score: Number(item.average),
+      })),
     overallStatus: overall.status,
   });
   const readinessNotices = selectedParticipant

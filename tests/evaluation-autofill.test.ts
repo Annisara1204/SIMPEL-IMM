@@ -33,6 +33,16 @@ const base: AutofillInput = {
   approvedRecommendation:
     "Draf otomatis untuk indikator dengan rata-rata di bawah 3/5.",
   approvedEvidenceSummary: "Peserta aktif menyampaikan pendapat.",
+  rawEvidence: [{ observerName: "Observer A", evidence: "Aktif berdiskusi." }],
+  lowIndicators: [
+    {
+      indicatorId: "i1",
+      indicatorName: "Keaktifan diskusi",
+      aspectName: "Partisipasi",
+      scopeKey: "session:v1",
+      score: 2,
+    },
+  ],
   overallStatus: "ready_for_collective_evaluation",
 };
 
@@ -61,7 +71,7 @@ test("catatan pembahasan hanya menggabungkan catatan moderasi yang ada", () => {
   ])
     assert.ok(result.discussionNotes.includes(part));
   const empty = buildAutofillSuggestions({ ...base, moderationNotes: [] });
-  assert.equal(empty.discussionNotes, "");
+  assert.ok(empty.discussionNotes.includes("Tidak ada catatan moderasi"));
 });
 
 test("kesimpulan kolektif memuat ringkasan dan penanda draf, bukan keputusan", () => {
@@ -71,18 +81,46 @@ test("kesimpulan kolektif memuat ringkasan dan penanda draf, bukan keputusan", (
   assert.ok(!result.collectiveSummary.includes("Lulus"));
 });
 
-test("kolom tanpa sumber tetap kosong", () => {
+test("kolom tanpa sumber tetap terisi dengan teks status yang jujur", () => {
   const result = buildAutofillSuggestions({
     ...base,
     approvedEvidenceSummary: null,
     approvedRecommendation: null,
+    rawEvidence: [],
+    lowIndicators: [],
+    moderationNotes: [],
     indicatorAggregates: [],
     aspectAggregates: [],
   });
-  assert.equal(result.evidenceReferences, "");
-  assert.equal(result.recommendationSummary, "");
-  assert.equal(result.strengths, "");
-  assert.equal(result.developmentAreas, "");
+  assert.ok(result.evidenceReferences.includes("Belum ada bukti tertulis"));
+  assert.ok(result.recommendationSummary.includes("Belum ada indikator"));
+  assert.ok(result.discussionNotes.includes("Tidak ada catatan moderasi"));
+  assert.ok(result.strengths.includes("Belum ada aspek"));
+  assert.ok(result.developmentAreas.includes("Tidak ada indikator"));
+  for (const value of Object.values(result)) assert.ok(value.length > 0);
+});
+
+test("bukti mentah Observer dipakai bila belum ada draf tersetujui", () => {
+  const result = buildAutofillSuggestions({
+    ...base,
+    approvedEvidenceSummary: null,
+    rawEvidence: Array.from({ length: 35 }, (_, index) => ({
+      observerName: `Observer ${index + 1}`,
+      evidence: `Bukti ${index + 1}`,
+    })),
+  });
+  const lines = result.evidenceReferences.split("\n");
+  assert.equal(lines.length, 30);
+  assert.ok(lines[0].includes("Observer 1: Bukti 1"));
+});
+
+test("rekomendasi deterministik dipakai bila belum ada yang disetujui", () => {
+  const result = buildAutofillSuggestions({
+    ...base,
+    approvedRecommendation: null,
+  });
+  assert.ok(result.recommendationSummary.includes("Keaktifan diskusi"));
+  assert.ok(!result.recommendationSummary.includes("2/5"));
 });
 
 test("penanda draf dihapus saat disimpan", () => {

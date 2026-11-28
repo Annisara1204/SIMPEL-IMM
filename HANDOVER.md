@@ -10,6 +10,15 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
 
+## Sesi 29 November 2026 — Isi otomatis enam dari enam kolom
+
+- Permintaan pengguna: tombol "Isi otomatis (draf)" hanya mengisi tiga dari enam kolom karena sumber utama belum tersedia di produksi. Data produksi saat riset: 0 run bukti aktif, 0 draf bukti tersetujui, 0 moderasi, 0 draf rekomendasi, tetapi 735 nilai memiliki teks bukti.
+- Keputusan pemilik: pakai bukti mentah dari `assessment_ratings` sebagai cadangan; tulis teks status jujur bila tidak ada moderasi; hasilkan draf deterministik bila belum ada rekomendasi tersetujui; tombol tetap hanya mengisi kolom kosong.
+- Diubah: `lib/evaluation-autofill.ts` (sumber cadangan untuk enam kolom), `app/dashboard/evaluasi/page.tsx` (mengirim bukti mentah dan indikator rendah), `tests/evaluation-autofill.test.ts` (tiga penguji baru), `BLUEPRINT.md` tidak diubah karena aturan persetujuan tetap berlaku.
+- Penanda `[DRAF OTOMATIS]` tetap dipakai dan dibuang saat draf disimpan/difinalisasi. Rekomendasi yang dihasilkan otomatis tetap harus ditinjau dan disetujui koordinator sebelum masuk rapor.
+- Verifikasi: `npm run check` 121 tes lolos, `npm run build` lolos. QA browser: peserta dengan enam kolom kosong menjadi 6/6 terisi; bukti pendukung berisi baris "Observer: bukti"; catatan pembahasan berisi teks status; rekomendasi ringkas berisi draf deterministik tanpa angka skor. Kolom yang sudah berisi "ok" tidak ditimpa.
+- **Deploy belum dijalankan saat ditulis.** Tidak ada migrasi baru.
+
 ## Sesi 29 November 2026 — Pengingat kesiapan data
 
 - Keputusan pemilik: pengingat di dashboard dan halaman Evaluasi/Laporan/Peringkat; tombol yang belum tersedia tetap terlihat dan bisa diklik untuk penjelasan; pengingat boleh ditutup untuk sesi browser; aturan disimpan di tabel konfigurasi yang bisa diatur Admin; push dan deploy setelah QA.

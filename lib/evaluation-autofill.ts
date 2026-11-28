@@ -1,3 +1,8 @@
+import {
+  buildLowScoreRecommendations,
+  type LowScoreIndicator,
+} from "./phase6-recommendations.ts";
+
 export const AUTOFILL_MARKER = "[DRAF OTOMATIS] ";
 
 export type AutofillInput = {
@@ -11,6 +16,8 @@ export type AutofillInput = {
   }[];
   approvedRecommendation: string | null;
   approvedEvidenceSummary: string | null;
+  rawEvidence: { observerName: string; evidence: string }[];
+  lowIndicators: LowScoreIndicator[];
   overallStatus: string;
 };
 
@@ -38,7 +45,7 @@ function aspectNames(input: AutofillInput, lowest: boolean): string {
     .join(", ");
 }
 
-function lowIndicators(input: AutofillInput): string {
+function lowIndicatorNames(input: AutofillInput): string {
   const items = input.indicatorAggregates
     .filter(
       (item): item is { indicatorId: string; average: number } =>
@@ -62,21 +69,21 @@ export function buildAutofillSuggestions(
 ): AutofillSuggestions {
   const high = aspectNames(input, false);
   const low = aspectNames(input, true);
-  const lowIndicatorsText = lowIndicators(input);
+  const lowIndicatorsText = lowIndicatorNames(input);
   const scored = input.indicatorAggregates.filter(
     (item) => typeof item.average === "number" && Number.isFinite(item.average),
   );
 
-  const strengths = high
-    ? label(
-        `Aspek dengan rata-rata tertinggi: ${high}. Teks ini belum diperiksa koordinator.`,
-      )
-    : "";
-  const developmentAreas = lowIndicatorsText
-    ? label(
-        `Indikator yang perlu latihan lanjutan: ${lowIndicatorsText}. Teks ini belum diperiksa koordinator.`,
-      )
-    : "";
+  const strengths = label(
+    high
+      ? `Aspek dengan rata-rata tertinggi: ${high}. Teks ini belum diperiksa koordinator.`
+      : "Belum ada aspek dengan nilai yang dapat ditampilkan. Periksa kembali cakupan penilaian.",
+  );
+  const developmentAreas = label(
+    lowIndicatorsText
+      ? `Indikator yang perlu latihan lanjutan: ${lowIndicatorsText}. Teks ini belum diperiksa koordinator.`
+      : "Tidak ada indikator dengan rata-rata di bawah 3/5 pada penilaian ini.",
+  );
   const discussionParts = input.moderationNotes
     .flatMap((note) => [note.reason, note.outcome, note.additionalNotes])
     .map((value) => String(value ?? "").trim())
@@ -85,7 +92,33 @@ export function buildAutofillSuggestions(
     ? label(
         `Dari catatan moderasi yang sudah dicatat: ${[...new Set(discussionParts)].join(" | ")}.`,
       )
-    : "";
+    : label(
+        "Tidak ada catatan moderasi karena tidak ada selisih skor yang melewati ambang pembahasan.",
+      );
+
+  const rawReferences = input.rawEvidence
+    .map((item) => {
+      const observer = item.observerName.trim() || "Observer";
+      const evidence = item.evidence.trim().slice(0, 500);
+      return `${observer}: ${evidence}`.trim();
+    })
+    .filter((line) => line.length > 2)
+    .slice(0, 30);
+  const evidenceReferences = input.approvedEvidenceSummary
+    ? label(input.approvedEvidenceSummary)
+    : rawReferences.length
+      ? label(rawReferences.join("\n"))
+      : label("Belum ada bukti tertulis dari Observer pada penilaian ini.");
+
+  const generated = buildLowScoreRecommendations(input.lowIndicators, 3);
+  const recommendationSummary = label(
+    input.approvedRecommendation
+      ? input.approvedRecommendation
+      : generated
+        ? generated.recommendation
+        : "Belum ada indikator dengan rata-rata di bawah 3/5, sehingga belum ada rekomendasi otomatis.",
+  );
+
   const collectiveSummary = label(
     `Ringkasan nilai: ${scored.length} indikator berskor; Status cakupan: ${input.overallStatus}.` +
       (low ? ` Aspek dengan rata-rata terendah: ${low}.` : "") +
@@ -95,14 +128,10 @@ export function buildAutofillSuggestions(
   return {
     strengths,
     developmentAreas,
-    evidenceReferences: input.approvedEvidenceSummary
-      ? label(input.approvedEvidenceSummary)
-      : "",
+    evidenceReferences,
     discussionNotes,
     collectiveSummary,
-    recommendationSummary: input.approvedRecommendation
-      ? label(input.approvedRecommendation)
-      : "",
+    recommendationSummary,
   };
 }
 

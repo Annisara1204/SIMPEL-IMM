@@ -18,6 +18,7 @@ import type {
   RubricVersionJoined,
 } from "@/lib/supabase-rows";
 import { buildAutoCompetencyMap } from "@/lib/auto-competency";
+import { buildAutofillSuggestions } from "@/lib/evaluation-autofill";
 import { EvaluationDecisionForm } from "@/components/evaluation-decision-form";
 import {
   buildTrainingMatrix,
@@ -264,6 +265,28 @@ export default async function CollectiveEvaluationPage({
         .eq("evaluation_id", evaluation.id)
         .eq("is_active", true)
     : { data: [] };
+
+  // Draf otomatis hanya boleh memakai teks yang sudah disetujui koordinator.
+  const { data: activeEvidenceRun } =
+    selectedParticipant && selectedVersionId
+      ? await supabase
+          .from("evidence_analysis_runs")
+          .select("id")
+          .eq("event_id", eventId)
+          .eq("rubric_version_id", selectedVersionId)
+          .eq("is_active", true)
+          .maybeSingle()
+      : { data: null };
+  const { data: approvedEvidenceDraft } = activeEvidenceRun
+    ? await supabase
+        .from("evidence_analysis_participant_drafts")
+        .select("draft_text,edited_text")
+        .eq("run_id", activeEvidenceRun.id)
+        .eq("participant_id", participantId)
+        .eq("rubric_version_id", selectedVersionId)
+        .eq("status", "approved")
+        .maybeSingle()
+    : { data: null };
   let sourceRatings: {
     rubric_version_id: string;
     participant_id: string;
@@ -352,6 +375,30 @@ export default async function CollectiveEvaluationPage({
   const evidenceText = Array.isArray(evaluation?.evidence_references)
     ? evaluation.evidence_references.map(String).join("\n")
     : "";
+  const autofillSuggestions = buildAutofillSuggestions({
+    aspectAggregates: aspectAggregates.map((item) => ({
+      aspectName: item.aspectName,
+      score: item.score,
+    })),
+    indicatorAggregates: indicatorAggregates.map((item) => ({
+      indicatorId: item.indicatorId,
+      average: item.average,
+    })),
+    indicatorNames,
+    moderationNotes: (moderations ?? []).map((item) => ({
+      reason: item.reason,
+      outcome: item.outcome,
+      additionalNotes: item.additional_notes,
+    })),
+    approvedRecommendation:
+      (recommendations ?? []).find((item) => item.status === "approved")
+        ?.recommendation ?? null,
+    approvedEvidenceSummary:
+      approvedEvidenceDraft?.edited_text ??
+      approvedEvidenceDraft?.draft_text ??
+      null,
+    overallStatus: overall.status,
+  });
   const displayParticipant = selectedParticipant;
 
   return (
@@ -970,6 +1017,7 @@ export default async function CollectiveEvaluationPage({
                   selectedVersionId={selectedVersionId}
                   evaluation={evaluation}
                   evidenceText={evidenceText}
+                  suggestions={autofillSuggestions}
                   overall={overall}
                   policy={policy}
                 />

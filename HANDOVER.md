@@ -10,6 +10,14 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
 
+## Sesi 28 November 2026 — Isi otomatis Evaluasi Kolektif
+
+- Keputusan pemilik: tombol mengisi hanya kolom kosong; enam kolom narratif; keputusan dan alasan tetap manual; bukti pendukung memakai sumber tersederhana (draf tersetujui bila ada).
+- Berkas baru: `lib/evaluation-autofill.ts`, `tests/evaluation-autofill.test.ts`, `docs/RENCANA-ISI-OTOMATIS-EVALUASI.md`.
+- Diubah: `app/dashboard/evaluasi/page.tsx` (saran dari agregat, moderasi, rekomendasi tersetujui, draf bukti tersetujui), `components/evaluation-decision-form.tsx` (form kedua dengan tombol), `app/dashboard/evaluasi/actions.ts` (aksi isi dan penghapus penanda saat simpan/finalisasi), `BLUEPRINT.md`, `package.json`.
+- Verifikasi: `npm run check` 106 tes lolos, `npm run build` lolos. QA browser: kolom berisi tidak ditimpa, draf terisi, penanda hilang setelah simpan, klik kedua idempoten.
+- **Belum di-deploy saat ditulis.** Tidak ada migrasi baru.
+
 ## Sesi 28 November 2026 — Peringkat Peserta
 
 - Keputusan pemilik: halaman peringkat untuk Observer, Instruktur (termasuk IoT/Vice IoT), dan Admin Sistem; hanya snapshot final; minimal dua materi; tampilan ringkas; unduh Excel. Rincian di `docs/RENCANA-PERINGKAT-PESERTA.md`.

@@ -11,6 +11,7 @@ import {
 } from "@/lib/phase6-scoring";
 import { buildEvaluationPlan } from "@/lib/evaluation-planning";
 import { buildLowScoreRecommendations } from "@/lib/phase6-recommendations";
+import { stripAutofillMarker } from "@/lib/evaluation-autofill";
 import { asRows, relatedRows } from "@/lib/relations";
 import { requireModerator } from "@/lib/authorization";
 import { validateDecisionRationale } from "@/lib/finalize-validation";
@@ -311,21 +312,21 @@ async function saveCollectiveEvaluationImpl(formData: FormData) {
     participant_id: participantId,
     rubric_version_id: rubricVersionId,
     updated_by: userId,
-    strengths: String(formData.get("strengths") ?? "")
-      .trim()
-      .slice(0, 5000),
-    development_areas: String(formData.get("developmentAreas") ?? "")
-      .trim()
-      .slice(0, 5000),
-    discussion_notes: String(formData.get("discussionNotes") ?? "")
-      .trim()
-      .slice(0, 10000),
-    collective_summary: String(formData.get("collectiveSummary") ?? "")
-      .trim()
-      .slice(0, 10000),
-    recommendation_summary: String(formData.get("recommendationSummary") ?? "")
-      .trim()
-      .slice(0, 5000),
+    strengths: stripAutofillMarker(
+      String(formData.get("strengths") ?? "").trim(),
+    ).slice(0, 5000),
+    development_areas: stripAutofillMarker(
+      String(formData.get("developmentAreas") ?? "").trim(),
+    ).slice(0, 5000),
+    discussion_notes: stripAutofillMarker(
+      String(formData.get("discussionNotes") ?? "").trim(),
+    ).slice(0, 10000),
+    collective_summary: stripAutofillMarker(
+      String(formData.get("collectiveSummary") ?? "").trim(),
+    ).slice(0, 10000),
+    recommendation_summary: stripAutofillMarker(
+      String(formData.get("recommendationSummary") ?? "").trim(),
+    ).slice(0, 5000),
     evidence_references: evidenceReferences,
   };
   const decision = String(formData.get("decision") ?? "").trim();
@@ -580,21 +581,21 @@ function parseFinalizeFormData(
         .map((value) => value.trim())
         .filter(Boolean)
         .slice(0, 30),
-      strengths: String(formData.get("strengths") ?? "")
-        .trim()
-        .slice(0, 5000),
-      developmentAreas: String(formData.get("developmentAreas") ?? "")
-        .trim()
-        .slice(0, 5000),
-      discussionNotes: String(formData.get("discussionNotes") ?? "")
-        .trim()
-        .slice(0, 10000),
-      collectiveSummary: String(formData.get("collectiveSummary") ?? "")
-        .trim()
-        .slice(0, 10000),
-      recommendationSummary: String(formData.get("recommendationSummary") ?? "")
-        .trim()
-        .slice(0, 5000),
+      strengths: stripAutofillMarker(
+        String(formData.get("strengths") ?? "").trim(),
+      ).slice(0, 5000),
+      developmentAreas: stripAutofillMarker(
+        String(formData.get("developmentAreas") ?? "").trim(),
+      ).slice(0, 5000),
+      discussionNotes: stripAutofillMarker(
+        String(formData.get("discussionNotes") ?? "").trim(),
+      ).slice(0, 10000),
+      collectiveSummary: stripAutofillMarker(
+        String(formData.get("collectiveSummary") ?? "").trim(),
+      ).slice(0, 10000),
+      recommendationSummary: stripAutofillMarker(
+        String(formData.get("recommendationSummary") ?? "").trim(),
+      ).slice(0, 5000),
       decision: String(formData.get("decision") ?? ""),
       rationale: String(formData.get("decisionRationale") ?? "").trim(),
     },
@@ -1029,6 +1030,76 @@ export async function saveAssessmentModeration(formData: FormData) {
     "/dashboard/evaluasi",
     formData,
     (data) => saveAssessmentModerationImpl(data),
+    ["eventId", "participantId", "versionId", "rubricVersionId"],
+  );
+}
+
+async function autofillEvaluationNotesImpl(formData: FormData) {
+  const eventId = String(formData.get("eventId") ?? "");
+  const participantId = String(formData.get("participantId") ?? "");
+  const rubricVersionId = String(formData.get("rubricVersionId") ?? "");
+  if (
+    ![eventId, participantId, rubricVersionId].every((id) =>
+      uuidPattern.test(id),
+    )
+  )
+    throw new Error("Kegiatan, peserta, atau jenis penilaian tidak valid.");
+  const { supabase, userId } = await requireModerator(eventId);
+  const { data: current, error: readError } = await supabase
+    .from("collective_evaluations")
+    .select(
+      "id,status,strengths,development_areas,evidence_references,discussion_notes,collective_summary,recommendation_summary",
+    )
+    .eq("event_id", eventId)
+    .eq("participant_id", participantId)
+    .eq("rubric_version_id", rubricVersionId)
+    .maybeSingle();
+  if (readError) throw new Error("Draf evaluasi gagal dibaca.");
+  if (!current || current.status !== "draft")
+    throw new Error("Draf evaluasi tidak tersedia atau sudah terkunci.");
+
+  const values = current as unknown as Record<string, unknown>;
+  const updates: Record<string, unknown> = { updated_by: userId };
+  const textFields: [column: string, key: string, limit: number][] = [
+    ["strengths", "strengths", 5000],
+    ["development_areas", "developmentAreas", 5000],
+    ["discussion_notes", "discussionNotes", 10000],
+    ["collective_summary", "collectiveSummary", 10000],
+    ["recommendation_summary", "recommendationSummary", 5000],
+  ];
+  for (const [column, key, limit] of textFields) {
+    if (String(values[column] ?? "").trim()) continue;
+    const suggestion = String(formData.get(key) ?? "").trim();
+    if (suggestion) updates[column] = suggestion.slice(0, limit);
+  }
+  const existingReferences = Array.isArray(values.evidence_references)
+    ? values.evidence_references.filter(
+        (item): item is string =>
+          typeof item === "string" && item.trim().length > 0,
+      )
+    : [];
+  if (!existingReferences.length) {
+    const references = String(formData.get("evidenceReferences") ?? "")
+      .split(/\r?\n/)
+      .map((item) => item.trim())
+      .filter(Boolean)
+      .slice(0, 30);
+    if (references.length) updates.evidence_references = references;
+  }
+  if (Object.keys(updates).length === 1) return;
+  const { error } = await supabase
+    .from("collective_evaluations")
+    .update(updates)
+    .eq("id", current.id);
+  if (error) throw new Error("Draf otomatis gagal disimpan.");
+  revalidatePath("/dashboard/evaluasi");
+}
+
+export async function autofillEvaluationNotes(formData: FormData) {
+  return runAction(
+    "/dashboard/evaluasi",
+    formData,
+    (data) => autofillEvaluationNotesImpl(data),
     ["eventId", "participantId", "versionId", "rubricVersionId"],
   );
 }

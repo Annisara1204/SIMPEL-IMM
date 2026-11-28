@@ -43,7 +43,7 @@ Target yang seharusnya dipakai aplikasi adalah **Supabase self-hosted** di serve
 
 ## Cara memperbarui aplikasi (deploy ulang)
 
-Prosedur ini dipakai untuk pembaruan aplikasi. Kode yang aktif sekarang `971e388` (deploy 29 November 2026 pukul 00:16 CST, perbaikan pemilihan versi rubrik pada Analisis Bukti; backup `/home/ubuntu/imm-deploy-backups/20261129-001647/`). Deploy ini memakai worktree bersih karena ada pekerjaan lain yang belum ter-commit di direktori utama. Deploy sebelumnya memakai `636d0f0` (28 November 23:48 CST, fitur Analisis Bukti Observasi). Backup segar untuk deploy ini ada di `/home/ubuntu/imm-deploy-backups/20261128-234659/`. Deploy sebelumnya memakai `7c8fb93` (28 November 08:29 WIB) dengan backup `/home/ubuntu/imm-deploy-backups/20261128-092719/`.
+Prosedur ini dipakai untuk pembaruan aplikasi. Kode yang aktif sekarang `9159c11` (deploy 29 November 2026 pukul 00:26 CST, pemilihan versi rubrik otomatis pada Analisis Bukti; backup `/home/ubuntu/imm-deploy-backups/20261129-002602/`). Deploy sebelumnya memakai `971e388` (29 November 00:16 CST, backup `/home/ubuntu/imm-deploy-backups/20261129-001647/`). Deploy ini memakai worktree bersih karena ada pekerjaan lain yang belum ter-commit di direktori utama. Deploy sebelumnya memakai `636d0f0` (28 November 23:48 CST, fitur Analisis Bukti Observasi). Backup segar untuk deploy ini ada di `/home/ubuntu/imm-deploy-backups/20261128-234659/`. Deploy sebelumnya memakai `7c8fb93` (28 November 08:29 WIB) dengan backup `/home/ubuntu/imm-deploy-backups/20261128-092719/`.
 
 ```powershell
 # dari workstation, repo ini

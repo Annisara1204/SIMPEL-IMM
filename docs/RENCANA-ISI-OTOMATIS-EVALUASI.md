@@ -40,4 +40,4 @@ Aturan ini mengikuti `BLUEPRINT.md:65,67-68,100`: koordinator yang memutuskan, r
 
 ## Deploy
 
-Menunggu keputusan pemilik. Tidak ada migrasi basis data baru; hanya kode aplikasi.
+Selesai di-deploy 29 November 2026 pukul 00:56 CST sebagai commit `17102a3`. Tidak ada migrasi basis data baru; hanya kode aplikasi. Backup `/home/ubuntu/imm-deploy-backups/20261129-005531/`. QA produksi memakai akun Instruktur MoT.

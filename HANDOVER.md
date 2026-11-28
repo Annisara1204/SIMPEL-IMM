@@ -16,7 +16,7 @@ Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMP
 - Berkas baru: `lib/evaluation-autofill.ts`, `tests/evaluation-autofill.test.ts`, `docs/RENCANA-ISI-OTOMATIS-EVALUASI.md`.
 - Diubah: `app/dashboard/evaluasi/page.tsx` (saran dari agregat, moderasi, rekomendasi tersetujui, draf bukti tersetujui), `components/evaluation-decision-form.tsx` (form kedua dengan tombol), `app/dashboard/evaluasi/actions.ts` (aksi isi dan penghapus penanda saat simpan/finalisasi), `BLUEPRINT.md`, `package.json`.
 - Verifikasi: `npm run check` 106 tes lolos, `npm run build` lolos. QA browser: kolom berisi tidak ditimpa, draf terisi, penanda hilang setelah simpan, klik kedua idempoten.
-- **Belum di-deploy saat ditulis.** Tidak ada migrasi baru.
+- Deploy selesai 29 November 2026 pukul 00:56 CST dengan commit `17102a3`. Backup `/home/ubuntu/imm-deploy-backups/20261129-005531/`. Tanpa migrasi baru. Smoke 15 halaman 200, pm2 online restart ke-57, hash env tidak berubah, tidak ada 5xx baru. QA produksi dengan Instruktur MoT membuktikan tombol tidak menimpa kolom berisi "-", dan mengisi kolom kosong dengan penanda draf. QA menulis draf ke peserta simulasi produksi `ae24362a-933a-4ede-80a6-fdef7dbc36c7`.
 
 ## Sesi 28 November 2026 — Peringkat Peserta
 

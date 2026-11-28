@@ -17,7 +17,7 @@ Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMP
 - Diubah: menu/navigasi, `package.json`, `scripts/run-sql-tests.sh`, dan `BLUEPRINT.md` untuk pengecualian IoT.
 - RPC `get_ranking_sources` hanya mengembalikan nama, komisariat, versi rubrik, dan skor snapshot final. Observer dan IoT tidak membaca tabel `assessment_snapshots` langsung.
 - Verifikasi: `npm run check` 100 tes lolos, `npm run build` lolos, `npm run test:sql` 11/11 lolos. QA browser Admin, Observer, dan IoT menampilkan tabel; Kader dialihkan. Excel berhasil diunduh dan isinya diperiksa.
-- **Belum di-deploy saat ditulis.** Dua migrasi baru perlu dipasang sebelum halaman aktif di produksi.
+- Deploy selesai 29 November 2026 pukul 00:32 CST dengan commit `0d77fc3`. Backup `/home/ubuntu/imm-deploy-backups/20261129-002815/`. Dua migrasi terpasang; verifikasi baca saja menemukan fungsi `get_ranking_sources` ada dan tidak ada EXECUTE untuk `anon` pada fungsi itu maupun pada `evidence_analysis_run_guard()`. Smoke 15 halaman 200, pm2 online restart ke-56, hash env tidak berubah, tidak ada 5xx setelah restart. QA browser produksi dengan Observer QA menampilkan peringkat Angga 66,3 dan Fadilla 59,5. SSH sempat ditolak saat deploy dan pulih tanpa perubahan pada persiapan backup.
 
 ## Sesi 28 November 2026 — Analisis Bukti Observasi
 

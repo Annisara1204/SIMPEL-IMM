@@ -1,7 +1,7 @@
 # Rencana — Halaman Peringkat Peserta
 
 **Tanggal:** 28 November 2026
-**Status:** Diimplementasi dan diuji lokal. Belum di-deploy saat ditulis.
+**Status:** Diimplementasi, diuji lokal, dan di-deploy 29 November 2026 pukul 00:32 CST sebagai commit `0d77fc3`.
 
 ## Keputusan pemilik
 
@@ -57,4 +57,4 @@ Aturan yang dipertahankan:
 
 ## Deploy
 
-Menunggu keputusan pemilik. Bila disetujui: backup aplikasi, env, dan database; pasang dua migrasi baru; verifikasi baca saja di produksi; `git push`; `rsync` tanpa `--delete`; `npm ci`; `npm run build`; `pm2 restart`; smoke halaman baru dan halaman lama.
+Selesai: backup aplikasi, env, dan database ke `/home/ubuntu/imm-deploy-backups/20261129-002815/`; dua migrasi terpasang dan diverifikasi baca saja; commit di-push; `rsync` tanpa `--delete`; `npm ci`; `npm run build`; `pm2 restart imm --update-env`; smoke 15 halaman semuanya 200; QA browser produksi dengan akun Observer QA.

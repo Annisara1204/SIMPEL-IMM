@@ -35,6 +35,11 @@ export const navDestinations: {
   },
   { label: "Pengguna", href: "/dashboard/pengguna", roles: ["admin_system"] },
   {
+    label: "Pengaturan Pengingat",
+    href: "/dashboard/pengaturan-pengingat",
+    roles: ["admin_system"],
+  },
+  {
     label: "Komisariat",
     href: "/dashboard/komisariat",
     roles: ["admin_system"],

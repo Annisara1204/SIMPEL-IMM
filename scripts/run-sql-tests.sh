@@ -21,6 +21,7 @@ files=(
   supabase/tests/evidence_analysis_rls.sql
   supabase/tests/participant_ranking_rpc.sql
   supabase/tests/unpublish_report_rls.sql
+  supabase/tests/readiness_notice_rules_rls.sql
 )
 
 failed=0

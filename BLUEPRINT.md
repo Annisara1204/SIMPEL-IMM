@@ -187,6 +187,7 @@ Admin Sistem, Bidang Kader, Observer, Instruktur tetap, dan Komisariat memakai l
 
 ## Preferensi visual yang sudah disepakati
 
+- **Keputusan 29 November 2026:** pengingat kesiapan data memakai banner persisten yang menjelaskan alasan dan langkah berikutnya, bukan toast atau modal. Pengingat tampil di dashboard dan halaman Evaluasi, Laporan, serta Peringkat; dapat ditutup untuk sesi browser. Aturan teks, peran, halaman, prioritas, dan status aktif dikelola Admin Sistem lewat tabel `readiness_notice_rules`. Tombol yang belum tersedia tetap terlihat, memakai `aria-disabled`, dan memberi penjelasan saat diklik. Modal dipertahankan hanya untuk aksi berat seperti terbit dan batal terbit. Rincian di `docs/RENCANA-PENGINGAT-KESIAPAN.md`.
 - Warna hijau utama dashboard diganti menjadi merah marun sebagai interpretasi visual keluarga warna merah IMM. Acuan yang ditemukan menyebut merah, tetapi tidak memberikan kode hex marun digital yang baku.
 - Hijau boleh tetap dipakai untuk status sukses/selesai agar makna status tetap mudah dikenali.
 

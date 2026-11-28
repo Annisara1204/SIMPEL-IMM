@@ -26,6 +26,7 @@ import {
   ClipboardCheck,
   ScanText,
   Trophy,
+  BellRing,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -45,6 +46,7 @@ const menuByRole: Record<AppRole, NavItem[]> = {
   admin_system: [
     ...PROFESSIONAL_MENU,
     { label: "Pengguna", icon: GraduationCap, group: "PENGELOLAAN" },
+    { label: "Pengaturan Pengingat", icon: BellRing, group: "PENGELOLAAN" },
     { label: "Komisariat", icon: Building2, group: "PENGELOLAAN" },
     { label: "Kegiatan DAD", icon: CalendarDays, group: "PENGELOLAAN" },
     { label: "Peserta", icon: UserRound, group: "PENGELOLAAN" },

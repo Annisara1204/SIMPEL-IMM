@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
+import { BlockedActionButton } from "@/components/blocked-action-button";
 import { statusBadgeClass } from "@/lib/badge-class";
 import { reportStatusLabel } from "@/lib/report-status";
 import { decisionLabel } from "@/lib/decision-labels";
@@ -229,6 +230,16 @@ export function Phase7ReportTable({
                       >
                         PDF
                       </button>
+                    )}
+                    {row.snapshot_id && !row.published_at && (
+                      <BlockedActionButton
+                        type="button"
+                        blocked
+                        reason="PDF rapor belum tersedia karena snapshot final belum diterbitkan. Tekan 'Terbitkan rapor' untuk mengaktifkannya."
+                        href={`/dashboard/laporan?eventId=${event?.id ?? ""}`}
+                      >
+                        PDF
+                      </BlockedActionButton>
                     )}
                     {row.snapshot_id &&
                       !row.published_at &&

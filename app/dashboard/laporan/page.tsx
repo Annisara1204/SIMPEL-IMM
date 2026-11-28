@@ -2,6 +2,8 @@ import { sessionLoginUrl } from "@/lib/session-login";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { Phase7ReportWorkspace } from "@/components/phase7-report-workspace";
+import { getReadinessNotices } from "@/lib/readiness-server";
+import { ReadinessNotices } from "@/components/readiness-notices";
 import {
   assignParticipantAccount,
   publishReport,
@@ -217,31 +219,49 @@ export default async function ReportingPage({ searchParams }: Props) {
   const candidateAccounts = (candidateAccountsRes as { data: unknown }).data;
   const privateSources = (privateSourcesRes as { data: unknown }).data;
   const observerProgress = (observerProgressRes as { data: unknown }).data;
+  const readinessNotices = canManage
+    ? await getReadinessNotices({
+        role,
+        surface: "laporan",
+        flags: {
+          report_not_published: reportRows.some(
+            (row) => row.snapshot_id && !row.published_at,
+          ),
+        },
+        params: { eventId: selectedEvent.id },
+      })
+    : [];
   return (
-    <Phase7ReportWorkspace
-      role={role}
-      event={selectedEvent}
-      events={(events ?? []) as EventRow[]}
-      rows={reportRows}
-      participantId={participantId ?? null}
-      indicatorNames={indicatorNames}
-      versionInfoBySnapshot={Object.fromEntries(versionInfoBySnapshot)}
-      canManage={canManage}
-      canViewPrivate={canViewPrivate}
-      canAssignAccounts={role === "admin_system"}
-      candidateAccounts={
-        (candidateAccounts ?? []) as {
-          id: string;
-          display_name: string | null;
-        }[]
-      }
-      privateSources={(privateSources ?? []) as PrivateSourceRow[]}
-      observerProgress={(observerProgress ?? []) as AssessmentProgressRow[]}
-      reportError={reportError?.message ?? null}
-      publishAction={publishReport}
-      unpublishAction={unpublishReport}
-      assignAction={assignParticipantAccount}
-      autoDownloadSnapshotId={autoDownloadSnapshotId ?? null}
-    />
+    <>
+      <ReadinessNotices
+        notices={readinessNotices}
+        scopeKey={`laporan:${selectedEvent.id}`}
+      />
+      <Phase7ReportWorkspace
+        role={role}
+        event={selectedEvent}
+        events={(events ?? []) as EventRow[]}
+        rows={reportRows}
+        participantId={participantId ?? null}
+        indicatorNames={indicatorNames}
+        versionInfoBySnapshot={Object.fromEntries(versionInfoBySnapshot)}
+        canManage={canManage}
+        canViewPrivate={canViewPrivate}
+        canAssignAccounts={role === "admin_system"}
+        candidateAccounts={
+          (candidateAccounts ?? []) as {
+            id: string;
+            display_name: string | null;
+          }[]
+        }
+        privateSources={(privateSources ?? []) as PrivateSourceRow[]}
+        observerProgress={(observerProgress ?? []) as AssessmentProgressRow[]}
+        reportError={reportError?.message ?? null}
+        publishAction={publishReport}
+        unpublishAction={unpublishReport}
+        assignAction={assignParticipantAccount}
+        autoDownloadSnapshotId={autoDownloadSnapshotId ?? null}
+      />
+    </>
   );
 }

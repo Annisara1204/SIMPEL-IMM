@@ -10,6 +10,16 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
 
+## Sesi 29 November 2026 — Pengingat kesiapan data
+
+- Keputusan pemilik: pengingat di dashboard dan halaman Evaluasi/Laporan/Peringkat; tombol yang belum tersedia tetap terlihat dan bisa diklik untuk penjelasan; pengingat boleh ditutup untuk sesi browser; aturan disimpan di tabel konfigurasi yang bisa diatur Admin; push dan deploy setelah QA.
+- Riset 9router: NN/g (status sistem, cegah error, bantu pulihkan error), LogRocket Modal UX (Nov 2026), Useberry Empty State (Aug 2026), Smart Interface Design Patterns — Disabled Buttons, Accessibility Guide (Aug 2026). Simpulan: banner persisten lebih tepat daripada toast/modal untuk pesan yang perlu ditindaklanjuti.
+- Berkas baru: `lib/readiness-notices.ts`, `lib/readiness-server.ts`, `lib/dashboard-readiness.ts`, `components/readiness-notices.tsx`, `components/blocked-action-button.tsx`, halaman dan aksi `app/dashboard/pengaturan-pengingat/`, migrasi `20261129040000` + rollback, penguji SQL, dan `tests/readiness-notices.test.ts`.
+- Diubah: navigasi/menu, dashboard, Evaluasi, Laporan, Peringkat, form Evaluasi, tabel rapor, CSS, `package.json`, dan `scripts/run-sql-tests.sh`.
+- Sepuluh aturan awal di-seed: penugasan kosong, evaluasi menunggu finalisasi, rapor menunggu terbit, draf belum disimpan, cakupan kurang, rekomendasi belum disetujui, bukti belum disetujui, rapor belum diterbitkan, peserta kurang dari dua materi, dan belum ada snapshot final.
+- Verifikasi: `npm run check` 119 tes lolos, `npm run build` lolos, `npm run test:sql` 13/13 lolos. QA browser: kartu dashboard menampilkan dua pengingat; tombol Tutup menyembunyikan untuk sesi dan muncul lagi di sesi baru; Admin mengubah teks aturan dan perubahan tampil; tombol PDF yang diblokir tetap bisa diklik dan menjelaskan alasan; pengingat muncul di Evaluasi (bukti belum disetujui) dan Peringkat (peserta kurang dari dua materi).
+- **Deploy belum dijalankan saat ditulis.** Satu migrasi baru perlu dipasang di produksi.
+
 ## Sesi 29 November 2026 — Pulihkan perubahan produksi ke Git dan pasang Git di server
 
 - Pemilik mengubah aplikasi langsung di produksi saat ada permintaan mendesak. Pemeriksaan checksum menemukan 15 berkas berubah dan 3 berkas baru di server yang belum ada di repo lokal.

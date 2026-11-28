@@ -19,6 +19,8 @@ import type {
 } from "@/lib/supabase-rows";
 import { buildAutoCompetencyMap } from "@/lib/auto-competency";
 import { buildAutofillSuggestions } from "@/lib/evaluation-autofill";
+import { getReadinessNotices } from "@/lib/readiness-server";
+import { ReadinessNotices } from "@/components/readiness-notices";
 import { EvaluationDecisionForm } from "@/components/evaluation-decision-form";
 import {
   buildTrainingMatrix,
@@ -399,6 +401,27 @@ export default async function CollectiveEvaluationPage({
       null,
     overallStatus: overall.status,
   });
+  const readinessNotices = selectedParticipant
+    ? await getReadinessNotices({
+        role: profile.role,
+        surface: "evaluasi",
+        flags: {
+          evaluation_not_saved: !evaluation,
+          coverage_below_minimum:
+            overall.status !== "ready_for_collective_evaluation",
+          recommendation_unapproved:
+            (recommendations ?? []).some((item) => item.status === "draft") &&
+            !(recommendations ?? []).some((item) => item.status === "approved"),
+          evidence_summary_unapproved:
+            !!activeEvidenceRun && !approvedEvidenceDraft,
+        },
+        params: {
+          eventId,
+          participantId,
+          versionId: selectedVersionId,
+        },
+      })
+    : [];
   const displayParticipant = selectedParticipant;
 
   return (
@@ -436,6 +459,10 @@ export default async function CollectiveEvaluationPage({
           )}
         </div>
       </div>
+      <ReadinessNotices
+        notices={readinessNotices}
+        scopeKey={`evaluasi:${eventId ?? ""}:${participantId ?? ""}:${selectedVersionId ?? ""}`}
+      />
       {!eventId && (
         <section className="event-manage-card">
           <h2>Pilih kegiatan</h2>

@@ -22,6 +22,9 @@ import {
   type InstructorDuty,
   type InstructorParticipantEvent,
 } from "@/components/instructor-duty-dashboard";
+import { getDashboardReadinessFlags } from "@/lib/dashboard-readiness";
+import { getReadinessNotices } from "@/lib/readiness-server";
+import { ReadinessNotices } from "@/components/readiness-notices";
 
 const allowedRoles: AppRole[] = [
   "admin_system",
@@ -177,9 +180,20 @@ export default async function DashboardPage({
     }
   }
   const role = profile.role as AppRole;
+  const readinessFlags = await getDashboardReadinessFlags(
+    supabase,
+    role,
+    userId,
+  );
+  const readinessNotices = await getReadinessNotices({
+    role,
+    surface: "dashboard",
+    flags: readinessFlags,
+  });
   return (
     <>
       <HomeHero role={role} />
+      <ReadinessNotices notices={readinessNotices} scopeKey="dashboard" />
       {params.reason === "akses" && (
         <p className="notice" role="status">
           Rekap penilaian tidak tersedia untuk subrole ini. Anda tetap dapat

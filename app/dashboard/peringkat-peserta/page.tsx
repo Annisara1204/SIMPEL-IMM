@@ -9,6 +9,8 @@ import {
   type RankingSnapshot,
 } from "@/lib/participant-ranking.ts";
 import { ParticipantRankingExport } from "@/components/participant-ranking-export";
+import { getReadinessNotices } from "@/lib/readiness-server";
+import { ReadinessNotices } from "@/components/readiness-notices";
 
 type Props = {
   searchParams: Promise<{ eventId?: string | string[] }>;
@@ -144,6 +146,18 @@ export default async function ParticipantRankingPage({ searchParams }: Props) {
     minimumMaterials: 2,
   });
 
+  const readinessNotices = eventId
+    ? await getReadinessNotices({
+        role,
+        surface: "peringkat",
+        flags: {
+          ranking_min_materials: ranking.excluded > 0,
+          no_final_snapshot: ranking.rows.length === 0,
+        },
+        params: { eventId },
+      })
+    : [];
+
   return (
     <div className="users-page">
       <div className="users-heading">
@@ -158,6 +172,10 @@ export default async function ParticipantRankingPage({ searchParams }: Props) {
         </div>
         <span className="temporary-pill">SNAPSHOT FINAL</span>
       </div>
+      <ReadinessNotices
+        notices={readinessNotices}
+        scopeKey={`peringkat:${eventId ?? ""}`}
+      />
 
       <section className="panel" aria-label="Pilih kegiatan">
         <h2>Kegiatan</h2>

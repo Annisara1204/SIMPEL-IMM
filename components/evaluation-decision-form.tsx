@@ -5,6 +5,7 @@ import {
   saveCollectiveEvaluation,
 } from "@/app/dashboard/evaluasi/actions";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
+import { BlockedActionButton } from "@/components/blocked-action-button";
 import type { AutofillSuggestions } from "@/lib/evaluation-autofill";
 
 type Evaluation = {
@@ -190,14 +191,16 @@ export function EvaluationDecisionForm({
               <button type="submit" formNoValidate className="btn btn--primary">
                 Simpan draf evaluasi
               </button>
-              <button
+              <BlockedActionButton
                 className="btn btn--primary"
                 type="submit"
                 formAction={finalizeCollectiveEvaluation}
-                disabled={overall.status !== "ready_for_collective_evaluation"}
+                blocked={overall.status !== "ready_for_collective_evaluation"}
+                reason={`Finalisasi belum tersedia sampai cakupan setiap aspek minimal ${policy?.minimum_coverage ?? 80}% dan semua indikator yang kurang dinilai sudah dilengkapi.`}
+                href={`/dashboard/evaluasi?eventId=${eventId ?? ""}&participantId=${participantId ?? ""}&versionId=${selectedVersionId ?? ""}`}
               >
                 Finalisasi dan simpan snapshot
-              </button>
+              </BlockedActionButton>
               <ConfirmSubmitButton
                 className="btn btn--primary"
                 type="submit"

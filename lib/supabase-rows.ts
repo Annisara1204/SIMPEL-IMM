@@ -87,6 +87,9 @@ export type CollectiveBlock = {
   strengths?: string;
   developmentAreas?: string;
   recommendationSummary?: string;
+  /** Ringkasan bukti yang sudah disetujui koordinator; bukan hasil otomatis langsung. */
+  evidenceSummary?: string;
+  evidenceSummaryApprovedAt?: string;
   decision?: string;
   decisionRationale?: string;
 };

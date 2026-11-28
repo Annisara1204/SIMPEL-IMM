@@ -704,6 +704,67 @@ async function runFinalize(
     .single();
   if (saveError || !evaluation || evaluation.status !== "draft")
     return failed("Draf evaluasi kolektif gagal disimpan atau sudah terkunci.");
+
+  // Ringkasan bukti hanya masuk snapshot bila koordinator menyetujui drafnya.
+  // Bila belum ada run analisis, evaluasi lama tetap bisa difinalisasi.
+  let evidenceSummary = "";
+  let evidenceSummaryRunId: string | null = null;
+  let evidenceSummaryApprovedBy: string | null = null;
+  let evidenceSummaryApprovedAt: string | null = null;
+  const { data: activeRun } = await supabase
+    .from("evidence_analysis_runs")
+    .select("id")
+    .eq("event_id", eventId)
+    .eq("rubric_version_id", rubricVersionId)
+    .eq("is_active", true)
+    .maybeSingle();
+  if (activeRun) {
+    const { data: approvedDraft } = await supabase
+      .from("evidence_analysis_participant_drafts")
+      .select("edited_text,draft_text,approved_by,approved_at")
+      .eq("run_id", activeRun.id)
+      .eq("participant_id", participantId)
+      .eq("rubric_version_id", rubricVersionId)
+      .eq("status", "approved")
+      .maybeSingle();
+    if (!approvedDraft)
+      return failed(
+        "Setujui draf ringkasan bukti untuk peserta ini sebelum finalisasi.",
+      );
+    evidenceSummary = String(
+      approvedDraft.edited_text ?? approvedDraft.draft_text ?? "",
+    );
+    evidenceSummaryRunId = String(activeRun.id);
+    evidenceSummaryApprovedBy = approvedDraft.approved_by as string | null;
+    evidenceSummaryApprovedAt = approvedDraft.approved_at as string | null;
+  } else {
+    const { data: stored } = await supabase
+      .from("collective_evaluations")
+      .select(
+        "evidence_summary,evidence_summary_run_id,evidence_summary_approved_by,evidence_summary_approved_at",
+      )
+      .eq("id", evaluation.id)
+      .maybeSingle();
+    evidenceSummary = String(stored?.evidence_summary ?? "");
+    evidenceSummaryRunId =
+      (stored?.evidence_summary_run_id as string | null) ?? null;
+    evidenceSummaryApprovedBy =
+      (stored?.evidence_summary_approved_by as string | null) ?? null;
+    evidenceSummaryApprovedAt =
+      (stored?.evidence_summary_approved_at as string | null) ?? null;
+  }
+  const { error: provenanceError } = await supabase
+    .from("collective_evaluations")
+    .update({
+      evidence_summary: evidenceSummary,
+      evidence_summary_run_id: evidenceSummaryRunId,
+      evidence_summary_approved_by: evidenceSummaryApprovedBy,
+      evidence_summary_approved_at: evidenceSummaryApprovedAt,
+    })
+    .eq("id", evaluation.id);
+  if (provenanceError)
+    return failed("Catatan asal-usul ringkasan bukti gagal disimpan.");
+
   // Persetujuan terjadi setelah semua gate lolos, sebelum snapshot dibuat,
   // sehingga snapshot memuat rekomendasi yang benar-benar disetujui.
   if (approveRecommendation) {
@@ -792,6 +853,8 @@ async function runFinalize(
       strengths: fields.strengths,
       developmentAreas: fields.development_areas,
       recommendationSummary: fields.recommendation_summary,
+      evidenceSummary,
+      evidenceSummaryApprovedAt,
       decision,
       decisionRationale: rationale,
     },

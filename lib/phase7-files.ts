@@ -471,6 +471,15 @@ function reportRows(report: ReportFileData): DrawRow[] {
     }
     rows.push({ kind: "space", height: 6 });
   }
+  if (
+    !report.eventSummary &&
+    collective.evidenceSummary &&
+    collective.evidenceSummaryApprovedAt
+  ) {
+    heading("RINGKASAN BUKTI OBSERVASI (DISETUJUI)");
+    wrap(collective.evidenceSummary).forEach((line) => text(line));
+    rows.push({ kind: "space", height: 6 });
+  }
   heading("REKOMENDASI TINGKAT LANJUT");
   const recommendations = Array.isArray(data.approvedRecommendations)
     ? [

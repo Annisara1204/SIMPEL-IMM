@@ -75,6 +75,11 @@ export const navDestinations: {
     roles: ["admin_system", "bidang_kader"],
   },
   {
+    label: "Analisis Bukti",
+    href: "/dashboard/analisis-bukti",
+    roles: ["admin_system"],
+  },
+  {
     label: "Laporan & Rapor",
     href: "/dashboard/laporan",
     roles: ["admin_system", "bidang_kader", "instruktur", "peserta"],

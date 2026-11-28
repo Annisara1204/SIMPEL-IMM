@@ -1310,6 +1310,13 @@ function ReportPreview({ report }: { report: ReportFileData }) {
         <summary>Area pengembangan</summary>
         <p>{data.collective?.developmentAreas || "Belum ada catatan."}</p>
       </details>
+      {data.collective?.evidenceSummary &&
+        data.collective.evidenceSummaryApprovedAt && (
+          <details className="report-narrative">
+            <summary>Ringkasan bukti observasi (disetujui)</summary>
+            <p>{data.collective.evidenceSummary}</p>
+          </details>
+        )}
       <details className="report-narrative">
         <summary>Rekomendasi yang disetujui</summary>
         {(data.approvedRecommendations ?? []).length ? (
@@ -1329,7 +1336,8 @@ function ReportPreview({ report }: { report: ReportFileData }) {
       </details>
       <p className="privacy-note">
         Preview ini bersumber dari snapshot final dan tidak memuat skor
-        individual Observer, bukti, atau catatan deliberasi.
+        individual Observer, bukti mentah, atau catatan deliberasi. Ringkasan
+        bukti hanya tampil bila sudah disetujui koordinator.
       </p>
     </article>
   );

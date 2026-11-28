@@ -24,6 +24,7 @@ import {
   X,
   GraduationCap,
   ClipboardCheck,
+  ScanText,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -60,6 +61,7 @@ const menuByRole: Record<AppRole, NavItem[]> = {
       group: "DATA & LAPORAN",
     },
     { label: "Analitik & Rekap", icon: BarChart3, group: "DATA & LAPORAN" },
+    { label: "Analisis Bukti", icon: ScanText, group: "DATA & LAPORAN" },
     { label: "Laporan & Rapor", icon: ClipboardList, group: "DATA & LAPORAN" },
     { label: "Impor Hasil Tes", icon: Upload, group: "DATA & LAPORAN" },
   ],

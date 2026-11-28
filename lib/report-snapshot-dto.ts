@@ -51,6 +51,8 @@ export function compactReportSnapshot(
           strengths: data.collective.strengths,
           developmentAreas: data.collective.developmentAreas,
           recommendationSummary: data.collective.recommendationSummary,
+          evidenceSummary: data.collective.evidenceSummary,
+          evidenceSummaryApprovedAt: data.collective.evidenceSummaryApprovedAt,
           decision: data.collective.decision,
           decisionRationale: data.collective.decisionRationale,
         }

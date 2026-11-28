@@ -98,6 +98,7 @@ Pengguna pemula; gunakan bahasa Indonesia sederhana dan jelaskan istilah teknis 
 - Tahap 5 memakai berkas Excel `.xlsx` sesuai pilihan pengguna. Aturan terbaru pengguna: fitur impor ditunda untuk role Bidang Kader dan hanya tersedia bagi Admin Sistem/Super Admin. Jika peserta/jenis tes yang sama sudah memiliki nilai, impor baru disimpan sebagai riwayat dan Admin Sistem harus memilih dengan eksplisit nilai mana yang dipakai.
 - Tes langsung di website ditunda.
 - AI opsional hanya untuk draf narasi/insight; tidak menghitung skor, menentukan kelulusan, mengarang angka, atau menyimpulkan karakter dari skor. Minimalkan/anonymize data; API key hanya di server.
+- **Keputusan 28 November 2026:** analisis bukti observasi memakai pencocokan kata deterministik (bukan AI), menghasilkan rekap kode per kegiatan dan draf ringkasan per peserta. Kode berasal dari aspek/indikator versi rubrik terpilih, bukan daftar tetap. Kutipan rekap diredaksi nama peserta dan NIM; kutipan asli tetap tersimpan untuk perbandingan koordinator. Hasil hanya untuk Admin Sistem dan koordinator kegiatan. Draf wajib disetujui sebelum finalisasi; hanya teks tersetujui yang masuk snapshot dan rapor. Rapor lama immutable tidak berubah. Rincian di `docs/RENCANA-ANALISIS-BUKTI-OBSERVASI.md`.
 - Alur rapor lengkap draft-review-approval-publish dan ekspor PDF/Excel ditunda sampai kebutuhan format disepakati.
 
 ### Pengajuan dan seleksi peserta oleh Komisariat (rancangan yang disepakati)

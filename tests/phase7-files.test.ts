@@ -88,6 +88,47 @@ test("PDF memakai urutan bagian layout baru dan tidak mengarang status", async (
   assert.ok(content.indexOf("ASPEK PENILAIAN") < content.indexOf("KEKUATAN"));
 });
 
+test("PDF hanya memuat ringkasan bukti yang sudah disetujui", async () => {
+  const withSummary = {
+    ...sample,
+    snapshotData: {
+      ...sample.snapshotData,
+      collective: {
+        ...sample.snapshotData.collective,
+        evidenceSummary: "Ringkasan bukti yang telah diperiksa koordinator.",
+        evidenceSummaryApprovedAt: "2026-11-28T00:00:00Z",
+      },
+    },
+  };
+  const approved = new TextDecoder().decode(
+    new Uint8Array(await createReportPdf(withSummary).arrayBuffer()),
+  );
+  assert.ok(approved.includes("RINGKASAN BUKTI OBSERVASI"));
+  assert.ok(
+    approved.indexOf("AREA PENGEMBANGAN") <
+      approved.indexOf("RINGKASAN BUKTI OBSERVASI"),
+  );
+  assert.ok(
+    approved.indexOf("RINGKASAN BUKTI OBSERVASI") <
+      approved.indexOf("REKOMENDASI TINGKAT LANJUT"),
+  );
+
+  const unapproved = {
+    ...sample,
+    snapshotData: {
+      ...sample.snapshotData,
+      collective: {
+        ...sample.snapshotData.collective,
+        evidenceSummary: "Teks yang belum disetujui.",
+      },
+    },
+  };
+  const content = new TextDecoder().decode(
+    new Uint8Array(await createReportPdf(unapproved).arrayBuffer()),
+  );
+  assert.ok(!content.includes("RINGKASAN BUKTI OBSERVASI"));
+});
+
 test("PDF menampilkan placeholder yang jelas untuk data kosong", async () => {
   const empty = {
     ...sample,

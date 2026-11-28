@@ -4,6 +4,7 @@ import {
   finalizeCollectiveEvaluation,
   saveCollectiveEvaluation,
 } from "@/app/dashboard/evaluasi/actions";
+import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 import type { AutofillSuggestions } from "@/lib/evaluation-autofill";
 
 type Evaluation = {
@@ -197,14 +198,15 @@ export function EvaluationDecisionForm({
               >
                 Finalisasi dan simpan snapshot
               </button>
-              <button
+              <ConfirmSubmitButton
                 className="btn btn--primary"
                 type="submit"
                 formAction={approveFinalizePublishReport}
                 disabled={overall.status !== "ready_for_collective_evaluation"}
+                message="Terbitkan rapor ini? Penilaian akan difinalisasi dan dikunci, lalu rapor dapat diunduh oleh akun yang berwenang. Rapor yang sudah terunduh tidak dapat ditarik kembali."
               >
                 Setujui, finalisasi, terbitkan, dan unduh rapor
-              </button>
+              </ConfirmSubmitButton>
             </div>
             <p className="evaluation-hint">
               Pilih keputusan kelulusan dan isi alasan minimal 10 karakter

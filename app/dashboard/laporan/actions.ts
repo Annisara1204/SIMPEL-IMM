@@ -322,6 +322,37 @@ export async function publishReport(formData: FormData) {
   );
 }
 
+async function unpublishReportImpl(formData: FormData) {
+  const snapshotId = String(formData.get("snapshotId") ?? "");
+  if (!uuidPattern.test(snapshotId))
+    throw new Error("Snapshot rapor tidak valid.");
+  const { supabase } = await currentUser();
+  const { data: snapshot } = await supabase
+    .from("assessment_snapshots")
+    .select("event_id,participant_id")
+    .eq("id", snapshotId)
+    .maybeSingle();
+  if (!snapshot) throw new Error("Snapshot rapor tidak ditemukan.");
+  await assertEventActive(supabase, snapshot.event_id);
+  const { error } = await supabase.rpc("unpublish_assessment_report", {
+    target_snapshot_id: snapshotId,
+  });
+  if (error)
+    throw new Error(
+      "Penerbitan rapor gagal dibatalkan. Hanya Admin Sistem atau koordinator kegiatan yang dapat membatalkannya.",
+    );
+  revalidatePath("/dashboard/laporan");
+}
+
+export async function unpublishReport(formData: FormData) {
+  return runAction(
+    "/dashboard/laporan",
+    formData,
+    (data) => unpublishReportImpl(data),
+    ["eventId", "snapshotId", "participantId"],
+  );
+}
+
 export async function assignParticipantAccount(formData: FormData) {
   return runAction(
     "/dashboard/laporan",

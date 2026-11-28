@@ -20,6 +20,7 @@ files=(
   supabase/tests/is_assessment_moderator.sql
   supabase/tests/evidence_analysis_rls.sql
   supabase/tests/participant_ranking_rpc.sql
+  supabase/tests/unpublish_report_rls.sql
 )
 
 failed=0

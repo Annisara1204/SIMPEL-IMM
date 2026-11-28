@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 import { statusBadgeClass } from "@/lib/badge-class";
 import { reportStatusLabel } from "@/lib/report-status";
 import { decisionLabel } from "@/lib/decision-labels";
@@ -22,6 +23,7 @@ type Props = {
   candidateAccounts: { id: string; display_name: string | null }[];
   assignAction?: Action;
   publishAction?: Action;
+  unpublishAction?: Action;
   busy: boolean;
   progress: { done: number; total: number } | null;
   eventHref: (eventId: string) => string;
@@ -54,6 +56,7 @@ export function Phase7ReportTable({
   candidateAccounts,
   assignAction,
   publishAction,
+  unpublishAction,
   busy,
   progress,
   eventHref,
@@ -237,7 +240,30 @@ export function Phase7ReportTable({
                             name="snapshotId"
                             value={row.snapshot_id}
                           />
-                          <button type="submit">Terbitkan rapor</button>
+                          <ConfirmSubmitButton
+                            type="submit"
+                            message="Terbitkan rapor ini? Statusnya menjadi Diterbitkan dan PDF dapat diunduh akun yang berwenang."
+                          >
+                            Terbitkan rapor
+                          </ConfirmSubmitButton>
+                        </form>
+                      )}
+                    {row.snapshot_id &&
+                      row.published_at &&
+                      canManage &&
+                      unpublishAction && (
+                        <form action={unpublishAction}>
+                          <input
+                            type="hidden"
+                            name="snapshotId"
+                            value={row.snapshot_id}
+                          />
+                          <ConfirmSubmitButton
+                            type="submit"
+                            message="Batalkan penerbitan rapor ini? Status kembali menjadi Final. PDF yang sudah terunduh tetap tidak dapat ditarik kembali; tindakan ini tercatat di audit."
+                          >
+                            Batalkan terbit
+                          </ConfirmSubmitButton>
                         </form>
                       )}
                     {canAssignAccounts && assignAction && (

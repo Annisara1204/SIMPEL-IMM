@@ -72,6 +72,7 @@ type Props = {
   participantReport?: ParticipantReport | null;
   reportError?: string | null;
   publishAction?: Action;
+  unpublishAction?: Action;
   assignAction?: Action;
   /** Snapshot yang baru diterbitkan; PDF-nya diunduh sekali setelah halaman siap. */
   autoDownloadSnapshotId?: string | null;
@@ -125,6 +126,7 @@ export function Phase7ReportWorkspace(props: Props) {
     participantReport,
     reportError,
     publishAction,
+    unpublishAction,
     assignAction,
     autoDownloadSnapshotId,
   } = props;
@@ -1084,6 +1086,7 @@ export function Phase7ReportWorkspace(props: Props) {
               candidateAccounts={candidateAccounts}
               assignAction={assignAction}
               publishAction={publishAction}
+              unpublishAction={unpublishAction}
               busy={busy}
               progress={progress}
               eventHref={eventHref}

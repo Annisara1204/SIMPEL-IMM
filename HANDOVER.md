@@ -13,10 +13,22 @@ Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMP
 ## Sesi 29 November 2026 — Pulihkan perubahan produksi ke Git dan pasang Git di server
 
 - Pemilik mengubah aplikasi langsung di produksi saat ada permintaan mendesak. Pemeriksaan checksum menemukan 15 berkas berubah dan 3 berkas baru di server yang belum ada di repo lokal.
-- Dua set perubahan: (1) 01:39 CST perbaikan isi otomatis evaluasi agar tombol membuat draf bila belum ada; (2) 02:38 CST fitur rekap nilai per materi di rapor. Keduanya sudah di-deploy di server dengan restart ke-58 dan ke-59, tanpa migrasi basis data baru.
-- Perubahan berhasil dipulihkan ke repo lokal, diverifikasi `npm run check` 115 tes lolos dan `npm run build` lolos, lalu di-commit sebagai `7e5cfed` dan di-push ke `origin/main`. Tidak ada perubahan yang hilang.
+- Dua set perubahan itu (perbaikan draf otomatis 01:39 CST dan rekap materi rapor 02:38 CST) dipulihkan ke repo lokal, diverifikasi `npm run check` 115 tes lolos dan `npm run build` lolos, lalu di-commit sebagai `7e5cfed` dan di-push. Tidak ada perubahan yang hilang.
 - Server produksi kini menjadi repositori Git: branch `main`, remote `origin` ke GitHub, identitas lokal `IMM Operator <operator@imm-observer.invalid>`, `git status` bersih kecuali berkas cadangan lama `HANDOVER.md.bak-2026-11-13-1430`. Hash `.env.production` tetap `0e854f9c` mode 600.
 - Repo lokal mendapat remote `prod` ke `/home/ubuntu/imm-app` dengan kunci SSH produksi, sehingga `git fetch prod` bisa menarik perubahan darurat dari server. Panduan lengkap di `docs/PANDUAN-GIT-PRODUKSI.md`.
+
+## Sesi 29 November 2026 — Pengaman penerbitan rapor
+
+- Permintaan: bila tombol terbit terklik tidak sengaja, status berubah menjadi Diterbitkan. Keputusan pemilik: tambah konfirmasi sebelum terbit **dan** tombol Batalkan terbit beraudit.
+- Berkas baru: `components/confirm-submit-button.tsx`, `supabase/migrations/20261129030000_unpublish_assessment_report_v1.sql` + rollback, `supabase/tests/unpublish_report_rls.sql`, `docs/RENCANA-PENGAMAN-PENERBITAN-RAPOR.md`.
+- Diubah: `app/dashboard/laporan/actions.ts` (aksi `unpublishReport`), `app/dashboard/laporan/page.tsx`, `components/phase7-report-table.tsx`, `components/phase7-report-workspace.tsx`, `components/evaluation-decision-form.tsx` (konfirmasi pada tombol gabungan finalisasi+terbit), `scripts/run-sql-tests.sh`, `BLUEPRINT.md`.
+- Aturan: `unpublish_assessment_report(uuid)` hanya untuk Admin Sistem/koordinator; menghapus baris `assessment_report_publications`, tidak menyentuh snapshot/evaluasi, dan menulis audit `unpublished`. Status rapor kembali ke Final. Audit lama `published` tetap tersimpan.
+- Verifikasi: `npm run check` exit 0 (115 tes lolos), `npm run build` exit 0. `npm run test:sql` **belum dijalankan** karena tidak ada DEV lokal di mesin ini; penguji SQL disiapkan untuk dijalankan di DEV oleh pemilik.
+- Saat pasang migrasi, ditemukan fungsi baru mendapat grant `EXECUTE` untuk `anon` dari default privileges Supabase. Migrasi diperbaiki dengan `revoke ... from anon`; verifikasi produksi menunjukkan grant hanya `authenticated`, `postgres`, `service_role` (tidak ada `anon`).
+- **Deploy terkontrol disetujui pemilik** dan dijalankan 29 November 2026 pukul 03:34 CST: backup `/home/ubuntu/imm-deploy-backups/20261129-033406/` (aplikasi + env + dump DB 1621 entri dan `auth` 291 entri), migrasi `20261129030000` dipasang (constraint audit kini menerima `unpublished`), build ID `kiSt03ZkRcmrfaC68MEHK`, `pm2 restart imm --update-env` → restart ke-60, pid `3029486`, online. Smoke 14 halaman 200 di port 3000 dan 8080; bundel memuat `Batalkan terbit`; env `0e854f9c` mode 600; log error tidak bertambah; 5xx `0`. Belum ada QA browser dengan akun setelah deploy.
+- Pekerjaan dikerjakan di salinan `/tmp/opencode/imm-unpublish`, lalu disalin ke produksi tanpa `node_modules` dan `.env*`.
+- Pemeriksaan lanjutan menemukan satu aksi `unpublished` nyata pada 29 November 03:37 CST untuk snapshot `0b33d188-f7da-45df-b291-07ea85d48ef4` (peserta `f7dc26c3-…`) oleh akun Admin `df9bc9c7-…`. Pemilik memutuskan untuk membiarkannya; status rapor kembali Final dan jejak audit tetap tersimpan. Saat itu masih ada lima rapor Published.
+- Perubahan agent ini dipulihkan ke repo lokal dan di-commit setelah verifikasi. Perubahan Telegram bot hanya stempel `readAt`; nginx, WMS, dan layanan opencode tidak berubah.
 
 ## Sesi 29 November 2026 — Rekap nilai per materi di rapor
 

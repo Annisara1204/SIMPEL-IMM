@@ -2,7 +2,11 @@ import { sessionLoginUrl } from "@/lib/session-login";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { Phase7ReportWorkspace } from "@/components/phase7-report-workspace";
-import { assignParticipantAccount, publishReport } from "./actions";
+import {
+  assignParticipantAccount,
+  publishReport,
+  unpublishReport,
+} from "./actions";
 import { asRow, asRows, firstRelated, relatedRows } from "@/lib/relations";
 import { stageLabel } from "@/lib/stage-labels";
 import { isEventModerator } from "@/lib/moderation-access";
@@ -235,6 +239,7 @@ export default async function ReportingPage({ searchParams }: Props) {
       observerProgress={(observerProgress ?? []) as AssessmentProgressRow[]}
       reportError={reportError?.message ?? null}
       publishAction={publishReport}
+      unpublishAction={unpublishReport}
       assignAction={assignParticipantAccount}
       autoDownloadSnapshotId={autoDownloadSnapshotId ?? null}
     />

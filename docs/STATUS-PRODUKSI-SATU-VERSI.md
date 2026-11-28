@@ -26,6 +26,8 @@ Keadaan di atas diperiksa langsung di server pada 24 November 2026 sebelum dan s
 
 ## 2. Keadaan branch kerja
 
+- **28 November 2026 — halaman Peringkat Peserta (belum di-deploy saat ditulis):** peringkat berdasarkan rata-rata nilai materi dari snapshot final, minimal dua materi, tampilan ringkas dan unduh Excel. Akses Observer, Instruktur termasuk IoT/Vice IoT, dan Admin Sistem sesuai penugasan; Kader dan publik ditolak. Migrasi `20261129010000_participant_ranking_rpc_v1.sql` dan perbaikan grant `20261129020000_revoke_evidence_guard_anon_v1.sql`. Verifikasi lokal: `npm run check` 100 tes lolos, `npm run build` lolos, `npm run test:sql` 11/11 lolos, QA browser tiga peran dan ekspor Excel. Rencana: `docs/RENCANA-PERINGKAT-PESERTA.md`.
+
 - **28 November 2026 — fitur Analisis Bukti Observasi (belum di-deploy saat ditulis):** analisis deterministik tanpa AI atas kolom bukti observasi, menghasilkan rekap kode per kegiatan dan draf ringkasan per peserta. Akses hanya Admin Sistem dan koordinator kegiatan. Draf wajib disetujui koordinator sebelum finalisasi evaluasi; teks tersetujui masuk `snapshot.collective.evidenceSummary` dan bagian "RINGKASAN BUKTI OBSERVASI (DISETUJUI)" di rapor. Migrasi baru: `20261129000000_evidence_analysis_deterministic_v1.sql` dengan rollback di `supabase/rollback/`. Rencana dan bukti riset: `docs/RENCANA-ANALISIS-BUKTI-OBSERVASI.md`. Verifikasi lokal: `npm run check` 94 tes lolos, `npm run build` lolos, `npm run test:sql` 9/9 lolos, QA browser untuk jalankan analisis, setujui/tolak draf, gate finalisasi, dan penolakan akses Kader/Observer. Status deploy: selesai dengan commit `636d0f0` seperti tercatat di bagian 1.
 
 - Branch: `main`. Pekerjaan `research/peta-alur-penilaian` sudah digabung sebelumnya.

@@ -19,6 +19,7 @@ files=(
   supabase/tests/rpc_contract_behavior.sql
   supabase/tests/is_assessment_moderator.sql
   supabase/tests/evidence_analysis_rls.sql
+  supabase/tests/participant_ranking_rpc.sql
 )
 
 failed=0

@@ -25,6 +25,7 @@ import {
   GraduationCap,
   ClipboardCheck,
   ScanText,
+  Trophy,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -62,6 +63,7 @@ const menuByRole: Record<AppRole, NavItem[]> = {
     },
     { label: "Analitik & Rekap", icon: BarChart3, group: "DATA & LAPORAN" },
     { label: "Analisis Bukti", icon: ScanText, group: "DATA & LAPORAN" },
+    { label: "Peringkat Peserta", icon: Trophy, group: "DATA & LAPORAN" },
     { label: "Laporan & Rapor", icon: ClipboardList, group: "DATA & LAPORAN" },
     { label: "Impor Hasil Tes", icon: Upload, group: "DATA & LAPORAN" },
   ],
@@ -86,6 +88,7 @@ const menuByRole: Record<AppRole, NavItem[]> = {
     { label: "Kegiatan DAD", icon: CalendarDays, group: "MENU UTAMA" },
     { label: "Peserta", icon: UserRound, group: "MENU UTAMA" },
     { label: "Observasi", icon: Eye, group: "PEMANTAUAN" },
+    { label: "Peringkat Peserta", icon: Trophy, group: "PEMANTAUAN" },
     { label: "Kerangka DAD", icon: FileText, group: "PEMANTAUAN" },
     { label: "Seleksi Komisariat", icon: ClipboardCheck, group: "PEMANTAUAN" },
   ],
@@ -95,6 +98,7 @@ const menuByRole: Record<AppRole, NavItem[]> = {
     { label: "Profil Instruktur", icon: GraduationCap, group: "MENU UTAMA" },
     { label: "Observasi", icon: Eye, group: "PENILAIAN" },
     { label: "Evaluasi Kolektif", icon: MessagesSquare, group: "PENILAIAN" },
+    { label: "Peringkat Peserta", icon: Trophy, group: "PENILAIAN" },
     { label: "Laporan & Rapor", icon: ClipboardList, group: "PENILAIAN" },
     { label: "Kerangka DAD", icon: FileText, group: "PENILAIAN" },
   ],

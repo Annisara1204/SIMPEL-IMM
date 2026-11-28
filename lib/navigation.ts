@@ -80,6 +80,11 @@ export const navDestinations: {
     roles: ["admin_system"],
   },
   {
+    label: "Peringkat Peserta",
+    href: "/dashboard/peringkat-peserta",
+    roles: ["admin_system", "observer", "instruktur"],
+  },
+  {
     label: "Laporan & Rapor",
     href: "/dashboard/laporan",
     roles: ["admin_system", "bidang_kader", "instruktur", "peserta"],

@@ -10,6 +10,15 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
 
+## Sesi 28 November 2026 — Peringkat Peserta
+
+- Keputusan pemilik: halaman peringkat untuk Observer, Instruktur (termasuk IoT/Vice IoT), dan Admin Sistem; hanya snapshot final; minimal dua materi; tampilan ringkas; unduh Excel. Rincian di `docs/RENCANA-PERINGKAT-PESERTA.md`.
+- Berkas baru: `lib/participant-ranking.ts`, `tests/participant-ranking.test.ts`, `app/dashboard/peringkat-peserta/page.tsx`, `components/participant-ranking-export.tsx`, migrasi RPC `20261129010000` + rollback, penguji SQL `participant_ranking_rpc.sql`, dan perbaikan grant `20261129020000`.
+- Diubah: menu/navigasi, `package.json`, `scripts/run-sql-tests.sh`, dan `BLUEPRINT.md` untuk pengecualian IoT.
+- RPC `get_ranking_sources` hanya mengembalikan nama, komisariat, versi rubrik, dan skor snapshot final. Observer dan IoT tidak membaca tabel `assessment_snapshots` langsung.
+- Verifikasi: `npm run check` 100 tes lolos, `npm run build` lolos, `npm run test:sql` 11/11 lolos. QA browser Admin, Observer, dan IoT menampilkan tabel; Kader dialihkan. Excel berhasil diunduh dan isinya diperiksa.
+- **Belum di-deploy saat ditulis.** Dua migrasi baru perlu dipasang sebelum halaman aktif di produksi.
+
 ## Sesi 28 November 2026 — Analisis Bukti Observasi
 
 - Riset memakai 9router (Tavily + Jina Reader): PLOS Digital Health 2026, Sci Rep 2025, DeTAILS, Listen Labs, Privacy International. Simpulan: pendekatan deduktif dengan kode tetap lebih stabil; manusia tetap memeriksa hasil. Rincian dan tautan di `docs/RENCANA-ANALISIS-BUKTI-OBSERVASI.md`.

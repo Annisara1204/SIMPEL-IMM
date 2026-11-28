@@ -219,7 +219,7 @@ export default async function EvidenceAnalysisPage({ searchParams }: Props) {
             </label>
             <label>
               Versi rubrik
-              <select name="versionId" defaultValue={versionId ?? ""} required>
+              <select name="versionId" defaultValue={versionId ?? ""}>
                 <option value="">Pilih versi</option>
                 {versions.map((version) => (
                   <option key={version.id} value={version.id}>
@@ -233,6 +233,10 @@ export default async function EvidenceAnalysisPage({ searchParams }: Props) {
             </button>
           </form>
         )}
+        <p className="privacy-note">
+          Pilih kegiatan lalu klik Tampilkan untuk memuat daftar versi rubrik.
+          Setelah itu pilih versi dan klik Tampilkan lagi.
+        </p>
         {eventId && versionId && (
           <form action={runEvidenceAnalysis} className="evaluation-action-form">
             <input type="hidden" name="eventId" value={eventId} />

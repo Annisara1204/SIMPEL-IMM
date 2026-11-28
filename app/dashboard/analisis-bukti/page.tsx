@@ -9,6 +9,7 @@ import {
   rejectEvidenceDraft,
   runEvidenceAnalysis,
 } from "./actions";
+import { EvidenceAnalysisFilters } from "./evidence-analysis-filters";
 
 type Props = {
   searchParams: Promise<{
@@ -201,41 +202,22 @@ export default async function EvidenceAnalysisPage({ searchParams }: Props) {
         {events.length === 0 ? (
           <p className="empty-state">Tidak ada kegiatan yang dapat diakses.</p>
         ) : (
-          <form
-            action="/dashboard/analisis-bukti"
-            method="get"
-            className="rubric-add-form"
-          >
-            <label>
-              Kegiatan
-              <select name="eventId" defaultValue={eventId ?? ""} required>
-                <option value="">Pilih kegiatan</option>
-                {events.map((event) => (
-                  <option key={event.id} value={event.id}>
-                    {event.name ?? "Kegiatan tanpa nama"}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Versi rubrik
-              <select name="versionId" defaultValue={versionId ?? ""}>
-                <option value="">Pilih versi</option>
-                {versions.map((version) => (
-                  <option key={version.id} value={version.id}>
-                    v{version.version} · {version.stage} · {version.status}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button type="submit" className="btn btn--primary">
-              Tampilkan
-            </button>
-          </form>
+          <EvidenceAnalysisFilters
+            eventId={eventId}
+            versionId={versionId}
+            events={events.map((event) => ({
+              id: event.id,
+              label: event.name ?? "Kegiatan tanpa nama",
+            }))}
+            versions={versions.map((version) => ({
+              id: version.id,
+              label: `v${version.version} · ${version.stage} · ${version.status}`,
+            }))}
+          />
         )}
         <p className="privacy-note">
-          Pilih kegiatan lalu klik Tampilkan untuk memuat daftar versi rubrik.
-          Setelah itu pilih versi dan klik Tampilkan lagi.
+          Memilih kegiatan memuat daftar versi rubrik. Memilih versi menampilkan
+          hasil analisis untuk versi tersebut.
         </p>
         {eventId && versionId && (
           <form action={runEvidenceAnalysis} className="evaluation-action-form">

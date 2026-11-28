@@ -18,7 +18,7 @@ Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMP
 - Diubah: navigasi/menu, dashboard, Evaluasi, Laporan, Peringkat, form Evaluasi, tabel rapor, CSS, `package.json`, dan `scripts/run-sql-tests.sh`.
 - Sepuluh aturan awal di-seed: penugasan kosong, evaluasi menunggu finalisasi, rapor menunggu terbit, draf belum disimpan, cakupan kurang, rekomendasi belum disetujui, bukti belum disetujui, rapor belum diterbitkan, peserta kurang dari dua materi, dan belum ada snapshot final.
 - Verifikasi: `npm run check` 119 tes lolos, `npm run build` lolos, `npm run test:sql` 13/13 lolos. QA browser: kartu dashboard menampilkan dua pengingat; tombol Tutup menyembunyikan untuk sesi dan muncul lagi di sesi baru; Admin mengubah teks aturan dan perubahan tampil; tombol PDF yang diblokir tetap bisa diklik dan menjelaskan alasan; pengingat muncul di Evaluasi (bukti belum disetujui) dan Peringkat (peserta kurang dari dua materi).
-- **Deploy belum dijalankan saat ditulis.** Satu migrasi baru perlu dipasang di produksi.
+- Deploy selesai 29 November 2026 pukul 04:38 CST sebagai commit `f760466`. Backup `/home/ubuntu/imm-deploy-backups/20261129-043731/`. Migrasi `20261129040000` terpasang: satu tabel, sepuluh aturan, tanpa grant `anon`. pm2 restart ke-61 online, hash env tetap `0e854f9c`, 16 halaman smoke 200 termasuk `/dashboard/pengaturan-pengingat`, tidak ada 5xx baru, Git server sejajar di `f760466`. QA produksi dengan Instruktur MoT membuktikan kartu dashboard dan pengingat Laporan tampil.
 
 ## Sesi 29 November 2026 — Pulihkan perubahan produksi ke Git dan pasang Git di server
 

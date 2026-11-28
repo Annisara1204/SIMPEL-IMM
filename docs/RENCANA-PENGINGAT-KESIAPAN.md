@@ -1,7 +1,7 @@
 # Rencana — Pengingat kesiapan data (non-blocking)
 
 **Tanggal:** 29 November 2026
-**Status:** Diimplementasi dan diuji lokal. Deploy menunggu eksekusi.
+**Status:** Diimplementasi, diuji lokal, dan di-deploy 29 November 2026 pukul 04:38 CST sebagai commit `f760466`.
 
 ## Masalah dan keputusan
 
@@ -68,7 +68,7 @@ Halaman Admin baru `/dashboard/pengaturan-pengingat`:
 
 ### 5. Deploy
 
-Backup aplikasi/env/DB, pasang migrasi, verifikasi baca saja di produksi, push, rsync tanpa `--delete`, build, restart, smoke 16 halaman termasuk halaman pengaturan baru, QA dengan akun QA.
+Selesai: backup `/home/ubuntu/imm-deploy-backups/20261129-043731/`, migrasi dipasang dan diverifikasi baca saja, push commit `f760466`, rsync tanpa `--delete`, build, pm2 restart ke-61, 16 halaman smoke 200 termasuk halaman pengaturan, QA browser produksi dengan Instruktur MoT.
 
 ## Risiko
 

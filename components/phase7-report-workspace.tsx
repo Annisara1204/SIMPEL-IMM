@@ -107,6 +107,33 @@ const coverageOf = (row: ReportRow) => {
       ) / weight
     : null;
 };
+/** Snapshot gabungan menyimpan rekap materi di dalam dirinya sendiri. */
+function combinedMaterialData(data?: ReportSnapshotData | null) {
+  if (
+    data?.aggregationMode !== "material_average" ||
+    !Array.isArray(data.materialScores)
+  )
+    return null;
+  const items = data.materialScores;
+  return {
+    materialHistory: items
+      .filter((item) => typeof item.score === "number")
+      .map((item) => ({
+        label: item.label,
+        score: item.score,
+        aspects: item.aspects,
+      })),
+    materialRecap: items.map((item) => ({
+      versionId: item.versionId ?? "",
+      label: item.label,
+      score: item.score,
+      status: item.status,
+      ready: item.ready ?? false,
+      aspects: item.aspects,
+    })),
+  };
+}
+
 export function Phase7ReportWorkspace(props: Props) {
   const router = useRouter();
   const {
@@ -372,10 +399,25 @@ export function Phase7ReportWorkspace(props: Props) {
         );
         if (!report || !row.snapshot_id) return report;
         const full = fullSnapshots.current[row.snapshot_id];
-        const materialRecap = recaps[row.participant_id] ?? [];
+        const combined = combinedMaterialData(full ?? row.snapshot_data);
+        const materialRecap =
+          combined?.materialRecap ?? recaps[row.participant_id] ?? [];
         return full
-          ? { ...report, snapshotData: full, materialRecap }
-          : { ...report, materialRecap };
+          ? {
+              ...report,
+              snapshotData: full,
+              materialRecap,
+              ...(combined
+                ? { materialHistory: combined.materialHistory }
+                : {}),
+            }
+          : {
+              ...report,
+              materialRecap,
+              ...(combined
+                ? { materialHistory: combined.materialHistory }
+                : {}),
+            };
       })
       .filter((item): item is ReportFileData => !!item);
   }
@@ -396,48 +438,57 @@ export function Phase7ReportWorkspace(props: Props) {
         ]);
         const full = fullSnapshots.current[report.snapshotId];
         if (full) finalReport = { ...report, snapshotData: full };
-        const seen = new Set<string>();
-        const materialHistory = historyRows.flatMap((row) => {
-          const labels = versionInfoBySnapshot[row.snapshot_id!] ?? [];
-          const label = labels[labels.length - 1] ?? "Materi tidak tercatat";
-          if (seen.has(label)) return [];
-          seen.add(label);
-          const snapshot = fullSnapshots.current[row.snapshot_id!];
-          if (!snapshot) return [];
-          return [
-            {
-              label,
-              score:
-                typeof snapshot.overall?.score === "number"
-                  ? Number(snapshot.overall.score)
-                  : null,
-              aspects: aspects(snapshot).map((aspect) => ({
-                name: aspectNameOf(aspect),
-                score:
-                  aspect.scoreOutOf100 == null &&
-                  aspect.score_out_of_100 == null &&
-                  aspect.score == null
-                    ? null
-                    : Number(
-                        aspect.scoreOutOf100 ??
-                          aspect.score_out_of_100 ??
-                          Number(aspect.score) * 20,
-                      ),
-              })),
-            },
-          ];
-        });
-        finalReport = { ...finalReport, materialHistory };
-        const eventIdForRecap =
-          event?.id ?? String(participantReport?.event?.id ?? "");
-        if (eventIdForRecap && report.participantId) {
-          const recaps = await loadMaterialRecaps(eventIdForRecap, [
-            report.participantId,
-          ]);
+        const combined = combinedMaterialData(full ?? report.snapshotData);
+        if (combined) {
           finalReport = {
             ...finalReport,
-            materialRecap: recaps[report.participantId] ?? [],
+            materialHistory: combined.materialHistory,
+            materialRecap: combined.materialRecap,
           };
+        } else {
+          const seen = new Set<string>();
+          const materialHistory = historyRows.flatMap((row) => {
+            const labels = versionInfoBySnapshot[row.snapshot_id!] ?? [];
+            const label = labels[labels.length - 1] ?? "Materi tidak tercatat";
+            if (seen.has(label)) return [];
+            seen.add(label);
+            const snapshot = fullSnapshots.current[row.snapshot_id!];
+            if (!snapshot) return [];
+            return [
+              {
+                label,
+                score:
+                  typeof snapshot.overall?.score === "number"
+                    ? Number(snapshot.overall.score)
+                    : null,
+                aspects: aspects(snapshot).map((aspect) => ({
+                  name: aspectNameOf(aspect),
+                  score:
+                    aspect.scoreOutOf100 == null &&
+                    aspect.score_out_of_100 == null &&
+                    aspect.score == null
+                      ? null
+                      : Number(
+                          aspect.scoreOutOf100 ??
+                            aspect.score_out_of_100 ??
+                            Number(aspect.score) * 20,
+                        ),
+                })),
+              },
+            ];
+          });
+          finalReport = { ...finalReport, materialHistory };
+          const eventIdForRecap =
+            event?.id ?? String(participantReport?.event?.id ?? "");
+          if (eventIdForRecap && report.participantId) {
+            const recaps = await loadMaterialRecaps(eventIdForRecap, [
+              report.participantId,
+            ]);
+            finalReport = {
+              ...finalReport,
+              materialRecap: recaps[report.participantId] ?? [],
+            };
+          }
         }
       }
       const reportEventId =
@@ -1255,6 +1306,12 @@ function toReport(
   versionInfo: string[] = [],
 ): ReportFileData | null {
   if (!row.snapshot_data) return null;
+  const isCombined = row.snapshot_data.aggregationMode === "material_average";
+  const combinedInfo = isCombined
+    ? [
+        `Gabungan ${row.snapshot_data.materialScores?.length ?? 0} materi Pelatihan`,
+      ]
+    : versionInfo;
   return {
     participantId: row.participant_id,
     participant: {
@@ -1280,7 +1337,7 @@ function toReport(
     snapshotId: row.snapshot_id,
     snapshotData: row.snapshot_data,
     indicatorNames,
-    versionInfo,
+    versionInfo: combinedInfo,
   };
 }
 
@@ -1311,7 +1368,8 @@ function ReportPreview({ report }: { report: ReportFileData }) {
         {aspects(data).map((aspect) => (
           <div key={aspect.aspectId ?? aspect.aspectName}>
             <span>
-              {aspect.aspectName ?? aspect.aspect_name} · {aspect.weight}%
+              {aspect.aspectName ?? aspect.aspect_name}
+              {aspect.weight == null ? "" : ` · ${aspect.weight}%`}
             </span>
             <strong>
               {aspect.score == null

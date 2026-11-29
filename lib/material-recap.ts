@@ -19,9 +19,12 @@ export type MaterialRecapVersion = {
 };
 
 export type MaterialRecapItem = {
+  versionId: string;
   label: string;
   score: number | null;
   status: "final" | "provisional";
+  /** Coverages lengkap sehingga materi boleh ikut finalisasi gabungan. */
+  ready: boolean;
   aspects: { name: string; score: number | null }[];
 };
 
@@ -50,12 +53,14 @@ function fromSnapshot(
     if (!versionIds.includes(version.id)) continue;
     const data = snapshot.snapshot_data;
     return {
+      versionId: version.id,
       label: labelOf(version),
       score:
         typeof data?.overall?.score === "number"
           ? Number(data.overall.score)
           : null,
       status: "final",
+      ready: true,
       aspects: (Array.isArray(data?.aspects) ? data.aspects : []).map(
         (aspect) => ({
           name: String(
@@ -110,9 +115,11 @@ export function buildMaterialRecap({
     );
     const overall = calculateOverallScore(aspects);
     return {
+      versionId: version.id,
       label: labelOf(version),
       score: overall.score,
       status: "provisional" as const,
+      ready: overall.status === "ready_for_collective_evaluation",
       aspects: aspects.map((aspect) => ({
         name: aspect.aspectName.trim() || "Aspek",
         score: aspect.scoreOutOf100,

@@ -16,6 +16,22 @@ export function compactReportSnapshot(
     createdAt: data.createdAt,
     participantId: data.participantId,
     eventId: data.eventId,
+    aggregationMode: data.aggregationMode,
+    materialScores: Array.isArray(data.materialScores)
+      ? data.materialScores.map((item) => ({
+          versionId: item.versionId,
+          label: item.label,
+          score: item.score,
+          status: item.status,
+          ready: item.ready,
+          aspects: Array.isArray(item.aspects)
+            ? item.aspects.map((aspect) => ({
+                name: aspect.name,
+                score: aspect.score,
+              }))
+            : [],
+        }))
+      : undefined,
     aspects: Array.isArray(data.aspects)
       ? data.aspects.map((aspect) => ({
           aspectId: aspect.aspectId ?? aspect.aspect_id ?? undefined,

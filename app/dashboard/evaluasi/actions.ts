@@ -16,14 +16,20 @@ import {
   stripAutofillMarker,
   stripAutofillMarkers,
 } from "@/lib/evaluation-autofill";
-import { asRows, relatedRows } from "@/lib/relations";
+import { asRow, asRows, firstRelated, relatedRows } from "@/lib/relations";
 import { requireModerator } from "@/lib/authorization";
 import { validateDecisionRationale } from "@/lib/finalize-validation";
 import { isAssessmentSummaryRow } from "@/lib/supabase-rows";
 import type {
   AssessmentSummaryRow,
+  ReportSnapshotData,
   RubricVersionJoined,
 } from "@/lib/supabase-rows";
+import {
+  buildMaterialRecap,
+  type MaterialRecapVersion,
+} from "@/lib/material-recap";
+import { buildCombinedEvaluation } from "@/lib/combined-evaluation";
 
 type ActionResult<T> = { ok: true; value: T } | { ok: false; message: string };
 
@@ -62,26 +68,113 @@ function evaluationErrorUrl(message: string, formData: FormData): string {
  */
 function scopedSummaryRows(
   rows: AssessmentSummaryRow[],
-  rubricVersionId: string,
+  rubricVersionIds: string[],
   participantId: string,
 ): AssessmentSummaryRow[] {
   return rows.filter((row) => {
     if (row.participant_id !== participantId) return false;
-    if (row.assessment_scope_key === `session:${rubricVersionId}`) return true;
-    return (
-      row.assessment_scope_key === "cross_session" &&
-      Array.isArray(row.source_rubric_version_ids) &&
-      row.source_rubric_version_ids.includes(rubricVersionId)
+    const sessionKey = row.assessment_scope_key.startsWith("session:")
+      ? row.assessment_scope_key.slice("session:".length)
+      : null;
+    return rubricVersionIds.some(
+      (id) =>
+        sessionKey === id ||
+        (row.assessment_scope_key === "cross_session" &&
+          Array.isArray(row.source_rubric_version_ids) &&
+          row.source_rubric_version_ids.includes(id)),
     );
   });
 }
 
-/** Baca & validasi rubricVersionId dari formData; wajib untuk aksi per jenis. */
-function requireRubricVersionId(formData: FormData): string {
-  const rubricVersionId = String(formData.get("rubricVersionId") ?? "");
-  if (!uuidPattern.test(rubricVersionId))
+function asRowSnapshot(value: unknown): ReportSnapshotData | null {
+  return asRow<ReportSnapshotData>(
+    value,
+    (item) => "schemaVersion" in item || "aspects" in item,
+  );
+}
+
+type EvaluationTarget = {
+  scope: "material" | "combined";
+  versionId: string | null;
+};
+
+/** Aksi per satu materi atau untuk gabungan seluruh materi Pelatihan. */
+function evaluationTarget(formData: FormData): EvaluationTarget {
+  const scope =
+    String(formData.get("evaluationScope") ?? "") === "combined"
+      ? "combined"
+      : "material";
+  if (scope === "combined") return { scope, versionId: null };
+  const versionId = String(formData.get("rubricVersionId") ?? "");
+  if (!uuidPattern.test(versionId))
     throw new Error("Jenis penilaian belum dipilih.");
-  return rubricVersionId;
+  return { scope, versionId };
+}
+
+async function activeTrainingVersionIds(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  eventId: string,
+): Promise<string[]> {
+  const { data } = await supabase
+    .from("rubric_versions")
+    .select("id")
+    .eq("event_id", eventId)
+    .eq("status", "active")
+    .eq("stage", "training");
+  return (data ?? [])
+    .map((item) => String(item.id))
+    .filter((id) => uuidPattern.test(id));
+}
+
+/**
+ * Satu baris evaluasi disimpan sekali. Baris material memakai versi rubrik,
+ * baris combined memakai evaluation_scope tanpa rubric_version_id.
+ */
+type EvaluationResult = {
+  data: {
+    id: string;
+    status: string;
+    strengths?: string | null;
+    development_areas?: string | null;
+    evidence_references?: unknown;
+    discussion_notes?: string | null;
+    collective_summary?: string | null;
+    recommendation_summary?: string | null;
+  } | null;
+  error: { message: string } | null;
+};
+
+async function upsertEvaluation(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  fields: Record<string, unknown>,
+  target: EvaluationTarget,
+  select = "id,status",
+): Promise<EvaluationResult> {
+  let query = supabase
+    .from("collective_evaluations")
+    .select("id")
+    .eq("event_id", String(fields.event_id))
+    .eq("participant_id", String(fields.participant_id));
+  query =
+    target.scope === "combined"
+      ? query.eq("evaluation_scope", "combined")
+      : query
+          .eq("evaluation_scope", "material")
+          .eq("rubric_version_id", target.versionId ?? "");
+  const { data: existing } = await query.maybeSingle();
+  const result = existing
+    ? await supabase
+        .from("collective_evaluations")
+        .update(fields)
+        .eq("id", existing.id)
+        .select(select)
+        .single()
+    : await supabase
+        .from("collective_evaluations")
+        .insert(fields)
+        .select(select)
+        .single();
+  return result as unknown as EvaluationResult;
 }
 
 async function saveAssessmentModerationImpl(formData: FormData) {
@@ -284,21 +377,25 @@ async function saveCollectiveEvaluationImpl(formData: FormData) {
   const participantId = String(formData.get("participantId") ?? "");
   if (![eventId, participantId].every((id) => uuidPattern.test(id)))
     throw new Error("Peserta atau kegiatan tidak valid.");
-  const rubricVersionId = requireRubricVersionId(formData);
+  const target = evaluationTarget(formData);
   const { supabase, userId } = await requireModerator(eventId);
+  const currentQuery = supabase
+    .from("collective_evaluations")
+    .select("id,status")
+    .eq("event_id", eventId)
+    .eq("participant_id", participantId);
   const [{ data: participant }, { data: current }] = await Promise.all([
     supabase
       .from("participants")
       .select("id,event_id")
       .eq("id", participantId)
       .maybeSingle(),
-    supabase
-      .from("collective_evaluations")
-      .select("id,status")
-      .eq("event_id", eventId)
-      .eq("participant_id", participantId)
-      .eq("rubric_version_id", rubricVersionId)
-      .maybeSingle(),
+    target.scope === "combined"
+      ? currentQuery.eq("evaluation_scope", "combined").maybeSingle()
+      : currentQuery
+          .eq("evaluation_scope", "material")
+          .eq("rubric_version_id", target.versionId ?? "")
+          .maybeSingle(),
   ]);
   if (participant?.event_id !== eventId)
     throw new Error("Peserta tidak ditemukan pada kegiatan ini.");
@@ -314,7 +411,8 @@ async function saveCollectiveEvaluationImpl(formData: FormData) {
   const fields = {
     event_id: eventId,
     participant_id: participantId,
-    rubric_version_id: rubricVersionId,
+    evaluation_scope: target.scope,
+    rubric_version_id: target.versionId,
     updated_by: userId,
     strengths: stripAutofillMarker(
       String(formData.get("strengths") ?? "").trim(),
@@ -345,11 +443,7 @@ async function saveCollectiveEvaluationImpl(formData: FormData) {
       decision_rationale: rationale,
     });
   }
-  const { error } = await supabase
-    .from("collective_evaluations")
-    .upsert(fields, {
-      onConflict: "event_id,participant_id,rubric_version_id",
-    });
+  const { error } = await upsertEvaluation(supabase, fields, target);
   if (error) throw new Error("Draf evaluasi kolektif gagal disimpan.");
   revalidatePath("/dashboard/evaluasi");
 }
@@ -392,8 +486,12 @@ async function generateAutomaticRecommendationsImpl(formData: FormData) {
   const participantId = String(formData.get("participantId") ?? "");
   if (!uuidPattern.test(eventId) || !uuidPattern.test(participantId))
     throw new Error("Kegiatan atau peserta tidak valid.");
-  const rubricVersionId = requireRubricVersionId(formData);
+  const target = evaluationTarget(formData);
   const { supabase, userId } = await requireModerator(eventId);
+  const versionIds =
+    target.scope === "combined"
+      ? await activeTrainingVersionIds(supabase, eventId)
+      : [target.versionId ?? ""];
   const [
     { data: participant },
     { data: summaryRows, error: summaryError },
@@ -414,7 +512,7 @@ async function generateAutomaticRecommendationsImpl(formData: FormData) {
         "rubric_aspects(rubric_indicator_aspects(rubric_indicators(id,name,competency_indicator_id)))",
       )
       .eq("event_id", eventId)
-      .eq("id", rubricVersionId)
+      .in("id", versionIds)
       .eq("status", "active"),
   ]);
   if (participant?.event_id !== eventId)
@@ -423,19 +521,17 @@ async function generateAutomaticRecommendationsImpl(formData: FormData) {
     throw new Error(
       "Rekap skor belum tersedia. Jalankan seluruh migrasi basis data terlebih dahulu.",
     );
-  const { data: evaluation, error: evaluationError } = await supabase
-    .from("collective_evaluations")
-    .upsert(
-      {
-        event_id: eventId,
-        participant_id: participantId,
-        rubric_version_id: rubricVersionId,
-        updated_by: userId,
-      },
-      { onConflict: "event_id,participant_id,rubric_version_id" },
-    )
-    .select("id,status")
-    .single();
+  const { data: evaluation, error: evaluationError } = await upsertEvaluation(
+    supabase,
+    {
+      event_id: eventId,
+      participant_id: participantId,
+      evaluation_scope: target.scope,
+      rubric_version_id: target.versionId,
+      updated_by: userId,
+    },
+    target,
+  );
   if (evaluationError || !evaluation || evaluation.status !== "draft")
     throw new Error("Draf evaluasi belum tersedia atau sudah difinalisasi.");
 
@@ -456,11 +552,7 @@ async function generateAutomaticRecommendationsImpl(formData: FormData) {
     summaryRows,
     isAssessmentSummaryRow,
   );
-  const lowIndicators = scopedSummaryRows(
-    summary,
-    rubricVersionId,
-    participantId,
-  )
+  const lowIndicators = scopedSummaryRows(summary, versionIds, participantId)
     .filter((row) => Number(row.valid_rating_count) > 0)
     .map((row) => ({
       indicatorId: row.indicator_id,
@@ -553,7 +645,8 @@ async function approveDevelopmentRecommendationImpl(formData: FormData) {
 type FinalizeInput = {
   eventId: string;
   participantId: string;
-  rubricVersionId: string;
+  scope: "material" | "combined";
+  rubricVersionId: string | null;
   evidenceReferences: string[];
   strengths: string;
   developmentAreas: string;
@@ -567,9 +660,12 @@ type FinalizeInput = {
 function parseFinalizeFormData(
   formData: FormData,
 ): ActionResult<FinalizeInput> {
-  const rubricVersionId = String(formData.get("rubricVersionId") ?? "");
-  if (!uuidPattern.test(rubricVersionId))
-    return failed("Jenis penilaian belum dipilih.");
+  let target: EvaluationTarget;
+  try {
+    target = evaluationTarget(formData);
+  } catch (error) {
+    return failed(actionError(error));
+  }
   const eventId = String(formData.get("eventId") ?? "");
   const participantId = String(formData.get("participantId") ?? "");
   if (![eventId, participantId].every((id) => uuidPattern.test(id)))
@@ -579,7 +675,8 @@ function parseFinalizeFormData(
     value: {
       eventId,
       participantId,
-      rubricVersionId,
+      scope: target.scope,
+      rubricVersionId: target.versionId,
       evidenceReferences: stripAutofillMarkers(
         String(formData.get("evidenceReferencesText") ?? "")
           .split(/\r?\n/)
@@ -614,7 +711,7 @@ async function runFinalize(
   userId: string,
   approveRecommendation: boolean,
 ): Promise<ActionResult<string>> {
-  const { eventId, participantId, rubricVersionId } = input;
+  const { eventId, participantId } = input;
   const invalidDecision = validateDecisionRationale(
     input.decision,
     input.rationale,
@@ -627,18 +724,22 @@ async function runFinalize(
     .maybeSingle();
   if (participant?.event_id !== eventId)
     return failed("Peserta tidak ditemukan pada kegiatan ini.");
+  const currentQuery = supabase
+    .from("collective_evaluations")
+    .select("id,status")
+    .eq("event_id", eventId)
+    .eq("participant_id", participantId);
   const [
     { data: current },
     { data: summaryRows, error: summaryError },
     { data: policy },
   ] = await Promise.all([
-    supabase
-      .from("collective_evaluations")
-      .select("id,status")
-      .eq("event_id", eventId)
-      .eq("participant_id", participantId)
-      .eq("rubric_version_id", rubricVersionId)
-      .maybeSingle(),
+    input.scope === "combined"
+      ? currentQuery.eq("evaluation_scope", "combined").maybeSingle()
+      : currentQuery
+          .eq("evaluation_scope", "material")
+          .eq("rubric_version_id", input.rubricVersionId ?? "")
+          .maybeSingle(),
     supabase.rpc("get_event_assessment_summary", {
       target_event_id: eventId,
       target_participant_id: participantId,
@@ -650,7 +751,7 @@ async function runFinalize(
       .maybeSingle(),
   ]);
   if (current?.status === "finalized")
-    return failed("Evaluasi untuk jenis penilaian ini sudah difinalisasi.");
+    return failed("Evaluasi untuk penilaian ini sudah difinalisasi.");
   if (summaryError || !policy)
     return failed(
       "Rekap skor belum tersedia. Jalankan seluruh migrasi basis data terlebih dahulu.",
@@ -659,32 +760,104 @@ async function runFinalize(
     summaryRows,
     isAssessmentSummaryRow,
   );
-  const rows = scopedSummaryRows(
-    summaryRowsTyped,
-    rubricVersionId,
-    participantId,
-  );
+  const versionIds =
+    input.scope === "combined"
+      ? await activeTrainingVersionIds(supabase, eventId)
+      : [input.rubricVersionId ?? ""];
+  const rows = scopedSummaryRows(summaryRowsTyped, versionIds, participantId);
   const { planned, aggregates } = buildEvaluationPlan(rows, {
     keyPrefix: "aggregate",
     participantId,
   });
-  const aspects = calculateAspectAggregates(
+  const aspectAggregates = calculateAspectAggregates(
     planned,
     aggregates,
     Number(policy.minimum_coverage),
   );
-  const overall = calculateOverallScore(aspects);
+  const materialOverall = calculateOverallScore(aspectAggregates);
+
+  // Gabungan memakai rata-rata nilai materi, termasuk aspek Peribadahan.
+  let combinedSnapshot: Pick<
+    ReportSnapshotData,
+    "aggregationMode" | "materialScores" | "aspects" | "indicators" | "overall"
+  > | null = null;
+  if (input.scope === "combined") {
+    const { data: versionsRaw } = await supabase
+      .from("rubric_versions")
+      .select("id,version,rubric_materials(name),rubric_assessment_types(name)")
+      .eq("event_id", eventId)
+      .eq("status", "active")
+      .eq("stage", "training");
+    type VersionRow = {
+      id: string;
+      version: number;
+      rubric_materials?: { name: string } | { name: string }[] | null;
+      rubric_assessment_types?: { name: string } | { name: string }[] | null;
+    };
+    const versions: MaterialRecapVersion[] = asRows<VersionRow>(
+      versionsRaw,
+      (row) => typeof row.id === "string" && typeof row.version === "number",
+    ).map((row) => ({
+      id: row.id,
+      version: Number(row.version),
+      name: firstRelated(row.rubric_materials)?.name ?? "Materi",
+      typeName: firstRelated(row.rubric_assessment_types)?.name ?? null,
+    }));
+    const { data: publications } = await supabase
+      .from("assessment_report_publications")
+      .select("snapshot_id")
+      .eq("event_id", eventId)
+      .eq("participant_id", participantId);
+    const snapshotIds = [
+      ...new Set(
+        (publications ?? [])
+          .map((item) => String(item.snapshot_id ?? ""))
+          .filter((id) => uuidPattern.test(id)),
+      ),
+    ];
+    const { data: publishedSnapshots } = snapshotIds.length
+      ? await supabase
+          .from("assessment_snapshots")
+          .select("id,rubric_version_ids,snapshot_data")
+          .in("id", snapshotIds)
+      : { data: [] };
+    const finalSnapshots = (publishedSnapshots ?? []).map((row) => ({
+      rubric_version_ids: Array.isArray(row.rubric_version_ids)
+        ? row.rubric_version_ids.map(String)
+        : null,
+      snapshot_data: asRowSnapshot(row.snapshot_data),
+    }));
+    const recaps = buildMaterialRecap({
+      summaryRows: summaryRowsTyped,
+      versions,
+      minimumCoverage: Number(policy.minimum_coverage),
+      finalSnapshots,
+    });
+    combinedSnapshot = buildCombinedEvaluation({
+      summaryRows: summaryRowsTyped,
+      recaps,
+      participantId,
+    });
+  }
+  const aspects = combinedSnapshot?.aspects ?? aspectAggregates;
+  const overall = combinedSnapshot?.overall ?? materialOverall;
   if (overall.status !== "ready_for_collective_evaluation")
     return failed(
-      `Coverage belum memadai. Hasil tetap provisional. ${overall.reasons.join("; ") || "Periksa aspek dan indikator yang direncanakan."}`,
+      `Coverage belum memadai. Hasil tetap provisional. ${overall.reasons?.join("; ") || "Periksa aspek dan indikator yang direncanakan."}`,
     );
-  const { data: openModerations } = await supabase
+  const moderationQuery = supabase
     .from("assessment_moderations")
     .select("id,status")
     .eq("event_id", eventId)
     .eq("participant_id", participantId)
-    .eq("rubric_version_id", rubricVersionId)
     .not("status", "in", "(reviewed,resolved)");
+  const { data: openModerations } =
+    input.scope === "combined"
+      ? await moderationQuery
+      : await moderationQuery.eq(
+          "rubric_version_id",
+          input.rubricVersionId ?? "",
+        );
   if (openModerations?.length)
     return failed(
       "Selesaikan moderasi untuk semua selisih skor sebelum finalisasi.",
@@ -693,7 +866,8 @@ async function runFinalize(
   const fields = {
     event_id: eventId,
     participant_id: participantId,
-    rubric_version_id: rubricVersionId,
+    evaluation_scope: input.scope,
+    rubric_version_id: input.rubricVersionId,
     updated_by: userId,
     strengths: input.strengths,
     development_areas: input.developmentAreas,
@@ -702,13 +876,11 @@ async function runFinalize(
     collective_summary: input.collectiveSummary,
     recommendation_summary: input.recommendationSummary,
   };
-  const { data: evaluation, error: saveError } = await supabase
-    .from("collective_evaluations")
-    .upsert(fields, {
-      onConflict: "event_id,participant_id,rubric_version_id",
-    })
-    .select("id,status")
-    .single();
+  const { data: evaluation, error: saveError } = await upsertEvaluation(
+    supabase,
+    fields,
+    { scope: input.scope, versionId: input.rubricVersionId },
+  );
   if (saveError || !evaluation || evaluation.status !== "draft")
     return failed("Draf evaluasi kolektif gagal disimpan atau sudah terkunci.");
 
@@ -718,32 +890,36 @@ async function runFinalize(
   let evidenceSummaryRunId: string | null = null;
   let evidenceSummaryApprovedBy: string | null = null;
   let evidenceSummaryApprovedAt: string | null = null;
-  const { data: activeRun } = await supabase
+  const { data: activeRuns } = await supabase
     .from("evidence_analysis_runs")
-    .select("id")
+    .select("id,rubric_version_id")
     .eq("event_id", eventId)
-    .eq("rubric_version_id", rubricVersionId)
     .eq("is_active", true)
-    .maybeSingle();
-  if (activeRun) {
-    const { data: approvedDraft } = await supabase
-      .from("evidence_analysis_participant_drafts")
-      .select("edited_text,draft_text,approved_by,approved_at")
-      .eq("run_id", activeRun.id)
-      .eq("participant_id", participantId)
-      .eq("rubric_version_id", rubricVersionId)
-      .eq("status", "approved")
-      .maybeSingle();
-    if (!approvedDraft)
-      return failed(
-        "Setujui draf ringkasan bukti untuk peserta ini sebelum finalisasi.",
-      );
-    evidenceSummary = String(
-      approvedDraft.edited_text ?? approvedDraft.draft_text ?? "",
-    );
-    evidenceSummaryRunId = String(activeRun.id);
-    evidenceSummaryApprovedBy = approvedDraft.approved_by as string | null;
-    evidenceSummaryApprovedAt = approvedDraft.approved_at as string | null;
+    .in("rubric_version_id", versionIds);
+  if (activeRuns?.length) {
+    const approvedTexts: string[] = [];
+    for (const run of activeRuns ?? []) {
+      const { data: approvedDraft } = await supabase
+        .from("evidence_analysis_participant_drafts")
+        .select("edited_text,draft_text,approved_by,approved_at")
+        .eq("run_id", run.id)
+        .eq("participant_id", participantId)
+        .eq("rubric_version_id", run.rubric_version_id)
+        .eq("status", "approved")
+        .maybeSingle();
+      if (!approvedDraft)
+        return failed(
+          "Setujui draf ringkasan bukti untuk peserta ini sebelum finalisasi.",
+        );
+      const text = String(
+        approvedDraft.edited_text ?? approvedDraft.draft_text ?? "",
+      ).trim();
+      if (text) approvedTexts.push(text);
+      evidenceSummaryRunId = String(run.id);
+      evidenceSummaryApprovedBy = approvedDraft.approved_by as string | null;
+      evidenceSummaryApprovedAt = approvedDraft.approved_at as string | null;
+    }
+    evidenceSummary = approvedTexts.join("\n\n");
   } else {
     const { data: stored } = await supabase
       .from("collective_evaluations")
@@ -797,11 +973,10 @@ async function runFinalize(
     }
   }
   const { decision, rationale } = input;
-  const versionIds = [rubricVersionId];
   const { data: versions } = await supabase
     .from("rubric_versions")
     .select("id,competency_framework_version_id")
-    .eq("id", rubricVersionId);
+    .in("id", versionIds);
   const [{ data: submissions }, { data: ratings }, { data: recommendations }] =
     await Promise.all([
       versionIds.length
@@ -832,27 +1007,35 @@ async function runFinalize(
   const sourceRatings = (ratings ?? []).filter((item) =>
     submittedIds.has(item.submission_id),
   );
-  const moderationRows =
-    (
-      await supabase
-        .from("assessment_moderations")
-        .select(
-          "indicator_id,status,score_range,reason,outcome,decision,consensus_score,additional_notes,revision,reviewed_at",
-        )
-        .eq("event_id", eventId)
-        .eq("participant_id", participantId)
-        .eq("rubric_version_id", rubricVersionId)
-    ).data ?? [];
+  const moderationBase = supabase
+    .from("assessment_moderations")
+    .select(
+      "indicator_id,status,score_range,reason,outcome,decision,consensus_score,additional_notes,revision,reviewed_at",
+    )
+    .eq("event_id", eventId)
+    .eq("participant_id", participantId);
+  const moderationResult =
+    input.scope === "combined"
+      ? await moderationBase.in("rubric_version_id", versionIds)
+      : await moderationBase.eq(
+          "rubric_version_id",
+          input.rubricVersionId ?? "",
+        );
+  const moderationRows = moderationResult.data ?? [];
   const snapshot = {
     schemaVersion: 1,
     createdAt: new Date().toISOString(),
     participantId,
     eventId,
+    ...combinedSnapshot,
     aspects,
-    indicators: [...aggregates.values()],
+    indicators: combinedSnapshot?.indicators ?? [...aggregates.values()],
     overall: {
       ...overall,
-      score: overall.score === null ? null : Number(overall.score.toFixed(2)),
+      score:
+        typeof overall.score === "number"
+          ? Number(overall.score.toFixed(2))
+          : null,
       status: overall.status,
     },
     collective: {
@@ -954,28 +1137,24 @@ async function finalizeAllEvaluationsImpl(formData: FormData) {
   const eventId = String(formData.get("eventId") ?? "");
   if (!uuidPattern.test(eventId)) throw new Error("Kegiatan tidak valid.");
   const { supabase, userId } = await requireModerator(eventId);
-  const [{ data: evaluations }, { data: activeVersions }] = await Promise.all([
-    supabase
-      .from("collective_evaluations")
-      .select(
-        "id,participant_id,rubric_version_id,status,graduation_decision,decision_rationale,strengths,development_areas,evidence_references,discussion_notes,collective_summary,recommendation_summary",
-      )
-      .eq("event_id", eventId)
-      .eq("status", "draft"),
-    supabase
-      .from("rubric_versions")
-      .select("id")
-      .eq("event_id", eventId)
-      .eq("status", "active"),
-  ]);
-  const versionIds = (activeVersions ?? []).map(
-    (version) => version.id as string,
-  );
-  const evaluatedVersionIds = new Set(
-    (evaluations ?? []).map((item) => item.rubric_version_id as string),
-  );
-  const missingVersions = versionIds.filter(
-    (id) => !evaluatedVersionIds.has(id),
+  const [{ data: evaluations }, { count: participantCount }] =
+    await Promise.all([
+      supabase
+        .from("collective_evaluations")
+        .select(
+          "id,participant_id,rubric_version_id,status,graduation_decision,decision_rationale,strengths,development_areas,evidence_references,discussion_notes,collective_summary,recommendation_summary",
+        )
+        .eq("event_id", eventId)
+        .eq("evaluation_scope", "combined")
+        .eq("status", "draft"),
+      supabase
+        .from("participants")
+        .select("id", { count: "exact", head: true })
+        .eq("event_id", eventId),
+    ]);
+  const missingEvaluations = Math.max(
+    0,
+    (participantCount ?? 0) - (evaluations ?? []).length,
   );
 
   let finalized = 0;
@@ -995,7 +1174,8 @@ async function finalizeAllEvaluationsImpl(formData: FormData) {
     const input: FinalizeInput = {
       eventId,
       participantId: evaluation.participant_id as string,
-      rubricVersionId: evaluation.rubric_version_id as string,
+      scope: "combined",
+      rubricVersionId: null,
       evidenceReferences: stripAutofillMarkers(
         Array.isArray(evaluation.evidence_references)
           ? evaluation.evidence_references.filter(
@@ -1029,7 +1209,7 @@ async function finalizeAllEvaluationsImpl(formData: FormData) {
     ? `&batchFailed=${failed}&batchError=${encodeURIComponent((firstFailure ?? "").slice(0, 200))}`
     : "";
   redirect(
-    `/dashboard/evaluasi?eventId=${eventId}&batchOk=${finalized}&batchSkipped=${skipped}&batchMissing=${missingVersions.length}${failureQuery}`,
+    `/dashboard/evaluasi?eventId=${eventId}&versionId=combined&batchOk=${finalized}&batchSkipped=${skipped}&batchMissing=${missingEvaluations}${failureQuery}`,
   );
 }
 
@@ -1048,14 +1228,15 @@ const DRAFT_EVALUATION_FIELDS =
 async function autofillEvaluationNotesImpl(formData: FormData) {
   const eventId = String(formData.get("eventId") ?? "");
   const participantId = String(formData.get("participantId") ?? "");
-  const rubricVersionId = String(formData.get("rubricVersionId") ?? "");
-  if (
-    ![eventId, participantId, rubricVersionId].every((id) =>
-      uuidPattern.test(id),
-    )
-  )
-    throw new Error("Kegiatan, peserta, atau jenis penilaian tidak valid.");
+  if (![eventId, participantId].every((id) => uuidPattern.test(id)))
+    throw new Error("Kegiatan atau peserta tidak valid.");
+  const target = evaluationTarget(formData);
   const { supabase, userId } = await requireModerator(eventId);
+  const existingQuery = supabase
+    .from("collective_evaluations")
+    .select(DRAFT_EVALUATION_FIELDS)
+    .eq("event_id", eventId)
+    .eq("participant_id", participantId);
   const [{ data: participant }, { data: existing, error: readError }] =
     await Promise.all([
       supabase
@@ -1063,13 +1244,12 @@ async function autofillEvaluationNotesImpl(formData: FormData) {
         .select("id,event_id")
         .eq("id", participantId)
         .maybeSingle(),
-      supabase
-        .from("collective_evaluations")
-        .select(DRAFT_EVALUATION_FIELDS)
-        .eq("event_id", eventId)
-        .eq("participant_id", participantId)
-        .eq("rubric_version_id", rubricVersionId)
-        .maybeSingle(),
+      target.scope === "combined"
+        ? existingQuery.eq("evaluation_scope", "combined").maybeSingle()
+        : existingQuery
+            .eq("evaluation_scope", "material")
+            .eq("rubric_version_id", target.versionId ?? "")
+            .maybeSingle(),
     ]);
   if (participant?.event_id !== eventId)
     throw new Error("Peserta tidak ditemukan pada kegiatan ini.");
@@ -1082,22 +1262,21 @@ async function autofillEvaluationNotesImpl(formData: FormData) {
   // Saran tombol dihitung dari agregat, jadi baris draf mungkin belum ada.
   // Buat draf kosong lebih dulu; RLS hanya mengizinkan penulisan oleh
   // koordinator berwenang dan hanya pada baris berstatus draft.
-  let current = existing;
+  let current: EvaluationResult["data"] = existing ?? null;
   if (!current) {
-    const { data: created, error: createError } = await supabase
-      .from("collective_evaluations")
-      .upsert(
-        {
-          event_id: eventId,
-          participant_id: participantId,
-          rubric_version_id: rubricVersionId,
-          status: "draft",
-          updated_by: userId,
-        },
-        { onConflict: "event_id,participant_id,rubric_version_id" },
-      )
-      .select(DRAFT_EVALUATION_FIELDS)
-      .single();
+    const { data: created, error: createError } = await upsertEvaluation(
+      supabase,
+      {
+        event_id: eventId,
+        participant_id: participantId,
+        evaluation_scope: target.scope,
+        rubric_version_id: target.versionId,
+        status: "draft",
+        updated_by: userId,
+      },
+      target,
+      DRAFT_EVALUATION_FIELDS,
+    );
     if (createError || !created) throw new Error("Draf evaluasi gagal dibuat.");
     if (created.status !== "draft")
       throw new Error(
@@ -1105,6 +1284,7 @@ async function autofillEvaluationNotesImpl(formData: FormData) {
       );
     current = created;
   }
+  if (!current) throw new Error("Draf evaluasi gagal dibuat.");
 
   const values = current as unknown as Record<string, unknown>;
   const columnUpdates = planAutofillUpdates(values, {

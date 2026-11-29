@@ -121,9 +121,11 @@ test("PDF tidak memecah blok pengesahan ke halaman berikutnya", async () => {
       })),
     },
     materialRecap: Array.from({ length: 10 }, (_, index) => ({
+      versionId: `materi-${index}`,
       label: `Materi ${index}`,
       score: null,
       status: "provisional" as const,
+      ready: false,
       aspects: [{ name: "Aspek", score: 50 }],
     })),
   };
@@ -256,15 +258,19 @@ test("PDF memuat rekap semua materi berlabel status", async () => {
     ...sample,
     materialRecap: [
       {
+        versionId: "aik",
         label: "Pelatihan v1 · AIK",
         score: 62,
         status: "final" as const,
+        ready: true,
         aspects: [{ name: "Disiplin & tanggung jawab", score: 70 }],
       },
       {
+        versionId: "peribadahan",
         label: "Pelatihan v1 · Peribadahan",
         score: 70,
         status: "provisional" as const,
+        ready: true,
         aspects: [
           { name: "Nilai Hafalan", score: 60 },
           { name: "Nilai Keibadahan", score: 80 },

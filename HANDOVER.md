@@ -10,6 +10,18 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
 
+## Sesi 29 November 2026 — Rapor gabungan seluruh materi Pelatihan
+
+- Permintaan pemilik: halaman Evaluasi dan PDF rapor sebelumnya hanya memakai satu materi. Bagian catatan, rekomendasi, dan keputusan harus merupakan gabungan seluruh materi Pelatihan. Pemilik memilih: (1) hanya 8 materi Pelatihan, tanpa Screening/Rencana Tindak Lanjut; (2) Peribadahan ikut dihitung ke nilai akhir dan tetap tampil di tabel tersendiri.
+- Keputusan dicatat di `BLUEPRINT.md` dan `docs/RENCANA-RAPOR-GABUNGAN-MATERI.md`.
+- Berkas baru: `lib/combined-evaluation.ts`, `tests/combined-evaluation.test.ts`, `supabase/migrations/20261129120000_combined_training_report_v1.sql`, rollback-nya, dan `supabase/tests/combined_training_report.sql`.
+- Diubah: `lib/supabase-rows.ts` (field `aggregationMode`, `materialScores`), `lib/material-recap.ts` (`versionId`, `ready`), `lib/report-snapshot-dto.ts`, `lib/phase7-files.ts`, `components/evaluation-decision-form.tsx`, `components/phase7-report-workspace.tsx`, `app/dashboard/evaluasi/page.tsx`, `app/dashboard/evaluasi/actions.ts`, `package.json`, `scripts/run-sql-tests.sh`.
+- Cara kerja: default halaman Evaluasi kini memakai tab **Gabungan pelatihan**. Satu evaluasi `evaluation_scope='combined'` per peserta menghasilkan satu snapshot `aggregationMode='material_average'`. Nilai akhir = rata-rata materi yang memiliki penilaian (termasuk Peribadahan). Aspek disatukan berdasarkan nama untuk tampilan PDF. Tab per materi tetap tampil sebagai rekap baca-saja. `get_event_report_rows` kini mengembalikan satu baris per peserta dan mengutamakan snapshot gabungan.
+- Verifikasi: `npm run check` exit 0 (typecheck, lint 0 error, format, 129 tes lolos: 38 di phase7 termasuk 3 penguji gabungan), `npm run build` exit 0. Migrasi dan rollback divalidasi dengan `psql` di Supabase lokal di dalam transaksi yang di-rollback, sehingga skema lokal tidak diubah. Penguji SQL `combined_training_report.sql` lolos dalam transaksi yang sama. Grant `anon` untuk dua fungsi dicabut eksplisit.
+- **Belum di-deploy dan migrasi belum dipasang permanen.** Tidak ada penulisan data produksi. `npm run test:sql` akan menguji berkas baru hanya setelah migrasi dipasang di DEV.
+- Cara uji lokal (PowerShell): `npm run check`; `npm run build`; setelah migrasi dipasang, `npm run test:sql`; lalu buka `/dashboard/evaluasi`, pilih peserta, pastikan tab **Gabungan pelatihan** aktif, isi catatan dan keputusan, finalisasi, lalu unduh PDF dari `/dashboard/laporan` dan periksa `REKAP NILAI PER MATERI` serta aspek Peribadahan.
+- Rollback: jalankan `supabase/rollback/20261129120000_combined_training_report_v1_rollback.sql` dan pulihkan berkas aplikasi dari Git.
+
 ## Sesi 29 November 2026 — Deploy antrean draf ke produksi
 
 - Permintaan pemilik: deploy perubahan halaman Analisis Bukti ke produksi.

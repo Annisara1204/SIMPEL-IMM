@@ -473,6 +473,15 @@ function reportRows(report: ReportFileData): DrawRow[] {
   });
   rows.push({ kind: "space", height: 8 });
   rows.push({ kind: "scoreBand", value: overallScore });
+  if (data.aggregationMode === "material_average") {
+    wrapWidth(
+      `Nilai akhir gabungan adalah rata-rata ${data.materialScores?.length ?? 0} materi Pelatihan yang memiliki penilaian, termasuk Peribadahan. Aspek Peribadahan tetap ditampilkan terpisah.`,
+      CONTENT_W,
+      8,
+      false,
+    ).forEach((line) => text(line, 8, MUTED));
+    rows.push({ kind: "space", height: 6 });
+  }
   rows.push({ kind: "space", height: 10 });
 
   const aspectItems = aspects.map((aspect) => ({

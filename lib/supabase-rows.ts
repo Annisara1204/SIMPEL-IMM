@@ -99,6 +99,16 @@ export type ReportSnapshotData = {
   createdAt?: string;
   participantId?: string;
   eventId?: string;
+  /** Snapshot gabungan seluruh materi Pelatihan, bukan snapshot satu materi. */
+  aggregationMode?: "material_average";
+  materialScores?: {
+    versionId?: string;
+    label: string;
+    score: number | null;
+    status: "final" | "provisional";
+    ready?: boolean;
+    aspects: { name: string; score: number | null }[];
+  }[];
   aspects?: SnapshotAspect[];
   indicators?: SnapshotIndicator[];
   overall?: { score?: number | null; status?: string; reasons?: string[] };

@@ -22,6 +22,7 @@ type Props = {
   eventId?: string;
   participantId?: string;
   selectedVersionId?: string | null;
+  isCombined?: boolean;
   evaluation: Evaluation;
   evidenceText: string;
   suggestions: AutofillSuggestions;
@@ -33,6 +34,7 @@ export function EvaluationDecisionForm({
   eventId,
   participantId,
   selectedVersionId,
+  isCombined = false,
   evaluation,
   evidenceText,
   suggestions,
@@ -52,7 +54,17 @@ export function EvaluationDecisionForm({
           <input
             type="hidden"
             name="rubricVersionId"
-            value={selectedVersionId ?? ""}
+            value={isCombined ? "" : (selectedVersionId ?? "")}
+          />
+          <input
+            type="hidden"
+            name="evaluationScope"
+            value={isCombined ? "combined" : "material"}
+          />
+          <input
+            type="hidden"
+            name="versionId"
+            value={isCombined ? "combined" : (selectedVersionId ?? "")}
           />
           <input type="hidden" name="strengths" value={suggestions.strengths} />
           <input

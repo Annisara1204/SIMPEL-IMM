@@ -8,7 +8,9 @@ import {
   calculateOverallScore,
 } from "@/lib/phase6-scoring";
 import { buildEvaluationPlan } from "@/lib/evaluation-planning";
-import { asRows, firstRelated, relatedRows } from "@/lib/relations";
+import { asRow, asRows, firstRelated, relatedRows } from "@/lib/relations";
+import { buildMaterialRecap } from "@/lib/material-recap";
+import { buildCombinedEvaluation } from "@/lib/combined-evaluation";
 import { stageLabel } from "@/lib/stage-labels";
 import { isEventModerator } from "@/lib/moderation-access";
 import { isAssessmentSummaryRow } from "@/lib/supabase-rows";
@@ -203,13 +205,22 @@ export default async function CollectiveEvaluationPage({
       (stageOrder[a.stage] ?? 9) - (stageOrder[b.stage] ?? 9) ||
       a.version - b.version,
   );
-  const selectedVersionId =
-    activeVersions.find((item) => item.id === versionIdParam)?.id ??
-    activeVersions[0]?.id ??
-    null;
+  const isCombined =
+    versionIdParam !== undefined ? versionIdParam === "combined" : true;
+  const selectedVersion = isCombined
+    ? null
+    : (activeVersions.find((item) => item.id === versionIdParam) ??
+      activeVersions[0] ??
+      null);
+  const selectedVersionId = selectedVersion?.id ?? null;
   const trainingVersions = activeVersions.filter(
     (version) => version.stage === "training",
   );
+  const selectedVersionIds = isCombined
+    ? trainingVersions.map((version) => version.id)
+    : selectedVersionId
+      ? [selectedVersionId]
+      : [];
   const trainingMatrix =
     recapView === "training" &&
     selectedEvent &&
@@ -233,18 +244,22 @@ export default async function CollectiveEvaluationPage({
           minimumCoverage: Number(policy?.minimum_coverage ?? 80),
         })
       : null;
+  const evaluationQuery = supabase
+    .from("collective_evaluations")
+    .select(
+      "id,status,strengths,development_areas,evidence_references,discussion_notes,collective_summary,recommendation_summary,graduation_decision,decision_rationale,approved_at,rubric_version_id",
+    )
+    .eq("event_id", eventId)
+    .eq("participant_id", participantId);
   const [{ data: evaluation }, { data: moderations }, { data: snapshots }] =
-    selectedParticipant && eventId && selectedVersionId
+    selectedParticipant && eventId
       ? await Promise.all([
-          supabase
-            .from("collective_evaluations")
-            .select(
-              "id,status,strengths,development_areas,evidence_references,discussion_notes,collective_summary,recommendation_summary,graduation_decision,decision_rationale,approved_at,rubric_version_id",
-            )
-            .eq("event_id", eventId)
-            .eq("participant_id", participantId)
-            .eq("rubric_version_id", selectedVersionId)
-            .maybeSingle(),
+          isCombined
+            ? evaluationQuery.eq("evaluation_scope", "combined").maybeSingle()
+            : evaluationQuery
+                .eq("evaluation_scope", "material")
+                .eq("rubric_version_id", selectedVersionId ?? "")
+                .maybeSingle(),
           supabase
             .from("assessment_moderations")
             .select(
@@ -269,23 +284,23 @@ export default async function CollectiveEvaluationPage({
     : { data: [] };
 
   // Draf otomatis hanya boleh memakai teks yang sudah disetujui koordinator.
-  const { data: activeEvidenceRun } =
-    selectedParticipant && selectedVersionId
+  const { data: activeEvidenceRuns } =
+    selectedParticipant && selectedVersionIds.length
       ? await supabase
           .from("evidence_analysis_runs")
-          .select("id")
+          .select("id,rubric_version_id")
           .eq("event_id", eventId)
-          .eq("rubric_version_id", selectedVersionId)
           .eq("is_active", true)
-          .maybeSingle()
-      : { data: null };
+          .in("rubric_version_id", selectedVersionIds)
+      : { data: [] };
+  const activeEvidenceRun = activeEvidenceRuns?.[0] ?? null;
   const { data: approvedEvidenceDraft } = activeEvidenceRun
     ? await supabase
         .from("evidence_analysis_participant_drafts")
         .select("draft_text,edited_text")
         .eq("run_id", activeEvidenceRun.id)
         .eq("participant_id", participantId)
-        .eq("rubric_version_id", selectedVersionId)
+        .eq("rubric_version_id", activeEvidenceRun.rubric_version_id)
         .eq("status", "approved")
         .maybeSingle()
     : { data: null };
@@ -301,7 +316,9 @@ export default async function CollectiveEvaluationPage({
     submission_id: string;
   }[] = [];
   if (selectedParticipant && isModerator) {
-    const versionIds = (versions ?? []).map((item) => item.id);
+    const versionIds = selectedVersionIds.length
+      ? selectedVersionIds
+      : (versions ?? []).map((item) => item.id);
     const { data: submissions } = versionIds.length
       ? await supabase
           .from("assessment_submissions")
@@ -334,15 +351,18 @@ export default async function CollectiveEvaluationPage({
     summaryRows,
     isAssessmentSummaryRow,
   ).filter((row) => row.participant_id === participantId);
-  const scopedRows = selectedVersionId
-    ? rowsForParticipant.filter(
-        (row) =>
-          row.assessment_scope_key === `session:${selectedVersionId}` ||
-          (row.assessment_scope_key === "cross_session" &&
-            Array.isArray(row.source_rubric_version_ids) &&
-            row.source_rubric_version_ids.includes(selectedVersionId)),
-      )
-    : [];
+  const scopedRows = rowsForParticipant.filter((row) => {
+    const sessionKey = row.assessment_scope_key.startsWith("session:")
+      ? row.assessment_scope_key.slice("session:".length)
+      : null;
+    return selectedVersionIds.some(
+      (id) =>
+        sessionKey === id ||
+        (row.assessment_scope_key === "cross_session" &&
+          Array.isArray(row.source_rubric_version_ids) &&
+          row.source_rubric_version_ids.includes(id)),
+    );
+  });
   const { planned, aggregates: indicatorAggregates } = buildEvaluationPlan(
     scopedRows,
     { keyPrefix: "summary" },
@@ -352,7 +372,49 @@ export default async function CollectiveEvaluationPage({
     indicatorAggregates,
     Number(policy?.minimum_coverage ?? 80),
   );
-  const overall = calculateOverallScore(aspectAggregates);
+  const materialOverall = calculateOverallScore(aspectAggregates);
+  const materialRecaps = isCombined
+    ? buildMaterialRecap({
+        summaryRows: asRows<AssessmentSummaryRow>(
+          summaryRows,
+          isAssessmentSummaryRow,
+        ),
+        versions: trainingVersions.map((version) => ({
+          id: version.id,
+          version: Number(version.version) || 0,
+          name: firstRelated(version.rubric_materials)?.name ?? "Materi",
+          typeName: firstRelated(version.rubric_assessment_types)?.name ?? null,
+        })),
+        minimumCoverage: Number(policy?.minimum_coverage ?? 80),
+        finalSnapshots: (eventSnapshots ?? [])
+          .filter(
+            (snapshot) =>
+              snapshot.participant_id === participantId &&
+              snapshot.finalized_at,
+          )
+          .map((snapshot) => ({
+            rubric_version_ids: Array.isArray(snapshot.rubric_version_ids)
+              ? snapshot.rubric_version_ids.map(String)
+              : null,
+            snapshot_data: asRow<ReportSnapshotData>(
+              snapshot.snapshot_data,
+              (value) => "schemaVersion" in value || "aspects" in value,
+            ),
+          })),
+      })
+    : [];
+  const combinedCore =
+    isCombined && selectedParticipant && materialRecaps.length
+      ? buildCombinedEvaluation({
+          summaryRows: asRows<AssessmentSummaryRow>(
+            summaryRows,
+            isAssessmentSummaryRow,
+          ),
+          recaps: materialRecaps,
+          participantId: String(selectedParticipant.id),
+        })
+      : null;
+  const overall = combinedCore?.overall ?? materialOverall;
   const versionList = asRows<RubricVersionJoined>(
     versions,
     (row) => typeof row.id === "string" && "stage" in row,
@@ -422,7 +484,7 @@ export default async function CollectiveEvaluationPage({
         scopeKey: item.scopeKey,
         score: Number(item.average),
       })),
-    overallStatus: overall.status,
+    overallStatus: overall.status ?? "provisional",
   });
   const readinessNotices = selectedParticipant
     ? await getReadinessNotices({
@@ -441,7 +503,7 @@ export default async function CollectiveEvaluationPage({
         params: {
           eventId,
           participantId,
-          versionId: selectedVersionId,
+          versionId: isCombined ? "combined" : (selectedVersionId ?? ""),
         },
       })
     : [];
@@ -452,8 +514,8 @@ export default async function CollectiveEvaluationPage({
       {batchResult && (
         <div className="notice" role={batchResult.failed ? "alert" : "status"}>
           Finalisasi semua: {batchResult.ok} berhasil, {batchResult.skipped}{" "}
-          dilewati, {batchResult.failed} gagal, {batchResult.missing} versi
-          rubrik belum punya evaluasi.
+          dilewati, {batchResult.failed} gagal, {batchResult.missing} peserta
+          belum punya evaluasi gabungan.
           {batchResult.error && (
             <span className="notice notice--danger">
               {" "}
@@ -484,7 +546,7 @@ export default async function CollectiveEvaluationPage({
       </div>
       <ReadinessNotices
         notices={readinessNotices}
-        scopeKey={`evaluasi:${eventId ?? ""}:${participantId ?? ""}:${selectedVersionId ?? ""}`}
+        scopeKey={`evaluasi:${eventId ?? ""}:${participantId ?? ""}:${isCombined ? "combined" : (selectedVersionId ?? "")}`}
       />
       {!eventId && (
         <section className="event-manage-card">
@@ -689,6 +751,18 @@ export default async function CollectiveEvaluationPage({
               className="assessment-penilaian-tabs"
               aria-label="Jenis penilaian"
             >
+              <Link
+                prefetch={false}
+                className={
+                  isCombined
+                    ? "assessment-penilaian-tab active"
+                    : "assessment-penilaian-tab"
+                }
+                aria-current={isCombined ? "page" : undefined}
+                href={`/dashboard/evaluasi?eventId=${eventId}&participantId=${participantId}&versionId=combined`}
+              >
+                Gabungan pelatihan
+              </Link>
               {activeVersions.map((version) => {
                 const typeName = firstRelated(
                   version.rubric_assessment_types,
@@ -699,7 +773,7 @@ export default async function CollectiveEvaluationPage({
                 const label = `${stageLabel(version.stage)}${
                   typeName ? ` · ${typeName}` : ""
                 }${materialName ? ` · ${materialName}` : ""}`;
-                const active = version.id === selectedVersionId;
+                const active = !isCombined && version.id === selectedVersionId;
                 return (
                   <Link
                     prefetch={false}
@@ -725,12 +799,15 @@ export default async function CollectiveEvaluationPage({
                   : `Skor agregat ${overall.score?.toFixed(1)} / 100`}
               </strong>
               <p>
+                {isCombined
+                  ? `Nilai akhir gabungan adalah rata-rata ${trainingVersions.length} materi Pelatihan yang memiliki penilaian, termasuk Peribadahan. Aspek Peribadahan tetap tampil di tabel tersendiri. `
+                  : ""}
                 Rata-rata berasal dari penilaian yang sudah dikirim atau
                 selesai. N/O bukan nol. Selisih penilaian mulai{" "}
                 {policy?.review_score_delta ?? 2} poin; cakupan penilaian
                 minimal {policy?.minimum_coverage ?? 80}%.
               </p>
-              {overall.reasons.map((reason) => (
+              {(overall.reasons ?? []).map((reason) => (
                 <small key={reason}>
                   {reason}
                   <br />
@@ -1028,24 +1105,24 @@ export default async function CollectiveEvaluationPage({
               <>
                 <h3>2 · Catatan, rekomendasi, dan keputusan</h3>
                 <p className="data-caption">
-                  Jenis penilaian yang difinalisasi pada bagian ini:{" "}
-                  {(() => {
-                    const selected = activeVersions.find(
-                      (item) => item.id === selectedVersionId,
-                    );
-                    const typeName = firstRelated(
-                      selected?.rubric_assessment_types,
-                    )?.name;
-                    const material = firstRelated(
-                      selected?.rubric_materials,
-                    )?.name;
-                    return selected
-                      ? `${stageLabel(selected.stage)}${
-                          typeName ? ` · ${typeName}` : ""
-                        }${material ? ` · ${material}` : ""}`
-                      : "—";
-                  })()}
-                  . Penilaian lain difinalisasi terpisah.
+                  {isCombined
+                    ? `Penilaian yang difinalisasi pada bagian ini: gabungan ${trainingVersions.length} materi Pelatihan aktif. Catatan, bukti, rekomendasi, dan keputusan ditulis sekali untuk seluruh materi.`
+                    : `Jenis penilaian yang difinalisasi pada bagian ini: ${(() => {
+                        const selected = activeVersions.find(
+                          (item) => item.id === selectedVersionId,
+                        );
+                        const typeName = firstRelated(
+                          selected?.rubric_assessment_types,
+                        )?.name;
+                        const material = firstRelated(
+                          selected?.rubric_materials,
+                        )?.name;
+                        return selected
+                          ? `${stageLabel(selected.stage)}${
+                              typeName ? ` · ${typeName}` : ""
+                            }${material ? ` · ${material}` : ""}`
+                          : "—";
+                      })()}. Penilaian lain difinalisasi terpisah.`}
                 </p>
                 {evaluation?.status === "finalized" && (
                   <p className="notice">
@@ -1065,10 +1142,11 @@ export default async function CollectiveEvaluationPage({
                   eventId={eventId}
                   participantId={participantId}
                   selectedVersionId={selectedVersionId}
+                  isCombined={isCombined}
                   evaluation={evaluation}
                   evidenceText={evidenceText}
                   suggestions={autofillSuggestions}
-                  overall={overall}
+                  overall={{ status: overall.status ?? "provisional" }}
                   policy={policy}
                 />
                 {evaluation?.status !== "finalized" && (
@@ -1086,7 +1164,19 @@ export default async function CollectiveEvaluationPage({
                       <input
                         type="hidden"
                         name="rubricVersionId"
-                        value={selectedVersionId ?? ""}
+                        value={isCombined ? "" : (selectedVersionId ?? "")}
+                      />
+                      <input
+                        type="hidden"
+                        name="evaluationScope"
+                        value={isCombined ? "combined" : "material"}
+                      />
+                      <input
+                        type="hidden"
+                        name="versionId"
+                        value={
+                          isCombined ? "combined" : (selectedVersionId ?? "")
+                        }
                       />
                       <p className="data-caption">
                         Sistem membuat satu draf rekomendasi dari indikator
@@ -1159,13 +1249,13 @@ export default async function CollectiveEvaluationPage({
                 >
                   <input type="hidden" name="eventId" value={eventId} />
                   <p className="data-caption">
-                    Finalisasi semua evaluasi draf pada kegiatan ini yang sudah
-                    memiliki keputusan dan alasan. Setiap jenis tetap
-                    menghasilkan snapshot tersendiri; evaluasi yang belum siap
-                    dilewati.
+                    Finalisasi semua evaluasi gabungan pada kegiatan ini yang
+                    sudah memiliki keputusan dan alasan. Setiap peserta
+                    menghasilkan satu snapshot gabungan; evaluasi yang belum
+                    siap dilewati.
                   </p>
                   <button type="submit" className="btn btn--outline">
-                    Finalisasi semua materi yang siap
+                    Finalisasi semua evaluasi gabungan yang siap
                   </button>
                 </form>
               </>

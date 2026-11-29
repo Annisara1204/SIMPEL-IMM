@@ -10,6 +10,15 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
 
+## Sesi 29 November 2026 — Deploy antrean draf ke produksi
+
+- Permintaan pemilik: deploy perubahan halaman Analisis Bukti ke produksi.
+- Commit `1a36cc7` di-push ke `origin/main`. Backup segar dibuat lebih dulu di `/home/ubuntu/imm-deploy-backups/20261129-080420/`: direktori aplikasi (768 MB), salinan `.env.production` (hash `0e854f9c`, mode 600, sama dengan server), dan `postgres.dump` dari container `supabase-db` (1,4 MB, 1634 entri; diverifikasi dengan `pg_restore -l` di container).
+- Server sebelumnya di `882720c` dan bersih kecuali berkas cadangan lama. `git pull --ff-only origin main` berhasil (branch server tidak punya upstream, jadi remote dan branch disebut eksplisit), lalu `npm ci --include=dev`, `npm run build`, dan `pm2 restart imm --update-env` → restart ke-63, online.
+- Verifikasi: 14 halaman balas 200 lewat 8080, 0 5xx pada 200 baris log nginx terakhir, hash env tetap `0e854f9c` mode 600, bundel server memuat `Draf berikutnya`, log PM2 tanpa error baru. `git log` server = `1a36cc7`.
+- QA browser produksi bersifat baca-saja dengan `qa-prod-instruktur@imm-observer.invalid` (MoT): opsi versi rubrik menampilkan label berbeda, halaman memuat antrean 33 draf menunggu beserta tombol Setujui/Tolak. Tidak ada aksi yang ditulis ke produksi.
+- Tidak ada migrasi database. Rollback: pulihkan `app` dari direktori backup di atas, lalu `npm ci --include=dev && npm run build && pm2 restart imm --update-env`. `wms_prod_*`, nginx, dan layanan Supabase lain tidak disentuh.
+
 ## Sesi 29 November 2026 — Review dan perbaikan Analisis Bukti
 
 - Permintaan pengguna: jalankan loop research → plan → review → revisi → implement untuk `/dashboard/analisis-bukti` setelah review screenshot.

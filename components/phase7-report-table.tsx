@@ -18,6 +18,7 @@ type Props = {
   selectedPublishedRows: ReportRow[];
   selectedRow: ReportRow | null | undefined;
   indicatorNames: Record<string, string>;
+  instructorNames: string | null;
   versionInfoBySnapshot: Record<string, string[]>;
   canManage: boolean;
   canAssignAccounts: boolean;
@@ -41,6 +42,7 @@ type Props = {
     event: EventRow | null | undefined,
     indicatorNames: Record<string, string>,
     versionInfo: string[],
+    instructorNames?: string | null,
   ) => ReportFileData | null;
 };
 
@@ -51,6 +53,7 @@ export function Phase7ReportTable({
   selectedPublishedRows,
   selectedRow,
   indicatorNames,
+  instructorNames,
   versionInfoBySnapshot,
   canManage,
   canAssignAccounts,
@@ -221,6 +224,7 @@ export function Phase7ReportTable({
                                   versionInfoBySnapshot[
                                     row.snapshot_id ?? ""
                                   ] ?? [],
+                                  instructorNames,
                                 )!,
                               )
                         }

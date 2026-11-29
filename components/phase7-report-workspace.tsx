@@ -1143,6 +1143,7 @@ export function Phase7ReportWorkspace(props: Props) {
               selectedPublishedRows={selectedPublishedRows}
               selectedRow={selectedRow}
               indicatorNames={indicatorNames}
+              instructorNames={instructorNames}
               versionInfoBySnapshot={versionInfoBySnapshot}
               canManage={canManage}
               canAssignAccounts={canAssignAccounts}

@@ -10,16 +10,65 @@ import {
   runEvidenceAnalysis,
 } from "./actions";
 import { EvidenceAnalysisFilters } from "./evidence-analysis-filters";
+import { ConfirmFormAction } from "@/components/confirm-form-action";
+import { statusBadgeClass } from "@/lib/badge-class";
+import { stageLabel } from "@/lib/stage-labels";
 
 type Props = {
   searchParams: Promise<{
     eventId?: string | string[];
     versionId?: string | string[];
+    draftId?: string | string[];
   }>;
 };
 
 function first(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
+}
+
+const DRAFT_STATUS_LABELS: Record<string, string> = {
+  draft: "Draf",
+  approved: "Disetujui",
+  rejected: "Ditolak",
+};
+
+const VERSION_STATUS_LABELS: Record<string, string> = {
+  active: "Aktif",
+  draft: "Draf",
+  archived: "Diarsipkan",
+};
+
+function versionLabel(
+  version: {
+    id: string;
+    version: number;
+    stage: string;
+    status: string;
+    material_id: string | null;
+  },
+  materialNames: Map<string, string>,
+): string {
+  const material = version.material_id
+    ? (materialNames.get(version.material_id) ?? "Materi tanpa nama")
+    : "Tanpa materi";
+  const shortMaterial =
+    material.length > 32 ? `${material.slice(0, 31)}…` : material;
+  const status = VERSION_STATUS_LABELS[version.status] ?? version.status;
+  return `v${version.version} · ${stageLabel(version.stage)} · ${shortMaterial} · ${status} · ${version.id.slice(0, 8)}`;
+}
+
+function formatReviewedAt(value: string | null): string | null {
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Asia/Jakarta",
+  }).format(date);
 }
 
 export default async function EvidenceAnalysisPage({ searchParams }: Props) {
@@ -74,7 +123,7 @@ export default async function EvidenceAnalysisPage({ searchParams }: Props) {
   const { data: versionRows } = eventId
     ? await supabase
         .from("rubric_versions")
-        .select("id,version,stage,status")
+        .select("id,version,stage,status,material_id")
         .eq("event_id", eventId)
         .order("version", { ascending: true })
     : { data: [] };
@@ -83,7 +132,16 @@ export default async function EvidenceAnalysisPage({ searchParams }: Props) {
     version: number;
     stage: string;
     status: string;
+    material_id: string | null;
   }[];
+  const { data: materialRows } = await supabase
+    .from("rubric_materials")
+    .select("id,name");
+  const materialNames = new Map(
+    ((materialRows ?? []) as { id: string; name: string | null }[]).map(
+      (row) => [row.id, row.name ?? "Materi tanpa nama"],
+    ),
+  );
   const versionId = versions.some((item) => item.id === requestedVersion)
     ? requestedVersion!
     : undefined;
@@ -182,6 +240,46 @@ export default async function EvidenceAnalysisPage({ searchParams }: Props) {
       (participantRows ?? []) as { id: string; display_name: string | null }[]
     ).map((row) => [row.id, row.display_name ?? "Peserta"]),
   );
+  const approvedCount = drafts.filter(
+    (draft) => draft.status === "approved",
+  ).length;
+  const rejectedCount = drafts.filter(
+    (draft) => draft.status === "rejected",
+  ).length;
+  const pendingCount = drafts.length - approvedCount - rejectedCount;
+  const requestedDraft = first(params.draftId);
+  const selectedDraft =
+    drafts.find((draft) => draft.id === requestedDraft) ??
+    drafts.find((draft) => draft.status === "draft") ??
+    drafts[0];
+  const nextPendingDraft = drafts.find(
+    (draft) => draft.status === "draft" && draft.id !== selectedDraft?.id,
+  );
+  const { data: selectedQuoteRows } =
+    activeRun && selectedDraft
+      ? await supabase
+          .from("evidence_analysis_quotes")
+          .select("code,observer_name,excerpt_redacted,uncertain,redacted")
+          .eq("run_id", activeRun.id)
+          .eq("participant_id", selectedDraft.participant_id)
+          .order("id", { ascending: true })
+          .limit(8)
+      : { data: [] };
+  type EvidenceQuote = {
+    code: string;
+    observer_name: string | null;
+    excerpt_redacted: string;
+    uncertain: boolean;
+    redacted: boolean;
+  };
+  const selectedEvidence = [
+    ...new Map(
+      ((selectedQuoteRows ?? []) as EvidenceQuote[]).map((quote) => [
+        `${quote.observer_name ?? ""}|${quote.excerpt_redacted}`,
+        quote,
+      ]),
+    ).values(),
+  ];
 
   return (
     <div className="users-page">
@@ -211,7 +309,7 @@ export default async function EvidenceAnalysisPage({ searchParams }: Props) {
             }))}
             versions={versions.map((version) => ({
               id: version.id,
-              label: `v${version.version} · ${version.stage} · ${version.status}`,
+              label: versionLabel(version, materialNames),
             }))}
           />
         )}
@@ -223,6 +321,7 @@ export default async function EvidenceAnalysisPage({ searchParams }: Props) {
           <form action={runEvidenceAnalysis} className="evaluation-action-form">
             <input type="hidden" name="eventId" value={eventId} />
             <input type="hidden" name="rubricVersionId" value={versionId} />
+            <input type="hidden" name="versionId" value={versionId} />
             <button type="submit" className="btn btn--primary">
               Jalankan analisis
             </button>
@@ -300,60 +399,147 @@ export default async function EvidenceAnalysisPage({ searchParams }: Props) {
         </section>
       )}
 
-      {activeRun && drafts.length > 0 && (
+      {activeRun && drafts.length > 0 && selectedDraft && (
         <section className="panel" aria-label="Draf per peserta">
-          <h2>Draf ringkasan per peserta</h2>
-          <p className="data-caption">
-            Sunting bila perlu, lalu setujui. Hanya draf yang disetujui yang
-            ikut ke rapor saat finalisasi evaluasi.
-          </p>
-          {drafts.map((draft) => (
-            <article className="assignment-box" key={draft.id}>
-              <h3>{participantNames.get(draft.participant_id) ?? "Peserta"}</h3>
+          <div className="panel-heading">
+            <div>
+              <h2>Draf ringkasan per peserta</h2>
               <p className="data-caption">
-                Status: {draft.status}
-                {draft.approved_at ? ` · ${draft.approved_at}` : ""}
+                Sunting bila perlu, lalu setujui. Hanya draf yang disetujui yang
+                ikut ke rapor saat finalisasi evaluasi.
               </p>
-              {draft.status === "draft" ? (
-                <form
-                  action={approveEvidenceDraft}
-                  className="evaluation-notes-form"
-                >
-                  <input type="hidden" name="draftId" value={draft.id} />
-                  <input type="hidden" name="eventId" value={eventId} />
-                  <label>
-                    Teks draf
-                    <textarea
-                      name="editedText"
-                      defaultValue={draft.edited_text ?? draft.draft_text}
-                      rows={4}
+            </div>
+            <p className="data-caption draft-progress">
+              {pendingCount} menunggu · {approvedCount} disetujui ·{" "}
+              {rejectedCount} ditolak
+            </p>
+          </div>
+          <div className="draft-workspace">
+            <nav className="draft-queue" aria-label="Daftar peserta">
+              {drafts.map((draft) => {
+                const active = draft.id === selectedDraft.id;
+                const href = `/dashboard/analisis-bukti?eventId=${encodeURIComponent(eventId ?? "")}&versionId=${encodeURIComponent(versionId ?? "")}&draftId=${encodeURIComponent(draft.id)}`;
+                return (
+                  <Link
+                    key={draft.id}
+                    href={href}
+                    className={`draft-queue-item${active ? " active" : ""}`}
+                    aria-current={active ? "page" : undefined}
+                  >
+                    <span className="draft-queue-name">
+                      {participantNames.get(draft.participant_id) ?? "Peserta"}
+                    </span>
+                    <span className={statusBadgeClass(draft.status)}>
+                      {DRAFT_STATUS_LABELS[draft.status] ?? draft.status}
+                    </span>
+                  </Link>
+                );
+              })}
+            </nav>
+            <div className="draft-editor">
+              <div className="draft-card-heading">
+                <h3>
+                  {participantNames.get(selectedDraft.participant_id) ??
+                    "Peserta"}
+                </h3>
+                <span className={statusBadgeClass(selectedDraft.status)}>
+                  {DRAFT_STATUS_LABELS[selectedDraft.status] ??
+                    selectedDraft.status}
+                </span>
+              </div>
+              <p className="data-caption">
+                {selectedDraft.approved_at
+                  ? `Ditinjau ${formatReviewedAt(selectedDraft.approved_at) ?? selectedDraft.approved_at}`
+                  : "Belum ditinjau"}
+              </p>
+              {selectedDraft.status === "draft" ? (
+                <div className="draft-card-actions">
+                  <ConfirmFormAction
+                    key={selectedDraft.id}
+                    action={approveEvidenceDraft}
+                    message="Setujui draf ini? Teksnya akan masuk ke evaluasi dan dapat dipakai dalam rapor."
+                    className="evaluation-notes-form draft-form"
+                  >
+                    <input
+                      type="hidden"
+                      name="draftId"
+                      value={selectedDraft.id}
                     />
-                  </label>
-                  <div className="evaluation-actions">
-                    <button type="submit" className="btn btn--primary">
-                      Setujui
+                    <input type="hidden" name="eventId" value={eventId} />
+                    <input type="hidden" name="versionId" value={versionId} />
+                    <input
+                      type="hidden"
+                      name="nextDraftId"
+                      value={nextPendingDraft?.id}
+                    />
+                    <label>
+                      Teks draf
+                      <textarea
+                        name="editedText"
+                        defaultValue={
+                          selectedDraft.edited_text ?? selectedDraft.draft_text
+                        }
+                        rows={4}
+                      />
+                    </label>
+                    <div className="evaluation-actions">
+                      <button type="submit" className="btn btn--primary">
+                        Setujui
+                      </button>
+                    </div>
+                  </ConfirmFormAction>
+                  <ConfirmFormAction
+                    action={rejectEvidenceDraft}
+                    message="Tolak draf ini? Teksnya tidak akan masuk ke rapor."
+                    className="evaluation-action-form"
+                  >
+                    <input
+                      type="hidden"
+                      name="draftId"
+                      value={selectedDraft.id}
+                    />
+                    <input type="hidden" name="eventId" value={eventId} />
+                    <input type="hidden" name="versionId" value={versionId} />
+                    <input
+                      type="hidden"
+                      name="nextDraftId"
+                      value={nextPendingDraft?.id}
+                    />
+                    <button type="submit" className="btn btn--outline">
+                      Tolak
                     </button>
-                  </div>
-                </form>
+                  </ConfirmFormAction>
+                </div>
               ) : (
-                <p className="privacy-note">
-                  {draft.edited_text ?? draft.draft_text}
+                <p className="privacy-note draft-text">
+                  {selectedDraft.edited_text ?? selectedDraft.draft_text}
                 </p>
               )}
-              {draft.status === "draft" && (
-                <form
-                  action={rejectEvidenceDraft}
-                  className="evaluation-action-form"
-                >
-                  <input type="hidden" name="draftId" value={draft.id} />
-                  <input type="hidden" name="eventId" value={eventId} />
-                  <button type="submit" className="btn btn--quiet btn--sm">
-                    Tolak
-                  </button>
-                </form>
+              {selectedEvidence.length > 0 && (
+                <details className="draft-evidence" open>
+                  <summary>Bukti terkait ({selectedEvidence.length})</summary>
+                  <ul>
+                    {selectedEvidence.map((quote, index) => (
+                      <li key={`${quote.code}-${index}`}>
+                        {quote.observer_name ? `${quote.observer_name}: ` : ""}“
+                        {quote.excerpt_redacted}”
+                        {quote.uncertain ? " · kode lemah" : ""}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               )}
-            </article>
-          ))}
+              {nextPendingDraft && (
+                <p className="draft-next">
+                  <Link
+                    href={`/dashboard/analisis-bukti?eventId=${encodeURIComponent(eventId ?? "")}&versionId=${encodeURIComponent(versionId ?? "")}&draftId=${encodeURIComponent(nextPendingDraft.id)}`}
+                  >
+                    Draf berikutnya →
+                  </Link>
+                </p>
+              )}
+            </div>
+          </div>
         </section>
       )}
     </div>

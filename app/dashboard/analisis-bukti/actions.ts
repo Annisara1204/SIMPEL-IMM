@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { runAction } from "@/lib/action-error";
 import { requireModerator } from "@/lib/authorization";
 import { asRow, asRows, relatedRows } from "@/lib/relations";
@@ -18,6 +19,28 @@ import {
 } from "@/lib/evidence-analysis";
 
 const PAGE = "/dashboard/analisis-bukti";
+
+function draftWorkspaceUrl(
+  eventId: string,
+  versionId: string,
+  draftId?: string,
+): string {
+  const params = new URLSearchParams({ eventId, versionId });
+  if (draftId) params.set("draftId", draftId);
+  return `${PAGE}?${params.toString()}`;
+}
+
+function advanceToNextDraft(formData: FormData, eventId: string): never {
+  const versionId = String(formData.get("versionId") ?? "");
+  const nextDraftId = String(formData.get("nextDraftId") ?? "");
+  redirect(
+    draftWorkspaceUrl(
+      eventId,
+      versionId,
+      uuidPattern.test(nextDraftId) ? nextDraftId : undefined,
+    ),
+  );
+}
 
 type AspectRow = {
   id: string;
@@ -257,7 +280,7 @@ export async function runEvidenceAnalysis(formData: FormData) {
       revalidatePath(PAGE);
       return;
     },
-    ["eventId", "rubricVersionId"],
+    ["eventId", "rubricVersionId", "versionId"],
   );
 }
 
@@ -311,8 +334,9 @@ export async function approveEvidenceDraft(formData: FormData) {
           throw new Error("Ringkasan bukti gagal dicatat pada evaluasi.");
       }
       revalidatePath(PAGE);
+      advanceToNextDraft(formData, eventId);
     },
-    ["draftId", "eventId"],
+    ["draftId", "eventId", "versionId"],
   );
 }
 
@@ -338,7 +362,8 @@ export async function rejectEvidenceDraft(formData: FormData) {
         .eq("status", "draft");
       if (error) throw new Error("Draf gagal ditolak.");
       revalidatePath(PAGE);
+      advanceToNextDraft(formData, eventId);
     },
-    ["draftId", "eventId"],
+    ["draftId", "eventId", "versionId"],
   );
 }

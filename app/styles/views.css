@@ -1058,6 +1058,171 @@
   background: var(--color-surface);
 }
 
+/* Antrean draf Analisis Bukti: daftar ringkas dan editor di sampingnya. */
+.draft-workspace {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.draft-queue {
+  display: grid;
+  gap: 4px;
+  max-height: min(70vh, 680px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.draft-queue-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.draft-queue-item:hover {
+  background: var(--color-surface-soft);
+}
+
+.draft-queue-item.active {
+  border-color: var(--color-primary-line);
+  background: var(--color-primary-wash);
+}
+
+.draft-queue-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.draft-progress {
+  margin: 0;
+}
+
+.draft-editor {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-soft);
+}
+
+.draft-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.draft-card-heading h3 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.draft-editor .draft-form {
+  gap: 10px;
+  margin: 0;
+}
+
+.draft-form label {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  color: var(--color-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.draft-form textarea {
+  width: 100%;
+  min-height: 88px;
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-md);
+  padding: 9px 10px;
+  background: var(--color-surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.draft-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.draft-card-actions form {
+  margin: 0;
+}
+
+.draft-card-actions .draft-form {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.draft-card-actions .evaluation-action-form {
+  flex: 0 0 auto;
+}
+
+.draft-editor .evaluation-actions,
+.draft-editor .evaluation-action-form {
+  display: flex;
+  gap: 10px;
+}
+
+.draft-editor .btn {
+  min-height: 38px;
+}
+
+.draft-evidence {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-soft);
+  font-size: 12px;
+}
+
+.draft-evidence summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.draft-evidence ul {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-left: 18px;
+  line-height: 1.5;
+}
+
+.draft-next {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .draft-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .draft-queue {
+    max-height: 220px;
+  }
+}
+
 .observation-participant {
   border: 1px solid var(--color-border);
   border-radius: 10px;

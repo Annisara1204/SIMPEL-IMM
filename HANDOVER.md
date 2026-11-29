@@ -10,6 +10,20 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
 
+## Sesi 29 November 2026 — Review dan perbaikan Analisis Bukti
+
+- Permintaan pengguna: jalankan loop research → plan → review → revisi → implement untuk `/dashboard/analisis-bukti` setelah review screenshot.
+- Temuan: `versionId` hilang saat aksi gagal karena `actionErrorUrl` hanya memakai `contextKeys` yang tidak memuat parameter itu; textarea lebar ~205 px karena aturan `width:100%` hanya berlaku untuk `.evaluation-notes-grid textarea`; tombol Setujui melebar penuh dan Tolak berupa tautan 10 px; setujui/tolak tanpa konfirmasi; status kartu masih mentah dan tidak ada ringkasan progres.
+- Tindak lanjut atas masukan pengguna bahwa halaman boros ruang: daftar draf diubah jadi antrean dua panel. Kiri berisi satu baris per peserta (~40 px, bisa discroll), kanan berisi editor draf plus bukti terkait. Pemilihan peserta memakai parameter `draftId` di URL; setelah setujui/tolak, aksi mengalihkan ke draf menunggu berikutnya.
+- Tindak lanjut kedua atas masukan pengguna: opsi "Versi rubrik" sebelumnya sepuluh label identik `v1 · training · active`. Label kini memuat nama materi, status dalam bahasa Indonesia, dan delapan karakter awal ID, misalnya `v1 · Pelatihan · IMM · Aktif · 552b8c1d`. Sumber nama materi dari `rubric_materials`; tidak ada migrasi baru.
+- Diubah: `app/dashboard/analisis-bukti/page.tsx` (antrean, badge status, tanggal lokal, penghitung progres, input `versionId`, konfirmasi, bukti per peserta, label versi), `app/dashboard/analisis-bukti/actions.ts` (`contextKeys` memasukkan `versionId` dan redirect ke draf berikutnya), `app/styles/views.css` (gaya `.draft-workspace`/`.draft-queue`), `lib/badge-class.ts` dan `tests/badge-class.test.ts` (status approved/rejected), `AGENTS.md`, `HANDOVER.md`.
+- Tidak diubah: Server Action lain, halaman lain, dan produksi. **Belum ada deploy.**
+- Akun QA lokal sintetik dibuat lewat Admin API: `qa-ui-review@qa.imm-observer.invalid`, role `admin_system`, id `8f75841b-f9f4-430c-adc2-ae138e765d71`. Kredensial hanya di `/tmp/opencode/imm-qa-ui.env` mode 600, tidak masuk repo.
+- QA browser pada 1280×720 memakai Supabase lokal: 33 baris antrean tampil, editor memuat draf dan bukti, dialog konfirmasi Setujui/Tolak muncul, progres berubah dari 31/1/1 menjadi 29/2/2, dan aksi mengalihkan ke draf menunggu berikutnya. Tiga cacat ditemukan dan diperbaiki saat QA: form flex menyusut sehingga textarea tetap sempit, textarea uncontrolled menampilkan teks peserta sebelumnya saat berpindah draf, dan kutipan bukti tampil tiga kali identik. Dua draf simulasi berubah status di Supabase lokal (Sopar disetujui, Albian ditolak).
+- QA lanjutan setelah perbaikan label: dropdown versi menampilkan sepuluh label yang berbeda-beda, termasuk nama materi dan ID singkat. Tidak ada penulisan data tambahan.
+- Verifikasi: `npm run check` exit 0 (122 tes lolos), `npm run build` exit 0, konsol browser tanpa error. Tampilan ponsel belum diuji.
+- Tidak dikerjakan: kolom alasan penolakan dan pencarian draf. Aturan efisiensi tampilan sudah ditambahkan ke `AGENTS.md` sesuai permintaan pengguna.
+
 ## Sesi 29 November 2026 — Isi otomatis enam dari enam kolom
 
 - Permintaan pengguna: tombol "Isi otomatis (draf)" hanya mengisi tiga dari enam kolom karena sumber utama belum tersedia di produksi. Data produksi saat riset: 0 run bukti aktif, 0 draf bukti tersetujui, 0 moderasi, 0 draf rekomendasi, tetapi 735 nilai memiliki teks bukti.

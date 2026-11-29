@@ -31,6 +31,7 @@
 - Target pengembangan lokal adalah Windows. Berikan perintah PowerShell yang mudah diikuti.
 - Hindari perubahan besar di luar lingkup tahap.
 - Verifikasi sesuai kebutuhan tahap dan laporkan hasilnya dengan jujur. Jangan mengklaim UI, keamanan, atau deployment teruji jika yang dilakukan hanya build.
+- Sebelum menyetujui rancangan UI, ukur tinggi halaman dan jumlah klik untuk menyelesaikan tiga tugas utama. Halaman dengan banyak item harus memakai daftar ringkas, antrean, atau pengelompokan, bukan satu kartu besar per item. Utamakan ruang untuk isi, bukan kekosongan dekoratif.
 - Jangan publikasikan aplikasi atau memakai data nyata sebelum temuan keamanan, privasi, biaya, dan backup ditinjau.
 - Perbarui `HANDOVER.md` setelah perubahan penting dan `BLUEPRINT.md` jika keputusan atau rancangan berubah.
 

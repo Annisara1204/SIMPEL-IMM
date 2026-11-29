@@ -3134,6 +3134,87 @@
   margin: 0;
 }
 
+/* ---------- Rekap dan moderasi ringkas Evaluasi Kolektif ---------- */
+
+.evaluation-recap-stack {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.evaluation-compact-table th:first-child {
+  min-width: 220px;
+  max-width: 340px;
+}
+
+.evaluation-compact-table a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.evaluation-compact-table a:hover {
+  text-decoration: underline;
+}
+
+.evaluation-moderation-list {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 18px;
+}
+
+.event-manage-card .evaluation-moderation-item {
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-surface-soft);
+}
+
+.event-manage-card .evaluation-moderation-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.evaluation-moderation-body > p {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.evaluation-moderation-summary > span:first-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.evaluation-moderation-summary strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.evaluation-moderation-summary small {
+  font-size: 11px;
+  color: var(--muted-warm);
+}
+
+.evaluation-moderation-body {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.evaluation-moderation-body select {
+  height: 36px;
+  border: 1px solid var(--color-border-input);
+  border-radius: 7px;
+  padding: 0 9px;
+  background: var(--color-surface);
+}
+
 /* Bagian 2 dan 3 Evaluasi Kolektif: catatan, keputusan, tindak lanjut. */
 .evaluation-notes-form {
   display: grid;

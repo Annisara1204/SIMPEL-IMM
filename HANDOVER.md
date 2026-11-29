@@ -1,6 +1,6 @@
 # Handover — IMM Observer
 
-**Terakhir diperbarui:** 29 November 2026 (tampilan rapor: Lembar Kader Editorial)
+**Terakhir diperbarui:** 29 November 2026 (ringkasan tabel & moderasi lipat di `/dashboard/evaluasi`)
 **Lokasi proyek:** `C:\Users\Lenovo\Documents\project` (dev Windows); salinan kerja sesi ini: `/home/ibaysander/Documents/Freelance/SIMPEL-IMM` (Linux)
 
 Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi lama tersimpan verbatim di `docs/archive/`:
@@ -9,6 +9,16 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 - `docs/archive/BLUEPRINT-status-2026-11-12.md` — status proyek yang semula di BLUEPRINT.md
 
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
+
+## Sesi 29 November 2026 — Ringkasan tabel & moderasi lipat di Evaluasi Kolektif
+
+- Masalah dari screenshot produksi (`http://43.173.33.195:8080/dashboard/evaluasi?eventId=...&participantId=...`): tab **Gabungan pelatihan** merender puluhan kartu aspek terpisah (satu kartu per `aspect_id` tiap versi materi) dan membuka penuh semua formulir moderasi sekaligus.
+- Diubah: `app/dashboard/evaluasi/page.tsx` dan `app/styles/views.css`.
+  - Bagian `1 · Rekap penilaian` pada tab gabungan kini menampilkan tabel ringkas **Aspek gabungan** dan tabel **Materi Pelatihan** (dengan tautan ke tab materi masing-masing), serta tabel ringkas aspek pada tab satuan.
+  - Saran aspek pada `buildAutofillSuggestions` memakai aspek gabungan saat tab gabungan aktif agar nama aspek tidak berulang.
+  - Bagian `Moderasi` kini memakai daftar lipat `<details>` per indikator dengan lencana status; formulir moderasi dan nilai observer terbuka saat baris diklik.
+- Verifikasi: `npm run check` exit 0 (`typecheck`, `lint`, `format:check`, 129 tes lolos) dan `npm run build` exit 0. Uji browser lokal dan deploy ke produksi belum dijalankan.
+- Cara uji lokal (PowerShell): `npm run dev`, buka `/dashboard/evaluasi?eventId=...&participantId=...`, periksa tabel aspek gabungan, tabel materi, buka salah satu baris moderasi, lalu simpan.
 
 ## Sesi 29 November 2026 — Rapor gabungan seluruh materi Pelatihan
 

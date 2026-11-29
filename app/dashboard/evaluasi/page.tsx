@@ -1,5 +1,6 @@
 import { sessionLoginUrl } from "@/lib/session-login";
 import { decisionLabel } from "@/lib/decision-labels";
+import { statusBadgeClass } from "@/lib/badge-class";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -439,11 +440,19 @@ export default async function CollectiveEvaluationPage({
   const evidenceText = Array.isArray(evaluation?.evidence_references)
     ? evaluation.evidence_references.map(String).join("\n")
     : "";
+  const combinedAspects = combinedCore?.aspects ?? [];
+  const autofillAspects =
+    isCombined && combinedAspects.length
+      ? combinedAspects.map((item) => ({
+          aspectName: item.aspectName ?? item.aspect_name ?? "Aspek",
+          score: item.score ?? null,
+        }))
+      : aspectAggregates.map((item) => ({
+          aspectName: item.aspectName,
+          score: item.score,
+        }));
   const autofillSuggestions = buildAutofillSuggestions({
-    aspectAggregates: aspectAggregates.map((item) => ({
-      aspectName: item.aspectName,
-      score: item.score,
-    })),
+    aspectAggregates: autofillAspects,
     indicatorAggregates: indicatorAggregates.map((item) => ({
       indicatorId: item.indicatorId,
       average: item.average,
@@ -507,6 +516,23 @@ export default async function CollectiveEvaluationPage({
         },
       })
     : [];
+  const moderationStatusLabel = (status?: string | null) => {
+    switch (status) {
+      case "clarification_requested":
+        return "Minta klarifikasi";
+      case "discussion_scheduled":
+        return "Jadwal pembahasan";
+      case "reviewed":
+        return "Sudah ditinjau";
+      case "resolved":
+        return "Selesai";
+      default:
+        return "Perlu ditinjau";
+    }
+  };
+  const reviewItems = indicatorAggregates.filter(
+    (item) => item.reviewStatus === "needs_review",
+  );
   const displayParticipant = selectedParticipant;
 
   return (
@@ -815,28 +841,142 @@ export default async function CollectiveEvaluationPage({
               ))}
             </div>
             <h3>1 · Rekap penilaian</h3>
-            <div className="assessment-event-list">
-              {aspectAggregates.map((aspect) => (
-                <article className="assignment-box" key={aspect.aspectId}>
-                  <h3>
-                    {aspect.aspectName} · bobot {aspect.weight}%
-                  </h3>
-                  <p>
-                    {aspect.score === null
-                      ? "Belum ada skor"
-                      : `${aspect.score.toFixed(1)} / 5 · ${aspect.scoreOutOf100?.toFixed(1)} / 100`}
+            {isCombined ? (
+              <div className="evaluation-recap-stack">
+                {combinedAspects.length > 0 ? (
+                  <div className="competency-matrix-scroll">
+                    <table className="competency-matrix evaluation-compact-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Aspek gabungan</th>
+                          <th scope="col">Skor (1–5)</th>
+                          <th scope="col">Skor (0–100)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {combinedAspects.map((aspect, index) => {
+                          const name =
+                            aspect.aspectName ?? aspect.aspect_name ?? "Aspek";
+                          return (
+                            <tr key={`${name}:${index}`}>
+                              <th scope="row">{name}</th>
+                              <td>
+                                {typeof aspect.score === "number"
+                                  ? aspect.score.toFixed(1)
+                                  : "—"}
+                              </td>
+                              <td>
+                                {typeof aspect.scoreOutOf100 === "number"
+                                  ? aspect.scoreOutOf100.toFixed(1)
+                                  : "—"}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <p className="assessment-assignment-empty">
+                    Belum ada skor aspek yang dapat digabung.
                   </p>
-                  <p>
-                    Cakupan penilaian {aspect.coverage.toFixed(1)}% · indikator
-                    dinilai {aspect.assessedIndicators}/
-                    {aspect.plannedIndicators} · N/O{" "}
-                    {aspect.notObservedIndicators} · menunggu{" "}
-                    {aspect.pendingIndicators} ·{" "}
-                    {aspect.valid ? "Lengkap" : "Masih sementara"}
-                  </p>
-                </article>
-              ))}
-            </div>
+                )}
+                {materialRecaps.length > 0 && (
+                  <div className="competency-matrix-scroll">
+                    <table className="competency-matrix evaluation-compact-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Materi Pelatihan</th>
+                          <th scope="col">Status</th>
+                          <th scope="col">Skor (0–100)</th>
+                          <th scope="col">Cakupan</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {materialRecaps.map((recap) => (
+                          <tr key={recap.versionId}>
+                            <th scope="row">
+                              <Link
+                                prefetch={false}
+                                href={`/dashboard/evaluasi?eventId=${eventId}&participantId=${participantId}&versionId=${recap.versionId}`}
+                              >
+                                {recap.label}
+                              </Link>
+                            </th>
+                            <td>
+                              <span
+                                className={statusBadgeClass(
+                                  recap.status === "final"
+                                    ? "final"
+                                    : "sementara",
+                                )}
+                              >
+                                {recap.status === "final"
+                                  ? "Final"
+                                  : "Sementara"}
+                              </span>
+                            </td>
+                            <td>
+                              {recap.score === null
+                                ? "—"
+                                : recap.score.toFixed(1)}
+                            </td>
+                            <td>{recap.ready ? "Lengkap" : "Belum lengkap"}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            ) : aspectAggregates.length > 0 ? (
+              <div className="competency-matrix-scroll">
+                <table className="competency-matrix evaluation-compact-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Aspek</th>
+                      <th scope="col">Bobot</th>
+                      <th scope="col">Skor</th>
+                      <th scope="col">Cakupan</th>
+                      <th scope="col">Indikator</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {aspectAggregates.map((aspect) => (
+                      <tr key={aspect.aspectId}>
+                        <th scope="row">{aspect.aspectName}</th>
+                        <td>{aspect.weight}%</td>
+                        <td>
+                          {aspect.score === null
+                            ? "Belum ada skor"
+                            : `${aspect.score.toFixed(1)} / 5 (${aspect.scoreOutOf100?.toFixed(1)})`}
+                        </td>
+                        <td>{aspect.coverage.toFixed(1)}%</td>
+                        <td>
+                          {aspect.assessedIndicators}/{aspect.plannedIndicators}{" "}
+                          · N/O {aspect.notObservedIndicators} · tunggu{" "}
+                          {aspect.pendingIndicators}
+                        </td>
+                        <td>
+                          <span
+                            className={statusBadgeClass(
+                              aspect.valid ? "selesai" : "sementara",
+                            )}
+                          >
+                            {aspect.valid ? "Lengkap" : "Sementara"}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className="assessment-assignment-empty">
+                Belum ada rekap aspek pada penilaian ini.
+              </p>
+            )}
             <details className="rubric-edit">
               <summary>
                 Rincian indikator per cakupan ({indicatorAggregates.length}{" "}
@@ -895,205 +1035,237 @@ export default async function CollectiveEvaluationPage({
             </details>
             {isModerator && (
               <>
-                <h4>Moderasi</h4>
-                {indicatorAggregates
-                  .filter((item) => item.reviewStatus === "needs_review")
-                  .map((item) => {
-                    const matchingRows = versionList.flatMap((version) =>
-                      relatedRows(version.rubric_aspects).flatMap((aspect) =>
-                        relatedRows(aspect.rubric_indicator_aspects).flatMap(
-                          (mapping) => {
-                            const indicator = firstRelated(
-                              mapping.rubric_indicators,
-                            );
-                            return indicator &&
-                              (indicator.competency_indicator_id ??
-                                indicator.id) === item.indicatorId
-                              ? [{ version, indicator, aspect }]
-                              : [];
-                          },
+                <h4>
+                  Moderasi
+                  {reviewItems.length > 0
+                    ? ` (${reviewItems.length} indikator perlu ditinjau)`
+                    : ""}
+                </h4>
+                {reviewItems.length > 0 ? (
+                  <div className="evaluation-moderation-list">
+                    {reviewItems.map((item) => {
+                      const matchingRows = versionList.flatMap((version) =>
+                        relatedRows(version.rubric_aspects).flatMap((aspect) =>
+                          relatedRows(aspect.rubric_indicator_aspects).flatMap(
+                            (mapping) => {
+                              const indicator = firstRelated(
+                                mapping.rubric_indicators,
+                              );
+                              return indicator &&
+                                (indicator.competency_indicator_id ??
+                                  indicator.id) === item.indicatorId
+                                ? [{ version, indicator, aspect }]
+                                : [];
+                            },
+                          ),
                         ),
-                      ),
-                    );
-                    const selectedVersionId = item.scopeKey.startsWith(
-                      "session:",
-                    )
-                      ? item.scopeKey.slice("session:".length)
-                      : null;
-                    const chosen =
-                      matchingRows.find(
-                        (row) => row.version.id === selectedVersionId,
-                      ) ?? matchingRows[0];
-                    if (!chosen)
-                      return (
-                        <p
-                          className="assessment-assignment-empty"
-                          key={`${item.indicatorId}:${item.scope}`}
-                        >
-                          Perlu ditinjau: {item.indicatorId}, rentang{" "}
-                          {item.range}. Referensi rubrik tidak ditemukan.
-                        </p>
                       );
-                    const existing = moderations?.find(
-                      (moderation) =>
-                        moderation.rubric_version_id === chosen.version.id &&
-                        moderation.indicator_id === chosen.indicator.id,
-                    );
-                    const relevantVersions = item.sourceRubricVersionIds ?? [
-                      chosen.version.id,
-                    ];
-                    const localRows = matchingRows.filter((row) =>
-                      relevantVersions.includes(row.version.id),
-                    );
-                    const scores = sourceRatings.filter((rating) =>
-                      localRows.some(
-                        (row) =>
-                          row.version.id === rating.rubric_version_id &&
-                          row.indicator.id === rating.indicator_id,
-                      ),
-                    );
-                    return (
-                      <article
-                        className="assignment-box"
-                        key={`${item.indicatorId}:${item.scopeKey}`}
-                      >
-                        <h4>
-                          {chosen.indicator.name} · rentang {item.range} ·{" "}
-                          {item.scope === "cross_session"
-                            ? "Lintas sesi"
-                            : (scopeNames.get(item.scopeKey) ?? "Sesi")}
-                        </h4>
-                        {scores.map((rating) => (
+                      const targetVersionId = item.scopeKey.startsWith(
+                        "session:",
+                      )
+                        ? item.scopeKey.slice("session:".length)
+                        : null;
+                      const chosen =
+                        matchingRows.find(
+                          (row) => row.version.id === targetVersionId,
+                        ) ?? matchingRows[0];
+                      if (!chosen)
+                        return (
                           <p
-                            key={`${rating.rubric_version_id}:${rating.observer_id}`}
+                            className="assessment-assignment-empty"
+                            key={`${item.indicatorId}:${item.scope}`}
                           >
-                            <strong>{rating.observer_name}</strong>:{" "}
-                            {rating.response_status === "not_observed"
-                              ? "N/O"
-                              : rating.score}{" "}
-                            · bukti: {rating.evidence || "(belum ada)"}
+                            Perlu ditinjau: {item.indicatorId}, rentang{" "}
+                            {item.range}. Referensi rubrik tidak ditemukan.
                           </p>
-                        ))}
-                        <form
-                          action={saveAssessmentModeration}
-                          className="rubric-add-form"
+                        );
+                      const existing = moderations?.find(
+                        (moderation) =>
+                          moderation.rubric_version_id === chosen.version.id &&
+                          moderation.indicator_id === chosen.indicator.id,
+                      );
+                      const relevantVersions = item.sourceRubricVersionIds ?? [
+                        chosen.version.id,
+                      ];
+                      const localRows = matchingRows.filter((row) =>
+                        relevantVersions.includes(row.version.id),
+                      );
+                      const scores = sourceRatings.filter((rating) =>
+                        localRows.some(
+                          (row) =>
+                            row.version.id === rating.rubric_version_id &&
+                            row.indicator.id === rating.indicator_id,
+                        ),
+                      );
+                      const statusText = moderationStatusLabel(
+                        existing?.status,
+                      );
+                      const scopeLabel =
+                        item.scope === "cross_session"
+                          ? "Lintas sesi"
+                          : (scopeNames.get(item.scopeKey) ?? "Sesi");
+                      return (
+                        <details
+                          className="evaluation-moderation-item"
+                          key={`${item.indicatorId}:${item.scopeKey}`}
                         >
-                          <input type="hidden" name="eventId" value={eventId} />
-                          <input
-                            type="hidden"
-                            name="participantId"
-                            value={participantId}
-                          />
-                          <input
-                            type="hidden"
-                            name="rubricVersionId"
-                            value={chosen.version.id}
-                          />
-                          <input
-                            type="hidden"
-                            name="indicatorId"
-                            value={chosen.indicator.id}
-                          />
-                          <input
-                            type="hidden"
-                            name="competencyIndicatorId"
-                            value={item.indicatorId}
-                          />
-                          <input
-                            type="hidden"
-                            name="sourceRubricVersionIds"
-                            value={JSON.stringify(relevantVersions)}
-                          />
-                          <label>
-                            Status moderasi
-                            <select
-                              name="status"
-                              defaultValue={existing?.status ?? "needs_review"}
+                          <summary className="evaluation-moderation-summary">
+                            <span>
+                              <strong>{chosen.indicator.name}</strong>
+                              <small>
+                                rentang {item.range} · {scopeLabel}
+                              </small>
+                            </span>
+                            <span className={statusBadgeClass(statusText)}>
+                              {statusText}
+                            </span>
+                          </summary>
+                          <div className="evaluation-moderation-body">
+                            {scores.map((rating) => (
+                              <p
+                                key={`${rating.rubric_version_id}:${rating.observer_id}`}
+                              >
+                                <strong>{rating.observer_name}</strong>:{" "}
+                                {rating.response_status === "not_observed"
+                                  ? "N/O"
+                                  : rating.score}{" "}
+                                · bukti: {rating.evidence || "(belum ada)"}
+                              </p>
+                            ))}
+                            <form
+                              action={saveAssessmentModeration}
+                              className="rubric-add-form"
                             >
-                              <option value="needs_review">
-                                Perlu ditinjau
-                              </option>
-                              <option value="clarification_requested">
-                                Minta klarifikasi
-                              </option>
-                              <option value="discussion_scheduled">
-                                Jadwalkan pembahasan
-                              </option>
-                              <option value="reviewed">Sudah ditinjau</option>
-                              <option value="resolved">Selesai</option>
-                            </select>
-                          </label>
-                          <label>
-                            Jadwal pembahasan (jika dijadwalkan)
-                            <input
-                              type="datetime-local"
-                              name="discussionScheduledFor"
-                              defaultValue={
-                                existing?.discussion_scheduled_for
-                                  ? new Date(existing.discussion_scheduled_for)
-                                      .toISOString()
-                                      .slice(0, 16)
-                                  : ""
-                              }
-                            />
-                          </label>
-                          <label>
-                            Alasan
-                            <textarea
-                              name="reason"
-                              defaultValue={existing?.reason ?? ""}
-                              required
-                              minLength={5}
-                            />
-                          </label>
-                          <label>
-                            Hasil pembahasan
-                            <textarea
-                              name="outcome"
-                              defaultValue={existing?.outcome ?? ""}
-                            />
-                          </label>
-                          <label>
-                            Keputusan
-                            <select
-                              name="decision"
-                              defaultValue={existing?.decision ?? ""}
-                            >
-                              <option value="">Belum ditetapkan</option>
-                              <option value="retain_average">
-                                Pertahankan rata-rata
-                              </option>
-                              <option value="consensus">
-                                Gunakan nilai konsensus
-                              </option>
-                            </select>
-                          </label>
-                          <label>
-                            Nilai konsensus (jika dipilih)
-                            <input
-                              name="consensusScore"
-                              type="number"
-                              min="1"
-                              max="5"
-                              step="0.01"
-                              defaultValue={existing?.consensus_score ?? ""}
-                            />
-                          </label>
-                          <label>
-                            Catatan tambahan
-                            <textarea
-                              name="additionalNotes"
-                              defaultValue={existing?.additional_notes ?? ""}
-                            />
-                          </label>
-                          <button type="submit">Simpan catatan moderasi</button>
-                        </form>
-                      </article>
-                    );
-                  })}
-                {!indicatorAggregates.some(
-                  (item) => item.reviewStatus === "needs_review",
-                ) && (
+                              <input
+                                type="hidden"
+                                name="eventId"
+                                value={eventId}
+                              />
+                              <input
+                                type="hidden"
+                                name="participantId"
+                                value={participantId}
+                              />
+                              <input
+                                type="hidden"
+                                name="rubricVersionId"
+                                value={chosen.version.id}
+                              />
+                              <input
+                                type="hidden"
+                                name="indicatorId"
+                                value={chosen.indicator.id}
+                              />
+                              <input
+                                type="hidden"
+                                name="competencyIndicatorId"
+                                value={item.indicatorId}
+                              />
+                              <input
+                                type="hidden"
+                                name="sourceRubricVersionIds"
+                                value={JSON.stringify(relevantVersions)}
+                              />
+                              <label>
+                                Status moderasi
+                                <select
+                                  name="status"
+                                  defaultValue={
+                                    existing?.status ?? "needs_review"
+                                  }
+                                >
+                                  <option value="needs_review">
+                                    Perlu ditinjau
+                                  </option>
+                                  <option value="clarification_requested">
+                                    Minta klarifikasi
+                                  </option>
+                                  <option value="discussion_scheduled">
+                                    Jadwalkan pembahasan
+                                  </option>
+                                  <option value="reviewed">
+                                    Sudah ditinjau
+                                  </option>
+                                  <option value="resolved">Selesai</option>
+                                </select>
+                              </label>
+                              <label>
+                                Jadwal pembahasan (jika dijadwalkan)
+                                <input
+                                  type="datetime-local"
+                                  name="discussionScheduledFor"
+                                  defaultValue={
+                                    existing?.discussion_scheduled_for
+                                      ? new Date(
+                                          existing.discussion_scheduled_for,
+                                        )
+                                          .toISOString()
+                                          .slice(0, 16)
+                                      : ""
+                                  }
+                                />
+                              </label>
+                              <label>
+                                Alasan
+                                <textarea
+                                  name="reason"
+                                  defaultValue={existing?.reason ?? ""}
+                                  required
+                                  minLength={5}
+                                />
+                              </label>
+                              <label>
+                                Hasil pembahasan
+                                <textarea
+                                  name="outcome"
+                                  defaultValue={existing?.outcome ?? ""}
+                                />
+                              </label>
+                              <label>
+                                Keputusan
+                                <select
+                                  name="decision"
+                                  defaultValue={existing?.decision ?? ""}
+                                >
+                                  <option value="">Belum ditetapkan</option>
+                                  <option value="retain_average">
+                                    Pertahankan rata-rata
+                                  </option>
+                                  <option value="consensus">
+                                    Gunakan nilai konsensus
+                                  </option>
+                                </select>
+                              </label>
+                              <label>
+                                Nilai konsensus (jika dipilih)
+                                <input
+                                  name="consensusScore"
+                                  type="number"
+                                  min="1"
+                                  max="5"
+                                  step="0.01"
+                                  defaultValue={existing?.consensus_score ?? ""}
+                                />
+                              </label>
+                              <label>
+                                Catatan tambahan
+                                <textarea
+                                  name="additionalNotes"
+                                  defaultValue={
+                                    existing?.additional_notes ?? ""
+                                  }
+                                />
+                              </label>
+                              <button type="submit">
+                                Simpan catatan moderasi
+                              </button>
+                            </form>
+                          </div>
+                        </details>
+                      );
+                    })}
+                  </div>
+                ) : (
                   <p className="assessment-assignment-empty">
                     Tidak ada indikator dengan selisih skor yang melewati ambang
                     moderasi.

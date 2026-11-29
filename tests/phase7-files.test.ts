@@ -56,36 +56,47 @@ test("PDF memakai urutan bagian layout baru dan tidak mengarang status", async (
     new Uint8Array(await createReportPdf(sample).arrayBuffer()),
   );
   const sections = [
-    "RAPOT DAD KADER",
+    "RAPOT PERKEMBANGAN PESERTA DAD IMM",
+    "Laporan hasil pengamatan selama proses Darul Arqam Dasar",
     "Pimpinan Cabang Ikatan Mahasiswa Muhammadiyah Kota Bandung",
     "PROFIL PESERTA",
-    "Asal Jurusan",
-    "Asal Komisariat",
+    "Komisariat/Unit",
+    "Nama DAD",
     "RINGKASAN NILAI",
+    "RINGKASAN HASIL OBSERVASI",
     "ASPEK PENILAIAN",
-    "HASIL SKOR",
-    "NILAI PER INDIKATOR",
-    "KEKUATAN",
+    "SKOR \\(1-5\\)",
+    "INTERPRETASI",
+    "NAMA MATERI",
+    "Rata-rata keseluruhan",
+    "RINGKASAN PERKEMBANGAN",
+    "KEKUATAN UTAMA",
     "AREA PENGEMBANGAN",
-    "REKOMENDASI TINGKAT LANJUT",
-    "ALASAN KEPUTUSAN",
+    "REKOMENDASI PENDAMPINGAN",
+    "Catatan: hasil ini menggambarkan perilaku yang teramati selama DAD",
     "PENGESAHAN",
-    "Dinilai oleh",
-    "Disahkan oleh",
-    "Tanggal disahkan",
+    "Observer",
+    "Penilai",
+    "Instruktur",
     "Rapor resmi IMM Observer | halaman",
   ];
   for (const section of sections)
     assert.ok(content.includes(section), `Bagian tidak ditemukan: ${section}`);
+  assert.ok(!content.includes("RAPOT DAD KADER"));
+  assert.ok(!content.includes("NILAI PER INDIKATOR"));
+  assert.ok(!content.includes("FOKUS PENGEMBANGAN"));
+  assert.ok(!content.includes("PETA KOMPETENSI ASPEK"));
   assert.ok(content.includes("Belum ada rekomendasi yang disahkan."));
   assert.ok(!content.includes("BOBOT"));
   assert.ok(!content.includes("GAMBAR"));
   assert.ok(!content.includes("FINALIZED"));
-  assert.ok(!content.includes("v1"));
   assert.ok(
     content.indexOf("PROFIL PESERTA") < content.indexOf("RINGKASAN NILAI"),
   );
-  assert.ok(content.indexOf("ASPEK PENILAIAN") < content.indexOf("KEKUATAN"));
+  assert.ok(
+    content.indexOf("RINGKASAN HASIL OBSERVASI") <
+      content.indexOf("RINGKASAN PERKEMBANGAN"),
+  );
 });
 
 test("PDF memakai bilah skor dan bar aspek tanpa bagian cakupan", async () => {
@@ -134,7 +145,7 @@ test("PDF tidak memecah blok pengesahan ke halaman berikutnya", async () => {
   );
   const approval = content.slice(
     content.indexOf("PENGESAHAN"),
-    content.indexOf("Tanggal disahkan"),
+    content.indexOf("Instruktur"),
   );
   assert.ok(!approval.includes("Rapor resmi IMM Observer"));
 });
@@ -161,7 +172,7 @@ test("PDF hanya memuat ringkasan bukti yang sudah disetujui", async () => {
   );
   assert.ok(
     approved.indexOf("RINGKASAN BUKTI OBSERVASI") <
-      approved.indexOf("REKOMENDASI TINGKAT LANJUT"),
+      approved.indexOf("REKOMENDASI PENDAMPINGAN"),
   );
 
   const unapproved = {
@@ -198,8 +209,10 @@ test("PDF menampilkan placeholder yang jelas untuk data kosong", async () => {
   );
   assert.ok(content.includes("Belum tersedia"));
   assert.ok(content.includes("Belum diterbitkan"));
-  assert.ok(content.includes("Versi snapshot: tidak tercatat"));
-  assert.ok(content.includes("Belum ada alasan yang tercatat di snapshot."));
+  assert.ok(content.includes("Belum tercatat"));
+  assert.ok(
+    content.includes("Belum ada ringkasan perkembangan yang disahkan."),
+  );
   assert.ok(!content.includes("0.0/100"));
 });
 
@@ -237,6 +250,7 @@ test("PDF menampilkan grafik rata-rata nilai per materi", async () => {
     new Uint8Array(await createReportPdf(withCharts).arrayBuffer()),
   );
   for (const section of [
+    "LAMPIRAN - GRAFIK DAN REKAP MATERI",
     "GRAFIK RATA-RATA NILAI PER MATERI",
     "Materi 1",
     "Materi 2",
@@ -296,8 +310,8 @@ test("PDF memuat rekap semua materi berlabel status", async () => {
     assert.ok(content.includes(section), `Bagian tidak ditemukan: ${section}`);
 });
 
-test("PDF menampilkan radar aspek dan fokus indikator terendah", async () => {
-  const withRadar = {
+test("PDF memakai ringkasan aspek dan materi tanpa radar serta tabel indikator", async () => {
+  const withIndicators = {
     ...sample,
     snapshotData: {
       ...sample.snapshotData,
@@ -323,19 +337,21 @@ test("PDF menampilkan radar aspek dan fokus indikator terendah", async () => {
     },
   };
   const content = new TextDecoder().decode(
-    new Uint8Array(await createReportPdf(withRadar).arrayBuffer()),
+    new Uint8Array(await createReportPdf(withIndicators).arrayBuffer()),
   );
-  assert.ok(content.includes("PETA KOMPETENSI ASPEK"));
-  assert.ok(content.includes("Gambaran bentuk profil"));
+  assert.ok(content.includes("RINGKASAN HASIL OBSERVASI"));
   assert.ok(content.includes("Religiusitas"));
   assert.ok(content.includes("Kognitif"));
-  assert.ok(content.includes("FOKUS PENGEMBANGAN"));
-  const focus = content.slice(content.indexOf("FOKUS PENGEMBANGAN"));
-  assert.ok(focus.indexOf("Indikator empat") < focus.indexOf("Indikator satu"));
-  assert.ok(!focus.includes("Indikator dua"));
+  assert.ok(content.includes("Indikator prioritas: Indikator empat"));
+  assert.ok(!content.includes("Indikator dua"));
+  assert.ok(!content.includes("1.5/5"));
+  assert.ok(!content.includes("4.5/5"));
+  assert.ok(!content.includes("PETA KOMPETENSI ASPEK"));
+  assert.ok(!content.includes("NILAI PER INDIKATOR"));
+  assert.ok(!content.includes("FOKUS PENGEMBANGAN"));
 });
 
-test("PDF mengulang header tabel saat daftar indikator panjang pecah halaman", async () => {
+test("PDF tidak membuat tabel indikator walau daftar indikator panjang", async () => {
   const longIndicators = {
     ...sample,
     indicatorNames: Object.fromEntries(
@@ -355,10 +371,9 @@ test("PDF mengulang header tabel saat daftar indikator panjang pecah halaman", a
   const content = new TextDecoder().decode(
     new Uint8Array(await createReportPdf(longIndicators).arrayBuffer()),
   );
-  assert.ok(
-    content.includes("INDIKATOR \\(lanjutan\\)") ||
-      content.includes("INDIKATOR (lanjutan)"),
-  );
+  assert.ok(!content.includes("NILAI PER INDIKATOR"));
+  assert.ok(!content.includes("INDIKATOR (lanjutan)"));
+  assert.ok(content.includes("Indikator prioritas: Indikator simulasi ke-1"));
 });
 
 test("PDF tidak menulis belum ada rekomendasi jika recommendationSummary terisi", async () => {

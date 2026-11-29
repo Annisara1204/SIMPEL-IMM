@@ -25,6 +25,9 @@ export type ReportFileData = {
   publishedAt?: string | null;
   evaluatorNames?: string | null;
   approverName?: string | null;
+  observerNames?: string | null;
+  penilaiNames?: string | null;
+  instructorNames?: string | null;
   approvedAt?: string | null;
   /** Dipakai hanya untuk mengambil snapshot penuh saat ekspor. */
   snapshotId?: string | null;
@@ -254,6 +257,7 @@ type DrawRow =
       keepWithNext?: boolean;
     }
   | { kind: "approvalCard"; items: { label: string; valueLines: string[] }[] }
+  | { kind: "pageBreak" }
   | { kind: "space"; height: number };
 
 const cell = (
@@ -360,6 +364,8 @@ function rowHeight(row: DrawRow): number {
       return 144;
     case "approvalCard":
       return approvalHeight(row);
+    case "pageBreak":
+      return 0;
     case "space":
       return row.height;
   }
@@ -395,17 +401,16 @@ function reportRows(report: ReportFileData): DrawRow[] {
     org: "Pimpinan Cabang Ikatan Mahasiswa Muhammadiyah Kota Bandung",
     title: report.eventSummary
       ? "LAPORAN KESELURUHAN KEGIATAN DAD"
-      : "RAPOT DAD KADER",
+      : "RAPOT PERKEMBANGAN PESERTA DAD IMM",
     eventName: report.event.name,
     dateLine: `Tanggal kegiatan: ${dateRange(report.event.starts_on, report.event.ends_on)}`,
     keepWithNext: true,
   });
   rows.push({ kind: "space", height: 10 });
+  if (!report.eventSummary)
+    text("Laporan hasil pengamatan selama proses Darul Arqam Dasar", 9, MUTED);
 
-  const versionText = report.versionInfo?.length
-    ? report.versionInfo.join("; ")
-    : "Versi snapshot: tidak tercatat";
-  const versionLines = wrapWidth(versionText, 198, 8.5, false).slice(0, 3);
+  const versionLines: string[] = [];
 
   rows.push({
     kind: "heroSplit",
@@ -414,7 +419,7 @@ function reportRows(report: ReportFileData): DrawRow[] {
       ? undefined
       : [
           {
-            label: "Nama Lengkap",
+            label: "Nama",
             valueLines: wrapWidth(
               report.participant.display_name || "Belum diisi",
               198,
@@ -424,16 +429,11 @@ function reportRows(report: ReportFileData): DrawRow[] {
             bold: true,
           },
           {
-            label: "Asal Jurusan",
-            valueLines: wrapWidth(
-              report.participant.major || "Belum diisi",
-              198,
-              8.5,
-              false,
-            ).slice(0, 2),
+            label: "NIM",
+            valueLines: [report.participant.student_number || "Belum diisi"],
           },
           {
-            label: "Asal Komisariat",
+            label: "Komisariat/Unit",
             valueLines: wrapWidth(
               report.participant.commissariat ||
                 report.event.commissariat ||
@@ -444,8 +444,13 @@ function reportRows(report: ReportFileData): DrawRow[] {
             ).slice(0, 2),
           },
           {
-            label: "NIM",
-            valueLines: [report.participant.student_number || "Belum diisi"],
+            label: "Nama DAD",
+            valueLines: wrapWidth(
+              report.event.name || "Belum diisi",
+              198,
+              8.5,
+              false,
+            ).slice(0, 2),
           },
         ],
     summaryLines: report.eventSummary
@@ -474,12 +479,13 @@ function reportRows(report: ReportFileData): DrawRow[] {
   rows.push({ kind: "space", height: 8 });
   rows.push({ kind: "scoreBand", value: overallScore });
   if (data.aggregationMode === "material_average") {
-    wrapWidth(
-      `Nilai akhir gabungan adalah rata-rata ${data.materialScores?.length ?? 0} materi Pelatihan yang memiliki penilaian, termasuk Peribadahan. Aspek Peribadahan tetap ditampilkan terpisah.`,
-      CONTENT_W,
-      8,
-      false,
-    ).forEach((line) => text(line, 8, MUTED));
+    const hasPeribadahan = (report.materialHistory ?? []).some((item) =>
+      item.label.includes("Peribadahan"),
+    );
+    const summaryText = `Nilai akhir gabungan adalah rata-rata ${data.materialScores?.length ?? 0} materi Pelatihan yang memiliki penilaian${hasPeribadahan ? ", termasuk Peribadahan. Aspek Peribadahan tetap ditampilkan terpisah." : "."}`;
+    wrapWidth(summaryText, CONTENT_W, 8, false).forEach((line) =>
+      text(line, 8, MUTED),
+    );
     rows.push({ kind: "space", height: 6 });
   }
   rows.push({ kind: "space", height: 10 });
@@ -489,14 +495,87 @@ function reportRows(report: ReportFileData): DrawRow[] {
     value: score100Of(aspect),
   }));
 
-  if (!report.eventSummary && aspectItems.length >= 3) {
+  if (!report.eventSummary) {
+    heading("RINGKASAN HASIL OBSERVASI");
+    const materialSummary = (report.materialHistory ?? []).filter(
+      (item) => typeof item.score === "number",
+    );
+    const shortMaterialLabel = (label: string) =>
+      label.replace(/^Pelatihan v\d+\s*·\s*/i, "");
+    const score5 = (value: number | null) =>
+      value === null ? null : Number(value) / 20;
     rows.push({
-      kind: "aspectAndRadar",
-      aspects: aspectItems,
-      radarItems: aspectItems.slice(0, 5).map((item) => ({
-        label: item.name,
-        value: item.value,
-      })),
+      kind: "tableHead",
+      cols: [
+        { x: 46, lines: ["ASPEK PENILAIAN"] },
+        { x: 250, lines: ["SKOR (1-5)"], align: "right" },
+        { x: 330, lines: ["INTERPRETASI"] },
+        { x: 400, lines: ["NAMA MATERI"] },
+        { x: 549, lines: ["SKOR (1-5)"], align: "right" },
+      ],
+      keepWithNext: true,
+      repeatable: true,
+    });
+    const rowCount = Math.max(aspectItems.length, materialSummary.length);
+    for (let index = 0; index < rowCount; index += 1) {
+      const aspect = aspectItems[index];
+      const material = materialSummary[index];
+      const aspect5 = aspect ? score5(aspect.value) : null;
+      const material5 = material ? score5(material.score) : null;
+      rows.push({
+        kind: "tableRow",
+        zebra: index % 2 === 1,
+        cols: [
+          cell(aspect?.name ?? "", 150, 46, 2),
+          {
+            x: 250,
+            align: "right",
+            lines: [aspect5 === null ? "-" : aspect5.toFixed(2)],
+          },
+          cell(aspect ? category(aspect.value) : "", 65, 330, 2),
+          cell(material ? shortMaterialLabel(material.label) : "", 130, 400, 2),
+          {
+            x: 549,
+            align: "right",
+            lines: [material5 === null ? "-" : material5.toFixed(2)],
+          },
+        ],
+      });
+    }
+    const aspectAverage = aspectItems.length
+      ? aspectItems.reduce((sum, item) => sum + (item.value ?? 0), 0) /
+        aspectItems.length /
+        20
+      : null;
+    const materialAverage = materialSummary.length
+      ? materialSummary.reduce((sum, item) => sum + Number(item.score), 0) /
+        materialSummary.length /
+        20
+      : null;
+    rows.push({
+      kind: "tableRow",
+      cols: [
+        cell("Rata-rata keseluruhan", 150, 46, 2),
+        {
+          x: 250,
+          align: "right",
+          bold: true,
+          lines: [aspectAverage === null ? "-" : aspectAverage.toFixed(2)],
+        },
+        cell(
+          aspectAverage === null ? "-" : category(aspectAverage * 20),
+          65,
+          330,
+          2,
+        ),
+        cell("Rata-rata keseluruhan", 130, 400, 2),
+        {
+          x: 549,
+          align: "right",
+          bold: true,
+          lines: [materialAverage === null ? "-" : materialAverage.toFixed(2)],
+        },
+      ],
     });
     rows.push({ kind: "space", height: 12 });
   } else {
@@ -518,6 +597,10 @@ function reportRows(report: ReportFileData): DrawRow[] {
   const materialChart = (report.materialHistory ?? []).filter(
     (item) => item.score !== null,
   );
+  if (materialChart.length >= 2 && !report.eventSummary) {
+    rows.push({ kind: "pageBreak" });
+    heading("LAMPIRAN — GRAFIK DAN REKAP MATERI");
+  }
   if (materialChart.length >= 2) {
     heading("GRAFIK RATA-RATA NILAI PER MATERI");
     rows.push({
@@ -671,44 +754,8 @@ function reportRows(report: ReportFileData): DrawRow[] {
         INK,
       );
     }
-  } else {
-    heading("NILAI PER INDIKATOR");
-    rows.push({
-      kind: "tableHead",
-      cols: [
-        { x: 46, lines: ["INDIKATOR"] },
-        { x: 549, lines: ["SKOR"], align: "right" },
-      ],
-      keepWithNext: true,
-      repeatable: true,
-    });
-    indicators.forEach((item, index) => {
-      const avg = item.average == null ? null : Number(item.average);
-      rows.push({
-        kind: "tableRow",
-        zebra: index % 2 === 1,
-        cols: [
-          cell(
-            report.indicatorNames?.[item.indicatorId ?? ""] ??
-              item.indicatorId ??
-              "Indikator",
-            365,
-            46,
-            3,
-          ),
-          {
-            x: 549,
-            align: "right",
-            bold: avg !== null,
-            color: avg === null ? MUTED : INK,
-            lines: [avg === null ? "Belum tersedia" : `${avg.toFixed(1)}/5`],
-            meter5: avg,
-          },
-        ],
-      });
-    });
+    rows.push({ kind: "space", height: 12 });
   }
-  rows.push({ kind: "space", height: 12 });
 
   if (report.eventSummary) {
     heading("STATUS CAKUPAN DATA");
@@ -729,9 +776,42 @@ function reportRows(report: ReportFileData): DrawRow[] {
     ).forEach((line) => text(line, 9, INK));
     rows.push({ kind: "space", height: 10 });
   } else {
+    const priorityNames = indicators
+      .filter((item) => item.average != null)
+      .sort((first, second) => Number(first.average) - Number(second.average))
+      .slice(0, 3)
+      .map(
+        (item) =>
+          report.indicatorNames?.[item.indicatorId ?? ""] ??
+          item.indicatorId ??
+          "Indikator",
+      );
+    const developmentText = [
+      collective.developmentAreas ||
+        "Belum ada area pengembangan yang disahkan.",
+      priorityNames.length
+        ? `Indikator prioritas: ${priorityNames.join("; ")}.`
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
     rows.push({
       kind: "callout",
-      title: "KEKUATAN",
+      title: "RINGKASAN PERKEMBANGAN",
+      lines: wrapWidth(
+        collective.summary ||
+          collective.decisionRationale ||
+          "Belum ada ringkasan perkembangan yang disahkan.",
+        490,
+        9,
+        false,
+      ),
+      accent: MAROON,
+    });
+    rows.push({ kind: "space", height: 10 });
+    rows.push({
+      kind: "callout",
+      title: "KEKUATAN UTAMA",
       lines: wrapWidth(
         collective.strengths || "Belum ada catatan kekuatan yang disahkan.",
         490,
@@ -744,60 +824,9 @@ function reportRows(report: ReportFileData): DrawRow[] {
     rows.push({
       kind: "callout",
       title: "AREA PENGEMBANGAN",
-      lines: wrapWidth(
-        collective.developmentAreas ||
-          "Belum ada area pengembangan yang disahkan.",
-        490,
-        9,
-        false,
-      ),
+      lines: wrapWidth(developmentText, 490, 9, false),
       accent: WARN_TEXT,
     });
-    rows.push({ kind: "space", height: 12 });
-
-    heading("FOKUS PENGEMBANGAN");
-    const focus = indicators
-      .filter((item) => item.average != null)
-      .sort((first, second) => Number(first.average) - Number(second.average))
-      .slice(0, 3);
-    if (focus.length) {
-      rows.push({
-        kind: "tableHead",
-        cols: [
-          { x: 46, lines: ["INDIKATOR"] },
-          { x: 549, lines: ["RATA-RATA"], align: "right" },
-        ],
-        keepWithNext: true,
-        repeatable: true,
-      });
-      focus.forEach((item, index) => {
-        const avg = Number(item.average);
-        rows.push({
-          kind: "tableRow",
-          zebra: index % 2 === 1,
-          cols: [
-            cell(
-              report.indicatorNames?.[item.indicatorId ?? ""] ??
-                item.indicatorId ??
-                "Indikator",
-              365,
-              46,
-              3,
-            ),
-            {
-              x: 549,
-              align: "right",
-              bold: true,
-              color: MAROON_DARK,
-              lines: [`${avg.toFixed(1)}/5`],
-              meter5: avg,
-            },
-          ],
-        });
-      });
-    } else {
-      text("Belum ada indikator yang dinilai.", 9, MUTED);
-    }
     rows.push({ kind: "space", height: 12 });
   }
 
@@ -815,7 +844,7 @@ function reportRows(report: ReportFileData): DrawRow[] {
     rows.push({ kind: "space", height: 12 });
   }
 
-  heading("REKOMENDASI TINGKAT LANJUT");
+  heading("REKOMENDASI PENDAMPINGAN");
   const recommendations = Array.isArray(data.approvedRecommendations)
     ? [
         ...new Set(
@@ -859,43 +888,90 @@ function reportRows(report: ReportFileData): DrawRow[] {
     rows.push({ kind: "space", height: 10 });
   }
 
-  heading("ALASAN KEPUTUSAN");
-  wrapWidth(
-    collective.decisionRationale ||
-      "Belum ada alasan yang tercatat di snapshot.",
-    CONTENT_W,
-    9,
-    false,
-  ).forEach((line) => text(line, 9, INK));
-  rows.push({ kind: "space", height: 14 });
-
-  rows.push({
-    kind: "approvalCard",
-    items: [
-      {
-        label: "Dinilai oleh",
-        valueLines: wrapWidth(
-          report.evaluatorNames || "Belum tercatat",
-          152,
-          9,
-          true,
-        ).slice(0, 3),
-      },
-      {
-        label: "Disahkan oleh",
-        valueLines: wrapWidth(
-          report.approverName || "Belum tercatat",
-          152,
-          9,
-          true,
-        ).slice(0, 3),
-      },
-      {
-        label: "Tanggal disahkan",
-        valueLines: [moneyDate(report.approvedAt ?? report.publishedAt)],
-      },
-    ],
-  });
+  if (report.eventSummary) {
+    heading("ALASAN KEPUTUSAN");
+    wrapWidth(
+      collective.decisionRationale ||
+        "Belum ada alasan yang tercatat di snapshot.",
+      CONTENT_W,
+      9,
+      false,
+    ).forEach((line) => text(line, 9, INK));
+    rows.push({ kind: "space", height: 14 });
+    rows.push({
+      kind: "approvalCard",
+      items: [
+        {
+          label: "Dinilai oleh",
+          valueLines: wrapWidth(
+            report.evaluatorNames || "Belum tercatat",
+            152,
+            9,
+            true,
+          ).slice(0, 3),
+        },
+        {
+          label: "Disahkan oleh",
+          valueLines: wrapWidth(
+            report.approverName || "Belum tercatat",
+            152,
+            9,
+            true,
+          ).slice(0, 3),
+        },
+        {
+          label: "Tanggal disahkan",
+          valueLines: [moneyDate(report.approvedAt ?? report.publishedAt)],
+        },
+      ],
+    });
+  } else {
+    wrapWidth(
+      "Catatan: hasil ini menggambarkan perilaku yang teramati selama DAD, bukan label permanen atas privasi peserta. N/O tidak dihitung sebagai nilai nol.",
+      CONTENT_W,
+      8,
+      false,
+    ).forEach((line) => text(line, 8, MUTED));
+    rows.push({ kind: "space", height: 14 });
+    text(
+      `Disahkan tanggal: ${moneyDate(report.approvedAt ?? report.publishedAt)}`,
+      9,
+      INK,
+    );
+    rows.push({ kind: "space", height: 8 });
+    rows.push({
+      kind: "approvalCard",
+      items: [
+        {
+          label: "Observer",
+          valueLines: wrapWidth(
+            report.observerNames || report.evaluatorNames || "Belum tercatat",
+            152,
+            9,
+            true,
+          ).slice(0, 3),
+        },
+        {
+          label: "Penilai",
+          valueLines: wrapWidth(
+            report.penilaiNames || report.approverName || "Belum tercatat",
+            152,
+            9,
+            true,
+          ).slice(0, 3),
+        },
+        {
+          label: "Instruktur",
+          valueLines: wrapWidth(
+            report.instructorNames || "Belum tercatat",
+            152,
+            9,
+            true,
+          ).slice(0, 3),
+        },
+      ],
+    });
+  }
 
   return rows;
 }
@@ -922,6 +998,14 @@ function paginate(rows: DrawRow[]): DrawRow[][] {
       activeTableHead = row.repeatable ? row : null;
     } else if (row.kind !== "tableRow") {
       activeTableHead = null;
+    }
+    if (row.kind === "pageBreak") {
+      if (page.length) {
+        pages.push(page);
+        page = [];
+        used = 0;
+      }
+      return;
     }
 
     const needed = blockHeight(index);
@@ -1174,6 +1258,8 @@ function drawRadar(
 function drawRow(stream: string[], row: DrawRow, topY: number) {
   const height = rowHeight(row);
 
+  if (row.kind === "pageBreak") return;
+
   if (row.kind === "masthead") {
     drawText(stream, row.org, X_LEFT, topY - 10, 8.5, MUTED, false);
     drawText(stream, row.title, X_LEFT, topY - 32, 20, MAROON, true);
@@ -1236,10 +1322,12 @@ function drawRow(stream: string[], row: DrawRow, topY: number) {
       });
       ly -= 4;
     }
-    drawText(stream, "Framework / rubrik", X_LEFT, ly, 8, MUTED, false);
-    row.versionLines.forEach((line, idx) =>
-      drawText(stream, line, 136, ly - idx * 12, 8.5, INK, false),
-    );
+    if (row.versionLines.length) {
+      drawText(stream, "Framework / rubrik", X_LEFT, ly, 8, MUTED, false);
+      row.versionLines.forEach((line, idx) =>
+        drawText(stream, line, 136, ly - idx * 12, 8.5, INK, false),
+      );
+    }
 
     fillRect(stream, cardLeft, cardBottom, cardW, height, SURFACE);
     strokeRect(stream, cardLeft, cardBottom, cardW, height, TRACK, 0.5);

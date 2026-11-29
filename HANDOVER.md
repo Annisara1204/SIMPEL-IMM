@@ -21,6 +21,15 @@ Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMP
 - Cara uji lokal (PowerShell): `npm run dev`, buka `/dashboard/evaluasi?eventId=...&participantId=...`, periksa tabel aspek gabungan, tabel materi, buka salah satu baris moderasi, lalu simpan.
 - **Deploy selesai 29 November 2026 pukul 10:37 CST sebagai commit `f4278b2`.** Backup `/home/ubuntu/imm-deploy-backups/20261129-103758/` (aplikasi 774 MB, env hash `0e854f9c` mode 600, dump `postgres.dump` 1644 entri dan `auth.dump` 299 entri, diverifikasi `pg_restore -l`). Server `git pull --ff-only origin main`, `npm ci --include=dev`, `npm run build` (BUILD_ID `SgeL4TnrvlcKZUxzBgoRm`), `pm2 restart imm --update-env` → restart ke-66 online. Smoke 16 halaman 200 via 8080, bundel memuat `Aspek gabungan` dan `evaluation-moderation-list`, 0 5xx, log error tidak bertambah, hash env tidak berubah, data tidak berubah (59/9/21/5/0). QA browser baca-saja pada kegiatan FEB: 2 tabel ringkas, 0 kartu lama, 1 moderasi tertutup, tab gabungan aktif, tinggi 2581 px. QA pada kegiatan HKI belum dilakukan karena akun QA tidak berwenang; pengguna wajib Ctrl+F5. Rollback: pulihkan `app/` dari backup di atas, lalu `npm ci --include=dev && npm run build && pm2 restart imm --update-env`.
 
+## Sesi 29 November 2026 — Draf evaluasi gabungan untuk lima peserta
+
+- Atas persetujuan pemilik, lima peserta yang saat ini memiliki snapshot final dibuatkan evaluasi `evaluation_scope='combined'`: Albian Nagata Putra Dhafiro, Angga Wahyudin, Fadilla Marta Kusuma (FEB 2026), Akhtaf Atssauri, dan Anra Anbillah Siregar (HKI).
+- Dibuat lewat penulisan langsung ke `public.collective_evaluations` memakai SQL di server dengan transaksi terverifikasi. Isi enam kolom naratif dihitung ulang memakai `buildMaterialRecap`, `buildCombinedEvaluation`, dan `buildAutofillSuggestions` dari data produksi yang dibaca secara baca-saja, mengikuti aturan tombol **Isi otomatis (draf)**. Semua baris berstatus `draft`; keputusan dan alasan sengaja dikosongkan.
+- Hasil: 5 baris combined baru (sebelumnya 0). Kekuatan 120–143 karakter, kesimpulan 252–263 karakter, referensi bukti 1–30 baris. Agregat gabungan siap: Albian 55,25; Angga 66,60; Fadilla 59,80; Akhtaf 72,13; Anra 67,88; semuanya `ready_for_collective_evaluation`.
+- QA browser produksi dengan Instruktur MoT pada kegiatan FEB membuka tab **Gabungan pelatihan** untuk Albian: enam textarea naratif terisi, keputusan masih kosong. Tidak ada finalisasi atau publikasi yang dijalankan.
+- Yang masih harus dilakukan koordinator: tujuh indikator `needs_review` (enam pada Akhtaf, satu pada Angga) dan keputusan plus alasan minimal 10 karakter per peserta. Snapshot lama tidak diubah.
+- Tidak ada perubahan kode atau deploy pada sesi ini.
+
 ## Sesi 29 November 2026 — Nama Instruktur pada unduhan PDF tabel rapor
 
 - QA browser dengan akun Instruktur MoT menunjukkan rekap materi sudah berskor, tetapi kolom `Instruktur` masih `Belum tercatat`. Penyebabnya: `Phase7ReportTable` punya pemanggilan `toReport` sendiri yang belum menerima prop `instructorNames`, berbeda dengan jalur pratinjau dan ekspor massal di workspace.

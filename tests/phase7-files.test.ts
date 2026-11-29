@@ -88,6 +88,55 @@ test("PDF memakai urutan bagian layout baru dan tidak mengarang status", async (
   assert.ok(content.indexOf("ASPEK PENILAIAN") < content.indexOf("KEKUATAN"));
 });
 
+test("PDF memakai bilah skor dan bar aspek tanpa bagian cakupan", async () => {
+  const content = new TextDecoder().decode(
+    new Uint8Array(await createReportPdf(sample).arrayBuffer()),
+  );
+  assert.ok(!content.includes("CAKUPAN PENILAIAN"));
+  assert.ok(!content.includes("Indikator direncanakan"));
+  for (const label of [
+    "Posisi skor pada skala 0-100",
+    "Perlu pengembangan",
+    "Cukup",
+    "Baik",
+    "Sangat baik",
+    "80.0/100",
+    "Intelektualitas",
+  ])
+    assert.ok(content.includes(label), `Visual tidak ditemukan: ${label}`);
+  assert.ok(
+    content.indexOf("Posisi skor pada skala 0-100") <
+      content.indexOf("ASPEK PENILAIAN"),
+  );
+});
+
+test("PDF tidak memecah blok pengesahan ke halaman berikutnya", async () => {
+  const dense = {
+    ...sample,
+    snapshotData: {
+      ...sample.snapshotData,
+      indicators: Array.from({ length: 30 }, (_, index) => ({
+        indicatorId: `i${index}`,
+        average: 3,
+      })),
+    },
+    materialRecap: Array.from({ length: 10 }, (_, index) => ({
+      label: `Materi ${index}`,
+      score: null,
+      status: "provisional" as const,
+      aspects: [{ name: "Aspek", score: 50 }],
+    })),
+  };
+  const content = new TextDecoder().decode(
+    new Uint8Array(await createReportPdf(dense).arrayBuffer()),
+  );
+  const approval = content.slice(
+    content.indexOf("PENGESAHAN"),
+    content.indexOf("Tanggal disahkan"),
+  );
+  assert.ok(!approval.includes("Rapor resmi IMM Observer"));
+});
+
 test("PDF hanya memuat ringkasan bukti yang sudah disetujui", async () => {
   const withSummary = {
     ...sample,
@@ -186,7 +235,6 @@ test("PDF menampilkan grafik rata-rata nilai per materi", async () => {
     new Uint8Array(await createReportPdf(withCharts).arrayBuffer()),
   );
   for (const section of [
-    "CAKUPAN PENILAIAN",
     "GRAFIK RATA-RATA NILAI PER MATERI",
     "Materi 1",
     "Materi 2",
@@ -279,6 +327,51 @@ test("PDF menampilkan radar aspek dan fokus indikator terendah", async () => {
   const focus = content.slice(content.indexOf("FOKUS PENGEMBANGAN"));
   assert.ok(focus.indexOf("Indikator empat") < focus.indexOf("Indikator satu"));
   assert.ok(!focus.includes("Indikator dua"));
+});
+
+test("PDF mengulang header tabel saat daftar indikator panjang pecah halaman", async () => {
+  const longIndicators = {
+    ...sample,
+    indicatorNames: Object.fromEntries(
+      Array.from({ length: 35 }, (_, i) => [
+        `i${i}`,
+        `Indikator simulasi ke-${i + 1}`,
+      ]),
+    ),
+    snapshotData: {
+      ...sample.snapshotData,
+      indicators: Array.from({ length: 35 }, (_, i) => ({
+        indicatorId: `i${i}`,
+        average: (i % 5) + 1,
+      })),
+    },
+  };
+  const content = new TextDecoder().decode(
+    new Uint8Array(await createReportPdf(longIndicators).arrayBuffer()),
+  );
+  assert.ok(
+    content.includes("INDIKATOR \\(lanjutan\\)") ||
+      content.includes("INDIKATOR (lanjutan)"),
+  );
+});
+
+test("PDF tidak menulis belum ada rekomendasi jika recommendationSummary terisi", async () => {
+  const withSummaryOnly = {
+    ...sample,
+    snapshotData: {
+      ...sample.snapshotData,
+      collective: {
+        ...sample.snapshotData.collective,
+        recommendationSummary: "Latihan kepemimpinan kelompok secara bertahap.",
+      },
+      approvedRecommendations: [],
+    },
+  };
+  const content = new TextDecoder().decode(
+    new Uint8Array(await createReportPdf(withSummaryOnly).arrayBuffer()),
+  );
+  assert.ok(content.includes("Latihan kepemimpinan kelompok secara bertahap."));
+  assert.ok(!content.includes("Belum ada rekomendasi yang disahkan."));
 });
 
 test("PDF meringkas rekomendasi otomatis dan menghapus duplikatnya", async () => {

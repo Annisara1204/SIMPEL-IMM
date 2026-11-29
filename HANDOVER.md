@@ -1,6 +1,6 @@
 # Handover — IMM Observer
 
-**Terakhir diperbarui:** 24 November 2026 (penyelarasan narasi status produksi; Fase 6)
+**Terakhir diperbarui:** 29 November 2026 (tampilan rapor: Lembar Kader Editorial)
 **Lokasi proyek:** `C:\Users\Lenovo\Documents\project` (dev Windows); salinan kerja sesi ini: `/home/ibaysander/Documents/Freelance/SIMPEL-IMM` (Linux)
 
 Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi lama tersimpan verbatim di `docs/archive/`:
@@ -18,6 +18,21 @@ Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMP
 - Verifikasi: 14 halaman balas 200 lewat 8080, 0 5xx pada 200 baris log nginx terakhir, hash env tetap `0e854f9c` mode 600, bundel server memuat `Draf berikutnya`, log PM2 tanpa error baru. `git log` server = `1a36cc7`.
 - QA browser produksi bersifat baca-saja dengan `qa-prod-instruktur@imm-observer.invalid` (MoT): opsi versi rubrik menampilkan label berbeda, halaman memuat antrean 33 draf menunggu beserta tombol Setujui/Tolak. Tidak ada aksi yang ditulis ke produksi.
 - Tidak ada migrasi database. Rollback: pulihkan `app` dari direktori backup di atas, lalu `npm ci --include=dev && npm run build && pm2 restart imm --update-env`. `wms_prod_*`, nginx, dan layanan Supabase lain tidak disentuh.
+
+## Sesi 29 November 2026 — Tampilan rapor: Lembar Kader Editorial
+
+- Permintaan pengguna: evaluasi tampilan PDF rapor (`RAPOT DAD KADER`), usulkan arah desain dengan skor DFII, terapkan perombakan visual pada `lib/phase7-files.ts`, periksa hasil render simulasi PDF/PNG, dan verifikasi `npm run check` + `npm run build`.
+- Arah desain terpilih: **Lembar Kader Editorial** (DFII 15/15) — mempertahankan seluruh data, angka, status `Final`/`Sementara`, dan teks tanpa klaim karakter/AI, sambil menata ulang hirarki cetak A4:
+  - Banner atas maroon penuh (`IMM OBSERVER | DAD IMM KOTA BANDUNG` + `RAPOR RESMI KADER` / `LAPORAN KEGIATAN`) dan masthead dengan garis ganda.
+  - Panel belah dua halaman 1: `PROFIL PESERTA` (atau `RINGKASAN EKSEKUTIF` pada rekap kegiatan) di kiri dan kartu skor `RINGKASAN NILAI` (`62.0 / 100`, pill kategori & keputusan, status terbit) di kanan.
+  - Bilah skor `scoreBand` 0–100 dengan angka batas `0`, `60`, `75`, `90`, `100`, penanda posisi vertikal kontras gelap, dan penekanan kategori aktif.
+  - Panel berdampingan `ASPEK PENILAIAN` (batang berpatok 60 & 75) dan radar `PETA KOMPETENSI ASPEK` pada halaman 1, dengan penghitung lebar teks Helvetica (`measureText`/`wrapWidth`/`truncateWidth`) agar label tidak keluar kotak.
+  - Tabel ber-header ulang otomatis (`(lanjutan)`) saat berpindah halaman, pill status `Final`/`Sementara` pada `REKAP NILAI PER MATERI`, dan meter 5-blok pada `NILAI PER INDIKATOR` serta `FOKUS PENGEMBANGAN`.
+  - Kotak sorotan beraksen kiri untuk `KEKUATAN`, `AREA PENGEMBANGAN`, dan `RINGKASAN BUKTI OBSERVASI (DISETUJUI)`, serta kartu `PENGESAHAN` 3 kolom utuh (`keepWithNext` / satu kesatuan blok).
+  - Perbaikan grafik `materialTrend`: posisi label skor menghindari tabrakan dengan garis putus-putus rata-rata, serta pencegahan teks ganda "Belum ada rekomendasi yang disahkan." bila `recommendationSummary` terisi.
+- Diubah: `lib/phase7-files.ts`, `tests/phase7-files.test.ts` (tambah 2 penguji: pengulangan header tabel indikator panjang & perilaku `recommendationSummary`), `BLUEPRINT.md`, `HANDOVER.md`.
+- Verifikasi: `npm run check` dan `npm run build` dijalankan setelah perubahan akhir; PDF simulasi (`/tmp/opencode/rapor-baru.pdf`, `rapor-trend.pdf`, `rapor-event.pdf`) dirender dengan `pdftoppm` dan seluruh halaman PNG diperiksa secara visual (tanpa halaman hampir kosong, tanpa tabrakan footer, tanpa teks terpotong).
+- **Belum di-deploy.** Perubahan masih di repo lokal; produksi tidak disentuh. Perlu keputusan pemilik sebelum push/deploy.
 
 ## Sesi 29 November 2026 — Review dan perbaikan Analisis Bukti
 

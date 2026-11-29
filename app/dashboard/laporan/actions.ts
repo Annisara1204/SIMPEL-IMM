@@ -13,7 +13,11 @@ import {
   type MaterialRecapItem,
   type MaterialRecapVersion,
 } from "@/lib/material-recap";
-import type { ReportSnapshotData } from "@/lib/supabase-rows";
+import type {
+  AssessmentSummaryRow,
+  ReportSnapshotData,
+} from "@/lib/supabase-rows";
+import { isAssessmentSummaryRow } from "@/lib/row-guards";
 
 type MaterialVersionRow = {
   id: string;
@@ -302,10 +306,16 @@ export async function loadMaterialRecaps(
     finals.set(participantId, list);
   }
   const minimumCoverage = Number(policy?.minimum_coverage ?? 80);
+  const summary = asRows<AssessmentSummaryRow>(
+    summaryRows ?? [],
+    isAssessmentSummaryRow,
+  );
   const result: Record<string, MaterialRecapItem[]> = {};
   for (const participantId of ids)
     result[participantId] = buildMaterialRecap({
-      summaryRows: summaryRows ?? [],
+      summaryRows: summary.filter(
+        (row) => row.participant_id === participantId,
+      ),
       versions,
       minimumCoverage,
       finalSnapshots: finals.get(participantId) ?? [],

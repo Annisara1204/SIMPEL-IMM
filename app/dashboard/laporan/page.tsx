@@ -138,6 +138,7 @@ export default async function ReportingPage({ searchParams }: Props) {
     candidateAccountsRes,
     privateSourcesRes,
     observerProgressRes,
+    instructorAssignmentsRes,
   ] = await Promise.all([
     rubricVersionIds.length
       ? supabase
@@ -175,6 +176,12 @@ export default async function ReportingPage({ searchParams }: Props) {
       ? supabase.rpc("get_event_assessment_progress", {
           target_event_id: selectedEvent.id,
         })
+      : { data: [] },
+    canManage
+      ? supabase
+          .from("instructor_event_assignments")
+          .select("profiles(display_name)")
+          .eq("event_id", selectedEvent.id)
       : { data: [] },
   ]);
   const { data: versions } = versionsRes as { data: unknown };
@@ -219,6 +226,24 @@ export default async function ReportingPage({ searchParams }: Props) {
   const candidateAccounts = (candidateAccountsRes as { data: unknown }).data;
   const privateSources = (privateSourcesRes as { data: unknown }).data;
   const observerProgress = (observerProgressRes as { data: unknown }).data;
+  const instructorAssignments = asRows<{
+    profiles?:
+      | { display_name?: string | null }
+      | { display_name?: string | null }[]
+      | null;
+  }>(
+    (instructorAssignmentsRes as { data: unknown }).data,
+    (row) => typeof row === "object" && row !== null && "profiles" in row,
+  );
+  const instructorNames = [
+    ...new Set(
+      instructorAssignments
+        .map((row) => firstRelated(row.profiles)?.display_name)
+        .filter((name): name is string => !!name),
+    ),
+  ]
+    .sort()
+    .join(", ");
   const readinessNotices = canManage
     ? await getReadinessNotices({
         role,
@@ -244,6 +269,7 @@ export default async function ReportingPage({ searchParams }: Props) {
         rows={reportRows}
         participantId={participantId ?? null}
         indicatorNames={indicatorNames}
+        instructorNames={instructorNames}
         versionInfoBySnapshot={Object.fromEntries(versionInfoBySnapshot)}
         canManage={canManage}
         canViewPrivate={canViewPrivate}

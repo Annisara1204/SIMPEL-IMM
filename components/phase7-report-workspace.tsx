@@ -59,6 +59,7 @@ type Props = {
   rows?: ReportRow[];
   participantId?: string | null;
   indicatorNames?: Record<string, string>;
+  instructorNames?: string | null;
   versionInfoBySnapshot?: Record<string, string[]>;
   canManage?: boolean;
   canViewPrivate?: boolean;
@@ -143,6 +144,7 @@ export function Phase7ReportWorkspace(props: Props) {
     rows = [],
     participantId,
     indicatorNames = {},
+    instructorNames = null,
     versionInfoBySnapshot = {},
     canManage = false,
     canViewPrivate = false,
@@ -263,9 +265,16 @@ export function Phase7ReportWorkspace(props: Props) {
             event,
             indicatorNames,
             versionInfoBySnapshot[selectedRow.snapshot_id] ?? [],
+            instructorNames,
           )
         : null,
-    [selectedRow, event, indicatorNames, versionInfoBySnapshot],
+    [
+      selectedRow,
+      event,
+      indicatorNames,
+      instructorNames,
+      versionInfoBySnapshot,
+    ],
   );
   const finalized = useMemo(
     () => filteredRows.filter((row) => row.snapshot_id),
@@ -396,6 +405,7 @@ export function Phase7ReportWorkspace(props: Props) {
           event,
           indicatorNames,
           versionInfoBySnapshot[row.snapshot_id ?? ""] ?? [],
+          instructorNames,
         );
         if (!report || !row.snapshot_id) return report;
         const full = fullSnapshots.current[row.snapshot_id];
@@ -536,6 +546,7 @@ export function Phase7ReportWorkspace(props: Props) {
       event,
       indicatorNames,
       versionInfoBySnapshot[snapshotId] ?? [],
+      instructorNames,
     );
     if (!report) return;
     autoDownloadedRef.current = snapshotId;
@@ -547,6 +558,7 @@ export function Phase7ReportWorkspace(props: Props) {
     publishedRows,
     event,
     indicatorNames,
+    instructorNames,
     versionInfoBySnapshot,
     performIndividualExport,
   ]);
@@ -1304,6 +1316,7 @@ function toReport(
   event?: EventRow | null,
   indicatorNames: Record<string, string> = {},
   versionInfo: string[] = [],
+  instructorNames: string | null = null,
 ): ReportFileData | null {
   if (!row.snapshot_data) return null;
   const isCombined = row.snapshot_data.aggregationMode === "material_average";
@@ -1333,6 +1346,8 @@ function toReport(
     publishedAt: row.published_at,
     evaluatorNames: row.evaluator_names,
     approverName: row.approver_name,
+    penilaiNames: row.approver_name,
+    instructorNames,
     approvedAt: row.approved_at,
     snapshotId: row.snapshot_id,
     snapshotData: row.snapshot_data,

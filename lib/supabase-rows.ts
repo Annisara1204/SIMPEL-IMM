@@ -152,8 +152,7 @@ export type StaffEventSummaryRow = {
 
 // ---------- Phase 7: RPC get_event_assessment_progress ----------
 export type AssessmentProgressRow = {
-  observer_id: string;
-  observer_name: string;
+  evaluator_count: number;
   expected_submissions: number;
   draft_count: number;
   submitted_count: number;

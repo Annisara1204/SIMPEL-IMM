@@ -112,7 +112,9 @@ async function summarizeEvent(
     notPassed: row?.not_passed ?? 0,
     furtherDiscussion: row?.further_discussion ?? 0,
     averageScore: row?.average_score ?? null,
-    reviewers: progress?.length ?? 0,
+    reviewers:
+      (progress?.[0] as { evaluator_count?: number } | undefined)
+        ?.evaluator_count ?? 0,
     sessions: versions?.length ?? 0,
     assessmentSubmissions: submissions?.length ?? 0,
     latestActivity: submissions?.[0]?.updated_at ?? null,

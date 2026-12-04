@@ -45,8 +45,7 @@ export type ReportRow = {
   account_linked?: boolean;
 };
 type ProgressRow = {
-  observer_id: string;
-  observer_name: string;
+  evaluator_count: number;
   expected_submissions: number;
   draft_count: number;
   submitted_count: number;
@@ -1095,13 +1094,18 @@ export function Phase7ReportWorkspace(props: Props) {
           </section>
           {canManage && (
             <section className="event-manage-card">
-              <h2>Progres Observer dan Instruktur penilai</h2>
+              <h2>Progres penilaian</h2>
+              <p>
+                Cukup satu peran yang mengisi, Observer atau Instruktur. Satu
+                materi peserta dihitung sekali bila sudah ada nilai dari penilai
+                mana pun yang ditugaskan.
+              </p>
               {observerProgress.length ? (
                 <div className="competency-matrix-scroll">
                   <table className="competency-matrix">
                     <thead>
                       <tr>
-                        <th scope="col">Penilai</th>
+                        <th scope="col">Penilaian peserta</th>
                         <th scope="col">Target</th>
                         <th scope="col">Draft</th>
                         <th scope="col">Terkirim</th>
@@ -1111,21 +1115,22 @@ export function Phase7ReportWorkspace(props: Props) {
                       </tr>
                     </thead>
                     <tbody>
-                      {observerProgress.map((item) => (
-                        <tr key={item.observer_id}>
-                          <th scope="row">{item.observer_name}</th>
-                          <td>{item.expected_submissions}</td>
-                          <td>{item.draft_count}</td>
-                          <td>{item.submitted_count}</td>
-                          <td>{item.finalized_count}</td>
-                          <td>{item.incomplete_count}</td>
-                          <td>
-                            {item.expected_submissions
-                              ? `${Math.round(((item.draft_count + item.submitted_count + item.finalized_count) / item.expected_submissions) * 100)}%`
-                              : "—"}
-                          </td>
-                        </tr>
-                      ))}
+                      <tr>
+                        <th scope="row">
+                          {observerProgress[0].evaluator_count} penilai
+                          ditugaskan
+                        </th>
+                        <td>{observerProgress[0].expected_submissions}</td>
+                        <td>{observerProgress[0].draft_count}</td>
+                        <td>{observerProgress[0].submitted_count}</td>
+                        <td>{observerProgress[0].finalized_count}</td>
+                        <td>{observerProgress[0].incomplete_count}</td>
+                        <td>
+                          {observerProgress[0].expected_submissions
+                            ? `${Math.round(((observerProgress[0].draft_count + observerProgress[0].submitted_count + observerProgress[0].finalized_count) / observerProgress[0].expected_submissions) * 100)}%`
+                            : "—"}
+                        </td>
+                      </tr>
                     </tbody>
                   </table>
                 </div>

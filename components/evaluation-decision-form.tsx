@@ -116,7 +116,12 @@ export function EvaluationDecisionForm({
         <input
           type="hidden"
           name="rubricVersionId"
-          value={selectedVersionId ?? ""}
+          value={isCombined ? "" : (selectedVersionId ?? "")}
+        />
+        <input
+          type="hidden"
+          name="evaluationScope"
+          value={isCombined ? "combined" : "material"}
         />
         <div className="evaluation-notes-grid">
           <label>
@@ -209,7 +214,7 @@ export function EvaluationDecisionForm({
                 formAction={finalizeCollectiveEvaluation}
                 blocked={overall.status !== "ready_for_collective_evaluation"}
                 reason={`Finalisasi belum tersedia sampai cakupan setiap aspek minimal ${policy?.minimum_coverage ?? 80}% dan semua indikator yang kurang dinilai sudah dilengkapi.`}
-                href={`/dashboard/evaluasi?eventId=${eventId ?? ""}&participantId=${participantId ?? ""}&versionId=${selectedVersionId ?? ""}`}
+                href={`/dashboard/evaluasi?eventId=${eventId ?? ""}&participantId=${participantId ?? ""}&versionId=${isCombined ? "combined" : (selectedVersionId ?? "")}`}
               >
                 Finalisasi dan simpan snapshot
               </BlockedActionButton>

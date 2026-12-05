@@ -222,8 +222,7 @@
   position: sticky;
   top: 0;
   z-index: 4;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
+  background: var(--color-surface);
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;

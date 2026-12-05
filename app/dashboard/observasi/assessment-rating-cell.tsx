@@ -314,7 +314,7 @@ export function AssessmentRatingCell(props: Props) {
       className="observation-cell assessment-rating-cell"
       aria-busy={pending}
     >
-      <label>
+      <label className="obs-score-field">
         {props.readOnly ? "Nilai Anda" : "Penilaian Anda"}
         <span className="sr-only"> — {props.indicatorName}</span>
         <select
@@ -335,10 +335,33 @@ export function AssessmentRatingCell(props: Props) {
           ))}
         </select>
       </label>
+      <label className="obs-evidence-field">
+        Bukti observasi
+        <textarea
+          value={value.evidence}
+          maxLength={3000}
+          rows={2}
+          onChange={(event) => {
+            setSaveFailed(false);
+            setValue((current) => ({
+              ...current,
+              evidence: event.target.value,
+            }));
+          }}
+          disabled={props.readOnly || props.locked || !!conflict}
+          readOnly={pending}
+          placeholder="Tuliskan perilaku atau bukti konkret yang Anda amati."
+        />
+      </label>
       {value.score && (
         <p className="rubric-selected-description">
           <strong>Anchor skor {value.score}:</strong>{" "}
           {props.descriptors[String(value.score)]}
+        </p>
+      )}
+      {props.guidance && (
+        <p className="rubric-selected-description">
+          <strong>Panduan observasi:</strong> {props.guidance}
         </p>
       )}
       <details className="rubric-score-guide">
@@ -352,29 +375,6 @@ export function AssessmentRatingCell(props: Props) {
           </p>
         ))}
       </details>
-      {props.guidance && (
-        <p className="rubric-selected-description">
-          <strong>Panduan observasi:</strong> {props.guidance}
-        </p>
-      )}
-      <label>
-        Bukti observasi
-        <textarea
-          value={value.evidence}
-          maxLength={3000}
-          rows={3}
-          onChange={(event) => {
-            setSaveFailed(false);
-            setValue((current) => ({
-              ...current,
-              evidence: event.target.value,
-            }));
-          }}
-          disabled={props.readOnly || props.locked || !!conflict}
-          readOnly={pending}
-          placeholder="Tuliskan perilaku atau bukti konkret yang Anda amati."
-        />
-      </label>
       <small className="assessment-save-status" role="status">
         {status}
       </small>

@@ -192,6 +192,10 @@
   .observation-cell {
     grid-template-columns: 1fr;
   }
+  .observation-cell .obs-score-field,
+  .observation-cell .obs-evidence-field {
+    grid-column: 1;
+  }
   .assignment-box .commission-add-form {
     padding: 10px;
   }

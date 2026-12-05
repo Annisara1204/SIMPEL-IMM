@@ -10,14 +10,9 @@ import {
 } from "./actions";
 import { PrivateImg } from "@/components/private-img";
 import { DataUnavailable } from "@/components/data-unavailable";
-
-const labels: Record<string, string> = {
-  submitted: "Menunggu tinjauan",
-  under_review: "Sedang ditinjau",
-  administrative_published: "Hasil administrasi diterbitkan",
-  screening: "Tahap screening",
-  screening_published: "Hasil screening diterbitkan",
-};
+import { submissionStatusLabel } from "@/lib/submission-status";
+import { statusBadgeClass } from "@/lib/badge-class";
+import { ConfirmFormAction } from "@/components/confirm-form-action";
 
 export default async function CommissariatReviewPage() {
   if (
@@ -134,8 +129,10 @@ export default async function CommissariatReviewPage() {
                     : ""}
                 </p>
               </div>
-              <span className={`badge ${editable ? "live" : "next"}`}>
-                {labels[submission.status] ?? submission.status}
+              <span
+                className={statusBadgeClass(submission.status, "submission")}
+              >
+                {submissionStatusLabel(submission.status)}
               </span>
             </div>
             {submission.mandateUrl && (
@@ -151,7 +148,11 @@ export default async function CommissariatReviewPage() {
               </p>
             )}
             {submission.status === "submitted" && (
-              <form action={startReview} className="application-actions">
+              <ConfirmFormAction
+                action={startReview}
+                message={`Mulai tinjauan ${eventName}? Daftar ${submission.participants.length} peserta dan berkas akan terkunci. Komisariat tidak dapat mengubahnya kembali.`}
+                className="application-actions"
+              >
                 <input
                   type="hidden"
                   name="submissionId"
@@ -164,7 +165,7 @@ export default async function CommissariatReviewPage() {
                   Setelah dimulai, Komisariat tidak dapat mengubah daftar
                   peserta atau berkas.
                 </span>
-              </form>
+              </ConfirmFormAction>
             )}
             {submission.participants.map((person) => {
               const decision = person.decisions?.find(
@@ -255,8 +256,9 @@ export default async function CommissariatReviewPage() {
               );
             })}
             {editable && (
-              <form
+              <ConfirmFormAction
                 action={publishAdministrativeResults}
+                message={`Terbitkan ${decisions.length} keputusan hasil administrasi ${eventName} kepada Komisariat? Hasil yang sudah diterbitkan tidak dapat diedit kembali.`}
                 className="application-actions"
               >
                 <input
@@ -276,7 +278,7 @@ export default async function CommissariatReviewPage() {
                     ? "Komisariat akan dapat melihat hasil setelah diterbitkan."
                     : `Simpan keputusan untuk semua peserta dahulu (${decisions.length}/${submission.participants.length}).`}
                 </span>
-              </form>
+              </ConfirmFormAction>
             )}
             {submission.status === "administrative_published" && (
               <p className="privacy-note">

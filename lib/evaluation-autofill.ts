@@ -30,7 +30,8 @@ export type AutofillSuggestions = {
   recommendationSummary: string;
 };
 
-const label = (text: string) => `${AUTOFILL_MARKER}${text}`;
+const label = (text: string) =>
+  text.startsWith(AUTOFILL_MARKER) ? text : `${AUTOFILL_MARKER}${text}`;
 
 function aspectNames(input: AutofillInput, lowest: boolean): string {
   const valid = input.aspectAggregates
@@ -73,6 +74,7 @@ export function buildAutofillSuggestions(
   const scored = input.indicatorAggregates.filter(
     (item) => typeof item.average === "number" && Number.isFinite(item.average),
   );
+  const hasAnyAverage = scored.length > 0;
 
   const strengths = label(
     high
@@ -82,7 +84,9 @@ export function buildAutofillSuggestions(
   const developmentAreas = label(
     lowIndicatorsText
       ? `Indikator yang perlu latihan lanjutan: ${lowIndicatorsText}. Teks ini belum diperiksa koordinator.`
-      : "Tidak ada indikator dengan rata-rata di bawah 3/5 pada penilaian ini.",
+      : hasAnyAverage
+        ? "Tidak ada indikator dengan rata-rata di bawah 3/5 pada penilaian ini."
+        : "Belum ada nilai indikator yang dapat ditampilkan. Periksa kembali cakupan penilaian.",
   );
   const discussionParts = input.moderationNotes
     .flatMap((note) => [note.reason, note.outcome, note.additionalNotes])
@@ -92,9 +96,7 @@ export function buildAutofillSuggestions(
     ? label(
         `Dari catatan moderasi yang sudah dicatat: ${[...new Set(discussionParts)].join(" | ")}.`,
       )
-    : label(
-        "Tidak ada catatan moderasi karena tidak ada selisih skor yang melewati ambang pembahasan.",
-      );
+    : label("Belum ada catatan moderasi yang tercatat.");
 
   const rawReferences = input.rawEvidence
     .map((item) => {
@@ -116,7 +118,9 @@ export function buildAutofillSuggestions(
       ? input.approvedRecommendation
       : generated
         ? generated.recommendation
-        : "Belum ada indikator dengan rata-rata di bawah 3/5, sehingga belum ada rekomendasi otomatis.",
+        : hasAnyAverage
+          ? "Belum ada indikator dengan rata-rata di bawah 3/5, sehingga belum ada rekomendasi otomatis."
+          : "Belum ada nilai indikator yang dapat ditampilkan, sehingga belum ada rekomendasi otomatis.",
   );
 
   const collectiveSummary = label(

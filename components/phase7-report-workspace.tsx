@@ -23,6 +23,8 @@ import { categorizeScore } from "@/lib/scoring";
 import { decisionLabel } from "@/lib/decision-labels";
 import { summarizeParticipants } from "@/lib/participant-summary";
 import { Phase7ReportTable } from "@/components/phase7-report-table";
+import { ConfirmFormAction } from "@/components/confirm-form-action";
+import { BlockedActionButton } from "@/components/blocked-action-button";
 
 export type ReportRow = {
   participant_id: string;
@@ -1250,14 +1252,15 @@ export function Phase7ReportWorkspace(props: Props) {
                     >
                       Unduh Excel evaluasi akhir
                     </button>
-                    <button
-                      className="export-button export-button-primary"
+                    <BlockedActionButton
+                      className="export-button export-button-primary btn--blocked"
                       type="button"
-                      disabled={busy || !finalized.length}
+                      blocked={busy || !finalized.length}
+                      reason="Unduhan PDF laporan kegiatan belum tersedia sampai ada rapor Published."
                       onClick={() => void exportEventPdf()}
                     >
                       Unduh PDF laporan kegiatan
-                    </button>
+                    </BlockedActionButton>
                   </div>
                 </div>
               </div>
@@ -1280,14 +1283,17 @@ export function Phase7ReportWorkspace(props: Props) {
                   </p>
                   <ReportPreview report={currentPreview} />
                   {!selectedRow.published_at && canManage && publishAction && (
-                    <form action={publishAction}>
+                    <ConfirmFormAction
+                      action={publishAction}
+                      message={`Terbitkan rapor ${selectedRow.display_name}? Rapor resmi dan unduhan PDF akan tersedia setelah diterbitkan.`}
+                    >
                       <input
                         type="hidden"
                         name="snapshotId"
                         value={selectedRow.snapshot_id!}
                       />
                       <button type="submit">Terbitkan rapor ini</button>
-                    </form>
+                    </ConfirmFormAction>
                   )}
                 </>
               ) : (

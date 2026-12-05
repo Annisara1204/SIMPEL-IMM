@@ -40,73 +40,91 @@ export function ImportReviewTable({
         Pastikan setiap baris cocok dengan peserta yang benar. Baris yang tidak
         disertakan tidak akan diimpor.
       </p>
-      <div className="table-wrap">
-        <table className="table">
-          <thead>
-            <tr>
-              <th scope="col">Baris</th>
-              <th scope="col">Nama dari berkas</th>
-              <th scope="col">Komisariat</th>
-              <th scope="col">Nilai</th>
-              <th scope="col">Peserta yang cocok</th>
-              <th scope="col">Sertakan</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.rowNumber}>
-                <td>{row.rowNumber}</td>
-                <td>{row.name}</td>
-                <td>{row.commissariat}</td>
-                <td>{row.score}</td>
-                <td>
-                  <select
-                    aria-label={`Peserta baris ${row.rowNumber}`}
-                    value={row.participantId}
-                    disabled={!row.include}
-                    onChange={(event) =>
-                      chooseParticipant(row.rowNumber, event.target.value)
-                    }
-                  >
-                    <option value="">
-                      {row.candidates.length
-                        ? "Pilih peserta"
-                        : "Tidak cocok otomatis — pilih manual"}
-                    </option>
-                    {row.candidates.map((candidate) => (
-                      <option key={candidate.id} value={candidate.id}>
-                        {candidate.name} · {candidate.commissariat}
-                      </option>
-                    ))}
-                    {!row.candidates.length &&
-                      participants.map((candidate) => (
-                        <option key={candidate.id} value={candidate.id}>
-                          {candidate.name} · {candidate.commissariat}
+      {[
+        {
+          title: "Cocok otomatis",
+          open: false,
+          items: rows.filter((row) => row.candidates.length === 1),
+        },
+        {
+          title: "Perlu pilih manual",
+          open: true,
+          items: rows.filter((row) => row.candidates.length !== 1),
+        },
+      ].map((group) => (
+        <details className="rubric-edit" key={group.title} open={group.open}>
+          <summary>
+            {group.title} ({group.items.length} baris)
+          </summary>
+          <div className="table-wrap">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th scope="col">Baris</th>
+                  <th scope="col">Nama dari berkas</th>
+                  <th scope="col">Komisariat</th>
+                  <th scope="col">Nilai</th>
+                  <th scope="col">Peserta yang cocok</th>
+                  <th scope="col">Sertakan</th>
+                </tr>
+              </thead>
+              <tbody>
+                {group.items.map((row) => (
+                  <tr key={row.rowNumber}>
+                    <td>{row.rowNumber}</td>
+                    <td>{row.name}</td>
+                    <td>{row.commissariat}</td>
+                    <td>{row.score}</td>
+                    <td>
+                      <select
+                        aria-label={`Peserta baris ${row.rowNumber}`}
+                        value={row.participantId}
+                        disabled={!row.include}
+                        onChange={(event) =>
+                          chooseParticipant(row.rowNumber, event.target.value)
+                        }
+                      >
+                        <option value="">
+                          {row.candidates.length
+                            ? "Pilih peserta"
+                            : "Tidak cocok otomatis — pilih manual"}
                         </option>
-                      ))}
-                  </select>
-                  {row.candidates.length > 1 && (
-                    <small className="match-warning">
-                      Nama dan Komisariat sama ditemukan pada beberapa peserta.
-                      Pastikan pilihan benar.
-                    </small>
-                  )}
-                </td>
-                <td>
-                  <input
-                    type="checkbox"
-                    checked={row.include}
-                    onChange={(event) =>
-                      toggleInclude(row.rowNumber, event.target.checked)
-                    }
-                    aria-label={`Sertakan baris ${row.rowNumber}`}
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+                        {row.candidates.map((candidate) => (
+                          <option key={candidate.id} value={candidate.id}>
+                            {candidate.name} · {candidate.commissariat}
+                          </option>
+                        ))}
+                        {!row.candidates.length &&
+                          participants.map((candidate) => (
+                            <option key={candidate.id} value={candidate.id}>
+                              {candidate.name} · {candidate.commissariat}
+                            </option>
+                          ))}
+                      </select>
+                      {row.candidates.length > 1 && (
+                        <small className="match-warning">
+                          Nama dan Komisariat sama ditemukan pada beberapa
+                          peserta. Pastikan pilihan benar.
+                        </small>
+                      )}
+                    </td>
+                    <td>
+                      <input
+                        type="checkbox"
+                        checked={row.include}
+                        onChange={(event) =>
+                          toggleInclude(row.rowNumber, event.target.checked)
+                        }
+                        aria-label={`Sertakan baris ${row.rowNumber}`}
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      ))}
       {[...selectedGroups].map(([participantId, group]) => {
         const prior = existing.find(
           (item) => item.participantId === participantId,

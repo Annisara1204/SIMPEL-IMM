@@ -263,7 +263,7 @@ export function AppShell({
             )}
           </div>
         </header>
-        <main id="main-content" className="content">
+        <main id="main-content" className="content" tabIndex={-1}>
           {children}
         </main>
       </section>

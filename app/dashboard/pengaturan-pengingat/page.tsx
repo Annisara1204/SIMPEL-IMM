@@ -4,6 +4,7 @@ import { sessionLoginUrl } from "@/lib/session-login";
 import { asRows } from "@/lib/relations";
 import type { ReadinessRule } from "@/lib/readiness-notices";
 import { DataUnavailable } from "@/components/data-unavailable";
+import { ConfirmFormAction } from "@/components/confirm-form-action";
 import { deleteReadinessRule, saveReadinessRule } from "./actions";
 
 function isRule(value: Record<string, unknown>): value is ReadinessRule {
@@ -12,6 +13,10 @@ function isRule(value: Record<string, unknown>): value is ReadinessRule {
     typeof value.code === "string" &&
     typeof value.title === "string" &&
     typeof value.message === "string" &&
+    typeof value.action_label === "string" &&
+    typeof value.action_href_template === "string" &&
+    typeof value.priority === "number" &&
+    typeof value.enabled === "boolean" &&
     Array.isArray(value.roles) &&
     Array.isArray(value.surfaces)
   );
@@ -168,15 +173,16 @@ export default async function ReadinessSettingsPage() {
                 Simpan aturan
               </button>
             </form>
-            <form
+            <ConfirmFormAction
               action={deleteReadinessRule}
+              message={`Hapus aturan pengingat "${rule.title}"? Aturan akan hilang dari pengaturan dan tidak dapat dipulihkan.`}
               className="evaluation-action-form"
             >
               <input type="hidden" name="id" value={rule.id} />
               <button type="submit" className="btn btn--quiet btn--sm">
                 Hapus aturan
               </button>
-            </form>
+            </ConfirmFormAction>
           </details>
         ))}
       </section>

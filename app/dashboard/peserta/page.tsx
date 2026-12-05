@@ -10,6 +10,7 @@ import {
 } from "../kegiatan/actions";
 import { PrivateImg } from "@/components/private-img";
 import { DataUnavailable } from "@/components/data-unavailable";
+import { ConfirmFormAction } from "@/components/confirm-form-action";
 
 function CommissariatOptions({
   commissariats,
@@ -332,8 +333,9 @@ export default async function ParticipantsPage() {
                               </label>
                               <button type="submit">Simpan perubahan</button>
                             </form>
-                            <form
+                            <ConfirmFormAction
                               action={removeParticipant}
+                              message={`Hapus ${person.display_name} dan foto profilnya secara permanen? Tindakan ini tidak dapat dibatalkan.`}
                               className="participant-delete-form"
                             >
                               <input
@@ -348,7 +350,7 @@ export default async function ParticipantsPage() {
                               >
                                 Hapus
                               </button>
-                            </form>
+                            </ConfirmFormAction>
                           </details>
                         </td>
                       </tr>

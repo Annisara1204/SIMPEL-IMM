@@ -76,7 +76,26 @@ function NoteEditor({
   onSaved: (record: NoteRecord) => void;
   locked?: boolean;
 }) {
-  const [content, setContent] = useState(record?.content ?? "");
+  const storageKey = `dad-observer-note:${rubricVersionId}:${participantId}:${noteType}`;
+  const [initialDraft] = useState(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      const stored = window.localStorage.getItem(storageKey);
+      if (!stored) return null;
+      const draft = JSON.parse(stored) as {
+        content: string;
+        savedRevision: number;
+      };
+      if (draft.savedRevision === (record?.revision ?? 0)) return draft;
+      window.localStorage.removeItem(storageKey);
+    } catch {
+      window.localStorage.removeItem(storageKey);
+    }
+    return null;
+  });
+  const [content, setContent] = useState(
+    initialDraft?.content ?? record?.content ?? "",
+  );
   const [syncedContent, setSyncedContent] = useState(record?.content ?? "");
   const [revision, setRevision] = useState(record?.revision ?? 0);
   const [latest, setLatest] = useState({
@@ -85,7 +104,13 @@ function NoteEditor({
     author_name: record?.author_name ?? "Anda",
   });
   const [conflict, setConflict] = useState<typeof latest | null>(null);
-  const [status, setStatus] = useState("Belum ada perubahan");
+  const [status, setStatus] = useState(() =>
+    initialDraft
+      ? typeof navigator !== "undefined" && !navigator.onLine
+        ? "Offline · draf disimpan di perangkat ini"
+        : "Draf lokal belum tersinkron"
+      : "Belum ada perubahan",
+  );
   const announcedOnce = useRef(false);
   useEffect(() => {
     if (!announcedOnce.current) {
@@ -96,6 +121,29 @@ function NoteEditor({
   }, [status]);
   const [pending, startTransition] = useTransition();
   const [saveFailed, setSaveFailed] = useState(false);
+  const [online, setOnline] = useState(
+    () => typeof navigator === "undefined" || navigator.onLine,
+  );
+  const dirty = content !== syncedContent;
+  const displayedStatus =
+    dirty && !online ? "Offline · draf disimpan di perangkat ini" : status;
+
+  useEffect(() => {
+    const onOnline = () => {
+      setOnline(true);
+      setStatus("Koneksi pulih · memeriksa draf lokal…");
+    };
+    const onOffline = () => {
+      setOnline(false);
+      setStatus("Offline · perubahan disimpan di perangkat ini");
+    };
+    window.addEventListener("online", onOnline);
+    window.addEventListener("offline", onOffline);
+    return () => {
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
+    };
+  }, []);
 
   // Terima revisi dari perangkat lain tanpa menimpa draf lokal yang belum tersimpan.
   const [prevRecord, setPrevRecord] = useState(record);
@@ -131,7 +179,17 @@ function NoteEditor({
   }
 
   useEffect(() => {
-    const dirty = content !== syncedContent;
+    if (dirty && !online) {
+      try {
+        window.localStorage.setItem(
+          storageKey,
+          JSON.stringify({ content, savedRevision: revision }),
+        );
+      } catch {
+        // Penyimpanan lokal tidak tersedia; status tetap diberitahu.
+      }
+      return;
+    }
     if (
       locked ||
       !canScheduleAutosave({
@@ -139,7 +197,7 @@ function NoteEditor({
         conflict: !!conflict,
         pending,
         failed: saveFailed,
-        online: true,
+        online,
       })
     )
       return;
@@ -187,6 +245,11 @@ function NoteEditor({
         });
         setSyncedContent(saved.content);
         onSaved(saved);
+        try {
+          window.localStorage.removeItem(storageKey);
+        } catch {
+          // Draf lokal sudah tersinkron; gagal menghapus tidak mengubah data.
+        }
         setStatus("Tersimpan");
       });
     }, 700);
@@ -194,13 +257,16 @@ function NoteEditor({
   }, [
     content,
     syncedContent,
+    dirty,
     revision,
     conflict,
     pending,
     saveFailed,
+    online,
     participantId,
     rubricVersionId,
     noteType,
+    storageKey,
     onSaved,
     locked,
   ]);
@@ -236,14 +302,15 @@ function NoteEditor({
             setSaveFailed(false);
             setContent(event.target.value);
           }}
-          disabled={locked || pending || !!conflict}
+          disabled={locked || !!conflict}
+          readOnly={pending}
           placeholder={noteTypes.find((type) => type.id === noteType)?.hint}
         />
       </label>
-      <small>
+      <small role="status" aria-busy={pending}>
         {locked
           ? "Terkunci setelah dikirim; buka kembali untuk revisi."
-          : status}
+          : displayedStatus}
         {latest.revision ? ` · versi catatan ${latest.revision}` : ""}
       </small>
       {saveFailed && !conflict && !locked && (

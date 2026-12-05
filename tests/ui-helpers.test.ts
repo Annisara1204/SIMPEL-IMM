@@ -22,9 +22,9 @@ test("status pengajuan memiliki label Indonesia", () => {
     submissionStatusLabel("under_review"),
     "Sedang ditinjau · terkunci",
   );
-  assert.equal(submissionStatusLabel("status_baru"), "status_baru");
-  assert.equal(submissionStatusLabel(null), "Status belum diketahui");
-  assert.equal(submissionStatusLabel("finalized"), "Selesai");
+  assert.equal(submissionStatusLabel("status_baru"), "Status belum dikenal");
+  assert.equal(submissionStatusLabel(null), "Status belum dikenal");
+  assert.equal(submissionStatusLabel("finalized"), "Pengajuan selesai");
 });
 
 test("menu aktif memakai segmen penuh", () => {
@@ -44,5 +44,5 @@ test("status rapor memakai kamus terpisah", () => {
   assert.equal(reportStatusLabel("Provisional"), "Sementara");
   assert.equal(reportStatusLabel("Finalized"), "Final");
   assert.equal(reportStatusLabel("Published"), "Diterbitkan");
-  assert.equal(reportStatusLabel(null), "Status belum tersedia");
+  assert.equal(reportStatusLabel(null), "Status belum dikenal");
 });

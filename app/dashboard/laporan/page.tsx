@@ -23,7 +23,10 @@ import type {
   RubricVersionJoined,
 } from "@/lib/supabase-rows";
 import { DataUnavailable } from "@/components/data-unavailable";
-import { compactReportSnapshot } from "@/lib/report-snapshot-dto";
+import {
+  compactReportSnapshot,
+  compactReportSummarySnapshot,
+} from "@/lib/report-snapshot-dto";
 
 type Props = {
   searchParams: Promise<{
@@ -60,9 +63,6 @@ export default async function ReportingPage({ searchParams }: Props) {
   const params = await searchParams;
   const requestedEventId = one(params.eventId);
   const participantId = one(params.participantId);
-  const justPublished = one(params.published) === "1";
-  const autoDownloadSnapshotId = justPublished ? one(params.snapshotId) : null;
-
   if (role === "peserta") {
     const { data, error } = await supabase.rpc(
       "get_my_published_assessment_report",
@@ -118,7 +118,10 @@ export default async function ReportingPage({ searchParams }: Props) {
   const reportRows = asRows<EventReportRow>(rows, isEventReportRow).map(
     (row) => ({
       ...row,
-      snapshot_data: compactReportSnapshot(row.snapshot_data),
+      snapshot_data:
+        role === "bidang_kader"
+          ? compactReportSummarySnapshot(row.snapshot_data)
+          : compactReportSnapshot(row.snapshot_data),
     }),
   );
   const rubricVersionIds = reportRows
@@ -286,7 +289,6 @@ export default async function ReportingPage({ searchParams }: Props) {
         publishAction={publishReport}
         unpublishAction={unpublishReport}
         assignAction={assignParticipantAccount}
-        autoDownloadSnapshotId={autoDownloadSnapshotId ?? null}
       />
     </>
   );

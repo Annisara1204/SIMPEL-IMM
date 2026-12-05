@@ -9,9 +9,17 @@ test("status rappor dipetakan ke modifier baru", () => {
 });
 
 test("status kegiatan dan jatuh-back memakai modifier tersedia", () => {
-  assert.equal(statusBadgeClass("active"), "badge badge--success");
-  assert.equal(statusBadgeClass("live"), "badge badge--warning");
+  assert.equal(statusBadgeClass("active"), "badge badge--neutral");
+  assert.equal(statusBadgeClass("live"), "badge badge--neutral");
   assert.equal(statusBadgeClass("unknown"), "badge badge--neutral");
+});
+
+test("finalized dibedakan menurut domain", () => {
+  assert.equal(statusBadgeClass("finalized"), "badge badge--finalized");
+  assert.equal(
+    statusBadgeClass("finalized", "submission"),
+    "badge badge--success",
+  );
 });
 
 test("status draf bukti dipetakan ke badge yang tersedia", () => {

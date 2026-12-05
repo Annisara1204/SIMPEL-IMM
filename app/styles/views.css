@@ -500,9 +500,9 @@
   width: min(440px, 100%);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: var(--radius-2xl);
   padding: 34px;
-  box-shadow: 0 18px 48px var(--shadow-md);
+  box-shadow: var(--shadow-md);
 }
 
 .login-mark {
@@ -574,8 +574,8 @@
   color: var(--ink);
 }
 
-.login-form input:focus {
-  outline: 2px solid var(--color-primary-focus);
+.login-form input:focus-visible {
+  outline: 2px solid var(--color-primary);
   border-color: var(--color-primary);
 }
 
@@ -1211,16 +1211,6 @@
 .draft-next {
   margin: 10px 0 0;
   font-size: 12px;
-}
-
-@media (max-width: 900px) {
-  .draft-workspace {
-    grid-template-columns: 1fr;
-  }
-
-  .draft-queue {
-    max-height: 220px;
-  }
 }
 
 .observation-participant {
@@ -2035,8 +2025,8 @@
   color: var(--ink);
 }
 
-.personal-profile-form textarea:focus {
-  outline: 2px solid var(--color-primary-focus);
+.personal-profile-form textarea:focus-visible {
+  outline: 2px solid var(--color-primary);
   border-color: var(--color-primary);
 }
 
@@ -2561,24 +2551,26 @@
   min-width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .competency-matrix th,
 .competency-matrix td {
-  padding: 8px 6px;
+  padding: 8px 10px;
   border-right: 1px solid var(--color-border-soft);
   border-bottom: 1px solid var(--color-border-soft);
   text-align: center;
   white-space: nowrap;
+  line-height: 1.4;
 }
 
 .competency-matrix thead th {
   position: sticky;
   top: 0;
+  z-index: 2;
   background: var(--color-surface-tint);
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .competency-matrix th:first-child {
@@ -2588,8 +2580,13 @@
   min-width: 170px;
   max-width: 200px;
   background: var(--color-surface);
+  box-shadow: 2px 0 4px #241a1f14;
   text-align: left;
   white-space: normal;
+}
+
+.competency-matrix-scroll :focus-visible {
+  outline-offset: -2px;
 }
 
 .competency-matrix thead th:first-child {
@@ -2836,7 +2833,7 @@
   position: sticky;
   top: 8px;
   z-index: 2;
-  box-shadow: 0 2px 8px var(--shadow-sm);
+  box-shadow: var(--shadow-sm);
 }
 
 .users-metrics-grid {
@@ -3027,7 +3024,6 @@
 .login-form button,
 .state-page button,
 .rubric-add-form button,
-.btn,
 .role-edit-form button,
 .commission-add-form button,
 .commission-edit-form button,
@@ -3224,7 +3220,7 @@
 
 .evaluation-notes-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -3244,7 +3240,7 @@
 .evaluation-decision-grid textarea,
 .evaluation-recommendation-form textarea {
   width: 100%;
-  min-height: 92px;
+  min-height: 130px;
   border: 1px solid var(--color-border-input);
   border-radius: var(--radius-md);
   padding: 9px 10px;
@@ -3352,4 +3348,19 @@
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+}
+
+.rubric-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 16px;
+  margin: 12px 0;
+}
+
+.rubric-editor-grid label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-label);
 }

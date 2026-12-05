@@ -93,7 +93,7 @@ export function ImportWizard({
   }
 
   function handleFile(formData: FormData) {
-    setMessage("");
+    reset();
     startTransition(async () => {
       const result = await parseWorkbook(formData);
       if (!result.ok) {

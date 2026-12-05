@@ -542,14 +542,20 @@ function reportRows(report: ReportFileData): DrawRow[] {
         ],
       });
     }
-    const aspectAverage = aspectItems.length
-      ? aspectItems.reduce((sum, item) => sum + (item.value ?? 0), 0) /
-        aspectItems.length /
+    const aspectValues = aspectItems
+      .map((item) => item.value)
+      .filter((value): value is number => typeof value === "number");
+    const aspectAverage = aspectValues.length
+      ? aspectValues.reduce((sum, value) => sum + value, 0) /
+        aspectValues.length /
         20
       : null;
-    const materialAverage = materialSummary.length
-      ? materialSummary.reduce((sum, item) => sum + Number(item.score), 0) /
-        materialSummary.length /
+    const materialValues = materialSummary
+      .map((item) => Number(item.score))
+      .filter((value) => Number.isFinite(value));
+    const materialAverage = materialValues.length
+      ? materialValues.reduce((sum, value) => sum + value, 0) /
+        materialValues.length /
         20
       : null;
     rows.push({
@@ -649,7 +655,7 @@ function reportRows(report: ReportFileData): DrawRow[] {
             lines: [
               item.score === null
                 ? "Belum tersedia"
-                : `${Number(item.score).toFixed(0)}/100`,
+                : `${Number(item.score).toFixed(1)}/100`,
             ],
           },
           {
@@ -660,7 +666,7 @@ function reportRows(report: ReportFileData): DrawRow[] {
             lines: [
               delta === null
                 ? "-"
-                : `${delta >= 0 ? "+" : ""}${delta.toFixed(0)}`,
+                : `${delta >= 0 ? "+" : ""}${delta.toFixed(1)}`,
             ],
           },
         ],
@@ -724,7 +730,7 @@ function reportRows(report: ReportFileData): DrawRow[] {
                       `${aspect.name}: ${
                         aspect.score === null
                           ? "-"
-                          : `${aspect.score.toFixed(0)}/100`
+                          : `${aspect.score.toFixed(1)}/100`
                       }`,
                       161,
                       8,
@@ -1772,7 +1778,7 @@ function drawRow(stream: string[], row: DrawRow, topY: number) {
     if (average !== null) {
       const averageY = baseline + (average / 100) * plotHeight;
       drawLine(stream, axisX, averageY, axisRight, averageY, MUTED, 0.6, true);
-      const avgText = `Rata-rata ${average.toFixed(0)}`;
+      const avgText = `Rata-rata ${average.toFixed(1)}`;
       const avgW = measureText(avgText, 7, true) + 8;
       fillRect(stream, axisRight - avgW - 4, averageY + 3, avgW, 10, SURFACE);
       drawTextRight(
@@ -1806,7 +1812,7 @@ function drawRow(stream: string[], row: DrawRow, topY: number) {
     points.forEach((point, index) => {
       if (point.value !== null) {
         drawCircle(stream, point.x, point.y, 3.2, MAROON, "1 1 1", 0.8);
-        const label = `${point.value.toFixed(0)}/100`;
+        const label = `${point.value.toFixed(1)}/100`;
         const lw = measureText(label, 8, true) + 6;
         const placeBelow =
           average !== null &&

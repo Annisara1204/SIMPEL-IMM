@@ -8,6 +8,7 @@ import {
   setCommissariatActive,
 } from "./actions";
 import { DataUnavailable } from "@/components/data-unavailable";
+import { statusBadgeClass } from "@/lib/badge-class";
 
 const messages: Record<string, string> = {
   added: "Komisariat berhasil ditambahkan.",
@@ -104,7 +105,9 @@ export default async function CommissariatsPage({
                   <td>{item.name}</td>
                   <td>
                     <span
-                      className={`badge ${item.is_active ? "done" : "next"}`}
+                      className={statusBadgeClass(
+                        item.is_active ? "done" : "next",
+                      )}
                     >
                       {item.is_active ? "Aktif" : "Nonaktif"}
                     </span>

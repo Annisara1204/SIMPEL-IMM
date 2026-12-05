@@ -24,6 +24,7 @@ import {
 } from "@/lib/instructor-roles";
 import { DataUnavailable } from "@/components/data-unavailable";
 import { RubricVersionCard } from "@/components/rubric-version-card";
+import { statusBadgeClass } from "@/lib/badge-class";
 
 type AssessmentSettingsPageProps = {
   searchParams: Promise<{
@@ -253,7 +254,13 @@ export default async function AssessmentSettingsPage({
                     </span>
                     <span className="assessment-event-meta">
                       <span
-                        className={`badge ${event.status === "ongoing" ? "live" : event.status === "completed" ? "done" : "next"}`}
+                        className={statusBadgeClass(
+                          event.status === "ongoing"
+                            ? "live"
+                            : event.status === "completed"
+                              ? "done"
+                              : "next",
+                        )}
                       >
                         {event.status === "ongoing"
                           ? "Berlangsung"
@@ -431,7 +438,13 @@ export default async function AssessmentSettingsPage({
                     </p>
                   </div>
                   <span
-                    className={`badge ${event.status === "ongoing" ? "live" : event.status === "completed" ? "done" : "next"}`}
+                    className={statusBadgeClass(
+                      event.status === "ongoing"
+                        ? "live"
+                        : event.status === "completed"
+                          ? "done"
+                          : "next",
+                    )}
                   >
                     {event.status === "ongoing"
                       ? "Berlangsung"

@@ -1,4 +1,5 @@
 import { STOPWORDS, type AnalysisCode } from "./evidence-analysis-codebook.ts";
+import { AUTOFILL_MARKER } from "./evaluation-autofill.ts";
 
 export type EvidenceItem = {
   ratingId: string;
@@ -230,7 +231,7 @@ export function buildParticipantDraft(
     ? ` Contoh kutipan: ${quotes.map((item) => `“${item}”`).join("; ")}.`
     : "";
   return (
-    `Draf otomatis dari pencocokan kata: bukti yang tercatat berkaitan dengan ${labelText}.` +
+    `${AUTOFILL_MARKER}Draf otomatis dari pencocokan kata: bukti yang tercatat berkaitan dengan ${labelText}.` +
     quoteText +
     " Teks ini belum disetujui dan bukan kesimpulan akhir; koordinator wajib memeriksanya."
   );

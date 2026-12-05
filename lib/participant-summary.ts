@@ -38,7 +38,7 @@ export function summarizeParticipants(
   rows: ReportSummaryRow[],
 ): ParticipantSummary[] {
   const groups = new Map<string, ReportSummaryRow[]>();
-  for (const row of rows) {
+  for (const row of rows.filter((item) => item.finalized_at !== null)) {
     const key = row.participant_id || row.display_name;
     const group = groups.get(key) ?? [];
     group.push(row);

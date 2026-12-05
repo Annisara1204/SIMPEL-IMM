@@ -83,20 +83,23 @@ async function summarizeEvent(
     .eq("event_id", event.id)
     .eq("status", "active");
   const versionIds = (versions ?? []).map((item: { id: string }) => item.id);
-  const [{ data: summary, error }, { data: progress }, { data: submissions }] =
-    await Promise.all([
-      supabase.rpc("get_staff_event_summary", { target_event_id: event.id }),
-      supabase.rpc("get_event_assessment_progress", {
-        target_event_id: event.id,
-      }),
-      versionIds.length
-        ? supabase
-            .from("assessment_submissions")
-            .select("id,status,updated_at")
-            .in("rubric_version_id", versionIds)
-            .order("updated_at", { ascending: false })
-        : Promise.resolve({ data: [] }),
-    ]);
+  const [
+    { data: summary, error },
+    { data: progress, error: progressError },
+    { data: submissions, error: submissionsError },
+  ] = await Promise.all([
+    supabase.rpc("get_staff_event_summary", { target_event_id: event.id }),
+    supabase.rpc("get_event_assessment_progress", {
+      target_event_id: event.id,
+    }),
+    versionIds.length
+      ? supabase
+          .from("assessment_submissions")
+          .select("id,status,updated_at")
+          .in("rubric_version_id", versionIds)
+          .order("updated_at", { ascending: false })
+      : Promise.resolve({ data: [], error: null }),
+  ]);
   const row = (summary?.[0] ?? null) as StaffEventSummaryRow | null;
   return {
     id: event.id,
@@ -113,7 +116,7 @@ async function summarizeEvent(
     sessions: versions?.length ?? 0,
     assessmentSubmissions: submissions?.length ?? 0,
     latestActivity: submissions?.[0]?.updated_at ?? null,
-    unavailable: !!error,
+    unavailable: !!(error || progressError || submissionsError),
   };
 }
 

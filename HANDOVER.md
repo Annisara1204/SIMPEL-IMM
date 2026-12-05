@@ -1,6 +1,6 @@
 # Handover — IMM Observer
 
-**Terakhir diperbarui:** 29 November 2026 (ringkasan tabel & moderasi lipat di `/dashboard/evaluasi`)
+**Terakhir diperbarui:** 4 Desember 2026 (seluruh rencana perapian visual/UIUX diterapkan dan diverifikasi)
 **Lokasi proyek:** `C:\Users\Lenovo\Documents\project` (dev Windows); salinan kerja sesi ini: `/home/ibaysander/Documents/Freelance/SIMPEL-IMM` (Linux)
 
 Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi lama tersimpan verbatim di `docs/archive/`:
@@ -9,6 +9,23 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 - `docs/archive/BLUEPRINT-status-2026-11-12.md` — status proyek yang semula di BLUEPRINT.md
 
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
+
+## Sesi 4 Desember 2026 — Rencana perapian visual dan UI/UX
+
+- Rencana lengkap ditulis di `docs/RENCANA-PERAPIAN-VISUAL-UIUX.md`. Mockup statis ada di `/tmp/opencode/imm-ui-design-preview.html` dan screenshotnya di `/tmp/opencode/imm-ui-design-preview.png`.
+- Cakupan peninjauan: 23 halaman, 25 komponen, 7 CSS, 12 `actions.ts`, dan 49 berkas `lib` dibaca oleh sembilan subagent. Empat subagent lain mereview mockup dengan riset web wajib lewat 9Router; satu gagal karena batas pemakaian lalu dijalankan ulang penuh.
+- Verifikasi: `npm ci --include=dev` (377 paket) dan `npm run build` exit 0 (28 route). Aplikasi dijalankan dengan `npm run dev -- -p 3000` memakai Supabase lokal, 23 halaman disapu di browser tanpa console error, 390 px tanpa luapan horizontal. Satu akun QA lokal berperan `admin_system` dibuat untuk pengujian; kata sandi tidak disimpan di repo.
+- Isi rencana: arah **Lembar Kader Utilitarian** (DFII 15), temuan P1/P2/P3, pemetaan token, enam batch implementasi, kriteria penerimaan, dan referensi web. Tiga hal masih perlu keputusan pemilik: ukuran teks tabel 13 versus 14 px, textarea dua kolom versus lipat, dan persetujuan terpisah untuk Batch 4 yang menyentuh kebenaran data serta privasi.
+- Rencana ini sudah diterapkan pada sesi yang sama; lihat bagian di bawah.
+
+## Sesi 4 Desember 2026 — Penerapan seluruh rencana perapian
+
+- Batch 0–5 dari `docs/RENCANA-PERAPIAN-VISUAL-UIUX.md` diterapkan. Perubahan mencakup fondasi CSS, label dan badge status, konfirmasi enam aksi berat, perapian tabel dan wizard impor, kebenaran data serta privasi, dan aksesibilitas responsif.
+- Verifikasi: `npm run check` exit 0 (132 tes: 14 + 23 + 55 + 40, 0 error, 0 warning) dan `npm run build` exit 0. Browser lokal dengan akun QA: dialog konfirmasi muncul dan Escape menutupnya, console tanpa error, lebar 320/360/390/428 px tanpa luapan horizontal.
+- Pengukuran: Evaluasi kegiatan 3.794 → 2.014 px; detail peserta 2.557 → 2.561 px; teks tabel menjadi `Belum final · Coverage belum tersedia`; unduh PDF otomatis dari `?published=1` dihapus.
+- Assertion yang sengaja diubah karena perilaku baru: badge `active`/`live` dan `finalized` per domain, label status tak dikenal, teks autofill, pembulatan satu desimal di PDF, serta tes baru untuk snapshot draft dan DTO rekap Bidang Kader. Rincian di bagian 10 dokumen rencana.
+- Penyesuaian: snapshot tetap dua desimal sesuai blueprint; pesan konfirmasi finalisasi massal tidak memuat jumlah yang tidak tersedia tanpa kueri baru; empat field catatan lanjutan dilipat agar tinggi halaman tidak bertambah.
+- **Belum ada deploy ke produksi.** Rilis tetap keputusan pemilik.
 
 ## Sesi 29 November 2026 — Ringkasan tabel & moderasi lipat di Evaluasi Kolektif
 

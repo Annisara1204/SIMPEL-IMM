@@ -19,5 +19,5 @@ export const stageCards = stageOrder.map(({ id, label }) => ({
 }));
 
 export function stageLabel(stage: string): string {
-  return stageLabels[stage] ?? stage;
+  return stageLabels[stage] ?? "Tahap belum dikenal";
 }

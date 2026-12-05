@@ -13,6 +13,10 @@ function isRule(value: Record<string, unknown>): value is ReadinessRule {
     typeof value.code === "string" &&
     typeof value.title === "string" &&
     typeof value.message === "string" &&
+    typeof value.action_label === "string" &&
+    typeof value.action_href_template === "string" &&
+    typeof value.priority === "number" &&
+    typeof value.enabled === "boolean" &&
     Array.isArray(value.roles) &&
     Array.isArray(value.surfaces)
   );

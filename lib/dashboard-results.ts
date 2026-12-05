@@ -65,7 +65,8 @@ export async function loadDashboardAssessmentData(
     versionsResponse,
     typesResponse,
     materialsResponse,
-    observationsResponse,
+    ratingsResponse,
+    submissionsResponse,
     assignmentsResponse,
     completionsResponse,
   ] = await Promise.all([
@@ -82,7 +83,14 @@ export async function loadDashboardAssessmentData(
       .eq("status", "active"),
     supabase.from("rubric_assessment_types").select("id, name"),
     supabase.from("rubric_materials").select("id, name"),
-    supabase.from("observations").select("participant_id, indicator_id, score"),
+    supabase
+      .from("assessment_ratings")
+      .select(
+        "participant_id, indicator_id, score, submission_id, response_status",
+      ),
+    supabase
+      .from("assessment_submissions")
+      .select("id, status, rubric_version_id, participant_id"),
     supabase.from("observer_assignments").select("id, event_id"),
     supabase
       .from("observer_rubric_version_completions")
@@ -93,14 +101,22 @@ export async function loadDashboardAssessmentData(
     versionsResponse,
     typesResponse,
     materialsResponse,
-    observationsResponse,
+    ratingsResponse,
+    submissionsResponse,
     assignmentsResponse,
     completionsResponse,
   ].some((response) => response.error);
   const events = eventsResponse.data ?? [];
   const types = typesResponse.data ?? [];
   const materials = materialsResponse.data ?? [];
-  const observations = observationsResponse.data ?? [];
+  const ratings = ratingsResponse.data ?? [];
+  const submittedIds = new Set(
+    (submissionsResponse.data ?? [])
+      .filter(
+        (item) => item.status === "submitted" || item.status === "finalized",
+      )
+      .map((item) => item.id),
+  );
   const assignments = assignmentsResponse.data ?? [];
   const completions = completionsResponse.data ?? [];
   const results: DashboardAssessmentResult[] = [];
@@ -123,8 +139,10 @@ export async function loadDashboardAssessmentData(
         ),
       })) as ScoringAspect[];
     const participantScores = event.participants.map((participant) => {
-      const saved = observations.filter(
+      const saved = ratings.filter(
         (item) =>
+          submittedIds.has(item.submission_id) &&
+          item.response_status === "scored" &&
           item.participant_id === participant.id &&
           versionAspects.some((aspect) =>
             aspect.rubric_indicators.some(

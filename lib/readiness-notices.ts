@@ -56,7 +56,7 @@ export function buildReadinessNotices({
   role,
   surface,
   params = {},
-  limit = 3,
+  limit = 10,
 }: {
   rules: ReadinessRule[];
   flags: Record<string, boolean>;

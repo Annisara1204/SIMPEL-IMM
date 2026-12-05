@@ -310,7 +310,10 @@ export function AssessmentRatingCell(props: Props) {
   );
 
   return (
-    <div className="observation-cell assessment-rating-cell">
+    <div
+      className="observation-cell assessment-rating-cell"
+      aria-busy={pending}
+    >
       <label>
         {props.readOnly ? "Nilai Anda" : "Penilaian Anda"}
         <span className="sr-only"> — {props.indicatorName}</span>
@@ -321,7 +324,7 @@ export function AssessmentRatingCell(props: Props) {
               : (value.score?.toString() ?? "")
           }
           onChange={(event) => chooseScore(event.target.value)}
-          disabled={props.readOnly || props.locked || pending || !!conflict}
+          disabled={props.readOnly || props.locked || !!conflict}
         >
           <option value="">Belum dinilai</option>
           <option value="no">N/O · Tidak teramati</option>
@@ -367,11 +370,14 @@ export function AssessmentRatingCell(props: Props) {
               evidence: event.target.value,
             }));
           }}
-          disabled={props.readOnly || props.locked || pending || !!conflict}
+          disabled={props.readOnly || props.locked || !!conflict}
+          readOnly={pending}
           placeholder="Tuliskan perilaku atau bukti konkret yang Anda amati."
         />
       </label>
-      <small className="assessment-save-status">{status}</small>
+      <small className="assessment-save-status" role="status">
+        {status}
+      </small>
       {saveFailed && !conflict && (
         <button
           type="button"

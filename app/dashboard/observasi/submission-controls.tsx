@@ -40,7 +40,7 @@ export function SubmissionControls({
       if (result.ok) router.refresh();
     });
   return (
-    <div className="observer-completion">
+    <div className="observer-completion" aria-busy={pending}>
       <p>
         Status Anda untuk peserta ini:{" "}
         <strong>{submissionStatusLabel(status)}</strong>. {submittedCount} dari{" "}
@@ -67,7 +67,7 @@ export function SubmissionControls({
           Buka kembali untuk revisi
         </button>
       )}
-      {message && <small role="status">{message}</small>}
+      <small role="status">{pending ? "Mengirim…" : message}</small>
     </div>
   );
 }

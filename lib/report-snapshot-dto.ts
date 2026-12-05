@@ -81,3 +81,24 @@ export function compactReportSnapshot(
       : undefined,
   };
 }
+
+/**
+ * DTO rekap untuk Bidang Kader. Tidak memuat indikator, catatan kolektif,
+ * bukti, keputusan rinci, atau rekomendasi yang bersifat privat.
+ */
+export function compactReportSummarySnapshot(
+  data: ReportSnapshotData | null,
+): ReportSnapshotData | null {
+  const full = compactReportSnapshot(data);
+  if (!full) return null;
+  return {
+    schemaVersion: full.schemaVersion,
+    createdAt: full.createdAt,
+    participantId: full.participantId,
+    eventId: full.eventId,
+    aggregationMode: full.aggregationMode,
+    materialScores: full.materialScores,
+    aspects: full.aspects,
+    overall: full.overall,
+  } as ReportSnapshotData;
+}

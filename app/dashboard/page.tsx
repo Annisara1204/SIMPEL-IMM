@@ -223,7 +223,9 @@ export default async function DashboardPage({
         <span>
           IMM Observer <b>·</b> Tahap uji coba
         </span>
-        <span>Seluruh data pada fase ini bersifat simulasi</span>
+        {!phase7Home && (
+          <span>Seluruh data pada fase ini bersifat simulasi</span>
+        )}
       </footer>
     </>
   );

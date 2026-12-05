@@ -7,5 +7,5 @@ export const decisionLabels: Record<string, string> = {
 
 export function decisionLabel(decision: string | null | undefined): string {
   if (!decision) return "Belum ditetapkan";
-  return decisionLabels[decision] ?? decision;
+  return decisionLabels[decision] ?? "Status belum dikenal";
 }

@@ -1,6 +1,7 @@
 import { PrivateImg } from "@/components/private-img";
 import { ConfirmFormAction } from "@/components/confirm-form-action";
 import { submissionStatusLabel } from "@/lib/submission-status";
+import { statusBadgeClass } from "@/lib/badge-class";
 import {
   addApplicant,
   cancelSubmission,
@@ -58,9 +59,7 @@ export function SubmissionCard({
             })}
           </p>
         </div>
-        <span
-          className={`badge ${submission.status === "under_review" ? "live" : "next"}`}
-        >
+        <span className={statusBadgeClass(submission.status, "submission")}>
           {submissionStatusLabel(submission.status)}
         </span>
       </div>
@@ -281,7 +280,10 @@ export function SubmissionCard({
       )}
       {editable && (
         <div className="application-actions">
-          <form action={submitSubmission}>
+          <ConfirmFormAction
+            action={submitSubmission}
+            message={`Kirim pengajuan ${event?.name ?? "ini"}? Profil ${submission.participants.length} peserta terkunci sampai Observer mulai meninjau.`}
+          >
             <input type="hidden" name="submissionId" value={submission.id} />
             <button
               className="btn btn--primary btn--lg"
@@ -292,7 +294,7 @@ export function SubmissionCard({
             >
               Kirim pengajuan
             </button>
-          </form>
+          </ConfirmFormAction>
           <span>
             {!submission.mandate_path
               ? "Unggah Surat Mandat dan tambahkan peserta sebelum mengirim."

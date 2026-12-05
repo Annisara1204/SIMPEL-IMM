@@ -99,8 +99,10 @@ export function ObservationParticipantCard({
       <div className="score-summary">
         <strong>
           {calculated.value === null
-            ? "Belum ada penilaian Anda"
-            : `Pratinjau penilaian Anda: ${calculated.value.toFixed(1)} / 100`}
+            ? "Belum ada penilaian yang dapat ditampilkan"
+            : profile.role === "admin_system"
+              ? `Pratinjau penilaian akun ini: ${calculated.value.toFixed(1)} / 100`
+              : `Pratinjau penilaian Anda: ${calculated.value.toFixed(1)} / 100`}
         </strong>
         {category && (
           <span className={`score-category ${category.id}`}>

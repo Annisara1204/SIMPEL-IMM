@@ -1128,9 +1128,7 @@ export async function approveFinalizePublishReport(formData: FormData) {
   revalidatePath("/dashboard/evaluasi");
   revalidatePath("/dashboard/laporan");
   const eventId = String(formData.get("eventId") ?? "");
-  redirect(
-    `/dashboard/laporan?eventId=${eventId}&snapshotId=${outcome.value}&published=1`,
-  );
+  redirect(`/dashboard/laporan?eventId=${eventId}&snapshotId=${outcome.value}`);
 }
 
 async function finalizeAllEvaluationsImpl(formData: FormData) {

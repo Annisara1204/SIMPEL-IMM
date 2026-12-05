@@ -116,7 +116,12 @@ export function EvaluationDecisionForm({
         <input
           type="hidden"
           name="rubricVersionId"
-          value={selectedVersionId ?? ""}
+          value={isCombined ? "" : (selectedVersionId ?? "")}
+        />
+        <input
+          type="hidden"
+          name="evaluationScope"
+          value={isCombined ? "combined" : "material"}
         />
         <div className="evaluation-notes-grid">
           <label>
@@ -135,39 +140,47 @@ export function EvaluationDecisionForm({
               readOnly={evaluation?.status === "finalized"}
             />
           </label>
-          <label>
-            Bukti pendukung (satu referensi per baris)
-            <textarea
-              name="evidenceReferencesText"
-              defaultValue={evidenceText}
-              readOnly={evaluation?.status === "finalized"}
-            />
-          </label>
-          <label>
-            Catatan pembahasan instruktur
-            <textarea
-              name="discussionNotes"
-              defaultValue={evaluation?.discussion_notes ?? ""}
-              readOnly={evaluation?.status === "finalized"}
-            />
-          </label>
-          <label>
-            Kesimpulan kolektif
-            <textarea
-              name="collectiveSummary"
-              defaultValue={evaluation?.collective_summary ?? ""}
-              readOnly={evaluation?.status === "finalized"}
-            />
-          </label>
-          <label>
-            Rekomendasi ringkas
-            <textarea
-              name="recommendationSummary"
-              defaultValue={evaluation?.recommendation_summary ?? ""}
-              readOnly={evaluation?.status === "finalized"}
-            />
-          </label>
         </div>
+        <details className="rubric-edit">
+          <summary>
+            Catatan lanjutan (4 kolom): bukti, pembahasan, kesimpulan, dan
+            rekomendasi
+          </summary>
+          <div className="evaluation-notes-grid">
+            <label>
+              Bukti pendukung (satu referensi per baris)
+              <textarea
+                name="evidenceReferencesText"
+                defaultValue={evidenceText}
+                readOnly={evaluation?.status === "finalized"}
+              />
+            </label>
+            <label>
+              Catatan pembahasan instruktur
+              <textarea
+                name="discussionNotes"
+                defaultValue={evaluation?.discussion_notes ?? ""}
+                readOnly={evaluation?.status === "finalized"}
+              />
+            </label>
+            <label>
+              Kesimpulan kolektif
+              <textarea
+                name="collectiveSummary"
+                defaultValue={evaluation?.collective_summary ?? ""}
+                readOnly={evaluation?.status === "finalized"}
+              />
+            </label>
+            <label>
+              Rekomendasi ringkas
+              <textarea
+                name="recommendationSummary"
+                defaultValue={evaluation?.recommendation_summary ?? ""}
+                readOnly={evaluation?.status === "finalized"}
+              />
+            </label>
+          </div>
+        </details>
         <div className="evaluation-decision-grid">
           <label>
             Keputusan kelulusan
@@ -208,8 +221,9 @@ export function EvaluationDecisionForm({
                 type="submit"
                 formAction={finalizeCollectiveEvaluation}
                 blocked={overall.status !== "ready_for_collective_evaluation"}
+                confirmMessage="Finalisasi evaluasi ini? Nilai akan dikunci dan snapshot dibuat. Nilai tidak dapat diedit setelah ini."
                 reason={`Finalisasi belum tersedia sampai cakupan setiap aspek minimal ${policy?.minimum_coverage ?? 80}% dan semua indikator yang kurang dinilai sudah dilengkapi.`}
-                href={`/dashboard/evaluasi?eventId=${eventId ?? ""}&participantId=${participantId ?? ""}&versionId=${selectedVersionId ?? ""}`}
+                href={`/dashboard/evaluasi?eventId=${eventId ?? ""}&participantId=${participantId ?? ""}&versionId=${isCombined ? "combined" : (selectedVersionId ?? "")}`}
               >
                 Finalisasi dan simpan snapshot
               </BlockedActionButton>

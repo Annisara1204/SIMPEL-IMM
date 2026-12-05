@@ -11,6 +11,7 @@ type Props = Omit<
   blocked?: boolean;
   reason?: string;
   href?: string;
+  confirmMessage?: string;
 };
 
 /** Tombol yang tetap bisa difokus dan menjelaskan alasan saat belum tersedia. */
@@ -18,6 +19,7 @@ export function BlockedActionButton({
   blocked = false,
   reason = "Aksi ini belum tersedia.",
   href,
+  confirmMessage,
   onClick,
   formAction,
   children,
@@ -36,6 +38,11 @@ export function BlockedActionButton({
             event.preventDefault();
             event.stopPropagation();
             setOpen(true);
+            return;
+          }
+          if (confirmMessage && !window.confirm(confirmMessage)) {
+            event.preventDefault();
+            event.stopPropagation();
             return;
           }
           onClick?.(event);

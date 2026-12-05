@@ -6,6 +6,6 @@ const reportLabels: Record<string, string> = {
 };
 
 export function reportStatusLabel(status: string | null | undefined): string {
-  if (!status) return "Status belum tersedia";
+  if (!status) return "Status belum dikenal";
   return reportLabels[status] ?? status;
 }

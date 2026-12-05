@@ -39,6 +39,13 @@
   color: var(--muted);
 }
 
+.btn--blocked {
+  background: var(--color-primary-wash);
+  color: var(--color-label);
+  border: 1px solid var(--color-border-strong);
+  cursor: not-allowed;
+}
+
 .btn--primary:disabled {
   border: 1px solid var(--color-border);
   background: var(--color-surface-tint);

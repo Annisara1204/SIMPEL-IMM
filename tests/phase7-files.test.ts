@@ -254,14 +254,14 @@ test("PDF menampilkan grafik rata-rata nilai per materi", async () => {
     "GRAFIK RATA-RATA NILAI PER MATERI",
     "Materi 1",
     "Materi 2",
-    "70/100",
-    "82/100",
-    "Rata-rata 76",
+    "70.0/100",
+    "82.0/100",
+    "Rata-rata 76.0",
     "M1 = AIK",
     "M2 = Character Building",
     "RINGKASAN PER MATERI",
     "PERUBAHAN",
-    "+12",
+    "+12.0",
   ])
     assert.ok(content.includes(section), `Bagian tidak ditemukan: ${section}`);
   assert.ok(content.includes("[3 3] 0 d"), "Garis rata-rata tidak digambar");

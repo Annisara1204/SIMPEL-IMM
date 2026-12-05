@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { decisionLabel } from "@/lib/decision-labels";
+import { statusBadgeClass } from "@/lib/badge-class";
 import type { Phase7Home } from "@/lib/phase7-home";
 
 export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
@@ -210,8 +211,10 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
               : "Belum ada rapor yang diterbitkan untuk akun ini."}
           </p>
         </div>
-        <span className={report ? "badge badge--success" : "temporary-pill"}>
-          {report ? "PUBLISHED" : "MENUNGGU HASIL"}
+        <span
+          className={statusBadgeClass(report ? "published" : "provisional")}
+        >
+          {report ? "Diterbitkan" : "Menunggu hasil"}
         </span>
       </div>
       {report ? (
@@ -219,7 +222,10 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
           <article>
             <small>Skor akhir</small>
             <strong>
-              {Number(report.snapshot_data?.overall?.score ?? 0).toFixed(1)}/100
+              {typeof report.snapshot_data?.overall?.score === "number" &&
+              Number.isFinite(report.snapshot_data.overall.score)
+                ? `${report.snapshot_data.overall.score.toFixed(1)}/100`
+                : "—"}
             </strong>
           </article>
           <article>

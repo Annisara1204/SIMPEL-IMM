@@ -1,7 +1,7 @@
 const labels: Record<string, string> = {
   draft: "Draf · dapat diedit",
   submitted: "Dikirim · menunggu Observer",
-  finalized: "Selesai",
+  finalized: "Pengajuan selesai",
   under_review: "Sedang ditinjau · terkunci",
   administrative_published: "Hasil administrasi diterbitkan",
   screening: "Tahap screening",
@@ -11,5 +11,7 @@ const labels: Record<string, string> = {
 
 /** Label status pengajuan Komisariat untuk tampilan. */
 export function submissionStatusLabel(status: string | null): string {
-  return status ? (labels[status] ?? status) : "Status belum diketahui";
+  return status
+    ? (labels[status] ?? "Status belum dikenal")
+    : "Status belum dikenal";
 }

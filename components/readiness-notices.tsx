@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import Link from "next/link";
 import type { ReadinessNotice } from "@/lib/readiness-notices";
 
@@ -10,32 +10,48 @@ type Props = {
   scopeKey: string;
 };
 
+const CHANGE_EVENT = "imm:readiness-change";
+
+function subscribe(callback: () => void) {
+  window.addEventListener(CHANGE_EVENT, callback);
+  return () => window.removeEventListener(CHANGE_EVENT, callback);
+}
+
+function readSession(key: string): string {
+  try {
+    return window.sessionStorage.getItem(key) ?? "";
+  } catch {
+    return "";
+  }
+}
+
 export function ReadinessNotices({ notices, scopeKey }: Props) {
-  const [hidden, setHidden] = useState<string[]>(() => {
-    if (typeof window === "undefined") return [];
+  const sessionKey = `readiness:${scopeKey}`;
+  const stored = useSyncExternalStore(
+    subscribe,
+    () => readSession(sessionKey),
+    () => "",
+  );
+  const hidden = useMemo(() => {
+    if (!stored) return [];
     try {
-      const raw = window.sessionStorage.getItem(`readiness:${scopeKey}`);
-      if (!raw) return [];
-      const parsed: unknown = JSON.parse(raw);
+      const parsed: unknown = JSON.parse(stored);
       return Array.isArray(parsed)
         ? parsed.filter((item): item is string => typeof item === "string")
         : [];
     } catch {
       return [];
     }
-  });
+  }, [stored]);
 
   function dismiss(id: string) {
     const next = [...hidden, id];
-    setHidden(next);
     try {
-      window.sessionStorage.setItem(
-        `readiness:${scopeKey}`,
-        JSON.stringify(next),
-      );
+      window.sessionStorage.setItem(sessionKey, JSON.stringify(next));
     } catch {
       // Penyimpanan sesi tidak tersedia; pengingat tetap hilang di halaman ini.
     }
+    window.dispatchEvent(new Event(CHANGE_EVENT));
   }
 
   const visible = notices.filter((notice) => !hidden.includes(notice.id));

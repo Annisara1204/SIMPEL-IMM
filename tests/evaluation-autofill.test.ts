@@ -71,7 +71,7 @@ test("catatan pembahasan hanya menggabungkan catatan moderasi yang ada", () => {
   ])
     assert.ok(result.discussionNotes.includes(part));
   const empty = buildAutofillSuggestions({ ...base, moderationNotes: [] });
-  assert.ok(empty.discussionNotes.includes("Tidak ada catatan moderasi"));
+  assert.ok(empty.discussionNotes.includes("Belum ada catatan moderasi"));
 });
 
 test("kesimpulan kolektif memuat ringkasan dan penanda draf, bukan keputusan", () => {
@@ -93,10 +93,10 @@ test("kolom tanpa sumber tetap terisi dengan teks status yang jujur", () => {
     aspectAggregates: [],
   });
   assert.ok(result.evidenceReferences.includes("Belum ada bukti tertulis"));
-  assert.ok(result.recommendationSummary.includes("Belum ada indikator"));
-  assert.ok(result.discussionNotes.includes("Tidak ada catatan moderasi"));
+  assert.ok(result.recommendationSummary.includes("Belum ada nilai indikator"));
+  assert.ok(result.discussionNotes.includes("Belum ada catatan moderasi"));
   assert.ok(result.strengths.includes("Belum ada aspek"));
-  assert.ok(result.developmentAreas.includes("Tidak ada indikator"));
+  assert.ok(result.developmentAreas.includes("Belum ada nilai indikator"));
   for (const value of Object.values(result)) assert.ok(value.length > 0);
 });
 

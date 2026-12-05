@@ -51,6 +51,18 @@ test("aspek disatukan berdasarkan nama walau ID versi berbeda", () => {
   assert.equal(summaries[0].aspectScores.get("Disiplin & tanggung jawab"), 3.5);
 });
 
+test("snapshot belum final tidak ikut dirangkum", () => {
+  const summaries = summarizeParticipants([
+    row("p1", "Angga", 64, "pass", "2026-11-20T10:00:00Z", "a", 4),
+    {
+      ...row("p1", "Angga", 10, "pass", "2026-11-28T10:00:00Z", "b", 1),
+      finalized_at: null,
+    },
+  ]);
+  assert.equal(summaries.length, 1);
+  assert.equal(summaries[0].finalScore, 64);
+});
+
 test("peserta berbeda tidak digabung", () => {
   const summaries = summarizeParticipants([
     row("p1", "Angga", 64, "pass", "2026-11-20T10:00:00Z", "a", 4),

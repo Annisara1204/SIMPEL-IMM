@@ -64,8 +64,9 @@ export default async function ProfilePage({
         <p className="login-eyebrow">PROFIL AKUN</p>
         <h1>Profil saya</h1>
         <p className="login-description">
-          Isi informasi diri Anda. Data pribadi hanya dapat dilihat oleh Anda
-          dan Admin Sistem.
+          Isi informasi diri Anda. Rincian data pribadi hanya dapat dilihat dan
+          diubah oleh Anda sendiri. Nama lengkap dan foto dapat dilihat akun
+          lain yang berwenang.
         </p>
         {query.status === "saved" && (
           <p className="profile-success" role="status">

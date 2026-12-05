@@ -84,18 +84,19 @@ export function Phase7ReportTable({
             {filteredRows.length} baris sesuai filter. Draft/Submitted tidak
             dihitung sebagai hasil resmi.
           </p>
+          <p className="data-caption">
+            Centang rapor Published untuk memilih. Tanpa pilihan, tombol ZIP
+            mengunduh semua rapor Published.
+          </p>
         </div>
         <button
           type="button"
           disabled={busy || !publishedRows.length}
           onClick={() => void exportBulk()}
         >
-          Unduh{" "}
           {selectedPublishedRows.length
-            ? `${selectedPublishedRows.length} terpilih`
-            : publishedRows.length
-              ? `${publishedRows.length} rapor`
-              : "semua rapor"}{" "}
+            ? `Unduh PDF terpilih (${selectedPublishedRows.length})`
+            : `Unduh semua rapor (${publishedRows.length})`}{" "}
           (ZIP)
         </button>
       </div>
@@ -105,10 +106,21 @@ export function Phase7ReportTable({
           <progress value={progress.done} max={progress.total} />
         </p>
       )}
-      <div className="competency-matrix-scroll">
+      <div
+        className="competency-matrix-scroll"
+        role="region"
+        aria-label="Tabel status rapor peserta"
+        tabIndex={0}
+      >
         <table className="competency-matrix">
           <thead>
             <tr>
+              <th scope="col">Peserta</th>
+              <th scope="col">Kelompok / Komisariat</th>
+              <th scope="col">Skor / Coverage</th>
+              <th scope="col">Keputusan</th>
+              <th scope="col">Status</th>
+              <th scope="col">Aksi</th>
               <th scope="col">
                 <input
                   type="checkbox"
@@ -132,12 +144,6 @@ export function Phase7ReportTable({
                   }
                 />
               </th>
-              <th scope="col">Peserta</th>
-              <th scope="col">Kelompok / Komisariat</th>
-              <th scope="col">Skor / Coverage</th>
-              <th scope="col">Keputusan</th>
-              <th scope="col">Status</th>
-              <th scope="col">Aksi</th>
             </tr>
           </thead>
           <tbody>
@@ -152,32 +158,6 @@ export function Phase7ReportTable({
                 : undefined;
               return (
                 <tr key={row.snapshot_id ?? row.participant_id}>
-                  <td>
-                    <input
-                      type="checkbox"
-                      aria-label={`Pilih rapor ${row.display_name}${
-                        rowVersion ? ` · ${rowVersion}` : ""
-                      }`}
-                      disabled={!row.published_at}
-                      checked={
-                        !!row.published_at &&
-                        row.snapshot_id !== null &&
-                        selectedBulkIds.includes(row.snapshot_id)
-                      }
-                      onChange={(change) =>
-                        setSelectedBulkIds((current) =>
-                          change.target.checked
-                            ? [
-                                ...new Set([
-                                  ...current,
-                                  row.snapshot_id ?? row.participant_id,
-                                ]),
-                              ]
-                            : current.filter((id) => id !== row.snapshot_id),
-                        )
-                      }
-                    />
-                  </td>
                   <th scope="row">
                     <Link
                       prefetch={false}
@@ -196,6 +176,7 @@ export function Phase7ReportTable({
                       ? `${scoreOf(row)?.toFixed(1) ?? "—"}/100`
                       : "Belum final"}
                     <small>
+                      {" · "}
                       {coverageOf(row) === null
                         ? "Coverage belum tersedia"
                         : `Coverage ${coverageOf(row)!.toFixed(1)}%`}
@@ -311,6 +292,32 @@ export function Phase7ReportTable({
                         </form>
                       </details>
                     )}
+                  </td>
+                  <td>
+                    <input
+                      type="checkbox"
+                      aria-label={`Pilih rapor ${row.display_name}${
+                        rowVersion ? ` · ${rowVersion}` : ""
+                      }`}
+                      disabled={!row.published_at}
+                      checked={
+                        !!row.published_at &&
+                        row.snapshot_id !== null &&
+                        selectedBulkIds.includes(row.snapshot_id)
+                      }
+                      onChange={(change) =>
+                        setSelectedBulkIds((current) =>
+                          change.target.checked
+                            ? [
+                                ...new Set([
+                                  ...current,
+                                  row.snapshot_id ?? row.participant_id,
+                                ]),
+                              ]
+                            : current.filter((id) => id !== row.snapshot_id),
+                        )
+                      }
+                    />
                   </td>
                 </tr>
               );

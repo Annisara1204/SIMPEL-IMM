@@ -37,6 +37,7 @@ import {
   updateDevelopmentRecommendation,
 } from "./actions";
 import { DataUnavailable } from "@/components/data-unavailable";
+import { ConfirmFormAction } from "@/components/confirm-form-action";
 
 type Props = {
   searchParams: Promise<{
@@ -738,23 +739,25 @@ export default async function CollectiveEvaluationPage({
               </section>
             )
           )}
-          <h3>Pilih peserta</h3>
-          {participantRows.map((person) => (
-            <Link
-              prefetch={false}
-              className="assessment-event-option"
-              key={person.id}
-              href={`/dashboard/evaluasi?eventId=${eventId}&participantId=${person.id}`}
-            >
-              <strong>{person.display_name}</strong>
-              <span>
-                {person.student_number ?? "NIM belum diisi"} ·{" "}
-                {person.group_name ?? "Kelompok belum diisi"} ·{" "}
-                {person.commissariat}
-              </span>
-              <span className="assessment-event-arrow">→</span>
-            </Link>
-          ))}
+          <details className="rubric-edit">
+            <summary>Pilih peserta ({participantRows.length})</summary>
+            {participantRows.map((person) => (
+              <Link
+                prefetch={false}
+                className="assessment-event-option"
+                key={person.id}
+                href={`/dashboard/evaluasi?eventId=${eventId}&participantId=${person.id}`}
+              >
+                <strong>{person.display_name}</strong>
+                <span>
+                  {person.student_number ?? "NIM belum diisi"} ·{" "}
+                  {person.group_name ?? "Kelompok belum diisi"} ·{" "}
+                  {person.commissariat}
+                </span>
+                <span className="assessment-event-arrow">→</span>
+              </Link>
+            ))}
+          </details>
         </section>
       )}
       {displayParticipant && selectedEvent && (
@@ -1415,8 +1418,9 @@ export default async function CollectiveEvaluationPage({
                   </div>
                 ))}
                 <h3>3 · Tindak lanjut</h3>
-                <form
+                <ConfirmFormAction
                   action={finalizeAllEvaluations}
+                  message={`Finalisasi semua evaluasi gabungan ${selectedEvent?.name ?? "pada kegiatan ini"} yang sudah memiliki keputusan dan alasan? Setiap evaluasi yang siap dikunci dan menghasilkan satu snapshot. Nilai tidak dapat diedit setelah ini.`}
                   className="evaluation-action-form"
                 >
                   <input type="hidden" name="eventId" value={eventId} />
@@ -1429,7 +1433,7 @@ export default async function CollectiveEvaluationPage({
                   <button type="submit" className="btn btn--outline">
                     Finalisasi semua evaluasi gabungan yang siap
                   </button>
-                </form>
+                </ConfirmFormAction>
               </>
             )}
             {!isModerator && (

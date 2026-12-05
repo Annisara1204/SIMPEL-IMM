@@ -21,7 +21,16 @@ Alur lengkap proses rapor HKI sampai 5 Desember 2026 ada di `docs/ALUR-PROSES-RA
   - `app/styles/shell.css`: hilangkan garis bawah `.nav-link` & `.period-button`, perbaiki kontras `.avatar` (marun lembut, bukan hijau), `.topbar` sticky blur, ukuran teks menu/eyebrow/footer dinaikkan.
   - `app/styles/primitives.css`: elevasi `.panel`, ukuran judul/subjudul `.panel-heading`/`.section-heading`, `.badge`, dan `.btn--quiet`.
   - `components/phase7-dashboard-home.tsx` & `app/styles/views.css`: 11 metrik dikelompokkan menjadi **Operasional & Partisipasi** dan **Progres & Keputusan Rapor** dengan aksen warna status; baris *Monitoring per kegiatan* memakai pill ringkas dan tombol `.btn--outline`; perbaikan `.login-page`/`.login-card`, `.event-manage-card`, `.assessment-event-option`, `.rubric-add-form`, `.rubric-editor-grid`, dan `.users-heading`.
-- Verifikasi: `npm run check` dan `npm run build` dijalankan setelah perubahan akhir; tangkapan layar lokal `/` dan `/login` diperiksa di browser. **Belum ada deploy ke produksi.**
+- Verifikasi: `npm run check` dan `npm run build` dijalankan setelah perubahan akhir; tangkapan layar lokal `/` dan `/login` diperiksa di browser. **Deploy ke produksi selesai pada commit `c573bae` (backup `20261205-uiux`).**
+
+## Sesi 5 Desember 2026 — Perbaikan layout yang penuh sesak (*cluttered*)
+
+- Audit halaman dalam produksi (`/dashboard/peserta`, `/dashboard/kegiatan`, `/dashboard/evaluasi`, dan sidebar Admin) menemukan form *Tambah* yang terbuka penuh di atas daftar, header tabel `Bobot 20%` yang menempel, link `Analisis bukti observasi` polos, serta sidebar 18 item yang memanjang ke bawah.
+- Diubah:
+  - `app/dashboard/kegiatan/page.tsx`: tautan *Lihat kegiatan diarsipkan* dipindah ke header sebagai tombol outline; form *Tambah kegiatan* dilipat ke dalam `<details>` (`+ Tambah kegiatan baru`) agar daftar kegiatan menjadi fokus utama.
+  - `app/dashboard/peserta/page.tsx`: form *Tambah peserta* dilipat ke dalam `<details>` (`+ Tambah peserta ke ...`) sehingga tabel daftar peserta langsung terlihat di atas.
+  - `app/dashboard/evaluasi/page.tsx` & `app/styles/views.css`: tombol `Analisis bukti observasi →` dipindah ke header halaman sebagai `.btn--outline`; `.competency-matrix thead th small` diberi `display: block` agar `Bobot %` turun ke baris kedua di bawah nama aspek; tambah gaya `.collapsible-action-card`, `.collapsible-action-inline`, dan `.heading-actions`.
+  - `components/app-shell.tsx` & `app/styles/shell.css`: menu Admin Sistem dikelompokkan ulang dan grup `PENGATURAN & MASTER` dibuat lipat (`<details>`, otomatis terbuka bila halaman aktif ada di dalamnya); tinggi item menu dirapikan (`36px`) agar menu harian muat di layar.
 
 ## Sesi 5 Desember 2026 — Gate terbit rapor gabungan
 

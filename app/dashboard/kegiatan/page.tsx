@@ -99,7 +99,22 @@ export default async function ActivitiesPage({
               : "Kelola seluruh kegiatan dan peserta yang terhubung dengannya."}
           </p>
         </div>
-        <span className="tag">UJI COBA</span>
+        <div className="heading-actions">
+          {profile.role === "admin_system" && (
+            <Link
+              prefetch={false}
+              className="btn btn--outline btn--sm"
+              href={
+                showArchived
+                  ? "/dashboard/kegiatan"
+                  : "/dashboard/kegiatan?archived=1"
+              }
+            >
+              {showArchived ? "← Kegiatan aktif" : "Lihat kegiatan diarsipkan"}
+            </Link>
+          )}
+          <span className="tag">UJI COBA</span>
+        </div>
       </div>
       {createStatus === "success" && (
         <p className="notice">
@@ -113,88 +128,75 @@ export default async function ActivitiesPage({
         </p>
       )}
       {createStatus === "failed" && <DataUnavailable />}
-      {profile.role === "admin_system" && (
-        <p className="notice">
-          {showArchived ? (
-            <Link prefetch={false} href="/dashboard/kegiatan">
-              ← Kembali ke kegiatan aktif
-            </Link>
-          ) : (
-            <Link prefetch={false} href="/dashboard/kegiatan?archived=1">
-              Lihat kegiatan yang diarsipkan
-            </Link>
-          )}
-        </p>
-      )}
-      {profile.role === "admin_system" && (
-        <section className="event-manage-card">
-          <div className="event-manage-title">
-            <div>
-              <h2>Tambah kegiatan untuk trial</h2>
-              <p>
-                Isi informasi pelatihan yang akan datang. Kegiatan dibuat dengan
-                status Direncanakan.
-              </p>
-            </div>
+      {profile.role === "admin_system" && !showArchived && (
+        <details
+          className="event-manage-card collapsible-action-card"
+          open={createStatus === "invalid" || createStatus === "failed"}
+        >
+          <summary className="collapsible-action-summary">
+            <span>+ Tambah kegiatan baru</span>
+            <small>Buat kegiatan pelatihan baru untuk dikelola</small>
+          </summary>
+          <div className="collapsible-action-body">
+            <form action={createEvent} className="event-edit-form">
+              <label>
+                Nama kegiatan
+                <input
+                  required
+                  minLength={3}
+                  maxLength={120}
+                  name="name"
+                  defaultValue="PK IMM FEB UM Bandung"
+                />
+              </label>
+              <label>
+                Penyelenggara/Komisariat
+                <input
+                  required
+                  minLength={2}
+                  maxLength={120}
+                  name="commissariat"
+                  defaultValue="PK IMM FEB UM Bandung"
+                />
+              </label>
+              <label>
+                Tema (opsional)
+                <input
+                  maxLength={200}
+                  name="theme"
+                  placeholder="Tema pelatihan"
+                />
+              </label>
+              <label>
+                Nama penyelenggara (opsional)
+                <input
+                  maxLength={160}
+                  name="organizer"
+                  placeholder="Nama organisasi penyelenggara"
+                />
+              </label>
+              <label>
+                Lokasi
+                <input
+                  required
+                  minLength={2}
+                  maxLength={160}
+                  name="location"
+                  placeholder="Isi lokasi pelatihan"
+                />
+              </label>
+              <label>
+                Tanggal mulai
+                <input required type="date" name="startsOn" />
+              </label>
+              <label>
+                Tanggal selesai
+                <input required type="date" name="endsOn" />
+              </label>
+              <button type="submit">Buat kegiatan</button>
+            </form>
           </div>
-          <form action={createEvent} className="event-edit-form">
-            <label>
-              Nama kegiatan
-              <input
-                required
-                minLength={3}
-                maxLength={120}
-                name="name"
-                defaultValue="PK IMM FEB UM Bandung"
-              />
-            </label>
-            <label>
-              Penyelenggara/Komisariat
-              <input
-                required
-                minLength={2}
-                maxLength={120}
-                name="commissariat"
-                defaultValue="PK IMM FEB UM Bandung"
-              />
-            </label>
-            <label>
-              Tema (opsional)
-              <input
-                maxLength={200}
-                name="theme"
-                placeholder="Tema pelatihan"
-              />
-            </label>
-            <label>
-              Nama penyelenggara (opsional)
-              <input
-                maxLength={160}
-                name="organizer"
-                placeholder="Nama organisasi penyelenggara"
-              />
-            </label>
-            <label>
-              Lokasi
-              <input
-                required
-                minLength={2}
-                maxLength={160}
-                name="location"
-                placeholder="Isi lokasi pelatihan"
-              />
-            </label>
-            <label>
-              Tanggal mulai
-              <input required type="date" name="startsOn" />
-            </label>
-            <label>
-              Tanggal selesai
-              <input required type="date" name="endsOn" />
-            </label>
-            <button type="submit">Buat kegiatan</button>
-          </form>
-        </section>
+        </details>
       )}
       {error ? (
         <DataUnavailable />

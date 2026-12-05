@@ -559,17 +559,18 @@ export default async function CollectiveEvaluationPage({
             Agregasi skor Observer terpisah dari nilai sumber; keputusan
             kelulusan tetap ditetapkan melalui pembahasan kolektif.
           </p>
-          {isModerator && eventId && (
-            <p className="privacy-note">
-              <Link
-                prefetch={false}
-                href={`/dashboard/analisis-bukti?eventId=${eventId}`}
-              >
-                Analisis bukti observasi
-              </Link>
-            </p>
-          )}
         </div>
+        {isModerator && eventId && (
+          <div className="heading-actions">
+            <Link
+              prefetch={false}
+              className="btn btn--outline btn--sm"
+              href={`/dashboard/analisis-bukti?eventId=${eventId}`}
+            >
+              Analisis bukti observasi →
+            </Link>
+          </div>
+        )}
       </div>
       <ReadinessNotices
         notices={readinessNotices}

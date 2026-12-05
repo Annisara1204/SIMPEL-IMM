@@ -45,29 +45,45 @@ const menuByRole: Record<AppRole, NavItem[]> = {
   public: [{ label: "Dashboard", icon: LayoutDashboard, group: "INFORMASI" }],
   admin_system: [
     ...PROFESSIONAL_MENU,
-    { label: "Pengguna", icon: GraduationCap, group: "PENGELOLAAN" },
-    { label: "Pengaturan Pengingat", icon: BellRing, group: "PENGELOLAAN" },
-    { label: "Komisariat", icon: Building2, group: "PENGELOLAAN" },
-    { label: "Kegiatan DAD", icon: CalendarDays, group: "PENGELOLAAN" },
-    { label: "Peserta", icon: UserRound, group: "PENGELOLAAN" },
-    {
-      label: "Pengaturan Penilaian",
-      icon: SlidersHorizontal,
-      group: "PENGELOLAAN",
-    },
-    { label: "Kerangka DAD", icon: FileText, group: "PENGELOLAAN" },
-    { label: "Observasi", icon: Eye, group: "DATA & LAPORAN" },
-    { label: "Seleksi Komisariat", icon: ClipboardCheck, group: "PENGELOLAAN" },
+    { label: "Kegiatan DAD", icon: CalendarDays, group: "MENU UTAMA" },
+    { label: "Peserta", icon: UserRound, group: "MENU UTAMA" },
+    { label: "Seleksi Komisariat", icon: ClipboardCheck, group: "MENU UTAMA" },
+    { label: "Observasi", icon: Eye, group: "PENILAIAN & LAPORAN" },
     {
       label: "Evaluasi Kolektif",
       icon: MessagesSquare,
-      group: "DATA & LAPORAN",
+      group: "PENILAIAN & LAPORAN",
     },
-    { label: "Analitik & Rekap", icon: BarChart3, group: "DATA & LAPORAN" },
-    { label: "Analisis Bukti", icon: ScanText, group: "DATA & LAPORAN" },
-    { label: "Peringkat Peserta", icon: Trophy, group: "DATA & LAPORAN" },
-    { label: "Laporan & Rapor", icon: ClipboardList, group: "DATA & LAPORAN" },
-    { label: "Impor Hasil Tes", icon: Upload, group: "DATA & LAPORAN" },
+    {
+      label: "Laporan & Rapor",
+      icon: ClipboardList,
+      group: "PENILAIAN & LAPORAN",
+    },
+    {
+      label: "Peringkat Peserta",
+      icon: Trophy,
+      group: "PENILAIAN & LAPORAN",
+    },
+    {
+      label: "Analitik & Rekap",
+      icon: BarChart3,
+      group: "PENILAIAN & LAPORAN",
+    },
+    { label: "Analisis Bukti", icon: ScanText, group: "PENILAIAN & LAPORAN" },
+    { label: "Impor Hasil Tes", icon: Upload, group: "PENILAIAN & LAPORAN" },
+    { label: "Pengguna", icon: GraduationCap, group: "PENGATURAN & MASTER" },
+    { label: "Komisariat", icon: Building2, group: "PENGATURAN & MASTER" },
+    {
+      label: "Pengaturan Penilaian",
+      icon: SlidersHorizontal,
+      group: "PENGATURAN & MASTER",
+    },
+    { label: "Kerangka DAD", icon: FileText, group: "PENGATURAN & MASTER" },
+    {
+      label: "Pengaturan Pengingat",
+      icon: BellRing,
+      group: "PENGATURAN & MASTER",
+    },
   ],
   bidang_kader: [
     ...PROFESSIONAL_MENU,
@@ -181,36 +197,57 @@ export function AppShell({
           </div>
         </div>
         <nav aria-label="Navigasi utama">
-          {groups.map((group) => (
-            <div className="nav-group" key={group}>
-              <p>{group}</p>
-              {items
-                .filter((item) => item.group === group)
-                .map((item) => {
-                  const href = navHref(item.label, role ?? "public");
-                  if (!href) return null;
-                  const isCurrent = isActiveNav(pathname, href);
-                  return (
-                    <Link
-                      prefetch={false}
-                      key={item.label}
-                      className={`nav-link ${isCurrent ? "active" : ""}`}
-                      href={href}
-                      aria-current={isCurrent ? "page" : undefined}
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      <item.icon
-                        className="nav-icon"
-                        aria-hidden="true"
-                        size={17}
-                        strokeWidth={1.8}
-                      />
-                      {item.label}
-                    </Link>
-                  );
-                })}
-            </div>
-          ))}
+          {groups.map((group) => {
+            const groupItems = items.filter((item) => item.group === group);
+            const hasActiveItem = groupItems.some((item) => {
+              const href = navHref(item.label, role ?? "public");
+              return href ? isActiveNav(pathname, href) : false;
+            });
+            const renderLinks = () =>
+              groupItems.map((item) => {
+                const href = navHref(item.label, role ?? "public");
+                if (!href) return null;
+                const isCurrent = isActiveNav(pathname, href);
+                return (
+                  <Link
+                    prefetch={false}
+                    key={item.label}
+                    className={`nav-link ${isCurrent ? "active" : ""}`}
+                    href={href}
+                    aria-current={isCurrent ? "page" : undefined}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    <item.icon
+                      className="nav-icon"
+                      aria-hidden="true"
+                      size={16}
+                      strokeWidth={1.8}
+                    />
+                    {item.label}
+                  </Link>
+                );
+              });
+
+            if (group === "PENGATURAN & MASTER") {
+              return (
+                <details
+                  className="nav-group nav-group-details"
+                  key={group}
+                  open={hasActiveItem}
+                >
+                  <summary>{group}</summary>
+                  {renderLinks()}
+                </details>
+              );
+            }
+
+            return (
+              <div className="nav-group" key={group}>
+                <p>{group}</p>
+                {renderLinks()}
+              </div>
+            );
+          })}
         </nav>
         <div className="sidebar-bottom">
           <div>

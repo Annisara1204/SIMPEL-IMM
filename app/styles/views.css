@@ -2600,8 +2600,17 @@
   top: 0;
   z-index: 2;
   background: var(--color-surface-tint);
-  color: var(--muted);
+  color: var(--ink-strong);
   font-size: 12px;
+  font-weight: 700;
+}
+
+.competency-matrix thead th small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
 }
 
 .competency-matrix th:first-child {
@@ -3457,4 +3466,59 @@
   font-size: 13px;
   font-weight: 600;
   color: var(--ink-soft);
+}
+
+.heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.collapsible-action-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.collapsible-action-inline {
+  margin: 14px 0 18px;
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-wash);
+  overflow: hidden;
+}
+
+.collapsible-action-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--color-primary-dark);
+  background: var(--color-primary-wash);
+  transition: background 0.15s ease;
+}
+
+.collapsible-action-summary::-webkit-details-marker {
+  display: none;
+}
+
+.collapsible-action-summary:hover {
+  background: var(--color-primary-soft);
+}
+
+.collapsible-action-summary small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.collapsible-action-body {
+  padding: 18px 20px 20px;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
 }

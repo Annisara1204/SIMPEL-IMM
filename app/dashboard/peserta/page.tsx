@@ -123,84 +123,93 @@ export default async function ParticipantsPage() {
               </p>
             )}
             {!!commissariats?.length && (
-              <form
-                action={addParticipant}
-                className="participant-add-form participant-profile-form"
-              >
-                <input type="hidden" name="eventId" value={event.id} />
-                <label>
-                  Nama lengkap *
-                  <input
-                    required
-                    minLength={2}
-                    maxLength={120}
-                    name="displayName"
-                    placeholder="Contoh: Peserta Simulasi 06"
-                  />
-                </label>
-                <label>
-                  NIM (opsional)
-                  <input
-                    maxLength={40}
-                    name="studentNumber"
-                    placeholder="Nomor induk mahasiswa"
-                  />
-                </label>
-                <label>
-                  Kelompok (opsional)
-                  <input
-                    maxLength={100}
-                    name="groupName"
-                    placeholder="Contoh: Kelompok 1"
-                  />
-                </label>
-                <label>
-                  Asal Komisariat *
-                  <CommissariatOptions commissariats={commissariats} />
-                </label>
-                <label>
-                  Jurusan/program studi *
-                  <input
-                    required
-                    minLength={2}
-                    maxLength={120}
-                    name="major"
-                    placeholder="Contoh: Program Studi Simulasi"
-                  />
-                </label>
-                <label>
-                  Tahun angkatan *
-                  <input
-                    required
-                    type="number"
-                    min={1900}
-                    max={2100}
-                    step={1}
-                    name="entryYear"
-                    placeholder="Contoh: 2024"
-                  />
-                </label>
-                <label>
-                  Jabatan (opsional)
-                  <input
-                    maxLength={120}
-                    name="position"
-                    placeholder="Contoh: Ketua Bidang"
-                  />
-                </label>
-                <label>
-                  Foto formal (opsional)
-                  <input
-                    type="file"
-                    name="photo"
-                    accept="image/jpeg,image/png"
-                  />
-                  <small>
-                    Jika tersedia: jas IMM, latar putih. JPG/PNG, maks. 5 MB.
-                  </small>
-                </label>
-                <button type="submit">Tambah peserta</button>
-              </form>
+              <details className="collapsible-action-inline">
+                <summary className="collapsible-action-summary">
+                  <span>+ Tambah peserta ke {event.name}</span>
+                  <small>Buka formulir pendaftaran peserta baru</small>
+                </summary>
+                <div className="collapsible-action-body">
+                  <form
+                    action={addParticipant}
+                    className="participant-add-form participant-profile-form"
+                  >
+                    <input type="hidden" name="eventId" value={event.id} />
+                    <label>
+                      Nama lengkap *
+                      <input
+                        required
+                        minLength={2}
+                        maxLength={120}
+                        name="displayName"
+                        placeholder="Contoh: Peserta Simulasi 06"
+                      />
+                    </label>
+                    <label>
+                      NIM (opsional)
+                      <input
+                        maxLength={40}
+                        name="studentNumber"
+                        placeholder="Nomor induk mahasiswa"
+                      />
+                    </label>
+                    <label>
+                      Kelompok (opsional)
+                      <input
+                        maxLength={100}
+                        name="groupName"
+                        placeholder="Contoh: Kelompok 1"
+                      />
+                    </label>
+                    <label>
+                      Asal Komisariat *
+                      <CommissariatOptions commissariats={commissariats} />
+                    </label>
+                    <label>
+                      Jurusan/program studi *
+                      <input
+                        required
+                        minLength={2}
+                        maxLength={120}
+                        name="major"
+                        placeholder="Contoh: Program Studi Simulasi"
+                      />
+                    </label>
+                    <label>
+                      Tahun angkatan *
+                      <input
+                        required
+                        type="number"
+                        min={1900}
+                        max={2100}
+                        step={1}
+                        name="entryYear"
+                        placeholder="Contoh: 2024"
+                      />
+                    </label>
+                    <label>
+                      Jabatan (opsional)
+                      <input
+                        maxLength={120}
+                        name="position"
+                        placeholder="Contoh: Ketua Bidang"
+                      />
+                    </label>
+                    <label>
+                      Foto formal (opsional)
+                      <input
+                        type="file"
+                        name="photo"
+                        accept="image/jpeg,image/png"
+                      />
+                      <small>
+                        Jika tersedia: jas IMM, latar putih. JPG/PNG, maks. 5
+                        MB.
+                      </small>
+                    </label>
+                    <button type="submit">Tambah peserta</button>
+                  </form>
+                </div>
+              </details>
             )}
             {event.participants.length ? (
               <div className="table-wrap">

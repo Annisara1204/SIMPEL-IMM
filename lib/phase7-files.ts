@@ -683,6 +683,10 @@ function reportRows(report: ReportFileData): DrawRow[] {
     rows.push({ kind: "space", height: 8 });
   }
 
+  const publishedCombined =
+    report.snapshotData?.aggregationMode === "material_average" &&
+    Boolean(report.publishedAt);
+
   if (!report.eventSummary && report.materialRecap?.length) {
     heading("REKAP NILAI PER MATERI");
     rows.push({
@@ -697,6 +701,7 @@ function reportRows(report: ReportFileData): DrawRow[] {
       repeatable: true,
     });
     report.materialRecap.forEach((item, index) => {
+      const statusFinal = publishedCombined || item.status === "final";
       rows.push({
         kind: "tableRow",
         zebra: index % 2 === 1,
@@ -714,10 +719,10 @@ function reportRows(report: ReportFileData): DrawRow[] {
           },
           {
             x: 314,
-            lines: [item.status === "final" ? "Final" : "Sementara"],
+            lines: [statusFinal ? "Final" : "Sementara"],
             pill: {
-              text: item.status === "final" ? "Final" : "Sementara",
-              tone: item.status === "final" ? "maroon" : "muted",
+              text: statusFinal ? "Final" : "Sementara",
+              tone: statusFinal ? "maroon" : "muted",
             },
           },
           {
@@ -744,7 +749,9 @@ function reportRows(report: ReportFileData): DrawRow[] {
     });
     rows.push({ kind: "space", height: 4 });
     text(
-      "Nilai sementara dihitung dari penilaian terkini; bukan hasil resmi dan tidak mengubah snapshot.",
+      publishedCombined
+        ? "Rekap ini berasal dari snapshot gabungan yang sudah diterbitkan; snapshot tetap tidak diubah."
+        : "Nilai sementara dihitung dari penilaian terkini; bukan hasil resmi dan tidak mengubah snapshot.",
       8,
       MUTED,
     );

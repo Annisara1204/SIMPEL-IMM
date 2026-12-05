@@ -310,6 +310,38 @@ test("PDF memuat rekap semua materi berlabel status", async () => {
     assert.ok(content.includes(section), `Bagian tidak ditemukan: ${section}`);
 });
 
+test("PDF snapshot gabungan Published menandai rekap materi sebagai Final", async () => {
+  const withCombined = {
+    ...sample,
+    publishedAt: "2026-12-05T00:00:00Z",
+    snapshotData: {
+      ...sample.snapshotData,
+      aggregationMode: "material_average" as const,
+      materialScores: [],
+    },
+    materialRecap: [
+      {
+        versionId: "aik",
+        label: "Pelatihan v1 · AIK",
+        score: 62,
+        status: "provisional" as const,
+        ready: true,
+        aspects: [{ name: "Disiplin & tanggung jawab", score: 70 }],
+      },
+    ],
+  };
+  const content = new TextDecoder().decode(
+    new Uint8Array(await createReportPdf(withCombined).arrayBuffer()),
+  );
+  assert.ok(content.includes("Final"));
+  assert.ok(!content.includes("Sementara"));
+  assert.ok(
+    content.includes(
+      "Rekap ini berasal dari snapshot gabungan yang sudah diterbitkan",
+    ),
+  );
+});
+
 test("PDF memakai ringkasan aspek dan materi tanpa radar serta tabel indikator", async () => {
   const withIndicators = {
     ...sample,

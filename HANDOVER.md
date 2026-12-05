@@ -1,6 +1,6 @@
 # Handover — IMM Observer
 
-**Terakhir diperbarui:** 4 Desember 2026 (seluruh rencana perapian visual/UIUX diterapkan dan diverifikasi)
+**Terakhir diperbarui:** 5 Desember 2026 (worktree lain diintegrasikan dan migrasi progres diterapkan di lokal)
 **Lokasi proyek:** `C:\Users\Lenovo\Documents\project` (dev Windows); salinan kerja sesi ini: `/home/ibaysander/Documents/Freelance/SIMPEL-IMM` (Linux)
 
 Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi lama tersimpan verbatim di `docs/archive/`:
@@ -9,6 +9,14 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 - `docs/archive/BLUEPRINT-status-2026-11-12.md` — status proyek yang semula di BLUEPRINT.md
 
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
+
+## Sesi 5 Desember 2026 — Integrasi worktree lain
+
+- Pekerjaan perapian visual/UIUX di-commit sebagai `617461b` di branch `refactor/perapian-visual-uiux` (50 berkas) sebelum branch lain diintegrasikan.
+- Worktree `fix-evaluasi-gabungan` berisi commit `6d8ec9a` yang mengirim `evaluationScope=combined` dan `versionId=combined` pada form gabungan. Perbaikannya sudah diserap manual ke working tree sebelum commit, lalu worktree dihapus. Metadata worktree mati `/tmp/opencode/imm-progress-satu-peran` dibersihkan dengan `git worktree prune`; branch `refactor/progress-satu-peran` tetap dipertahankan.
+- Commit `7fc43d6` ("Satu peran cukup untuk progres penilaian") di-cherry-pick bersih menjadi `7c21677`. Perubahan ini mengganti progres per penilai menjadi satu baris agregat per kegiatan dan menambah migrasi `20261204230000_single_role_assessment_progress_v1.sql` beserta rollback-nya.
+- Migrasi diterapkan ke Supabase lokal: fungsi `get_event_assessment_progress` ada satu, grant `anon` nol. Browser lokal menampilkan "Progres penilaian", bukan judul lama, dan console tanpa error.
+- Verifikasi setelah integrasi: `npm run check` exit 0 (132 tes) dan `npm run build` exit 0. **Belum ada deploy produksi.**
 
 ## Sesi 4 Desember 2026 — Rencana perapian visual dan UI/UX
 

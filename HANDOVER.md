@@ -31,6 +31,7 @@ Alur lengkap proses rapor HKI sampai 5 Desember 2026 ada di `docs/ALUR-PROSES-RA
   - `app/dashboard/peserta/page.tsx`: form *Tambah peserta* dilipat ke dalam `<details>` (`+ Tambah peserta ke ...`) sehingga tabel daftar peserta langsung terlihat di atas.
   - `app/dashboard/evaluasi/page.tsx` & `app/styles/views.css`: tombol `Analisis bukti observasi →` dipindah ke header halaman sebagai `.btn--outline`; `.competency-matrix thead th small` diberi `display: block` agar `Bobot %` turun ke baris kedua di bawah nama aspek; tambah gaya `.collapsible-action-card`, `.collapsible-action-inline`, dan `.heading-actions`.
   - `components/app-shell.tsx` & `app/styles/shell.css`: menu Admin Sistem dikelompokkan ulang dan grup `PENGATURAN & MASTER` dibuat lipat (`<details>`, otomatis terbuka bila halaman aktif ada di dalamnya); tinggi item menu dirapikan (`36px`) agar menu harian muat di layar.
+  - `app/dashboard/observasi/page.tsx`, `components/observation-participant-card.tsx`, & `app/styles/views.css`: tombol kembali di Observasi dirapikan ke `.observation-breadcrumbs` berjarak, header & badge status dikelompokkan dengan garis pemisah, dan tiap baris peserta menampilkan nama di kiri + badge status berwarna di kanan.
 
 ## Sesi 5 Desember 2026 — Gate terbit rapor gabungan
 

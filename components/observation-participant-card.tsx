@@ -2,6 +2,7 @@
 import { asRows, firstRelated } from "@/lib/relations";
 import { categorizeScore } from "@/lib/scoring";
 import { submissionStatusLabel } from "@/lib/submission-status";
+import { statusBadgeClass } from "@/lib/badge-class";
 import { AssessmentRatingCell } from "@/app/dashboard/observasi/assessment-rating-cell";
 import { SubmissionControls } from "@/app/dashboard/observasi/submission-controls";
 import {
@@ -94,7 +95,15 @@ export function ObservationParticipantCard({
   return (
     <details className="observation-participant" key={participant.id}>
       <summary>
-        {participant.display_name} · {submissionStatusLabel(status)}
+        <span className="obs-participant-name">
+          <span className="obs-participant-chevron" aria-hidden="true">
+            ▸
+          </span>
+          {participant.display_name}
+        </span>
+        <span className={`badge ${statusBadgeClass(status)}`}>
+          {submissionStatusLabel(status)}
+        </span>
       </summary>
       <div className="score-summary">
         <strong>

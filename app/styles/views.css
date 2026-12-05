@@ -1243,10 +1243,59 @@
 }
 
 .observation-participant summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   cursor: pointer;
+  list-style: none;
   font-weight: 700;
+  color: var(--ink-strong);
+  padding: 2px 0;
+}
+
+.observation-participant summary::-webkit-details-marker {
+  display: none;
+}
+
+.obs-participant-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--color-primary-dark);
-  list-style-position: inside;
+}
+
+.obs-participant-chevron {
+  font-size: 12px;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+
+.observation-participant[open] .obs-participant-chevron {
+  transform: rotate(90deg);
+}
+
+.observation-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.observation-header {
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--color-border-soft);
+  flex-wrap: wrap;
+}
+
+.observation-header-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
 .observation-aspect {

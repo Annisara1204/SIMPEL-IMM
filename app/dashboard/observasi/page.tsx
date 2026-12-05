@@ -336,13 +336,26 @@ export default async function ObservationsPage({
 
       {selectedEvent && (
         <>
-          <Link
-            prefetch={false}
-            className="users-back"
-            href="/dashboard/observasi"
-          >
-            ← Pilih kegiatan lain
-          </Link>
+          <div className="observation-breadcrumbs">
+            <Link
+              prefetch={false}
+              className="btn btn--outline btn--sm"
+              href="/dashboard/observasi"
+            >
+              ← Pilih kegiatan lain
+            </Link>
+            {selectedPhaseIsValid &&
+              selectedType &&
+              (selectedStage !== "training" || selectedMaterial) && (
+                <Link
+                  prefetch={false}
+                  className="btn btn--outline btn--sm"
+                  href={`/dashboard/observasi?eventId=${selectedEvent.id}&stage=${selectedStage}${selectedMaterial ? `&materialId=${selectedMaterial.id}` : ""}`}
+                >
+                  ← Pilih jenis penilaian lain
+                </Link>
+              )}
+          </div>
           {!selectedStage && (
             <section className="event-manage-card">
               <div className="event-manage-title">
@@ -490,15 +503,8 @@ export default async function ObservationsPage({
             selectedType &&
             (selectedStage !== "training" || selectedMaterial) && (
               <>
-                <Link
-                  prefetch={false}
-                  className="users-back"
-                  href={`/dashboard/observasi?eventId=${selectedEvent.id}&stage=${selectedStage}${selectedMaterial ? `&materialId=${selectedMaterial.id}` : ""}`}
-                >
-                  ← Pilih jenis penilaian lain
-                </Link>
                 <section className="event-manage-card">
-                  <div className="event-manage-title">
+                  <div className="event-manage-title observation-header">
                     <div>
                       <p className="login-eyebrow">
                         {stageLabel}
@@ -531,13 +537,15 @@ export default async function ObservationsPage({
                           .join(", ") || "belum ada"}
                       </p>
                     </div>
-                    <span className="badge badge--neutral">
-                      Penilaian individu · belum difinalisasi
-                    </span>
-                    <AutosaveStatusRegion />
-                    {activeVersion && (
-                      <AssessmentRealtime versionId={activeVersion.id} />
-                    )}
+                    <div className="observation-header-badges">
+                      <span className="badge badge--neutral">
+                        Penilaian individu · belum difinalisasi
+                      </span>
+                      <AutosaveStatusRegion />
+                      {activeVersion && (
+                        <AssessmentRealtime versionId={activeVersion.id} />
+                      )}
+                    </div>
                   </div>
                   {!activeVersion ? (
                     <p className="notice notice--empty">

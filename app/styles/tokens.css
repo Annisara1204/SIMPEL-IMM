@@ -15,15 +15,15 @@
   --color-primary-glow: #8b1e3f12;
 
   /* Permukaan dan garis */
-  --color-surface: #fff;
-  --color-surface-soft: #faf8f9;
+  --color-surface: #ffffff;
+  --color-surface-soft: #faf7f8;
   --color-surface-raised: #fffdfd;
-  --color-surface-tint: #f8f4f5;
-  --canvas: #f8f7f8;
-  --color-border: #eee8eb;
-  --color-border-soft: #f0ecee;
-  --color-border-input: #ded7da;
-  --color-border-strong: #d9c3cb;
+  --color-surface-tint: #f6f1f3;
+  --canvas: #f3eff1;
+  --color-border: #e6dde1;
+  --color-border-soft: #efe9ec;
+  --color-border-input: #d2c6cb;
+  --color-border-strong: #c9b5be;
   --color-border-danger: #e3a4b4;
   --line: var(--color-border);
   --color-disabled: #d6cbd0;
@@ -67,7 +67,9 @@
 
   /* Bayangan dan penutup layar */
   --scrim: #64142d55;
-  --shadow-sm: 0 2px 8px #4c17251f;
-  --shadow-md: 0 18px 48px #3c162010;
-  --shadow-lg: 12px 0 35px #152b2014;
+  --shadow-sm:
+    0 1px 3px rgba(48, 28, 36, 0.06), 0 1px 2px rgba(48, 28, 36, 0.04);
+  --shadow-md:
+    0 14px 34px rgba(48, 28, 36, 0.09), 0 3px 8px rgba(48, 28, 36, 0.05);
+  --shadow-lg: 12px 0 35px rgba(21, 43, 32, 0.08);
 }

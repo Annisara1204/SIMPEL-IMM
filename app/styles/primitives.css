@@ -78,7 +78,7 @@
   padding: 0;
   background: transparent;
   color: var(--color-primary);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -114,8 +114,9 @@
   min-width: 0;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 17px 18px;
+  border-radius: var(--radius-xl);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
 }
 
 .panel-heading,
@@ -127,25 +128,26 @@
 }
 
 .panel-heading {
-  margin-bottom: 17px;
+  margin-bottom: 18px;
 }
 
 .section-heading {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .panel-heading h2,
 .section-heading h2 {
   font:
-    700 14px var(--font-manrope),
+    700 16px var(--font-manrope),
     sans-serif;
   letter-spacing: -0.25px;
+  color: var(--ink-strong);
   margin: 0 0 4px;
 }
 
 .panel-heading p,
 .section-heading p {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
   margin: 0;
 }
@@ -153,10 +155,13 @@
 /* ---------- Lencana status ---------- */
 
 .badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   border-radius: var(--radius-pill);
-  padding: 5px 7px;
-  font-size: 11px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
 }
 

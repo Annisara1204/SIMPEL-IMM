@@ -15,30 +15,31 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
             </p>
           </div>
         </div>
+        <div className="metrics-group-label">Operasional &amp; Partisipasi</div>
         <div className="users-metrics-grid">
-          <article>
+          <article className="metric-card metric-card--primary">
             <small>Kegiatan dapat diakses</small>
             <strong>{data.events.length}</strong>
           </article>
-          <article>
+          <article className="metric-card">
             <small>Peserta</small>
             <strong>
               {data.events.reduce((sum, item) => sum + item.participants, 0)}
             </strong>
           </article>
-          <article>
+          <article className="metric-card">
             <small>Sesi/rubrik aktif</small>
             <strong>
               {data.events.reduce((sum, item) => sum + item.sessions, 0)}
             </strong>
           </article>
-          <article>
+          <article className="metric-card">
             <small>Penilai ditugaskan</small>
             <strong>
               {data.events.reduce((sum, item) => sum + item.reviewers, 0)}
             </strong>
           </article>
-          <article>
+          <article className="metric-card">
             <small>Kiriman asesmen</small>
             <strong>
               {data.events.reduce(
@@ -47,37 +48,40 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
               )}
             </strong>
           </article>
-          <article>
+        </div>
+        <div className="metrics-group-label">Progres &amp; Keputusan Rapor</div>
+        <div className="users-metrics-grid">
+          <article className="metric-card metric-card--info">
             <small>Rapor selesai</small>
             <strong>
               {data.events.reduce((sum, item) => sum + item.finalized, 0)}
             </strong>
           </article>
-          <article>
+          <article className="metric-card metric-card--success">
             <small>Rapor diterbitkan</small>
             <strong>
               {data.events.reduce((sum, item) => sum + item.published, 0)}
             </strong>
           </article>
-          <article>
+          <article className="metric-card metric-card--warning">
             <small>Provisional</small>
             <strong>
               {data.events.reduce((sum, item) => sum + item.provisional, 0)}
             </strong>
           </article>
-          <article>
+          <article className="metric-card metric-card--success">
             <small>Lulus</small>
             <strong>
               {data.events.reduce((sum, item) => sum + item.passed, 0)}
             </strong>
           </article>
-          <article>
+          <article className="metric-card metric-card--danger">
             <small>Tidak lulus</small>
             <strong>
               {data.events.reduce((sum, item) => sum + item.notPassed, 0)}
             </strong>
           </article>
-          <article>
+          <article className="metric-card metric-card--warning">
             <small>Perlu pembahasan</small>
             <strong>
               {data.events.reduce(
@@ -88,17 +92,50 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
           </article>
         </div>
         <section className="event-manage-card">
-          <h2>Monitoring per kegiatan</h2>
+          <div className="panel-heading">
+            <div>
+              <h2>Monitoring per kegiatan</h2>
+              <p>
+                Ringkasan progres penilaian dan penerbitan rapor per kegiatan
+              </p>
+            </div>
+          </div>
           {data.events.length ? (
             data.events.map((item) => (
-              <article className="assignment-row" key={item.id}>
-                <div>
+              <article
+                className="assignment-row monitoring-event-row"
+                key={item.id}
+              >
+                <div className="monitoring-event-info">
                   <strong>{item.name}</strong>
+                  {item.unavailable ? (
+                    <small>Data snapshot Fase 6 belum tersedia</small>
+                  ) : (
+                    <div className="monitoring-pills">
+                      <span className="badge badge--neutral">
+                        {item.participants} peserta
+                      </span>
+                      <span className="badge badge--neutral">
+                        {item.sessions} sesi · {item.reviewers} penilai
+                      </span>
+                      <span className="badge badge--finalized">
+                        {item.finalized} selesai
+                      </span>
+                      <span className="badge badge--published">
+                        {item.published} terbit
+                      </span>
+                      <span className="badge badge--provisional">
+                        {item.provisional} sementara
+                      </span>
+                      <span className="badge badge--neutral">
+                        Rata-rata{" "}
+                        {item.averageScore === null
+                          ? "—"
+                          : item.averageScore.toFixed(1)}
+                      </span>
+                    </div>
+                  )}
                   <small>
-                    {item.unavailable
-                      ? "Data snapshot Fase 6 belum tersedia"
-                      : `${item.participants} peserta · ${item.sessions} sesi · ${item.reviewers} penilai · ${item.assessmentSubmissions} kiriman · ${item.finalized} selesai · ${item.published} diterbitkan · ${item.provisional} sementara · rata-rata ${item.averageScore === null ? "—" : item.averageScore.toFixed(1)}`}
-                    <br />
                     Aktivitas asesmen terakhir:{" "}
                     {item.latestActivity
                       ? new Date(item.latestActivity).toLocaleString("id-ID")
@@ -107,10 +144,10 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
                 </div>
                 <Link
                   prefetch={false}
-                  className="btn btn--quiet"
+                  className="btn btn--outline btn--sm"
                   href={`/dashboard/laporan?eventId=${item.id}`}
                 >
-                  Buka dashboard laporan →
+                  Buka laporan →
                 </Link>
               </article>
             ))

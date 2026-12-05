@@ -1,6 +1,6 @@
 # Handover — IMM Observer
 
-**Terakhir diperbarui:** 5 Desember 2026 (worktree lain diintegrasikan dan migrasi progres diterapkan di lokal)
+**Terakhir diperbarui:** 5 Desember 2026 (peningkatan visual UI/UX pada shell, form, dashboard, login, dan halaman kerja)
 **Lokasi proyek:** `C:\Users\Lenovo\Documents\project` (dev Windows); salinan kerja sesi ini: `/home/ibaysander/Documents/Freelance/SIMPEL-IMM` (Linux)
 
 Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi lama tersimpan verbatim di `docs/archive/`:
@@ -11,6 +11,17 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
 
 Alur lengkap proses rapor HKI sampai 5 Desember 2026 ada di `docs/ALUR-PROSES-RAPOR-HKI-DESEMBER-2026.md`.
+
+## Sesi 5 Desember 2026 — Peningkatan visual UI/UX (berdasarkan audit live)
+
+- Audit visual langsung di `http://43.173.33.195:8080/` menemukan empat penyebab utama tampilan masih terasa datar/kasar meski `RENCANA-PERAPIAN-VISUAL-UIUX.md` sudah diterapkan: (1) link menu sidebar (`.nav-link`) dan tombol `.period-button` masih bergaris bawah; (2) `<select>` pada Laporan & Rapor dan Peringkat Peserta tampil mentah tanpa padding/border; (3) 11 kartu metrik di Dashboard seragam tanpa pengelompokan/aksen status; (4) banyak teks keterangan 9–10 px dan kartu putih hampir menyatu dengan latar `--canvas`.
+- Diubah:
+  - `app/styles/tokens.css`: kontras kanvas (`#f3eff1`), border (`#e6dde1`), dan elevasi bayangan (`--shadow-sm`, `--shadow-md`) diperjelas.
+  - `app/styles/base.css`: gaya global seragam untuk `select`, `input`, dan `textarea` (tinggi minimal 40 px, padding, radius, hover).
+  - `app/styles/shell.css`: hilangkan garis bawah `.nav-link` & `.period-button`, perbaiki kontras `.avatar` (marun lembut, bukan hijau), `.topbar` sticky blur, ukuran teks menu/eyebrow/footer dinaikkan.
+  - `app/styles/primitives.css`: elevasi `.panel`, ukuran judul/subjudul `.panel-heading`/`.section-heading`, `.badge`, dan `.btn--quiet`.
+  - `components/phase7-dashboard-home.tsx` & `app/styles/views.css`: 11 metrik dikelompokkan menjadi **Operasional & Partisipasi** dan **Progres & Keputusan Rapor** dengan aksen warna status; baris *Monitoring per kegiatan* memakai pill ringkas dan tombol `.btn--outline`; perbaikan `.login-page`/`.login-card`, `.event-manage-card`, `.assessment-event-option`, `.rubric-add-form`, `.rubric-editor-grid`, dan `.users-heading`.
+- Verifikasi: `npm run check` dan `npm run build` dijalankan setelah perubahan akhir; tangkapan layar lokal `/` dan `/login` diperiksa di browser. **Belum ada deploy ke produksi.**
 
 ## Sesi 5 Desember 2026 — Gate terbit rapor gabungan
 

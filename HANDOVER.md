@@ -10,6 +10,13 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
 
+## Sesi 5 Desember 2026 — Gate terbit rapor gabungan
+
+- Penyebab rapor gabungan gagal terbit: `publish_assessment_report` memeriksa `valid` dan `coverage` pada tiap aspek, tetapi `buildCombinedEvaluation` hanya menyimpan `aspectName`, `score`, dan `scoreOutOf100`. Uji publish menghasilkan `Snapshot belum memenuhi syarat terbit`.
+- Perbaikan: migrasi `20261205090000_publish_combined_report_gate_v1.sql` dan rollback-nya. Untuk `aggregationMode='material_average'`, gate kini memeriksa `overall.status` serta `materialScores` yang semuanya `ready`; gate material lama tidak diubah. Migrasi dipasang di produksi, grant `anon` tetap tidak ada.
+- Delapan snapshot gabungan berhasil diterbitkan: enam aksi `published` dan dua `republished` untuk Akhthaf dan Anra. Ringkasan produksi: 9 peserta, 8 final, 8 published, 1 provisional (Kafa menunggu nilai pengganti FGD). Total baris publikasi 10 untuk 8 peserta.
+- Unduh PDF setelah perbaikan ini belum diuji lewat browser produksi. Kode aplikasi tidak di-deploy ulang; hanya fungsi basis data yang berubah.
+
 ## Sesi 5 Desember 2026 — Integrasi worktree lain
 
 - Pekerjaan perapian visual/UIUX di-commit sebagai `617461b` di branch `refactor/perapian-visual-uiux` (50 berkas) sebelum branch lain diintegrasikan.

@@ -10,6 +10,8 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
 
+Alur lengkap proses rapor HKI sampai 5 Desember 2026 ada di `docs/ALUR-PROSES-RAPOR-HKI-DESEMBER-2026.md`.
+
 ## Sesi 5 Desember 2026 — Gate terbit rapor gabungan
 
 - Penyebab rapor gabungan gagal terbit: `publish_assessment_report` memeriksa `valid` dan `coverage` pada tiap aspek, tetapi `buildCombinedEvaluation` hanya menyimpan `aspectName`, `score`, dan `scoreOutOf100`. Uji publish menghasilkan `Snapshot belum memenuhi syarat terbit`.

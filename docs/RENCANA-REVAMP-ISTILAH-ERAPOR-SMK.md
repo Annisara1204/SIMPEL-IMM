@@ -1,6 +1,6 @@
 # Rencana Revamp Istilah IMM Observer Mengacu Panduan Lengkap eRapor SMK
 
-Status: **RENCANA + BATCH 0 DAN BATCH 2 SELESAI DIKerjakan 10 DESEMBER 2026 SESUAI JAWABAN PEMILIK (Bagian 14).** Batch 1 tidak ada perubahan karena semua label dipertahankan. Batch 3 (skema) tidak dibuka. Belum ada perubahan basis data atau produksi; perubahan kode hanya judul PDF pada Batch 2.
+Status: **SELESAI 10 DESEMBER 2026 (scope A atas pilihan pemilik).** Batch 0 dan Batch 2 ter-commit `c78699e`, catatan penutup `c3a6c60`, deploy produksi selesai sebagai `c3a6c60` (backup `20261210-211827`, restart ke-80), dan baris baseline produksi pertama ditambah dari ekspor nyata sesudah deploy (audit 72). Batch 1 tidak ada perubahan karena semua label dipertahankan. Batch 3 (skema) tidak dibuka. Tidak ada perubahan basis data.
 
 Tanggal kajian: 10 Desember 2026.
 Kode yang dikaji: `main` commit `4a15b34` (10 Desember 2026).

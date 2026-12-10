@@ -1,0 +1,36 @@
+Jika ingin memperbaiki kelompok PKL yang telah diinput silakan klik tombol edit yang terdapat
+pada kolom opsi untuk setiap baris kelompok.
+Jika ingin menghapus kelompok silakan klik tombol Hapus yang terdapat pada kolom opsi untuk
+tiap baris kelompok . Bila anda menghapus kelompok pastikan bahwa kelompok tersebut belum
+dinilai. Jika sudah dinilai sebaiknya hapus dulu nilainya dan anggota kelompok tersebut.
+
+
+
+
+            Gambar 144 : Langkah-langkah mengubah dan menghapus data kelompok PKL
+
+
+
+Setelah berhasil menambahkan data Kelompok PKL, langkah selanjutnya adalah menambah
+anggota kelompok untuk masing-masing kelompok PKL tersebut.
+Untuk menambah data anggota kelompok langkahnya : klik tombol “anggota” pada kolom anggota
+sesuai kelompok yang ingin ditambahkan siswanya sehingga akan tampil halaman daftar anggota
+kelompok.
+Untuk menambahkan anggota kelompok, klik tombol tambah anggota kemudian pilih kelas asal
+siswa yang ingin ditambahkan, sehingga akan tampil daftar siswa di kelas tersebut. Berikutnya
+silakan pilih siswa-siswa yang akan ditambahkan menjadi anggota kelompok dengan mengklik
+tombol “tambahkan” pada kolom opsi.
+Bila ingin menambahkan semua siswa kelas tersebut menjadi anggota kelompok, silakan klik
+tombol “tambahkan semua anggota”
+Jika masih ada anggota kelompok yang ingin ditambahkan, silakan pilih kelasnya kemudian
+tambahkan lagi siswa-siswa yang ingin dijadikan anggota kelompok tersebut.
+Jika sudah semua dipilih klik tombol “kembali” untuk melihat daftar siswa yang menjadi anggota
+kelompok PKL tersebut, atau klik tombol “Close” untuk keluar.
+
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                            Versi 2025
+                                                                                           86
+

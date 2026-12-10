@@ -1,0 +1,28 @@
+                Gambar 93 : Langkah-langkah menambah data kegiatan kokurikuler
+
+
+   Jika ingin mengedit data kokurikuler tersebut, klik tombol "Opsi" kemudian pilih "edit".
+   Lengkapi seluruh data yang diminta, kemudian klik tombol "Simpan" untuk menyimpan data.
+
+
+
+
+                Gambar 94 : Langkah-langkah mengubah data kegiatan kokurikuler
+
+
+b. Menambahkan target profil lulusan yang dikembangkan pada kegiatan kokurikuler.
+   Untuk menambahkan daftar profil lulusan yang ingin dikuatkan pada kegiatan kokurikuler,
+   langkahnya :
+   Buka kembali daftar kegiatan kokurikuler sesuai tema dan fase.
+   Selanjutnya pada kolom opsi, klik "opsi" dan pilih "profil lulusan".
+
+
+
+
+        Gambar 95 : Tombol untuk menambah profil lulusan pada setiap kegiatan kokurikuler
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              59
+

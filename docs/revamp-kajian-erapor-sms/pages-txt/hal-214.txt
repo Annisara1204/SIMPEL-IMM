@@ -1,0 +1,21 @@
+Untuk menampilkan Ketercapaian Nilai Rapor siswa, klik Tombol "Cek Capaian nilai" pada kolom
+Ketuntasan Rapor sehingga akan tampil popup Perkembangan nilai rapor siswa tersebut mulai
+dari semester 1 sampai semester 6.
+
+
+
+
+             Gambar 314 : Langkah-langkah mengecek perkembangan nilai rapor siswa
+
+
+Untuk menampilkan Deskripsi ketercapaian kompetensi siswa, klik Tombol "Cek Deskripsi nilai"
+pada kolom Deskripsi Rapor sehingga akan tampil popup Perkembangan deskripsi capaian
+kompetensi siswa tersebut mulai dari semester 1 sampai semester 6.
+
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                          200
+

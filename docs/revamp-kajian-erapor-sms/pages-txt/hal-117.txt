@@ -1,0 +1,27 @@
+         Gambar 165 : Halaman mapping mata pelajaran transkrip nilai rapor dan buku induk
+
+
+Daftar mata Pelajaran yang ditampilkan didasarkan atas daftar mapel yang digunakan dalam
+pembelajaran.
+Untuk nenambah dan mengubah mapping mapel, silakan lengkapi :
+✓ Nama lokal : diisi dengan nama mata pelajaran yang akan ditampilkan di daftar mapel
+    transkrip.
+✓ Kelompok : diisi dengan kelompok mapel tersebut (diambil dari referensi nama kelompok
+    yang aktif pada data kelompok mapel), jika tidak dikelompokkan, maka pada kelompok dipilih
+    umum.
+✓ Nomor urut : diisi dengan nomor urutan mapel tersebut di transkrip nilai.
+Klik "Simpan Perubahan" untuk menyimpan data.
+klik "Hapus" untuk menghapus data yang salah.
+
+
+
+
+      Gambar 166 : Langkah-langkah mengubah dan menghapus mapping mapel pada buku induk
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                Versi 2025
+                                                                                             103
+

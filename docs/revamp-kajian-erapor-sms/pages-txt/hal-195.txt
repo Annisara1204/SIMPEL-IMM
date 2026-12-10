@@ -1,0 +1,20 @@
+                    Gambar 286 : Langkah-langkah input deskripsi kokurikuler
+
+
+
+K. Mengecek Status Penilaian
+
+1. Cek Status Penilaian
+
+Untuk mengecek status data nilai yang sudah diinput oleh guru mapel, dapat memanfaatkan fitur
+cek status penilaian.
+Untuk membuka status penilaian, klik menu "Cek Penilaian" dan pilih submenu "Status
+Penilaian".
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                            181
+

@@ -1,0 +1,31 @@
+                     Gambar 229 : Tampilan halaman depan (Dashboard) guru
+
+
+Dashboard Guru, menampilkan informasi rekap data dan Link Panduan Penggunaan Aplikasi e-
+Rapor, Panduan Pembelajaran dan Asesmen.
+✓ Untuk membuka panduan penggunaan aplikasi e-Rapor, silakan klik tombol
+
+
+
+  Yang terdapat pada kolom Panduan Aplikasi
+✓ Untuk membuka panduan pembelajaran dan Asesmen Kurikulum Merdeka (KM), silakan klik
+  tombol
+
+
+
+   Yang terdapat pada kolom Panduan Aplikasi
+
+Selain menampilkan informasi rekap data dan link panduan aplikasi, halaman Dashboard guru
+juga menampilkan status kerja guru dan wali kelas. Bagian ini akan menampilkan informasi
+rekaman informasi tentang daftar pekerjaan utama e-Rapor yang sudah dilakukan (dikerjakan),
+persentase pekerjaan dan daftar pekerjaan utama yang belum dikerjakan oleh guru, pembina
+ekskul maupun wali kelas.
+Berikut ini adalah contoh tampilan status kerja guru dan wali kelas pada halaman dashboar guru.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                           141
+

@@ -1,0 +1,42 @@
+                                         BAB I
+                                    INFORMASI UMUM
+
+
+
+A. Penjelasan Singkat Aplikasi e-Rapor SMK
+
+Aplikasi e-Rapor SMK adalah aplikasi/perangkat lunak berbasis web yang berfungsi untuk
+manajemen penilaian dan laporan capaian kompetensi peserta didik (Rapor) pada satuan
+pendidikan jenjang SMK.
+Aplikasi e-Rapor dikembangkan dengan mengacu pada kaidah-kaidah sistem Penilaian/ asesmen
+sebagaimana termuat dalam Panduan Pembelajaran dan Asesmen Kurikulum Merdeka (Tahun
+2022, Tahun 2024 dan Tahun 2025), Panduan Pembelajaran dan Asesmen Kurikulum 2013 Revisi
+(Tahun 2022 dan Tahun 2025), Panduan Pengembangan Projek Penguatan Profil Pelajar
+Pancasila, serta Panduan Kokurikuler.
+Aplikasi e-Rapor terintegrasi dengan aplikasi Dapodik melalui web services yang telah disediakan
+Dapodik.
+Mulai tahun 2025, Pengembangan Aplikasi e-Rapor SMK dilakukan oleh I Nyoman Pasek, S.Pd.,
+M.Pd., seorang praktisi pendidikan sekaligus Pengawas Sekolah Dinas Pendidikan Kepemudaan
+dan Olahraga Provinsi Bali dibantu oleh I Komang Purwata, S.Pd., M.Pd, SMKN 1 Mas Ubud,
+Gianyar Bali.
+Dalam implementasi Aplikasi e-Rapor SMK di lingkungan satuan Pendidikan, Direktorat SMK
+menyiapkan tim teknis untuk dapat membantu kesulitan yang dialami sekolah terkait
+pemanfaatan aplikasi e-Rapor ini agar dapat berjalan sesuai dengan harapan bersama.
+Aplikasi e-Rapor SMK akan terus dikembangkan sesuai kebutuhan dan regulasi yang berlaku serta
+selalu menyesuaikan dengan kebijakan dan perubahan pada Aplikasi Dapodik.
+Aplikasi e-Rapor SMK dapat diunduh dan digunakan secara gratis bagi seluruh sekolah jenjang
+SMK di seluruh Indonesia baik yang menggunakan Kurikulum 2013 maupun Kurikulum Merdeka.
+
+
+B. Alur Data Pada Aplikasi e-Rapor, Dapodik
+
+Aplikasi e-Rapor SMK terintegrasi dengan Dapodik Lokal Sekolah, berikut ini adalah Alur integrasi
+Data pada aplikasi e-Rapor dan Dapodik.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                              1
+

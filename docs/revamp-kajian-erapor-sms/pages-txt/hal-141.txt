@@ -1,0 +1,27 @@
+                 Gambar 204 : Tampilan Hasil generate PDF nilai rapor setiap siswa
+
+
+Jika File Nilai Rapor tersebut ingin dibagikan ke siswa secara daring, klik "Tampilkan pada
+siswa", jika tidak ingin dibagikan ke siswa klik "Sembunyikan dari siswa".
+Untuk menampilkan/menyembunyikan seluruh file rapor di kelas tersebut gunakan Tombol
+"Aksi"
+
+
+
+
+          Gambar 205 : Halaman untuk menampilkan dan menyembunyikan file nilai rapor
+
+
+4. Cetak Nilai PKL
+
+Cetak Rapor PKL adalah membuat halaman nilai PKL siswa dalam format PDF.
+Untuk mencetak Rapor PKL, klik menu "Cetak Nilai ", pilih submenu "Cetak Nilai PKL", sehingga
+tampil halaman cetak seperti gambar.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                     Versi 2025
+                                                                                                  127
+

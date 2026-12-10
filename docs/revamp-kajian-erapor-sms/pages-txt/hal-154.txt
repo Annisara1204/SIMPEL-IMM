@@ -1,0 +1,33 @@
+                               BAB V
+              PANDUAN PENGGUNAAN APLIKASI E-RAPOR SMK
+           UNTUK GURU MATA PELAJARAN, KOORDINATOR PROJEK,
+                    DAN PEMINA EKSTRAKURIKULER
+
+
+
+A. Tugas Guru dalam Aplikasi e-Rapor
+
+Guru memiliki peran masing-masing dengan tugas yang berbeda. Adapun peran guru dalam e-
+Rapor adalah sebagai Guru Mapel, Pembina ekstrakurikuler, Koordinator Projek dan Wali Kelas.
+Berikut ini adalah kegiatan yang dilakukan oleh guru dalam perannya sebagai Guru Mapel,
+Pembina Ekskul dan Koordinator Projek.
+
+
+
+
+                      Gambar 228 : Daftar kerja guru pada aplikasi e-Rapor
+
+
+
+B. Dashboard Guru
+
+Silakan login/masuk aplikasi e-Rapor SMK.
+Setelah anda berhasil login sebagai Guru, maka anda akan diarahkan ke halaman Dashboard Guru.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                          140
+

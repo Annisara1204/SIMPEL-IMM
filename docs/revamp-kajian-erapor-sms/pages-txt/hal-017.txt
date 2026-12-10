@@ -1,0 +1,33 @@
+C. Konfigurasi Jaringan e-Rapor SMK
+
+Untuk menjalankan Aplikasi e-Rapor SMK di sekolah, setiap sekolah diharapkan telah memiliki
+jaringan minimal Local area network (LAN) yang memadai. Berikut ini Adalah bagan jaringan LAN
+sekolah untuk penggunaan Aplikasi e-Rapor SMK.
+
+
+
+
+                       Gambar 2 : Bagan sistem jaringan LAN pada e-Rapor
+
+
+✓ Aplikasi e-Rapor SMK hanya dipasang pada salah satu komputer server (1 sekolah 1 aplikasi)
+✓ Aplikasi e-Rapor tidak boleh diinstal pada setiap komputer guru
+✓ Untuk kerja oleh guru mapel, wali kelas maupun siswa dilakukan melalui browser dengan
+  mengakses IP server e-Rapor
+✓ Untuk menghubungkan komputer Server e-Rapor SMK dengan Dapodik maupun dengan
+  komputer guru/wali/siswa dapat dilakukan dengan menggunakan jaringan LAN baik dengan
+  menggunkan Kabel LAN maupun Wifi
+✓ Selama proses menjalankan e-Rapor SMK, tidak diperlukan koneksi internet, namun bila
+  sekolah ingin mengonlinekan, disarankan dengan cara mengonlinekan komputer server
+  menggunakan IP Public.
+✓ Bila sekolah tidak memiliki IP Public dan tetap ingin bekerja online, maka dapat
+  memanfaatkan layanan Cloud server selama proses pengerjaan e-Rapor.
+  Berikut ini contoh bagan jaringan komputer dengan cloud server.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                            Versi 2025
+                                                                                          3
+

@@ -1,0 +1,35 @@
+ Pada Data Profil Lulusan, klik tombol tambah capaian untuk menambahkan target capaian
+ profil lulusan.
+ Selanjutnya untuk setiap Profil lulusan yang ingin dikembangkan pada kokurikuler tersebut,
+ Klik tombol "tambahkan" (pada kolom Opsi).
+ Tambahkan hanya pada profil lulusan yang dipilih saja.
+ Jika sudah selesai, klik tombol "kembali" untuk melihat daftar profil lulusan yang ingin
+ dikembangkan.
+ Jika ingin membatalkan/menghapus Daftar profil yang ingin dikembangkan, klik tombol
+ "Hapus".
+
+
+
+
+  Gambar 96 : Langkah-langkah menambah daftar profil lulusan pada setiap kegiatan kokurikuler
+
+
+ Jika sudah selesai, klik tombol "Close".
+ Jika sukses menambahkan Daftar Profil Lulusan, maka pada kegiatan kokurikuler akan tampil
+ nama nama Profil Lulusan yang dipilih pada kolom Profil lulusan.
+
+
+
+
+      Gambar 97 : Tampilan hasil penambahan data profil lulusan pada kegiatan kokurikuler
+
+
+Lakukan cara yang sama untuk menambahkan kegiatan kokurikuler dan profil lulusan untuk
+masing-masing tema dan Fase yang dilaksanakan di sekolah.
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                                60
+

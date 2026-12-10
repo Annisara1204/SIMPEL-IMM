@@ -1,0 +1,30 @@
+         Gambar 309 : Langkah-langkah input deskripsi sikap / karakter capaian profil lulusan
+
+
+
+B. Cek Penilaian Kelas
+
+1. Mengecek Status Penilaian
+
+Untuk mengecek status data nilai yang sudah diinput oleh guru mapel, dapat memanfaatkan fitur
+cek status penilaian.
+Untuk membuka status penilaian, klik menu "Cek Penilaian Kelas" dan pilih submenu "Status
+Penilaian".
+Selanjutnya pilih kelas, maka akan ditampilkan status penilaian kelas tersebut.
+
+
+
+
+                      Gambar 310 : Langkah-langkah mengecek status penilaian
+
+
+Data yang ditampilkan pada halaman status nilai adalah jumlah data nilai yang telah diinput pada
+kelas tersebut untuk setiap aspek.
+
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                    Versi 2025
+                                                                                                 197
+

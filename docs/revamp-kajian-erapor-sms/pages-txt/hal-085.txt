@@ -1,0 +1,33 @@
+Untuk menambahkan data Asesor, klik tombol "Tambah Asesor".
+Setelah ditampilkan halaman tambah Asesor, silakan lengkapi datanya sesuai kolom yang telah
+disediakan, klik "Simpan Data" untuk menyimpan datanya.
+
+
+
+
+                       Gambar 118 : Langkah-langkah menambah data Asesor
+
+
+Data Asesor yang telah diinput tidak dapat dihapus, jika terjadi kesalahan silakan di edit dengan
+
+mengklik tombol             .
+
+
+
+
+                       Gambar 119 : Langkah-Langkah Mengedit data Asesor
+
+
+4. Input Data Paket Kompetensi UKK
+
+Paket Kompetensi UKK dipergunakan sebagai referensi penilaian UKK untuk masing-masing
+kompetensi keahlian.
+Untuk melakukan input data Paket Kompetensi UKK, klik menu "Ref. Skill Pas & UKK" dan pilih
+submenu "Ref. Uji Kompetensi".
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                              71
+

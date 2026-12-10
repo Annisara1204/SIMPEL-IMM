@@ -1,0 +1,33 @@
+Catatan :
+Input data tanggal adalah 1 data per semester, berlaku untuk semua file rapor yang dicetak.
+Jika ingin mengubah/menghapus data tanggal rapor, silakan gunakan tombol Opsi kemudian pilih
+Hapus tanggal untuk menghapus data atau edit tanggal untuk mengubah data tanggal.
+
+12. Mengelola Foto Siswa
+
+Halaman Foto siswa akan menampilkan data Nama siswa beserta Foto masing-masing siswa.
+Jika menginginkan rapor diisi dengan foto siswa, maka foto tersebut dapat diupload di menu ini.
+Jika dikosongkan maka halaman cetak rapor tidak terisi foto siswa (foto siswa dapat ditempel
+manual).
+Untuk membuka halaman foto siswa, klik menu "Data Referensi", kemudian klik submenu "Foto
+Siswa".
+
+
+
+
+                            Gambar 68 : Tampilan halaman foto siswa
+
+
+Daftar Siswa pada halaman ini akan tampil bila data pengguna siswa telah dibuat. Jika belum
+tampil, silakan buat data pengguna siswa terlebih dahulu melalui menu "Data Pengguna".
+
+Untuk menambahkan foto siswa, klik "choose file" pada kolom ganti foto, kemudian pilih file foto
+siswa yang sesuai, selanjutnya klik tombol "Ubah" pada kolom Ubah Foto.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                             46
+

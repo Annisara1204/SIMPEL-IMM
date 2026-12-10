@@ -1,0 +1,26 @@
+                  Gambar 202 : Tampilan Hasil cetak PDF nilai rapor seluruh siswa
+
+
+Klik Tombol "Generate Rapor Kelas ini" jika ingin membuat file PDF Nilai Rapor per siswa. Jika
+rapor dibuat per siswa, maka daftar siswa akan dilengkapi dengan link pdf Nilai rapor pada kolom
+File Pdf Rapor Siswa yang tersedia.
+Jika anda ingin membuat file Nilai Rapor untuk siswa tertentu, maka klik tombol "Buat" pada
+kolom cetak ulang Pdf.
+
+
+
+
+                      Gambar 203 : Tampilan generate nilai rapor setiap siswa
+
+
+Catatan :
+jika ingin membuka/mengunduh file tersebut, klik link yang ada pada kolom File Pdf Rapor Siswa
+yang tersedia.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                    Versi 2025
+                                                                                                 126
+

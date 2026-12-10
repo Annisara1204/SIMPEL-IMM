@@ -1,0 +1,17 @@
+▪   Mengatur Konfigurasi Jaringan LAN Client 3 (IP : 192.168.1.24)
+
+
+
+
+             Gambar 379 : Langkah-langkah memasang IP pada komputer client 3
+
+
+▪   Mengatur Konfigurasi Jaringan LAN Client 4 (IP : 192.168.1.25)
+
+
+
+
+                                              Panduan Aplikasi e-Rapor SMK
+                                                                           Versi 2025
+                                                                                        243
+

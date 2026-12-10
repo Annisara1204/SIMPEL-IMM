@@ -1,0 +1,34 @@
+                   Gambar 53 : Langkah-langkah menghapus data pembelajaran
+
+
+
+Sub Pembelajaran merupakan pembelajaran yang ditambahkan secara lokal yang mana mata
+pelajaran yang diajarkan pada setiap kelas ditambahkan langsung di e-Rapor dan diampu oleh
+guru mapel tersebut.
+Untuk menambah data subpembelajaran klik tombol “Tambah Sub Pembelajaran”.
+Pada tampilan tambah mapel, pilih Mata Pelajaran yang akan ditambahkan.
+Jika mata pelajaran tidak tersedia, silakan pilih ”Tambah Mata Pelajaran Baru”, kemudian pilih
+mata pelajaran Tambahan yang paling sesuai.
+Klik “Simpan” untuk menyimpan Data.
+
+
+
+
+                  Gambar 54 : Langkah-langkah menambah data subpembelajaran
+
+
+
+
+7. Mengelola Data Ekstrakurikuler
+
+Halaman Data Ekstrakurikuler menampilkan seluruh data ekstrakurikuler yang terdaftar di e-
+Rapor.
+Data Ekstrakurikuler bersumber dari Dapodik. Penambahan dan Perbaikan Data Ekstrakurikuler
+dilakukan melalui Dapodik.
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                           37
+

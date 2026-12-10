@@ -1,0 +1,37 @@
+✓   Buka file excel format tersebut, kemudian lengkapi datanya, setelah diisi, silakan disimpan
+    dalam format xls atau xlsx.
+
+
+
+
+       Gambar 259 : Langkah-langkah download dan mengisi format import nilai ekstrakurikuler
+
+
+Catatan : Dalam pengisian data nilai pada format excel tersebut, baca keterangan pada format
+dengan cermat agar tidak salah dalam pengisian data.
+
+Selanjutnya untuk proses import, langkahnya :
+Buka kembali halaman input nilai ekstrakurikuler, selanjutnya untuk proses import, klik "choose
+File" pada kolom Pilih File Nilai. Pilih file nilai ekskul yang telah diisi dalam format excel, setelah
+nama file ditampilkan, klik tombol "Import Nilai", tunggu hingga proses selesai.
+
+
+
+
+                      Gambar 260 : Langkah-langkah import nilai esktrakurikuler
+
+
+
+H. Input Nilai Capaian Projek P5
+
+Fitur ini aktif saat koordinator projek login sebelum tahun ajaran 2025/2026.
+Bagi guru yang mendapat tugas tambahan sebagai koordinator projek akan mendapat menu "Nilai
+P5" yang berfungsi untuk menginput Capaian Projek Penguatan Profil Pelajar Pancasila masing-
+masing siswa.
+Untuk membuka Input Capaian Projek Klik menu "Nilai P5", pilih submenu "Input Capaian P5",
+sehingga tampil halaman seperti gambar.
+
+                                                     Panduan Aplikasi e-Rapor SMK
+                                                                                    Versi 2025
+                                                                                                   160
+

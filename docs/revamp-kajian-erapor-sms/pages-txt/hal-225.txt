@@ -1,0 +1,27 @@
+Selanjutnya tentukan ukuran kertas, batas kiri, kanan, atas dan bawah kertas untuk margin hasil
+cetakan. Tentukan apakah hasil cetak dilengkapi dengan tanda tangan kepsek dan wali apa tanpa
+tanda tangan.
+Setelah penentuan batas kertas dan penentuan ada tidaknya tanda tangan, selanjutnya pilih kelas
+untuk menampilkan daftar siswa dan tombol pembuatan halaman buku induk.
+Klik Tombol "Cetak langsung buku induk siswa", jika ingin mencetak/download langsung file
+buku induk seluruh siswa dalam 1 File PDF. atau
+
+
+
+
+                 Gambar 332 : Tampilan Hasil cetak PDF buku induk seluruh siswa
+
+
+Klik Tombol "Generate Buku Induk Siswa Kelas ini" jika ingin membuat file PDF buku induk per
+siswa. Jika buku induk dibuat per siswa, maka daftar siswa akan dilengkapi dengan link pdf buku
+induk pada kolom File Buku Induk Siswa.
+Jika anda ingin membuat file buku induk untuk siswa tertentu, maka klik tombol "Buat" pada
+kolom cetak ulang Pdf.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                                  Versi 2025
+                                                                                               211
+

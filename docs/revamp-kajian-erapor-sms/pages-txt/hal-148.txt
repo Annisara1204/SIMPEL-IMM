@@ -1,0 +1,31 @@
+                    Gambar 217 : Tampilan proses tes koneksi ke Dapodik lokal
+
+
+➢ Klik tombol "Kirim Matev" untuk mengecek dan mengirim Mata Evaluasi Rapor
+
+
+
+
+                 Gambar 218 : tampilan proses kirim matev rapor ke Dapodik lokal
+
+
+➢ Klik tombol "Kirim Nilai" untuk mengecek dan mengirim Nilai Rapor
+
+
+
+
+                 Gambar 219 : tampilan proses kirim nilai rapor ke Dapodik lokal
+
+
+2. Mengecek Nilai Rapor di Dapodik
+
+Untuk mengecek nilai yang terkirim ke Dapodik, dapat dilakukan dengan melihatnya langsung di
+aplikasi Dapodik lokal.
+Silakan login aplikasi Dapodik, kemudian buka menu "Nilai" dan pilih submenu "Rapor".
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                134
+

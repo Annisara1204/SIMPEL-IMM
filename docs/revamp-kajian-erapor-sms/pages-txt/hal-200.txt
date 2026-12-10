@@ -1,0 +1,23 @@
+              Gambar 293 : Tampilan halaman daftar siswa yang diampu oleh wali kelas
+
+
+untuk mengecek detail data Siswa, silakan klik tombol "Opsi"
+yang terdapat disebelah kanan masing-masing siswa, kemudian klik "Detail".
+
+
+
+
+                    Gambar 294 : Langkah-langkah mengecek data detail siswa
+
+
+untuk mengubah/edit data Siswa, silakan klik tombol "Opsi"
+yang terdapat disebelah kanan masing-masing siswa, kemudian klik "edit".
+Silakan lengkapi seluruh data yang diminta, kemudian klik "Simpan".
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              186
+

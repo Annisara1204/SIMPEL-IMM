@@ -1,0 +1,27 @@
+                      Gambar 66 : Langkah-langkah menambah tanggal rapor
+
+
+Pada jendela tambah tanggal isikan :
+✓ Semester : diisi default semester aktif
+✓ Semester ke : pilih semester 1 atau 2. sesuai semester aktif.
+✓ Tempat TTD : diisi dengan tempat tanda tangan rapor (umumnya diisi nama kabupaten atau
+   kecamatan).
+✓ Tanggal Rapor : diisi dengan tanggal berapa rapor akan dibagikan.
+Untuk setting tampilan silakan lengkapi :
+✓ Tulisan Kepala Sekolah: diisi default Kepala Sekolah, jika misalnya KS adalah Plt., maka bisa
+   diisi Plt. Kepala Sekolah.
+✓ Tampilan NIP/NIY KS dan Wali Kelas, defaultnya adalah NIP. Jika ingin mengganti dengan
+   tampilan NIY, silakan diganti dengan yang sesuai.
+✓ TTD Validasi : Pilih Isi TTD Validasi jika ingin pada setiap halaman ada ttd wali kelas sebagai
+   validasi (bila ruang cukup lebar) atau Tanpa TTD jika hanya ada ttd standar di bagian akhir
+   saja (bukan tiap halaman)
+
+
+
+
+                       Gambar 67 : Tampilan hasil penambahan tanggal rapor
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                              45
+

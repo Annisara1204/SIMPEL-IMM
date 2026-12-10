@@ -1,0 +1,18 @@
+                         Gambar 107 : Membuka Halaman Input SKKNI
+
+
+Untuk menambahkan ataupun mengedit data SKKNI, klik tombol "Tambah/Edit SKKNI".
+Setelah ditampilkan halaman input tambah SKKNI, silakan lengkapi datanya sesuai kolom yang
+telah disediakan, klik "Simpan Data" untuk menyimpan datanya.
+
+
+
+
+              Gambar 108 : Langkah-langkah menambah atau mengubah data SKKNI
+
+
+
+                                              Panduan Aplikasi e-Rapor SMK
+                                                                          Versi 2025
+                                                                                       65
+

@@ -1,0 +1,19 @@
+          Gambar 15 : Langkah-langkah membuka menu “Ubah Tampilan” aplikasi e-rapor
+
+
+✓ Pada popup Ubah Tampilan silakan pilih gaya tampilan yang anda inginkan dengan mengklik
+   /checklist salah satu gaya tampilan yang disediakan.
+✓ Untuk mereset dan menghapus gaya tampilan, checklist reset.
+✓ Untuk mengubah warna Header (baris bagian atas termasuk warna Footer), silakan klik salah
+   satu warna header yang diinginkan.
+✓ Untuk mengubah warna Menu (menu bagian kiri / sidebar), silakan klik salah satu warna
+   menu yang diinginkan.
+Berikut ini beberapa contoh tampilan aplikasi.
+
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                          14
+

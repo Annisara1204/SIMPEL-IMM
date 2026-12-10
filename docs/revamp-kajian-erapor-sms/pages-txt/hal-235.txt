@@ -1,0 +1,27 @@
+Catatan :
+jika ingin membuka/mengunduh file tersebut, klik link yang ada pada kolom File Transkrip Nilai.
+
+
+
+
+              Gambar 347 : Tampilan PDF hasil generate transkrip nilai ijazah tiap siswa
+
+
+
+H. Cetak Data Nilai
+
+1. Download dan Cetak Leger Nilai Rapor
+
+Jika semua guru sudah melakukan input nilai rapor, deskripsi ketercapaian kompetensi dan input
+nilai ekskul, maka wali kelas dapat mengunduh leger nilai rapor untuk kelas yang diampu.
+Untuk mengunduh / mencetak leger klik menu "Cetak Nilai", pilih submenu "Leger Rapor",
+sehingga tampil halaman cetak leger seperti gambar.
+Selanjutnya Pilih kelas untuk menampilkan tombol "Download Leger".
+
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                    Versi 2025
+                                                                                                 221
+

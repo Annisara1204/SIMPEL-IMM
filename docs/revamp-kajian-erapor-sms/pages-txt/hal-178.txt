@@ -1,0 +1,21 @@
+                          Gambar 265 : Langkah-langkah import nilai P5
+
+
+Setelah selesai input nilai capaian projek, langkah terakhir yang dilakukan adalah input catatan
+projek. Catatan projek ini memuat deskripsi satu paragraf singkat mengenai pencapaian peserta
+didik yang menggambarkan proses yang paling berkembang dan proses yang masih perlu
+mendapat perhatian.
+Untuk membuat catatan projek tersebut, klik menu "Nilai P5", pilih submenu "Catatan Projek
+Profil", sehingga tampil halaman seperti gambar.
+Pilih kelompok dan projek, maka sistem akan membuatkan catatan projek berdasarkan capaian
+P5 siswa secara otomatis. Jika guru ingin mengubah sesuai catatannya masing-masing, silakan edit
+langsung pada kolom catatan tersebut. Selanjutnya klik "Simpan" data untuk menyimpan catatan
+projek siswa.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                            164
+

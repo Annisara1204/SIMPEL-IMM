@@ -1,0 +1,17 @@
+    Gambar 239 : Langkah-langkah mengisi dan mengubah deskripsi ketercapaian kompetensi siswa
+
+
+Selain input langsung, nilai rapor dan ketercapaian kompetensi dapat diimport langsung dari file
+excel, namun formatnya harus diunduh dari aplikasi e-Rapor ini. Berikut ini adalah langkah input
+nilai rapor melalui metode import.
+Untuk membuka import nilai rapor, klik menu "Input Nilai Rapor", kemudian pilih submenu
+"Import Nilai Rapor", kemudian Pilih Kelas dan Mata Pelajaran yang ingin diisi nilainya,
+sehingga tampil seperti contoh gambar berikut.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                                148
+

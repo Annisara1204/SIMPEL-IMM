@@ -1,0 +1,29 @@
+                      Gambar 33 : Tampilan ketika proses ambil semua data
+
+
+
+E. Data Pengguna e-Rapor SMK
+
+Halaman Pengguna menampilkan informasi daftar pengguna aplikasi e-Rapor baik untuk admin,
+guru maupun siswa.
+Untuk membuka halaman Pengguna, klik menu "Pengguna".
+
+
+
+
+                          Gambar 34 : Tampilan data pengguna e-Rapor
+
+
+Untuk menambah data pengguna silakan klik tombol "Tambah Pengguna", sehingga ditampilkan
+jendela tambah pengguna.
+Pada "Level Pengguna" silakan dipilih level akses pengguna yang ingin ditambahkan, Jika level
+Guru atau siswa, silakan pilih Pengguna yang ingin ditambahkan, lengkapi semua data dengan
+benar, kemudian klik "Simpan".
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                            Versi 2025
+                                                                                          26
+

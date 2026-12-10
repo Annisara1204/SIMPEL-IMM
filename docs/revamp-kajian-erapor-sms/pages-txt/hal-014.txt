@@ -1,0 +1,53 @@
+Gambar 346 : Tombol generate dan tampilan hasil generate transkrip nilai ijazah ............................................ 220
+Gambar 347 : Tampilan PDF hasil generate transkrip nilai ijazah tiap siswa ......................................................... 221
+Gambar 348 : Langkah-langkah membuka halaman cetak leger nilai ....................................................................... 222
+Gambar 349 : Tombol download leger dan tampilan file excel hasil generate leger nilai siswa .................... 222
+Gambar 350 : Tombol download leger dan tampilan hasil generate leger nilai semua semester ................. 223
+Gambar 351 : Tampilan halaman cetak pelengkap rapor siswa ................................................................................... 224
+Gambar 352 : Tampilan Hasil cetak PDF pelengkap rapor seluruh siswa ................................................................ 224
+Gambar 353 : Tampilan generate pelengkap rapor setiap siswa .................................................................................. 225
+Gambar 354 : Tampilan Hasil generate PDF pelengkap rapor setiap siswa ............................................................ 225
+Gambar 355 : Tampilan halaman cetak nilai rapor siswa ................................................................................................ 226
+Gambar 356 : Tampilan Hasil cetak PDF nilai rapor seluruh siswa ............................................................................ 227
+Gambar 357 : Tampilan generate nilai rapor setiap siswa .............................................................................................. 227
+Gambar 358 : Tampilan Hasil generate PDF nilai rapor setiap siswa ......................................................................... 228
+Gambar 359 : Tampilan halaman cetak Rapor PKL siswa ............................................................................................... 228
+Gambar 360 : Tampilan hasil cetak PDF Rapor PKL seluruh siswa ............................................................................. 229
+Gambar 361 : Tampilan generate Rapor PKL setiap siswa .............................................................................................. 229
+Gambar 362 : Tampilan Hasil generate PDF Rapor PKL setiap siswa......................................................................... 230
+Gambar 363 : Tampilan halaman cetak rapor P5 siswa ................................................................................................... 230
+Gambar 364 : Tampilan Hasil cetak PDF rapor P5 seluruh siswa ................................................................................ 231
+Gambar 365 : Tampilan generate rapor P5 setiap siswa .................................................................................................. 232
+Gambar 366 : Tampilan Hasil generate PDF rapor P5 setiap siswa............................................................................. 232
+Gambar 367 : Tampilan halaman depan (Dashboard) siswa .......................................................................................... 233
+Gambar 368 : Langkah-langkah mengecek perkembangan nilai rapor ..................................................................... 234
+Gambar 369 : Langkah-langkah mengecek perkembangan deskripsi ketercapaian kompetensi .................. 235
+Gambar 370 : Tampilan halaman download file rapor ..................................................................................................... 235
+Gambar 371 : Gambar perangkat yang diperlukan untuk membangun LAN .......................................................... 236
+Gambar 372 : Bagan jaringan lokal / LAN sederhana ....................................................................................................... 237
+Gambar 373 : Contoh distribusi IP pada jaringan LAN ..................................................................................................... 238
+Gambar 374 : Langkah-langkah nonaktifkan windows firewall pada server .......................................................... 239
+Gambar 375 : Langkah-langkah memasang IP pada server e-Rapor........................................................................... 240
+Gambar 376 : Langkah-langkah memasang IP pada server Dapodik .......................................................................... 241
+Gambar 377 : Langkah-langkah memasang IP pada komputer client 1 .................................................................... 242
+Gambar 378 : Langkah-langkah memasang IP pada komputer client 2 .................................................................... 242
+Gambar 379 : Langkah-langkah memasang IP pada komputer client 3 .................................................................... 243
+Gambar 380 : Langkah-langkah memasang IP pada komputer client 4 .................................................................... 244
+Gambar 381 : Membuka Command Prompt............................................................................................................................ 244
+Gambar 382 : Input IP server e-Rapor melalui cmd ........................................................................................................... 245
+Gambar 383 : Tampilan hasil ping server e-Rapor dengan status sukses ................................................................. 245
+Gambar 384: Tampilan halaman e-Rapor ketika sukses dipanggil dengan browser .......................................... 246
+Gambar 385 : Membuka Command Prompt............................................................................................................................ 246
+Gambar 386 : Input IP server Dapodik melalui cmd .......................................................................................................... 246
+Gambar 387 : Tampilan hasil ping server Dapodik dengan status sukses ................................................................ 247
+Gambar 388 : Tampilan halaman Dapodik ketika sukses dipanggil dengan browser ......................................... 247
+Gambar 389 : Perangkat untuk membangun jaringan dengan wifi ............................................................................. 248
+Gambar 390 : Langkah-langkah nonaktifkan windows firewall pada server Dapodik dan e-Rapor ............. 249
+Gambar 391 : Langkah-langkah cek IP komputer server e-Rapor................................................................................ 250
+Gambar 392 : Tampilan halaman e-Rapor ketika sukses dipanggil dengan browser ......................................... 251
+
+
+
+
+                                                                               xiii
+

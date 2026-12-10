@@ -1,0 +1,21 @@
+Tampilan halaman input nilai ektrakurikuler oleh pembina ekskul
+
+
+
+
+  Gambar 256 : Langkah-langkah mengisi nilai dan deksripsi nilai ekstrakurikuler oleh pembina ekskul
+
+
+Catatan :
+Jika data siswa belum tampil di daftar ekskul, artinya pengisian data ekskul di Dapodik belum
+lengkap, silakan koordinasikan dengan admin dan operator sekolah.
+Jika input nilai ekstrakurikuler berhasil, maka akan ditampilkan di halaman input seperti contoh
+gambar berikut.
+
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                  158
+

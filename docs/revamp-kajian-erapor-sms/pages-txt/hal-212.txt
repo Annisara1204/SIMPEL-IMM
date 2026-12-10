@@ -1,0 +1,32 @@
+2. Mengecek Statistik Nilai Rapor
+
+Untuk menampilkan grafik dan tabel statistik nilai rapor siswa dapat dicek melalui menu Statistik
+Nilai Rapor.
+Untuk membuka Statistik Nilai Rapor, klik menu "Cek Penilaian Kelas" dan pilih submenu
+"Statistik Nilai Rapor".
+Selanjutnya pilih kelas yang akan dicek, maka akan ditampilkan grafik dan tabel statistik penilaian
+kelas tersebut.
+
+
+
+
+                 Gambar 311 : Langkah-langkah mengecek statistik nilai rapor siswa
+
+
+3. Mengecek Grafik Profil Pelajar Pancasila (P3)
+
+Fitur ini aktif saat wali kelas login sebelum tahun ajaran 2025/2026.
+Untuk menampilkan grafik dan tabel statistik capaian profil pelajar pancasila siswa dapat dicek
+melalui menu "Statistik Nilai P3".
+Untuk membuka Statistik Nilai P3, klik menu "Cek Penilaian Kelas" dan pilih submenu "Statistik
+Nilai P3".
+Selanjutnya pilih kelas yang akan dicek, maka akan ditampilkan grafik dan tabel statistik capaian
+P3 kelas tersebut.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                     Versi 2025
+                                                                                                  198
+

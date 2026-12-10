@@ -1,0 +1,32 @@
+Bila ingin mengedit data sebelumnya, silakan lakukan perubahan langsung pada nama tema
+kokurikuler, pada kolom status pilih aktif jika tema tersebut masih aktif digunakan atau pilih tidak
+aktif jika tema tersebut sudah tidak digunakan.
+
+
+
+
+           Gambar 90 : Langkah-langkah menambah dan mengubah daftar tema kokurikuler
+
+
+
+
+                      Gambar 91 : Tampilan hasil penambahan tema kokurikuler
+
+
+Catatan : Sebagai Referensi yang sangat mendasar, Daftar tema yang telah diinput tidak dapat
+dihapus, namun jika tidak dipakai dapat dinonaktifkan dengan memilih status tidak aktif.
+
+2. Menyusun Daftar Kegiatan Kokurikuler
+
+Sebelum dinilai oleh guru, Daftar Kegiatan Kokurikuler yang ditetapkan di sekolah harus diinput
+terlebih dahulu pada Daftar Kegiatan Kokurikuler.
+Untuk mengelola Data Kegiatan Kokurikuler, klik menu "Data Kokurikuler", pilih submenu
+"Kegiatan Kokurikuler".
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                                 57
+

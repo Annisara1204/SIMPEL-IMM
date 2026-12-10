@@ -1,0 +1,24 @@
+                   Gambar 295 : Langkah-langkah mengubah data pribadi siswa
+
+
+Catatan : Selain data yang dapat diubah tersebut, perubahan harus dilakukan di Dapodik.
+
+2. Input Kehadiran
+
+Input Kehadiran siswa digunakan untuk menginput Rekap Ketidakhadiran Siswa dalam 1
+semester. Rekap ketidak hadiran ini akan ditampilkan pada halaman rapor siswa.
+Untuk membuka input kehadiran, klik menu "Input Kelengkapan", kemudian klik submenu
+"Input Kehadiran". Maka akan tampil seperti contoh gambar dibawah.
+selanjutnya, pilih kelas untukmenampilkan input ketidakhadiran siswakelas tersebut.
+Pada halaman input ketidakhadiran, silakan diinputkan jumlah ketidakhadiran siswa pada kolom
+sakit ijin atau tanpa keterangan sesuai dengan jumlah ketidakhadiran yang dimiliki oleh siswa
+selama 1 semester.
+Klik Simpan data untuk menyimpan data ketidakhadiran tersebut.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                           187
+

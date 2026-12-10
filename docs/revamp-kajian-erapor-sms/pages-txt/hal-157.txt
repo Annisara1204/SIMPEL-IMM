@@ -1,0 +1,19 @@
+    Gambar 232 : Langkah-langkah menambah atau mengubah data tujuan pembelajaran tiap mapel
+
+
+Catatan :
+Tujuan Pembelajaran memuat kompetensi dan konten yang ingin dicapai.
+Pengetikan Tujuan Pembelajaran diawali dengan huruf kecil dan tidak perlu memuat kata awal
+"Peserta didik dapat ", melainkan langsung mulai diketik kompetensi dan kontennya saja.
+Contoh pengetikan tujuan pembelajaran,
+✓ memahami makna kedaulatan rakyat dalam sistem pemerintahan Indonesia
+✓ menganalisis pelaksanaan sistem pemerintahan yang baik dalam kehidupan berbangsa dan
+   bernegara
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                              143
+

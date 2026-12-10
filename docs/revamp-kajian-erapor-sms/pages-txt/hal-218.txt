@@ -1,0 +1,29 @@
+Selanjutnya pilih kelas dan SKKNI, sehingga akan ditampilkan daftar Kriteria Unjuk Kerja pada
+SKKNI tersebut.
+
+Silakan pilih dengan checklist daftar Kriteria Unjuk Kerja yang akan dinilai, kemudian klik
+tombol “Proses Data Nilai“ untuk menampilkan halaman input nilai.
+
+Berikutnya pada halaman input nilai silakan lengkapi data hasil penilaian diri siswa dan hasil
+penilaian oleh guru. Jika semua sudah diisi, silakan klik tombol “Simpan Data” untuk
+menyimpan data nilai skill passport.
+
+
+
+
+                       Gambar 320 : Langkah-langkah input nilai skill passport
+
+
+2. Cetak Data Skill Passport
+
+Cetak skill passport adalah membuat halaman skill passport siswa dalam format PDF.
+Untuk mencetak skill passport, klik menu " Nilai Skill Passport", pilih submenu "Cetak Skill
+Passport", sehingga tampil halaman cetak seperti gambar.
+
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                                 204
+

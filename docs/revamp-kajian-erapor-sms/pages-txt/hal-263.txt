@@ -1,0 +1,21 @@
+    Gambar 390 : Langkah-langkah nonaktifkan windows firewall pada server Dapodik dan e-Rapor
+
+
+4. Cek IP yang diperoleh Server e-Rapor.
+   Untuk mengatahui IP yang dimiliki oleh server e-Rapor dalam jaringan Wifi, silakan cek
+   dengan langkah sebagai berikut :
+   ✓ Buka Control Panel di Windows.
+   ✓ Pilih Network and Internet.
+   ✓ Buka menu Network and Sharing Center.
+   ✓ Pilih koneksi Ethernet / Wifi yang Active, lalu klik.
+   ✓ Pada tampilan Status Wifi, Klik tombol Detail.
+   ✓ Selanjutnya pada Network Connection Details, cari tulisan IPV4 Address yang
+      menunjukkan Alamat IP Komputer tersebut.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                Versi 2025
+                                                                                                249
+

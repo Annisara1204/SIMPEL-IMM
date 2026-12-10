@@ -1,0 +1,21 @@
+                     Gambar 126 : Langkah-langkah input nilai skill passport
+
+
+2. Cetak Data Skill Passport
+
+Cetak skill passport adalah membuat halaman skill passport siswa dalam format PDF.
+Untuk mencetak skill passport, klik menu " Nilai Skill Passport", pilih submenu "Cetak Skill
+Passport", sehingga tampil halaman cetak seperti gambar.
+
+
+
+
+                    Gambar 127 : Tampilan halaman cetak skill passport siswa
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                            76
+

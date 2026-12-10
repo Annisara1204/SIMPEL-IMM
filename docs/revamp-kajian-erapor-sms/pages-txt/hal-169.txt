@@ -1,0 +1,29 @@
+           Gambar 250 : Langkah-langkah import nilai karakter profil lulusan (pada K2013)
+
+
+
+F. Mengelola Nilai yang Tersimpan
+
+Untuk mengecek sekaligus mengelola nilai rapor dan deskripsi ketercapaian yang sudah diinput
+dan tersimpan di wali kelas, maka anda dapat cek melalui menu ini.
+
+1. Mengelola Nilai Rapor yang tersimpan
+
+Untuk membuka nilai rapor yang sudah tersimpan, klik menu "Nilai Tersimpan" dan pilih
+submenu "Cek Nilai Rapor". Selanjutnya untuk menampilkan nilai yang tersimpan, pilih kelas dan
+mata pelajaran.
+
+
+
+
+             Gambar 251 : Tampilan daftar nilai rapor yang tersimpan tiap mata pelajaran
+
+
+Jika ingin menghapus nilai yang tersimpan pada wali kelas sehingga tidak tampil pada Rapor, maka
+anda dapat menghapus dengan mengklik tombol "Hapus" pada nilai siswa yang ingin dihapus.
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                155
+

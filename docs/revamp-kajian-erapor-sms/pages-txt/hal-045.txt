@@ -1,0 +1,28 @@
+✓ Untuk kembali ke halaman data guru, klik tombol "Kembali"
+3. Mengelola Data Siswa
+
+Halaman data siswa menampilkan seluruh data siswa yang terdaftar di e-Rapor.
+Data Siswa bersumber dari Dapodik. Penambahan dan Perbaikan Data Siswa dilakukan melalui
+Dapodik. Sedangkan untuk Data Pelengkap yang tidak disediakan webservice Dapodik dapat
+disesuaikan di Aplikasi e-Rapor sebelum proses cetak Rapor. Untuk membuka halaman Data
+Siswa, klik menu "Data Referensi", kemudian klik submenu "Data Siswa".
+
+
+
+
+                            Gambar 43 : Tampilan halaman data siswa
+
+
+untuk mengecek detail data Siswa, silakan klik tombol "Opsi"
+yang terdapat disebelah kanan masing-masing siswa, kemudian klik "Detail".
+
+
+
+
+                     Gambar 44 : Langkah-langkah mengecek data detail siswa
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                           31
+

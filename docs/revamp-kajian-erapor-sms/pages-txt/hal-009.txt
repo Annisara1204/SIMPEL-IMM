@@ -1,0 +1,64 @@
+Gambar 54 : Langkah-langkah menambah data subpembelajaran ................................................................................ 37
+Gambar 55 : Tampilan halaman ekstrakurikuler .................................................................................................................... 38
+Gambar 56 : Langkah-langkah mengubah nama kelompok mata pelajaran .............................................................. 38
+Gambar 57 : Tampilan halaman mapping mapel rapor ....................................................................................................... 39
+Gambar 58 : Langkah-langkah mengubah dan menghapus mapping mapel rapor ................................................. 40
+Gambar 59 : Tampilan halaman ubah gambar logo dan tanda tangan.......................................................................... 40
+Gambar 60 : Langkah-langkah mengubah dan menghapus logo pemda ..................................................................... 41
+Gambar 61 : Langkah-langkah mengubah dan menghapus logo sekolah .................................................................... 42
+Gambar 62 : Langkah-langkah mengubah dan menghapus tanda tangan dan stempel Kepala Sekolah ....... 43
+Gambar 63 : Langkah-langkah mengubah dan menghapus tanda tangan wali kelas ............................................. 43
+Gambar 64 : Langkah-langkah mengubah dan menghapus kop sekolah ..................................................................... 44
+Gambar 65 : Tampilan halaman tanggal rapor ........................................................................................................................ 44
+Gambar 66 : Langkah-langkah menambah tanggal rapor................................................................................................... 45
+Gambar 67 : Tampilan hasil penambahan tanggal rapor .................................................................................................... 45
+Gambar 68 : Tampilan halaman foto siswa ............................................................................................................................... 46
+Gambar 69 : Langkah-langkah mengubah dan menghapus foto siswa ......................................................................... 47
+Gambar 70 : Contoh tampilan folder photo siswa .................................................................................................................. 47
+Gambar 71 : Langkah-langkah menambah foto siswa secara masal .............................................................................. 48
+Gambar 72 : Tampilan hasil penambahan foto siswa ........................................................................................................... 48
+Gambar 73 : Tampilan halaman target capaian profil pelajar pancasila ...................................................................... 49
+Gambar 74 : Langkah-langkah mengubah target capaian sub elemen profil pelajar pancasila ........................ 49
+Gambar 75 : Langkah-langkah menambah data projek profil pelajar pancasila (P5) ............................................ 50
+Gambar 76 : Tampilan hasil penambahan P5 ........................................................................................................................... 50
+Gambar 77 : Langkah-langkah menambah target capaian profil pelajar pancasila pada P5 .............................. 51
+Gambar 78 : Langkah-langkah menghapus target capaian profil pelajar pancasila pada P5 ............................. 51
+Gambar 79 : Tampilan halaman daftar kelompok P5 ........................................................................................................... 52
+Gambar 80 : Langkah-langkah menambah data kelompok P5 ......................................................................................... 52
+Gambar 81 : tampilan hasil penambahan data kelompok P5 ........................................................................................... 53
+Gambar 82 : Langkah-langkah mengubah data kelompok P5 .......................................................................................... 53
+Gambar 83 : Langkah-langkah menghapus data kelompok P5 ........................................................................................ 53
+Gambar 84 : Langkah-langkah menambah anggota kelompok P5 .................................................................................. 54
+Gambar 85 : Langkah-langkah menghapus anggota kelompok P5 ................................................................................. 54
+Gambar 86 : Langkah-langkah menambah data projek yang diambil tiap kelompok P5 ..................................... 55
+Gambar 87 : Langkah-langkah menghapus daftar projek P5 yang diambil pada tiap kelompok ...................... 55
+Gambar 88 : Tampilan halaman daftar tema kokurikuler .................................................................................................. 56
+Gambar 89 : Langkah-langkah menambah daftar tema kokurikuler ............................................................................. 56
+Gambar 90 : Langkah-langkah menambah dan mengubah daftar tema kokurikuler............................................. 57
+Gambar 91 : Tampilan hasil penambahan tema kokurikuler ............................................................................................ 57
+Gambar 92 : Tampilan halaman data kegiatan kokurikuler ............................................................................................... 58
+Gambar 93 : Langkah-langkah menambah data kegiatan kokurikuler ......................................................................... 59
+Gambar 94 : Langkah-langkah mengubah data kegiatan kokurikuler .......................................................................... 59
+Gambar 95 : Tombol untuk menambah profil lulusan pada setiap kegiatan kokurikuler .................................... 59
+Gambar 96 : Langkah-langkah menambah daftar profil lulusan pada setiap kegiatan kokurikuler ............... 60
+Gambar 97 : Tampilan hasil penambahan data profil lulusan pada kegiatan kokurikuler .................................. 60
+Gambar 98 : Tampilan halaman kelompok kokurikuler ...................................................................................................... 61
+Gambar 99 : Langkah-langkah menambah data kelompok kokurikuler ...................................................................... 61
+Gambar 100 : Tampilan hasil penambahan data kelompok kokurikuler ..................................................................... 62
+Gambar 101 : Langkah-langkah mengubah data kelompok kokurikuler .................................................................... 62
+Gambar 102 : Langkah-langkah menghapus data kelompok kokurikuler .................................................................. 62
+Gambar 103 : Langkah-langkah menambah anggota kelompok kokurikuler ............................................................ 63
+Gambar 104 : Langkah-langkah menghapus data anggota kelompok kokurikuler ................................................. 63
+Gambar 105 : Langkah-langkah menambah data kegiatan kokurikuler pada setiap kelompok ....................... 64
+Gambar 106 : Langkah-langkah menghapus daftar kegiatan kokurikuler dari kelompok tertentu ................ 64
+Gambar 107 : Membuka Halaman Input SKKNI ...................................................................................................................... 65
+Gambar 108 : Langkah-langkah menambah atau mengubah data SKKNI ................................................................... 65
+Gambar 109 : Langkah-langkah menambah Kriteria Unjuk Kerja pada setiap data SKKNI ................................ 66
+Gambar 110 : Langkah-langkah download dan pengisian format import data SKKNI beserta Kriteria Unjuk
+Kerja ............................................................................................................................................................................................................. 67
+Gambar 111: Langkah-langkah Import data SKKNI dan Kriteria Unjuk Kerja .......................................................... 67
+
+
+
+                                                                                                       viii
+

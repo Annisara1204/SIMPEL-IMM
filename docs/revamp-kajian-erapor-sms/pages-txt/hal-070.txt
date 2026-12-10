@@ -1,0 +1,28 @@
+                      Gambar 88 : Tampilan halaman daftar tema kokurikuler
+
+
+Untuk menambahkan dan atau mengubah daftar tema kokurikuler,klik tombol "Tambah/Edit
+Tema". Selanjutnya lengkapi data yang diminta.
+Pada kolom Tema Kegiatan Kokurikuler, isikan nama -nama tema kegiatan kokurikuler yang
+diselenggarakan, Jika sudah diisi, klik tombol "Simpan Data" untuk menyimpan data tema
+tersebut.
+
+
+
+
+                 Gambar 89 : Langkah-langkah menambah daftar tema kokurikuler
+
+
+Catatan : Untuk sekali proses entri, penambahan maksimal adalah 5 data. Jika ingin menambahkan
+lagi lakukan cara yang sama (klik tombol "Tambah/Edit Tema") untuk mengedit sekaligus
+menambahkah maksimal 5 data tema yang baru.
+Selanjutnya, Pada kolom Tema Kegiatan Kokurikuler, isikan nama - nama tema kegiatan
+kokurikuler yang diselenggarakan pada kolom tambahan yang telah disediakan.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                                Versi 2025
+                                                                                             56
+

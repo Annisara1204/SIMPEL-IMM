@@ -1,0 +1,21 @@
+   ✓ Cetak Buku Induk dan Transkrip Nilai Rapor (ini dapat pula dilakukan oleh
+     Administrator).
+
+5. Siswa
+   Aplikasi e-Rapor ini dapat diakses juga oleh siswa dengan menggunakan akun siswa yang telah
+   dibuatkan oleh administrator. Adapun fitur yang disediakan untuk siswa diantaranya :
+   ✓ Update Profile.
+   ✓ Mengecek Perkembangan Nilai dan riwayat capaian nilai Rapor
+   ✓ Download dan cetak Rapor
+       Nilai yang dapat dicek oleh siswa hanya nilai yang sudah dipublish dan dibagikan melalui
+       cetak rapor.
+       File Rapor dan lainnya hanya dapat diunduh oleh siswa, jika diijinkan untuk diakses oleh
+       administrator.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                            6
+

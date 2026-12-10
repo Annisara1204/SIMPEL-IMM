@@ -1,0 +1,31 @@
+1. Input Data Tujuan Pembelajaran PKL
+
+Untuk menambahkan tujuan pembelajaran langkahnya adalah buka menu ”Referensi PKL”,
+kemudian klik submenu ”Tujuan Pembelajaran”. Selanjutnya pada halaman tujuan
+pembelajaran, pilih kurikulum sehingga akan tampil daftar elemen dan tujuan pembelajaran
+untuk kurikulum tersebut.
+
+
+
+
+                Gambar 139 : Tampilan halaman tambah tujuan pembelajaran PKL
+
+
+Untuk menambahkan tujuan pembelajaran, klik tombol ”Tambah” yang terdapat pada kolom
+tujuan pembelajaran untuk tiap baris elemen.
+Pada jendela tambah tujuan pembelajaran, silakan lengkapi datanya :
+✓ Pasa kolom nomor urut isi dengan nomor urut tujuan pembelajaran tersebut berupa angka
+    yang menunjukkan nomor urut tujuan pembelajaran pada elemen tersebut.
+✓ Pada kolom tujuan pembelajaran ketikkan kalimat tujuan pembelajaran anda
+Setelah semua diisi lengkap, silakan klik tombol ”Proses” untuk menyimpan data.
+
+
+
+
+       Gambar 140 : Langkah-langkah menambahkan Tujuan Pembelajaran untuk tiap elemen
+
+
+                                               Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                            83
+

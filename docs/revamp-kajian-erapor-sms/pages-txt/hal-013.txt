@@ -1,0 +1,64 @@
+Gambar 287 : Langkah-langkah mengecek status penilaian .......................................................................................... 182
+Gambar 288 : Tampilan halaman untuk mengecek perkembangan capaian nilai rapor siswa ....................... 182
+Gambar 289 : Tampilan halaman hasil perkembangan nilai rapor siswa ................................................................. 183
+Gambar 290 : Tampilan halaman hasil perkembangan deskripsi ketercapaian kompetensi siswa ............. 183
+Gambar 291 : Langkah-langkah mengecek grafik perkembangan nilai rapor siswa ........................................... 184
+Gambar 292 : Daftar kerja wali kelas pada aplikasi e-Rapor ......................................................................................... 185
+Gambar 293 : Tampilan halaman daftar siswa yang diampu oleh wali kelas ......................................................... 186
+Gambar 294 : Langkah-langkah mengecek data detail siswa ........................................................................................ 186
+Gambar 295 : Langkah-langkah mengubah data pribadi siswa .................................................................................... 187
+Gambar 296 : Langkah-langkah input rekap data ketidakhadiran siswa ................................................................. 188
+Gambar 297 : Tampilan halaman input nilai esktrakurikuler........................................................................................ 188
+Gambar 298 : Langkah-langkah menambah dan mengubah nilai esktrakurikuler .............................................. 189
+Gambar 299 : Tampilan hasil menambah nilai esktrakurikuler ................................................................................... 190
+Gambar 300 : Langkah-langkah menghapus nilai esktrakurikuler yang telah diinput ...................................... 190
+Gambar 301 : Langkah-langkah download dan mengisi format import nilai ekstrakurikuler ....................... 191
+Gambar 302 : Langkah-langkah import nilai ekstrakurikuler ....................................................................................... 191
+Gambar 303 : Langkah-langkah input catatan wali kelas ................................................................................................ 192
+Gambar 304 : Langkah-langkah input kenaikan kelas ...................................................................................................... 193
+Gambar 305 : Tampilan halaman input data PKL ................................................................................................................ 193
+Gambar 306 : Langkah-langkah menambah data PKL ...................................................................................................... 194
+Gambar 307 : Langkah-langkah menghapus data PKL yang telah diinput ............................................................... 195
+Gambar 308 : Langkah-langkah input deskripsi sikap / karakter capaian profil pelajar pancasila ............. 196
+Gambar 309 : Langkah-langkah input deskripsi sikap / karakter capaian profil lulusan ................................. 197
+Gambar 310 : Langkah-langkah mengecek status penilaian .......................................................................................... 197
+Gambar 311 : Langkah-langkah mengecek statistik nilai rapor siswa ....................................................................... 198
+Gambar 312 : Langkah-langkah mengecek statistik capaian profil pelajar pancasila ........................................ 199
+Gambar 313 : Tampilan halaman untuk mengecek perkembangan nilai rapor siswa ........................................ 199
+Gambar 314 : Langkah-langkah mengecek perkembangan nilai rapor siswa ........................................................ 200
+Gambar 315 : Langkah-langkah mengecek perkembangan deskripsi ketercapaian kompetensi siswa ..... 201
+Gambar 316 : Langkah-langkah mengecek grafik perkembangan nilai rapor siswa ........................................... 202
+Gambar 317 : Tampilan grafik perkembangan nilai rapor setiap siswa .................................................................... 202
+Gambar 318 : Tampilan grafik perkembangan nilai rapor seluruh siswa ................................................................ 203
+Gambar 319 : Halaman Input data Skill Passport ............................................................................................................... 203
+Gambar 320 : Langkah-langkah input nilai skill passport ............................................................................................... 204
+Gambar 321 : Tampilan halaman cetak skill passport siswa .......................................................................................... 205
+Gambar 322 : Tampilan hasil cetak PDF skill passport seluruh siswa ....................................................................... 205
+Gambar 323 : Tampilan generate skill passport setiap siswa ........................................................................................ 206
+Gambar 324 : Tampilan Hasil generate PDF Skill Passport setiap siswa .................................................................. 206
+Gambar 325 : Halaman Input data Skill Passport ............................................................................................................... 207
+Gambar 326 : Langkah-langkah input nilai UKK.................................................................................................................. 208
+Gambar 327 : Tampilan halaman cetak Sertifikat UKK ..................................................................................................... 208
+Gambar 328 : Tampilan hasil cetak PDF Sertifikat UKK seluruh siswa ..................................................................... 209
+Gambar 329 : Tampilan generate Sertifikat UKK setiap siswa ...................................................................................... 209
+Gambar 330 : Tampilan Hasil generate PDF Sertifikat UKK setiap siswa ................................................................. 210
+Gambar 331 : Tampilan halaman cetak buku induk siswa .............................................................................................. 210
+Gambar 332 : Tampilan Hasil cetak PDF buku induk seluruh siswa ........................................................................... 211
+Gambar 333 : Tampilan generate buku induk setiap siswa ............................................................................................ 212
+Gambar 334 : Tampilan Hasil generate PDF nilai rapor setiap siswa ......................................................................... 212
+Gambar 335 : Tampilan halaman cetak transkrip nilai rapor siswa ........................................................................... 213
+Gambar 336 : Tampilan Hasil cetak PDF transkrip nilai rapor seluruh siswa ........................................................ 214
+Gambar 337 : Tampilan generate transkrip nilai rapor setiap siswa .......................................................................... 214
+Gambar 338 : Tampilan Hasil generate PDF nilai rapor setiap siswa ......................................................................... 215
+Gambar 339 : Tampilan halaman input nilai ijazah ............................................................................................................ 215
+Gambar 340 : Langkah-langkah input transkrip nilai ijazah .......................................................................................... 216
+Gambar 341 : Tampilan halaman import nilai ijazah......................................................................................................... 217
+Gambar 342 : Tombol download format import nilai dan tampilan isian nilai pada format excel ............... 218
+Gambar 343 : Langkah-langkah import nilai mata pelajaran untuk transkrip nilai ijazah ............................... 219
+Gambar 344 : Tampilan halaman cetak transkrip nilai ijazah ....................................................................................... 219
+Gambar 345 : Tombol cetak langsung dan tampilan pdf transkrip nilai ijazah ..................................................... 220
+
+
+
+                                                                               xii
+

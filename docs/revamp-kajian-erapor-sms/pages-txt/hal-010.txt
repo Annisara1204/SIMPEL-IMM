@@ -1,0 +1,64 @@
+Gambar 112 : Tampilan Halaman Data DUDI ........................................................................................................................... 68
+Gambar 113 : Langkah-langkah menambah atau mengubah data DUDI ..................................................................... 68
+Gambar 114 : Langkah-Langkah Menghapus data DUDI .................................................................................................... 69
+Gambar 115 : Langkah-langkah download dan pengisian format import data DUDI ............................................ 69
+Gambar 116: Langkah-langkah Import data Dudi ................................................................................................................. 70
+Gambar 117 : Tampilan Halaman Data Asesor/Instruktur ................................................................................................ 70
+Gambar 118 : Langkah-langkah menambah data Asesor ................................................................................................... 71
+Gambar 119 : Langkah-Langkah Mengedit data Asesor ...................................................................................................... 71
+Gambar 120 : Membuka Halaman Input Paket Kompetensi .............................................................................................. 72
+Gambar 121 : Langkah-langkah menambah atau mengubah data Paket Kompetensi ........................................... 72
+Gambar 122 : Langkah-langkah menambah Unit Kompetensi pada setiap data Paket Kompetensi ............... 73
+Gambar 123 : Langkah-langkah download dan pengisian format import data Paket Kompetensi beserta
+Unit Kompetensi ..................................................................................................................................................................................... 74
+Gambar 124: Langkah-langkah Import data Paket Kompetensi dan Unit Kompetensi ......................................... 74
+Gambar 125 : Halaman Input data Skill Passport .................................................................................................................. 75
+Gambar 126 : Langkah-langkah input nilai skill passport .................................................................................................. 76
+Gambar 127 : Tampilan halaman cetak skill passport siswa ............................................................................................. 76
+Gambar 128 : Tampilan hasil cetak PDF skill passport seluruh siswa .......................................................................... 77
+Gambar 129 : Tampilan generate skill passport setiap siswa ........................................................................................... 77
+Gambar 130 : Tampilan Hasil generate PDF Skill Passport setiap siswa ..................................................................... 78
+Gambar 131 : Halaman untuk menampilkan dan menyembunyikan file Skill Passport ....................................... 78
+Gambar 132 : Halaman Input data Skill Passport .................................................................................................................. 79
+Gambar 133 : Langkah-langkah input nilai UKK..................................................................................................................... 80
+Gambar 134 : Tampilan halaman cetak Sertifikat UKK ........................................................................................................ 80
+Gambar 135 : Tampilan hasil cetak PDF Sertifikat UKK seluruh siswa ........................................................................ 81
+Gambar 136 : Tampilan generate Sertifikat UKK setiap siswa ......................................................................................... 81
+Gambar 137 : Tampilan Hasil generate PDF Sertifikat UKK setiap siswa .................................................................... 82
+Gambar 138 : Halaman untuk menampilkan dan menyembunyikan file Sertifikat UKK...................................... 82
+Gambar 139 : Tampilan halaman tambah tujuan pembelajaran PKL ............................................................................ 83
+Gambar 140 : Langkah-langkah menambahkan Tujuan Pembelajaran untuk tiap elemen ................................. 83
+Gambar 141 : Langkah-langkah mengubah dan menghapus tujuan pembelajaran ................................................ 84
+Gambar 142 : Tampilan Halaman Kelompok PKL .................................................................................................................. 84
+Gambar 143 : Langkah-langkah menambah Kelompok PKL ............................................................................................. 85
+Gambar 144 : Langkah-langkah mengubah dan menghapus data kelompok PKL .................................................. 86
+Gambar 145 : Langkah-langkah menambah anggota kelompok PKL ............................................................................ 87
+Gambar 146 : Langkah-langkah menghapus anggota kelompok PKL ........................................................................... 87
+Gambar 147 : Tampilan input perencanaan PKL .................................................................................................................... 88
+Gambar 148 : Langkah-langkah menambah perencanaan PKL ....................................................................................... 89
+Gambar 149 : Langkah-langkah mengubah dan menghapus perencanaan PKL ...................................................... 90
+Gambar 150 : Langlah-langkah input nilai PKL ....................................................................................................................... 91
+Gambar 151 : Membuka halaman import nilai PKL .............................................................................................................. 92
+Gambar 152 : Tombol download format import nilai dan tampilan isian nilai pada format excel ................... 93
+Gambar 153 : Langkah-langkah import nilai PKL siswa ..................................................................................................... 94
+Gambar 154 : Langkah-langkah mengecek status penilaian ............................................................................................. 95
+Gambar 155 : Langkah-langkah mengecek statistik nilai rapor siswa .......................................................................... 95
+Gambar 156 : Langkah-langkah mengecek statistik capaian profil pelajar pancasila ........................................... 96
+Gambar 157 : Tampilan halaman untuk mengecek perkembangan nilai rapor siswa ........................................... 97
+Gambar 158 : Langkah-langkah mengecek perkembangan nilai rapor siswa ........................................................... 97
+Gambar 159 : Langkah-langkah mengecek perkembangan deskripsi ketercapaian kompetensi siswa ........ 98
+Gambar 160 : Langkah-langkah mengecek grafik perkembangan nilai rapor siswa .............................................. 99
+Gambar 161 : Tampilan grafik perkembangan nilai rapor setiap siswa ....................................................................... 99
+Gambar 162 : Tampilan grafik perkembangan nilai rapor seluruh siswa ................................................................ 100
+Gambar 163 : Tampilan halaman group mapel .................................................................................................................... 101
+Gambar 164 : Langkah-langkah menambah atau mengubah group mata pelajaran ........................................... 102
+Gambar 165 : Halaman mapping mata pelajaran transkrip nilai rapor dan buku induk................................... 103
+Gambar 166 : Langkah-langkah mengubah dan menghapus mapping mapel pada buku induk ................... 103
+Gambar 167 : Tampilan halaman cetak buku induk siswa .............................................................................................. 104
+Gambar 168 : Tampilan Hasil cetak PDF buku induk seluruh siswa ........................................................................... 105
+Gambar 169 : Tampilan generate buku induk setiap siswa ............................................................................................ 105
+
+
+
+                                                                                                  ix
+

@@ -1,0 +1,28 @@
+Selanjutnya tentukan ukuran kertas, batas kiri, kanan, atas dan bawah kertas untuk margin hasil
+cetakan. Tentukan apakah hasil cetak dilengkapi dengan tanda tangan kepsek dan wali apa tanpa
+tanda tangan.
+Setelah penentuan batas kertas dan penentuan ada tidaknya tanda tangan, selanjutnya pilih kelas
+untuk menampilkan daftar siswa dan tombol pembuatan halaman transkrip nilai rapor.
+Klik Tombol "Cetak langsung transkrip nilai rapor", jika ingin mencetak/download langsung
+file transkrip nilai rapor seluruh siswa dalam 1 File PDF. atau
+
+
+
+
+             Gambar 172 : Tampilan Hasil cetak PDF transkrip nilai rapor seluruh siswa
+
+
+   Klik Tombol "Generate transkrip nilai rapor Kelas ini" jika ingin membuat file PDF
+   transkrip nilai rapor per siswa. Jika transkrip nilai rapor dibuat per siswa, maka daftar siswa
+   akan dilengkapi dengan link pdf transkrip nilai rapor pada kolom File Transkrip Nilai Rapor
+   Siswa.
+   Jika anda ingin membuat file transkrip nilai rapor untuk siswa tertentu, maka klik tombol
+   "Buat" pada kolom cetak ulang Pdf.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                  Versi 2025
+                                                                                               107
+

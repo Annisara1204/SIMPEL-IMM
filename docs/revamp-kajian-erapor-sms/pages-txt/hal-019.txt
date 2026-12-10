@@ -1,0 +1,53 @@
+   ✓   Input dan cetak Data UKK (Proses ini dapat pula dilakukan oleh Wali Kelas)
+   ✓   Mengelola Referensi Data PKL
+   ✓   Input Nilai PKL (Proses ini dapat pula dilakukan oleh Pembimbing PKL)
+   ✓   Menyusun Referensi dan Setting Transkrip Nilai Ijazah.
+   ✓   Input nilai dan cetak transkrip nilai ijazah (ini dapat pula dilakukan oleh Wali Kelas)
+   ✓   Menyesuakan referensi data Buku Induk dan Transkrip Nilai Rapor
+   ✓   Cetak Buku Induk dan Transkrip Nilai Rapor (ini dapat pula dilakukan oleh Wali Kelas).
+   ✓   Kirim Nilai ke Dapodik
+   ✓   Backup Restore Data
+
+3. Guru Mapel
+   Guru mapel bertugas untuk menginput nilai yang dicapai oleh siswa sesuai mata Pelajaran dan
+   kelas yang diampu. Proses input nilai tidak dapat dilakukan oleh Operator maupun
+   Administrator, harus dilakukan sendiri oleh Guru Mata Pelajaran. Adapun fitur yang
+   disediakan untuk Guru mapel diantaranya :
+   ✓ Input Tujuan Pembelajaran.
+   ✓ Input Nilai Rapor
+   ✓ Input Nilai P3 (Khusus Kelas dengan Kurikulum 2013 Sebelum Tahun Ajaran 2025/2026)
+   ✓ Input Nilai Profil Lulusan (Khusus Kelas dengan Kurikulum 2013 Mulai Tahun Ajaran
+       2025/2026)
+   ✓ Input Nilai Projek P5 dan Input Catatan Projek P5 (Khusus Guru Mapel yang bertugas
+       sebagai Koordinator Projek Sebelum Tahun Ajaran 2025/2026)
+   ✓ Input Nilai Kokurikuler (Khusus Guru Mapel yang bertugas sebagai Koordinator Projek
+       Mulai Tahun Ajaran 2025/2026)
+   ✓ Input Nilai Ekstrakurikuler (Khusus Guru Mapel yang bertugas Pembina esktrakurikuler)
+   ✓ Input Nilai PKL (Khusus Guru Mapelyang bertugas sebagai Pembimbing PKL)
+   ✓ Cek Status Penilaian dan Perkembangan nilai mata pelajaran siswa.
+       Catatan : proses input nilai dapat pula dilakukan dengan menggunakan metode import
+       dari format excel yang telah disiapkan aplikasi.
+
+4. Wali Kelas
+   Guru mapel yang bertugas sebagai Wali Kelas akan memperoleh menu wali kelas untuk dapat
+   mengelola seluruh data rapor siswa pada kelas yang menjadi binaannya.
+   Adapun fitur yang disediakan untuk wali kelas diantaranya :
+   ✓ Update data siswa
+   ✓ Input Rekap Kehadiran per semester
+   ✓ Input Nilai Ekstrakurikuler (Jika belum diinput oleh Pembina ekskul)
+   ✓ Input kenaikan kelas (Setiap semester genap)
+   ✓ Input/Proses Deskripsi Sikap (Jika mengampu kelas dengan kurikulum 2013)
+   ✓ Cek perkembangan nilai rapor dan Status Penilaian
+   ✓ Cetak Leger dan Rapor Intra serta Cetak Rapor P5 (Khusus Sebelum Tahun Ajaran
+      2025/2026)
+   ✓ Input Nilai dan Cetak Trakskrip Ijazah (khusus guru yang bertugas sebagai wali kelas pada
+      kelas akhir mulai tahun ajaran 2024/2025)
+   ✓ Input dan cetak Data Skill Passport (Proses ini dapat pula dilakukan oleh Administrator)
+   ✓ Input dan cetak Data UKK (Proses ini dapat pula dilakukan oleh Administrator)
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                             5
+

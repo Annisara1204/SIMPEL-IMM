@@ -1,0 +1,30 @@
+E. Membangun LAN untuk e-Rapor menggunakan Wifi atau Tethering HP
+
+Jika ingin membangun jaringan sederhana dengan memanfaatkan Wifi atau Tethering HP
+langkahnya :
+1. Pastikan bahwa telah tersedia Wifi yang bisa diakses bersama. Jika tidak ada Wifi, anda dapat
+    mengganti menggunakan Tethering HP dengan cara mengaktifkan mode Hotspot di HP anda.
+2. Hubungkan semua komputer dengan Wifi agar berada pada jaringan yang sama.
+
+
+
+
+                  Gambar 389 : Perangkat untuk membangun jaringan dengan wifi
+
+
+3. Nonaktifkan Pengaturan Jaringan Firewall utamanya pada Server e-Rapor ataupun Dapodik.
+   Langkahnya :
+   ✓ Buka Control Panel Windows.
+   ✓ Buka menu System and Security.
+   ✓ Klik Windows Defender Firewall.
+   ✓ Di bagian kiri menu, pilih Turn Windows Defender Firewall on atau off.
+   ✓ Matikan Public Network Settings.
+   ✓ Klik OK untuk menyimpan pengaturan, dan jaringan LAN Anda siap digunakan.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                                Versi 2025
+                                                                                             248
+

@@ -1,0 +1,33 @@
+Untuk menambah data kelompok PKL, klik tombol ”Tambah Kelompok” sehingga tampil jendela
+tambah kelompok PKL.
+Selanjutnya silakan lengkapi datanya :
+✓ Pada kolom nama kelompok isi dengan nama kelompok tersebut maksimal 30 karakter
+✓ Pada kolom tingkat kelas silakan pilih tingkat kelas kelompok tersebut
+✓ Pada kolom kurikulum silakan pilih kurikulum kelompok tersebut
+✓ Pada kolom program keahlian ketikkan nama program keahlian kelompok tersebut.
+✓ Pada kolom konsentrasi keahlian, ketikkan nama konsentrasi keahlian kelompok tersebut
+✓ Pada kolom pembimbing pilih nama pembimbing internal kelompok tersebut.
+✓ (nama pembimbing internal diambil dari data guru aktif. Data guru yang diinput sebagai
+    pembimbing kelompok ini nantinya ditugaskan untuk melakukan input nilai PKL siswa di
+    kelompok tersebut)
+✓ Pada kolom instruktur pilih nama instruktur kelompok tersebut (nama instruktur ini diambil
+    dari data asesor untuk masing-masing Dudi yang telah diinputkan pada data asesor melalui
+    menu referensi UKK, jika datanya belum tersedia silakan tambahkan terlebih dahulu melalui
+    menu referensi UKK atau tambahkan langsung dengan memilih tambah instruktur.
+Jika semua data sudah diisi lengkap silakan klik tombol “Proses” untuk menyimpan data
+kelompok tersebut
+
+
+
+
+                    Gambar 143 : Langkah-langkah menambah Kelompok PKL
+
+
+Silakan lakukan langkah yang sama untuk menambahkan kelompok-kelompok PKL yang lainnya.
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                            Versi 2025
+                                                                                          85
+

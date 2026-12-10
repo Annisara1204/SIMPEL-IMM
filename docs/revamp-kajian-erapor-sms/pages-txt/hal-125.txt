@@ -1,0 +1,36 @@
+✓ Setelah nama file excel ditampilkan di kolom File Nomor Ijazah, klik tombol "Import Nomor
+  Ijazah", tunggu prosesnya hingga selesai.
+
+
+
+
+                     Gambar 178 : Langkah-langkah upload nomor ijazah siswa
+
+
+Untuk mengetahui apakah nomor ijazah tersebut sudah berhasil disimpan atau belum, dapat dicek
+melalui detail data siswa.
+Silakan buka membuka detail siswa, klik menu "Data Referensi", kemudian klik submenu "Data
+Siswa".
+Selanjutnya silakan cek salah satu siswa kelas XII dengan cara klik tombol "Opsi" yang terdapat
+disebelah kanan masing-masing siswa, kemudian klik "Detail".
+Cermati detail siswa di bagian bawah, apakah data nomor ijazah, nomor transkrip nilai dan tanggal
+kelulusan sudah berisi atau belum, jika sudah berisi artinya data yang diimport sudah berhasil.
+
+
+
+
+                 Gambar 179 : Langkah-langkah mengecek isian nomor ijazah siswa
+
+
+2. Setting Tampilan Transkrip Nilai Ijazah
+
+Untuk mengatur tampilan transkrip nilai ijazah, perlu melakukan pengaturan beberapa hal agar
+tampilan sesuai dengan kebutuhan.
+Untuk mengatur tampilan Transkrip nilai, buka menu "Transkrip Ijazah" dan pilih submenu
+"Setting Transkrip".
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                  Versi 2025
+                                                                                               111
+

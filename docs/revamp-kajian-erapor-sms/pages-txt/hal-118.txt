@@ -1,0 +1,29 @@
+3. Cetak Buku Induk
+
+Cetak buku induk adalah membuat halaman buku induk siswa. Halaman ini akan memuat seluruh
+data identitas siswa, rekap perkembangan nilai rapor dari awal hingga akhir, perkembangan nilai
+ekskul maupun absensi. File buku induk dibuat dalam format PDF.
+Untuk mencetak buku induk siswa, klik menu " Buku Induk & TNR", pilih submenu "Buku
+Induk", sehingga tampil halaman cetak seperti gambar.
+
+
+
+
+                      Gambar 167 : Tampilan halaman cetak buku induk siswa
+
+
+Selanjutnya tentukan ukuran kertas, batas kiri, kanan, atas dan bawah kertas untuk margin hasil
+cetakan. Tentukan apakah hasil cetak dilengkapi dengan tanda tangan kepsek dan wali apa tanpa
+tanda tangan.
+Setelah penentuan batas kertas dan penentuan ada tidaknya tanda tangan, selanjutnya pilih kelas
+untuk menampilkan daftar siswa dan tombol pembuatan halaman buku induk.
+Klik Tombol "Cetak langsung buku induk siswa", jika ingin mencetak/download langsung file
+buku induk seluruh siswa dalam 1 File PDF. atau
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                           104
+

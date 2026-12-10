@@ -1,0 +1,37 @@
+B. Reset Password Administrator
+
+Jika lupa password untuk login, silakan reset password anda dengan klik tombol ”Lupa
+Password?” atau melalui menu ”Reset Password”, sehingga ditampilkan halaman reset password.
+Selanjutnya pada halaman Reset Password, isikan data dengan benar dan harus persis sama
+dengan data Username, email dan nama Lengkap yang terdaftar di aplikasi e-Rapor.
+✓ Isikan juga password baru anda untuk nantinya dipakai sebagai password login aplikasi.
+✓ Jika data yang diinput benar sesuai dengan pengguna yang terdaftar di database e-Rapor maka
+    password baru anda akan disimpan dan dapat digunakan untuk login ke aplikasi.
+✓ Jika data yang diinput tidak sesuai, maka anda tidak dapat mengubah password akun anda.
+    selanjutnya reset password dapat dilakukan oleh Administrator melalui menu data pengguna.
+
+
+
+
+                      Gambar 14 : Ilustrasi langkah-langkah Reset Password
+
+
+✓ Jika password sudah berhasil direset, silakan klik tombol “Batal/Kembali” atau menu
+  “Masuk” untuk kembali ke halaman login.
+
+
+
+C. Ubah Thema/Tampilan Aplikasi
+
+Jika anda ingin mengubah thema atau tampilan warna aplikasi, maka anda dapat memanfaatkan
+fitur ubah tampilan.
+Langkahnya, klik nama akun anda (dipojok kanan atas) kemudian pilih ubah tampilan, sehingga
+tampil seperti contoh gambar berikut.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                          13
+

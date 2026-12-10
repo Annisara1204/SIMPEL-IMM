@@ -1,0 +1,41 @@
+                Gambar 3 : Bagan sistem jaringan pada e-Rapor (Mode Cloud server)
+
+
+
+D. Peran Pengguna e-Rapor SMK
+
+Dalam implementasi e-Rapor SMK di sekolah, diperlukan tim dengan perannya masing-masing.
+Berikut ini adalah peran masing-masing pengguna e-Rapor SMK.
+1. Operator Dapodik
+   Tugas Operator Dapodik adalah melengkapi data yang dibutuhkan e-Rapor melalui aplikasi
+   Dapodik, diantaranya :
+   ✓ Input data Siswa
+   ✓ Input Data PTK
+   ✓ Input Rombongan Belajar, Anggota Rombel dan Wali Kelas
+   ✓ Input Pembelajaran
+   ✓ Input Ekstrakurikuler
+   ✓ Membuat Webservice
+
+2. Administrator (Admin e-Rapor)
+   Administrator bertugas untuk menyiapkan referensi data dan mengontrol terhadap semua
+   data pada aplikasi e-Rapor SMK. Berikut ini tugas utama Administrator.
+   ✓ Bersama Operator melakukan Setings Webservice Dapodik.
+   ✓ Mengambil data Dapodik
+   ✓ Membuat data pengguna/user untuk Guru, Siswa maupun administrator
+   ✓ Mengecek dan menyesuaikan referensi data dari Dapodik
+   ✓ Menyesuaikan referensi Lokal (Pembelajaran, mapping rapor, penyesuaian logo sekolah
+       dan pemda, tanda tangan, foto siswa maupun input tanggal rapor)
+   ✓ Menyesuaikan referensi P5 (Pengguna Sebelum Tahun Ajaran 2025/2026) atau
+       Kokurikuler (Pengguna Mulai Tahun Ajaran 2025/2026)
+   ✓ Mengecek Status & Perkembangan Nilai
+   ✓ Cetak Data Rapor (Leger, Pelengkap, Nilai Rapor, Rapor PKL maupun Rapor P5), untuk
+       cetak ini dapat pula dilakukan oleh Wali Kelas.
+   ✓ Menyusun data referensi Skill Passport dan UKK (Mengelola data SKKNI, Data Dudi,
+       Asesor/Instruktur maupun referensi Paket Kompetensi UKK)
+   ✓ Input dan cetak Data Skill Passport (Proses ini dapat pula dilakukan oleh Wali Kelas)
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                Versi 2025
+                                                                                             4
+

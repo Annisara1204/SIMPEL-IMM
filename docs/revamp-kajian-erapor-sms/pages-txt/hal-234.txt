@@ -1,0 +1,31 @@
+Selanjutnya tentukan ukuran kertas, batas kiri, kanan, atas dan bawah kertas untuk margin hasil
+cetakan.
+Lakukan pula pengaturan halaman dengan menyesuaikan jarak antar identitas, Tinggi Judul dan
+Isi table dan persentase Kop Sekolah, selanjutnya pilih kelas untuk menampilkan daftar siswa dan
+tombol pembuatan halaman transkrip nilai.
+Klik Tombol "Cetak langsung transkrip nilai ijazah", jika ingin mencetak/download langsung
+file Transkrip Nilai seluruh siswa dalam 1 File PDF.
+
+
+
+
+             Gambar 345 : Tombol cetak langsung dan tampilan pdf transkrip nilai ijazah
+
+
+Klik Tombol "Generate Transkrip Nilai Ijazah Kelas ini" jika ingin membuat file PDF Transkrip
+Nilai per siswa. Jika transkrip nilai dibuat per siswa, maka daftar siswa akan dilengkapi dengan
+link pdf transkrip nilai pada kolom File Transkrip Nilai.
+Jika anda ingin membuat file Transkrip Nilai untuk siswa tertentu, maka klik tombol "Buat" pada
+kolom cetak ulang Pdf.
+
+
+
+
+           Gambar 346 : Tombol generate dan tampilan hasil generate transkrip nilai ijazah
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                220
+

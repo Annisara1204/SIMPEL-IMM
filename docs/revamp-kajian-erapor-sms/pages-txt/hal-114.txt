@@ -1,0 +1,31 @@
+                Gambar 162 : Tampilan grafik perkembangan nilai rapor seluruh siswa
+
+
+
+O. Mengelola Buku Induk dan Transkrip Nilai Rapor
+
+Fitur buku induk dan transkrip nilai rapor ini dipergunakan untuk membantu sekolah dalam
+mengelola dan mencetak rekaman seluruh nilai rapor siswa yang dituangkan dalam bentuk buku
+induk dan transkrip nilai rapor.
+Sebelum proses cetak buku induk maupun transkrip nilai rapor, admin diharuskan untuk
+melakukan setting terhadap group mapel dan mapping mapel.
+1. Update Group Mapel
+
+Ada kalanya mata pelajaran yang digunakan pada pembelajaran memiliki kode yang berdeda pada
+semester tertentu namun mapel tersebut sebenarnya memiliki nama yang berbeda. Keadaan ini
+menyebabkan mapel-mapel tersebut seluruhnya akan ditampilkan pada transkrip rapor maupun
+buku induk, namun nilainya kosong pada semester tertentu.
+Sebagai contoh, pada saat siswa semester 1 dan 2 menggunakan mapel Pendidikan Pancasila dan
+Kewarganegaraan, sementara semester 3 dan seterusnya menggunakan mapel Pendidikan
+Pancasila. Jika mapel tersebut ingin dijadikan 1 dan nilainya terdistribusi dari semester 1 sampai
+akhir maka kedua mapel tersebut harus di grouping melalui menu ini.
+Untuk mengelola grouping mapel, klik menu "Buku Induk & TNR” dan pilih submenu ”Group
+Mapel”.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              100
+

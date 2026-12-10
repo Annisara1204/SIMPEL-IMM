@@ -1,0 +1,28 @@
+           Gambar 58 : Langkah-langkah mengubah dan menghapus mapping mapel rapor
+
+
+10. Mengelola Data Gambar Logo, Tanda tangan dan Kop Sekolah
+
+Rapor siswa memuat logo sekolah dan logo pemda di halaman depan rapor serta dapat dilengkapi
+dengan scan tanda tangan pada hasil cetak rapor. Untuk mengubah logo dan melengkapi tanda
+tangan kepsek dan wali kelas, dapat dilakukan melalui menu ini. Untuk membuka Logo dan TTD,
+klik menu "Data Referensi", kemudian klik submenu "Data Logo dan TTD".
+
+
+
+
+                Gambar 59 : Tampilan halaman ubah gambar logo dan tanda tangan
+
+
+Untuk mengganti Logo sekolah, logo pemda, tanda tangan kepsek, kop sekolah dan tanda tangan
+wali kelas, klik "choose file" dan pilih file gambar yang akan diupload, kemudian klik tombol
+"Simpan" yang disediakan pada masing-masing kolom. Untuk menghapus datanya dan
+mengembalikan ke default, klik tombol "hapus".
+
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              40
+

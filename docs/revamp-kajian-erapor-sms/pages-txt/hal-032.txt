@@ -1,0 +1,33 @@
+                               BAB IV
+               PANDUAN PENGGUNAAN APLIKASI E-RAPOR SMK
+                        UNTUK ADMINISTRATOR
+
+
+
+A. Alur Kerja Administrator
+
+Agar aplikasi e-Rapor berjalan normal, maka setiap awal semester administrator harus
+menyelesaikan seluruh referensi data yang dibutuhkan oleh e-Rapor.
+Berikut ini adalah daftar kerja administrator pada aplikasi e-Rapor.
+
+
+
+
+                  Gambar 21 : Daftar kerja administrator pada aplikasi e-Rapor
+
+
+
+
+B. Dashboard Administrator
+
+Silakan login/masuk aplikasi e-Rapor SMK.
+Setelah anda berhasil login sebagai Administrator, maka anda akan diarahkan ke halaman
+Dashboard.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              18
+

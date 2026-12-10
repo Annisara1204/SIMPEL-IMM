@@ -1,0 +1,26 @@
+               Gambar 268 : Langkah-langkah download nilai P5 yang telah terinput
+
+
+
+
+                Gambar 269 : Tampilan hasil download nilai P5 dalam format excel
+
+
+
+I.   Mengelola Data PKL (Khusus Pembimbing PKL)
+
+Untuk guru yang bertugas sebagai pembimbing PKL Untuk mengecek sekaligus mengelola nilai
+rapor dan deskripsi ketercapaian yang sudah diinput dan tersimpan di wali kelas, maka anda
+dapat cek melalui menu ini.
+Bagi guru yang ditugaskan sebagai Pembimbing PKL, sebagaimana dibuat pada kelompok PKL,
+maka pada guru tersebut akan tampil menu Nilai PKL.
+Menu Nilai PKL digunakan untuk menginput perencanaan dan nilai PKL serta mencetak Rapor
+PKL untuk siswa sesuai kelompok yang dibimbing.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                167
+

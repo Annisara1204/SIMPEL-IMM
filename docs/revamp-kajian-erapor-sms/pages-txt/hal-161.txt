@@ -1,0 +1,18 @@
+                      Gambar 238 : Langkah-langkah input nilai rapor siswa
+
+
+Melalui proses input ini, maka nilai rapor akan disimpan dan deskripsi capaian tertinggi dan
+capaian terendah akan digenerate secara otomatis.
+Untuk menampilkan dan mengubah deskripsi yang dihasilkan, silakan klik tombol "Lihat dan Edit
+Deskripsi", sehingga akan tampil Form Input nilai dan deskripsi seperti gambar dibawah.
+Silakan edit dan sesuaikan deskripsi capaian tertinggi dan capaian terendah tiap siswa dengan
+cara mengetikkan langsung di kolom deskripsi capaian tertinggi maupun kolom deskripsi capaian
+terendah, klik "Simpan" Data Nilai untuk menyimpan data tersebut.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                          147
+

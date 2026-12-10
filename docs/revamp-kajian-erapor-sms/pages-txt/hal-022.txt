@@ -1,0 +1,31 @@
+                    Gambar 4 : Ilustrasi langkah 1 - 2 pada proses install e-Rapor
+
+
+✓ Klik ganda file installer e-Rapor SMK, jika muncul security warning, pilih “Yes” atau untuk
+  komputer dengan sistem operasi windows dengan versi tertentu, klik “Run Anyway”.
+  Selanjutnya akan ditampilkan tampilan jendela instaler aplikasi e-Rapor SMK, pilih “Lanjut”.
+✓ Pada jendela kesepakatan, pilih “Saya Setuju kesepakatan ini” dan klik “Lanjut”.
+
+
+
+
+                   Gambar 5 : Ilustrasi langkah 3 - 5 pada proses install e-Rapor
+
+
+✓ Pada jendela Informasi, klik “Lanjut”.
+✓ Pada jendela Lokasi Tujuan, klik “Lanjut”.
+
+
+
+
+                 Gambar 6 : Ilustrasi langkah 6 – 7 pada pada proses install e-Rapor
+
+
+✓ Pada jendela Map Menu Start, klik “Lanjut”.
+✓ Pada jendela Siap memasang, klik “Pasang”.
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                       Versi 2025
+                                                                                                    8
+

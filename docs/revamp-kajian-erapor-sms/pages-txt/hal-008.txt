@@ -1,0 +1,62 @@
+                                                                    DAFTAR GAMBAR
+
+
+
+Gambar 1: Ilustrasi alur data e-Rapor ............................................................................................................................................2
+Gambar 2 : Bagan sistem jaringan LAN pada e-Rapor.............................................................................................................3
+Gambar 3 : Bagan sistem jaringan pada e-Rapor (Mode Cloud server) ............................................................................4
+Gambar 4 : Ilustrasi langkah 1 - 2 pada proses install e-Rapor ...........................................................................................8
+Gambar 5 : Ilustrasi langkah 3 - 5 pada proses install e-Rapor ..........................................................................................8
+Gambar 6 : Ilustrasi langkah 6 – 7 pada pada proses install e-Rapor ..............................................................................8
+Gambar 7 : Ilustrasi langkah 8 – 9 pada pada proses install e-Rapor ..............................................................................9
+Gambar 8 : Ilustrasi langkah 10 – 11 pada proses install e-Rapor....................................................................................9
+Gambar 9: Mengakhiri proses pemasangan e-Rapor ...............................................................................................................9
+Gambar 10 : Posisi Link googleform pendataan pengguna e-Rapor ............................................................................... 10
+Gambar 11 : Formulir pendataan pengguna e-Rapor ........................................................................................................... 10
+Gambar 12 : Ilustrasi langkah-langkah login aplikasi e-Rapor ......................................................................................... 12
+Gambar 13 : Ilustrasi langkah-langkah keluar aplikasi e-Rapor ...................................................................................... 12
+Gambar 14 : Ilustrasi langkah-langkah Reset Password ....................................................................................................... 13
+Gambar 15 : Langkah-langkah membuka menu “Ubah Tampilan” aplikasi e-rapor ............................................... 14
+Gambar 16 : Contoh perubahan tampilan aplikasi e-Rapor .............................................................................................. 15
+Gambar 17 : Langkah-langkah membuka halaman profil pengguna ............................................................................. 15
+Gambar 18 : Langkah-langkah mengubah foto profil pengguna...................................................................................... 16
+Gambar 19 : Langkah-langkah mengubah password pengguna ....................................................................................... 16
+Gambar 20 : Langkah-langkah membuka halaman info aplikasi e-Rapor ................................................................... 17
+Gambar 21 : Daftar kerja administrator pada aplikasi e-Rapor ....................................................................................... 18
+Gambar 22 : Tampilan halaman depan administrator pada aplikasi e-Rapor SMK ................................................ 19
+Gambar 23 : Tampilan status kerja administrator pada bagian Dashboard administrator ................................. 20
+Gambar 24 : Contoh bagan jaringan LAN untuk server e-Rapor dan Dapodik terpisah ........................................ 20
+Gambar 25 : Langkah-langkah menambahkan webservice pada Dapodik................................................................... 21
+Gambar 26 : Langkah-langkah menambahkan data webservice pada e-Rapor ......................................................... 22
+Gambar 27 : Contoh bagan jaringan LAN untuk server e-Rapor dan Dapodik dalam satu komputer ............. 22
+Gambar 28 : Langkah-langkah menambahkan webservice pada Dapodik................................................................... 23
+Gambar 29 : Langkah-langkah menambahkan data webservice pada e-Rapor ......................................................... 24
+Gambar 30 : Tampilan Ambil Data Dapodik.............................................................................................................................. 25
+Gambar 31 : Tampilan ketika proses tes koneksi Dapodik................................................................................................. 25
+Gambar 32 : Tampilan ketika proses ambil data semester ................................................................................................ 25
+Gambar 33 : Tampilan ketika proses ambil semua data ...................................................................................................... 26
+Gambar 34 : Tampilan data pengguna e-Rapor ....................................................................................................................... 26
+Gambar 35 : Langkah-langkah menambah data pengguna e-Rapor .............................................................................. 27
+Gambar 36 : Langkah-langkag generate semua pengguna ................................................................................................. 27
+Gambar 37 : Hasil generate pengguna guru dan siswa ........................................................................................................ 27
+Gambar 38 : Tombol opsi untuk mengelola data pengguna .............................................................................................. 28
+Gambar 39 : Tampilan halaman data sekolah .......................................................................................................................... 29
+Gambar 40 : Langkah-langkah mengubah data kepala sekolah ....................................................................................... 29
+Gambar 41 : Tampilan halaman data guru ................................................................................................................................ 30
+Gambar 42 : Langkah-langkah mengubah data gelar guru ................................................................................................ 30
+Gambar 43 : Tampilan halaman data siswa............................................................................................................................... 31
+Gambar 44 : Langkah-langkah mengecek data detail siswa .............................................................................................. 31
+Gambar 45 : Langkah-langkah mengubah data pribadi siswa .......................................................................................... 32
+Gambar 46 : Tampilan halaman data kelas (rombongan belajar) ................................................................................... 33
+Gambar 47 : Langkah-langkah mengecek data anggota kelas (rombel) ...................................................................... 33
+Gambar 48 : Langkah-langkah menghapus data anggota rombel ................................................................................... 34
+Gambar 49 : Tampilan halaman referensi data mata pelajaran ....................................................................................... 34
+Gambar 50 : Langkah-langkah mengubah nama ringkas mata pelajaran ................................................................... 35
+Gambar 51 : Langkah-langkah menambah data mata pelajaran ..................................................................................... 36
+Gambar 52 : Tampilan data pembelajaran................................................................................................................................. 36
+Gambar 53 : Langkah-langkah menghapus data pembelajaran ....................................................................................... 37
+
+
+
+                                                                                       vii
+

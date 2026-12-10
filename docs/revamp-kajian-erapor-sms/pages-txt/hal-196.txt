@@ -1,0 +1,29 @@
+                     Gambar 287 : Langkah-langkah mengecek status penilaian
+
+
+Data yang ditampilkan pada halaman status nilai adalah jumlah data nilai yang telah diinput pada
+kelas tersebut untuk setiap aspek.
+2. Cek Capaian Nilai Rapor Siswa
+
+Capaian Nilai Rapor siswa menampilkan Perkembangan nilai rapor siswa dan deskripsi
+ketercapaian kompetensi siswa untuk mapel yang diampu mulai semester 1 hingga semester
+akhir. Untuk membuka Capaian Nilai Rapor, klik menu "Cek Penilaian" dan pilih submenu
+"Capaian Nilai Rapor".
+
+
+
+
+      Gambar 288 : Tampilan halaman untuk mengecek perkembangan capaian nilai rapor siswa
+
+
+Untuk menampilkan daftar nilai rapor siswa di kelas tersebut mulai dari semester 1 sampai
+semester 6, pilih kelas dan mata pelajaran, kemudian untuk jenis data dipilih Perkembangan Nilai
+Rapor.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                            182
+

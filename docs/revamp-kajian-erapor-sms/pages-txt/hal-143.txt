@@ -1,0 +1,25 @@
+                      Gambar 208 : Tampilan generate Rapor PKL setiap siswa
+
+
+Catatan :
+jika ingin membuka/mengunduh file tersebut, klik link yang ada pada kolom File Pdf Rapor PKL
+Siswa yang Tersedia.
+
+
+
+
+                 Gambar 209 : Tampilan Hasil generate PDF Rapor PKL setiap siswa
+
+
+Jika File Rapor PKL tersebut ingin dibagikan ke siswa secara daring, klik "Tampilkan pada siswa",
+jika tidak ingin dibagikan ke siswa klik "Sembunyikan dari siswa".
+Untuk menampilkan/menyembunyikan seluruh file rapor di kelas tersebut gunakan Tombol
+"Aksi"
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                129
+

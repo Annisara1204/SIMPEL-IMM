@@ -1,0 +1,27 @@
+                     Gambar 240 : Tampilan halaman import nilai rapor siswa
+
+
+Untuk mengunduh Format Import nilai , klik tombol "Download Format Nilai Kelas ini". Setelah
+diunduh, Buka file excel format tersebut, kemudian lengkapi datanya, setelah diisi, silakan
+disimpan dalam format xls atau xlsx.
+
+
+
+
+           Gambar 241 : Langkah-langkah download dan mengisi format nilai rapor siswa
+
+
+Catatan :
+➢ Dalam pengisian data nilai pada format excel tersebut, baca keterangan pada format dengan
+   cermat agar tidak salah dalam pengisian data.
+➢ Kolom nilai harus berupa angka 0 – 100. Pada kolom tingkat ketercapaian TP, TP yang dicapai
+   optimal dan yang perlu peningkatan harus diisi dengan memberikan nilai T pada TP yang
+   dicapai optimal dan memberikan nilai R pada TP yang perlu peningkatan.
+
+Selanjutnya untuk proses import, langkahnya :
+✓ Buka halaman import nilai rapor,
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                            149
+

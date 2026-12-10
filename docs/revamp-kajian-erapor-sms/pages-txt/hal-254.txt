@@ -1,0 +1,28 @@
+Berikut langkah-langkahnya:
+✓ Buka Control Panel di Windows.
+✓ Pilih Network and Internet.
+✓ Buka menu Network and Sharing
+   Center.
+✓ Pilih Change Adapter Settings
+✓ Pilih koneksi Ethernet, lalu klik kanan
+   > properties.
+✓ Pilih Internet Protocol (TCP/IPv4),
+   lalu klik > properties.
+✓ Isi alamat IP secara manual.
+
+▪   Mengatur Konfigurasi Jaringan LAN Server e-Rapor (IP : 192.168.1.20)
+
+
+
+
+              Gambar 375 : Langkah-langkah memasang IP pada server e-Rapor
+
+
+▪   Mengatur Konfigurasi Jaringan LAN Server Dapodik (IP : 192.168.1.21)
+
+
+
+                                             Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                          240
+

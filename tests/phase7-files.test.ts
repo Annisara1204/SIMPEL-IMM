@@ -56,7 +56,7 @@ test("PDF memakai urutan bagian layout baru dan tidak mengarang status", async (
     new Uint8Array(await createReportPdf(sample).arrayBuffer()),
   );
   const sections = [
-    "RAPOT PERKEMBANGAN PESERTA DAD IMM",
+    "RAPOR PERKEMBANGAN PESERTA DAD IMM",
     "Laporan hasil pengamatan selama proses Darul Arqam Dasar",
     "Pimpinan Cabang Ikatan Mahasiswa Muhammadiyah Kota Bandung",
     "PROFIL PESERTA",

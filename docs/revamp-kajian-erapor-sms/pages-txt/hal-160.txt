@@ -1,0 +1,25 @@
+Untuk membuka input nilai rapor, klik menu "Input Nilai Rapor", kemudian pilih submenu
+"Input Nilai Rapor", sehingga tampil seperti contoh pada gambar.
+
+
+
+
+                         Gambar 237 : Tampilan halaman input nilai rapor
+
+
+Selanjutnya Pilih kelas dan mata pelajaran untuk menampilkan form input nilai rapor kelas
+tersebut.
+Untuk mengisi nilainya, silakan ketikkan nilai rapor masing-masing siswa (skala 0 - 100) dan
+tentukan juga (dengan cara checklist) TP yang telah dicapai secara optimal (paling optimal) dan
+TP yang perlu pendampingan (TP paling minimal).
+Checklist ketercapaian TP ini untuk tujuan membuatkan deskripsi ketercapaian kompetensi
+secara otomatis.
+Klik "simpan" Data Nilai untuk menyimpan.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                           146
+

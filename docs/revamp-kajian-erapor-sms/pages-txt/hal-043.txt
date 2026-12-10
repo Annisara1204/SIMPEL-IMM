@@ -1,0 +1,28 @@
+                          Gambar 39 : Tampilan halaman data sekolah
+
+
+Untuk mengubah/edit data Kepala Sekolah, silakan klik tombol "edit KS" pada kolom Kepala
+Sekolah.
+Selanjutnya lengkapi data yang diminta dengan benar, kemudian klik "Simpan".
+
+
+
+
+                   Gambar 40 : Langkah-langkah mengubah data kepala sekolah
+
+
+2. Mengelola Data Guru
+
+Halaman data guru menampilkan seluruh data guru yang terdaftar di e-Rapor.
+Data guru bersumber dari Dapodik. Penambahan dan Perbaikan data guru dilakukan melalui
+Dapodik. Sedangkan untuk Gelar Guru (terutama yang bertugas sebagai wali kelas) dapat
+disesuaikan di Aplikasi e-Rapor sebelum proses cetak Rapor. Untuk membuka halaman data guru,
+klik menu "Data Referensi", kemudian klik submenu "Data Guru".
+
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                           29
+

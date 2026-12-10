@@ -1,0 +1,19 @@
+                     Gambar 184 : Langkah-langkah input transkrip nilai ijazah
+
+
+   Lakukan dengan cara yang sama untuk input nilai pada kelas dan mata pelajaran yang lainnya.
+b. Import Nilai transkrip Ijazah.
+   Selain dengan cara input manual satu per satu, nilai transkrip dapat juga diimpor dari file
+   excel, namun format import harus diunduh langsung dari aplikasi ini.
+   Untuk melakukan proses import nilai ijazah, klik menu "Transkrip Ijazah", kemudian klik
+   submenu "Import Nilai Transkrip". Selanjutnya pilih kelas dan mata Pelajaran yang akan
+   diimport nilainya, sehingga akan ditampilkan halaman import seperti contoh pada gambar
+   dibawah.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              115
+

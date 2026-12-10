@@ -1,0 +1,24 @@
+               Gambar 61 : Langkah-langkah mengubah dan menghapus logo sekolah
+
+
+
+   Untuk menghapus datanya dan mengembalikan ke default, klik tombol "hapus".
+   Catatan :
+   Logo sekolah harus dibuat dalam format gambar png atau jpg, dengan dimensi panjang x lebar
+   = 1 banding 1 (misalnya 200px x 200 px) maksimal ukuran 1 MB, agar tampilan di rapor lebih
+   presisi.
+
+➢ Jika menginginkan rapor diisi dengan scan tanda tangan langsung baik ttd kepsek maupun
+  wali kelas, maka tanda tangan tersebut dapat diupload di menu ini. Jika dikosongkan maka
+  halaman cetak rapor tidak diisi tanda tangan (ttd dibuat manual setelah dicetak).
+  Untuk mengubah ttd kepsek dan stempel sekolah pemda klik "choose file" pada kolom ganti
+  ttd ks, kemudian pilih file ttd ks+stempel yang diinginkan, selanjutnya klik tombol “Simpan”
+  pada kolom ttd ks dan stempel sekolah.
+
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                            Versi 2025
+                                                                                           42
+

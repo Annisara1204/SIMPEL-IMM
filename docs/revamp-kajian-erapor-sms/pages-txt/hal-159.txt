@@ -1,0 +1,37 @@
+Selain input langsung, tujuan pembelajaran dapat diimport langsung dari file excel, namun
+formatnya harus diunduh dari aplikasi e-Rapor ini. Berikut ini adalah langkah input tujuan
+pembelajaran melalui metode import.
+✓ Pilih mata pelajaran, selanjutnya pada halaman tujuan pembelajaran klik tombol "import"
+✓ Untuk mengunduh Format Import, klik tombol "Download Format Import".
+✓ Buka file excel format tersebut, kemudian lengkapi datanya, setelah diisi, silakan disimpan
+    dalam format xls atau xlsx.
+
+
+
+
+      Gambar 235 : Langkah-langkah download dan pengisian format import tujuan pembelajaran
+
+
+Selanjutnya untuk proses import, langkahnya :
+✓ Buka halaman import tujuan pembelajaran,
+✓ Pada kolom Pilih File TP, klik "choose File".
+✓ Pilih file tujuan pembelajaran yang telah diisi dalam format excel.
+✓ klik tombol "Import TP", tunggu hingga proses selesai.
+
+
+
+
+                    Gambar 236 : Langkah-langkah upload tujuan pembelajaran
+
+
+
+D. Input Nilai Rapor
+
+Pada aplikasi ini, nilai yang diinput berupa Nilai akhir rapor dan deskripsi ketercapaian
+kompetensi tiap siswa yang nantinya akan langsung ditampilkan sebagai nilai dan deskripsi pada
+hasil cetak rapor siswa.
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                              145
+

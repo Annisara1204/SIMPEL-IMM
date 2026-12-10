@@ -1,0 +1,28 @@
+Setelah tampil halaman input catatan, silakan ketikkan catatan perkembangan / hal-hal khusus
+dari masing masing siswa pada kolom catatan wali kelas. Klik Simpan Data untuk menyimpan
+catatan wali kelas yang telah diinput.
+
+
+
+
+                      Gambar 303 : Langkah-langkah input catatan wali kelas
+
+
+5. Input Kenaikan kelas
+
+Kenaikan kelas diinput diakhir semester genap setiap tahun ajaran. Data kenaikan kelas ini akan
+menjadi keterangan kenaikan pada rapor siswa.
+Untuk menginput data kenaikan kelas, klik menu "Input Kelengkapan", pilih submenu "Input
+Kenaikan Kelas", sehingga tampil halaman input kenaikan kelas seperti gambar.
+Selanjutnya, pilih kelas.
+Setelah tampil halaman input kenaikan, silakan lengkapi status kenaikan setiap siswa berdasarkan
+hasil keputusan rapat kenaikan kelas.
+Klik "Simpan Data" untuk menyimpan data kenaikan kelas yang telah diinput.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                            192
+

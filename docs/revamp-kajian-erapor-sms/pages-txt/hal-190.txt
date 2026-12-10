@@ -1,0 +1,25 @@
+                     Gambar 279 : Tampilan generate Rapor PKL setiap siswa
+
+
+Catatan :
+jika ingin membuka/mengunduh file tersebut, klik link yang ada pada kolom File Pdf Rapor PKL
+Siswa yang Tersedia.
+
+
+
+
+                 Gambar 280 : Tampilan Hasil generate PDF Rapor PKL setiap siswa
+
+
+
+J.   Input Nilai Kokurikuler (Khusus Koordinator Projek)
+
+Fitur ini aktif saat koordinator projek login mulai tahun ajaran 2025/2026.
+Bagi guru yang ditugaskan sebagai Koordinator Projek, maka pada guru tersebut akan tampil
+menu Nilai Kokurikuler.
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                176
+

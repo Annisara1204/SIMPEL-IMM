@@ -1,0 +1,34 @@
+✓ Buka menu "Transkrip Ijazah" dan pilih submenu "Import Nilai Transkrip".
+✓ Pilih kelas dan mata Pelajaran yang akan diimport. Sehingga ditampilkan form impor nilai
+  untuk mapel tersebut.
+✓ Pada Kolom Pilih File nilai : silakan klik "choose file", kemudian pilih File Excel Nilai Siswa
+  untuk mapel tersebut yang telah diisi sebelumnya. (Tandai File tersebut dan klik "open")
+✓ Setelah nama file excel ditampilkan di kolom File nilai, klik tombol "Import Nilai", tunggu
+  prosesnya hingga selesai.
+
+
+
+
+        Gambar 343 : Langkah-langkah import nilai mata pelajaran untuk transkrip nilai ijazah
+
+
+Lakukan Langkah yang sama untuk import nilai yang lainnya sesuai mata pelajaran dan kelas yang
+dipilih.
+
+3. Cetak Transkrip Nilai Ijazah
+
+Untuk mencetak Transkrip Nilai, klik menu "Transkrip ijazah", pilih submenu "Cetak transkrip
+Nilai", sehingga tampil halaman cetak seperti gambar.
+
+
+
+
+                     Gambar 344 : Tampilan halaman cetak transkrip nilai ijazah
+
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                219
+

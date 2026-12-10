@@ -1,0 +1,28 @@
+➢ Logo pemda dan logo sekolah akan digunakan di halaman depan sampul rapor sesuai dengan
+  logo yang diupload di menu ini. Jika dikosongkan akan diisi dengan logo default yang diset
+  oleh system.
+  Untuk mengubah logo pemda klik "choose file" pada kolom ganti logo, kemudian pilih file
+  logo yang diinginkan, selanjutnya klik tombol "Simpan" pada kolom Logo Pemda.
+
+
+
+
+               Gambar 60 : Langkah-langkah mengubah dan menghapus logo pemda
+
+
+   Untuk menghapus datanya dan mengembalikan ke default, klik tombol "hapus".
+   Catatan :
+   Logo pemda harus dibuat dalam format gambar png atau jpg, dengan dimensi panjang x lebar
+   = 1 banding 1 (misalnya 200px x 200 px) maksimal ukuran 1 MB, agar tampilan di rapor lebih
+   presisi.
+
+➢ Untuk mengubah logo sekolah klik "choose file" pada kolom ganti logo, kemudian pilih file
+  logo yang diinginkan, selanjutnya klik tombol " Simpan" pada kolom Logo Sekolah.
+
+
+
+
+                                               Panduan Aplikasi e-Rapor SMK
+                                                                            Versi 2025
+                                                                                          41
+

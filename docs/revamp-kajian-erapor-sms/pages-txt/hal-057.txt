@@ -1,0 +1,27 @@
+Gambar 62 : Langkah-langkah mengubah dan menghapus tanda tangan dan stempel Kepala
+Sekolah
+   Untuk menghapus datanya dan mengembalikan ke default, klik tombol "hapus".
+   Catatan :
+   Tanda tangan kepsek harus dibuat menyatu dengan stempel sekolah, dibuat dalam format
+   gambar png (latar transparan), dengan dimensi panjang x lebar sesuai ketentuan (misalnya
+   panjang 325px, tinggi 175 px) maksimal ukuran 1 MB, agar tampilan di rapor lebih presisi.
+
+➢ Untuk mengubah ttd wali kelas, klik "choose file" pada kolom ganti tandatangan pada masing-
+  masing wali kelas, kemudian pilih file ttd wali yang diinginkan, selanjutnya klik tombol
+  "Simpan" pada kolom Ubah/Hapus TTD.
+
+
+
+
+          Gambar 63 : Langkah-langkah mengubah dan menghapus tanda tangan wali kelas
+
+
+   Catatan :
+   Tanda tangan wali kelas dibuat dalam format gambar png (latar transparan), dengan dimensi
+   panjang x lebar sesuai ketentuan (misalnya panjang 322px, tinggi 180 px) maksimal ukuran 1
+   MB, agar tampilan di rapor lebih presisi
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                          43
+

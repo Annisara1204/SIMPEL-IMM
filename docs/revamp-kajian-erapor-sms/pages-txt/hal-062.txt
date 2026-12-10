@@ -1,0 +1,32 @@
+                  Gambar 71 : Langkah-langkah menambah foto siswa secara masal
+
+
+Jika berhasil maka foto siswa akan ditampilkan dihalaman foto.
+
+
+
+
+                        Gambar 72 : Tampilan hasil penambahan foto siswa
+
+
+Catatan :
+Foto siswa juga dapat diupload oleh masing-masing siswa melalui ubah foto profile.
+
+
+
+G. Mengelola Data P5
+
+Fitur ini digunakan untuk mengelola data rapor P5 sebelum tahun ajaran 2025/2026 dan hanya
+aktif sebelum tahun ajaran 2025/2026.
+
+1. Mengelola Target Capaian Profil Pelajar Pancasila.
+
+Target capaian P5 memuat referensi Dimensi, elemen, sub elemen dan target capaian akhir fase
+yang bersumber dari SK BSKAP No. 009/H/KR/2022.
+Untuk mengelola target capaian ini, klik menu "Referensi P5", pilih submenu "Target Capaian
+Profil". Kemudian pilih dimensi dan Fase, sehingga tampil seperti gambar contoh di bawah.
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              48
+

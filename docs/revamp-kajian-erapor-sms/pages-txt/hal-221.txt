@@ -1,0 +1,37 @@
+                          Gambar 325 : Halaman Input data Skill Passport
+
+
+Selanjutnya lengkapi data seluai form yang disediakan.
+
+✓ Kolom Pilih kelas diisi dengan nama kelas.
+✓ Kolom Pilih Kompetensi Keahlian diisi dengan Kompetensi Keahlian
+✓ Kolom Pilih Kurikulum diisi dengan nama kurikulum yang sesuai dengan kelas yang dipilih.
+✓ Pilih Paket Kompetensi diisi dengan paket kompetensi yang diujikan pada UKK tersebut.
+✓ Kolom Penguji Eksternal diisi dengan nama penguji ekternal yang sesuai. Data Penguji
+  Ekternal diambil dari referensi asesor/instruktur (yang diinput melalui menu Ref. Skill
+  Pass, submenu Asesor/Instruktur)
+✓ Kolom tempat terbit Sertifikat diisi dengan tempat penerbitan sertifikat UKK (yang akan
+  ditampilkan di kolom tanda tangan)
+✓ Kolom tanggal Sertifikat diisi dengan tanggal penerbitan sertifikat UKK (yang akan
+  ditampilkan di kolom tanda tangan)
+✓ Kolom masa berlaku sertifikat diisi dengan masa berlaku sertifikat UKK tersebut.
+
+Jika semua sudah diisi dengan benar, klik tombol “Proses” untuk menampilkan halaman input
+nilai UKK.
+
+Berikutnya pada halaman input nilai UKK, silakan lengkapi data hasil penilaian UKK yang terdiri
+atas :
+• Kolom Nilai diisi dengan nilai capaian UKK dalam skala 100.
+• Kolom Penguji Internal diisi dengan nama Penguji Internal UKK (dari unsur guru di sekolah)
+• Kolom nomor sertifikat diisi dengan nomor sertifikat UKK (nomor ini akan dibuat otomatis
+    dan dapat diganti secara manual)
+Lengkapi data nilai UKK seluruh siswa, kemudian klik tombol “Simpan Data” untuk menyimpan
+datanya.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                            207
+

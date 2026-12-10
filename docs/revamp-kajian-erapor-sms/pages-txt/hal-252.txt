@@ -1,0 +1,43 @@
+  IP Statis adalah jenis IP Address yang tidak berubah. Perangkat yang menggunakan IP statis
+  selalu memiliki alamat yang sama setiap kali terhubung ke jaringan.
+➢ IP Dinamis
+  Berbeda dengan IP statis, IP Dinamis adalah alamat IP yang dapat berubah setiap kali
+  perangkat terhubung ke jaringan. ISP biasanya menggunakan IP dinamis untuk mengelola
+  alokasi IP Address bagi pengguna.
+
+4. Versi IP Address
+
+Ada dua versi utama IP Address yang saat ini digunakan:
+✓ IPv4: Versi yang paling umum dan digunakan secara luas, menggunakan format 32-bit yang
+   menghasilkan sekitar 4,3 miliar alamat unik.
+✓ IPv6: Dikembangkan untuk menggantikan IPv4 karena keterbatasan jumlah alamat. IPv6
+   menggunakan format 128-bit, yang memungkinkan miliaran kali lebih banyak alamat
+   daripada IPv4.
+
+
+
+5. Kelas IP Address (IPv4)
+
+Berikut adalah beberapa contoh IP Private dari masing-masing kelas yang sering digunakan
+dalam jaringan lokal:
+✓ Kelas A: 10.0.0.1, 10.10.10.10, 10.255.255.254
+✓ Kelas B: 172.16.0.1, 172.20.10.5, 172.31.255.254
+✓ Kelas C: 192.168.0.1, 192.168.1.100, 192.168.255.254
+
+
+
+D. Membangun LAN untuk e-Rapor
+
+Untuk mempermudah pemahaman tentang cara membangun LAN untuk e-Rapor, berikut ini
+contoh rancangan jaringan LAN.
+
+
+
+
+                       Gambar 373 : Contoh distribusi IP pada jaringan LAN
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                           238
+

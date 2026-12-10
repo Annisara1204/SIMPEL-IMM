@@ -1,0 +1,30 @@
+               Gambar 176 : Langkah-langkah download format import nomor ijazah
+
+
+Setelah selesai mengunduh, silakan dibuka format import tersebut, kemudian lengkapi seluruh
+datanya dengan benar.
+✓ Kolom Nomor Ijazah Nasional : diisi dengan nomor Ijazah Nasional Setiap siswa yang
+    diterbitkan langsung oleh kementrian melalui portal e-ijazah.
+✓ Kolom Nomor Transkrip Nilai Ijazah : diisi dengan nomor dokumen atau nomor surat dari
+    transkrip nilai ijazah setiap siswa. Nomor transkrip ijazah adalah nomor unik yang
+    dikeluarkan oleh sekolah sesuai tata persuratan yang berlaku di satuan Pendidikan.
+✓ Tanggal Lulus : diisi dengan tanggal kelulusan siswa sebagaimana telah diumumkan dan
+    ditetapkan dalam SK kelulusan.
+
+
+
+
+                  Gambar 177 : Tampilan pengisian format import nomor ijazah
+
+
+Jika semua data sudah diisi lengkap, jangan lupa disimpan.
+Selanjutnya untuk proses Upload Nomor Ijazah tersebut langkahnya :
+✓ Buka menu "Transkrip Ijazah" dan pilih submenu "Import Nomor Ijazah".
+✓ Pada Kolom Pilih File Nomor Ijazah: silakan klik "choose file", kemudian pilih File Excel
+    Nomor Ijazah yang telah diisi. (Tandai File tersebut dan klik "open")
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                            110
+

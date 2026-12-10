@@ -1,0 +1,23 @@
+                   Gambar 351 : Tampilan halaman cetak pelengkap rapor siswa
+
+
+Selanjutnya tentukan ukuran kertas, batas kiri, kanan, atas dan bawah kertas untuk margin hasil
+cetakan. Tentukan pula apakah hasil cetak dilengkapi dengan tanda tangan kepsek dan wali apa
+tanpa tanda tangan.
+Setelah penentuan batas kertas dan penentuan ada tidaknya tanda tangan, selanjutnya pilih kelas
+untuk menampilkan daftar siswa dan tombol pembuatan halaman pelengkap rapor.
+Klik Tombol "Cetak langsung Pelengkap rapor", jika ingin mencetak/download langsung file
+Pelengkap Rapor seluruh siswa dalam 1 File PDF.
+
+
+
+
+               Gambar 352 : Tampilan Hasil cetak PDF pelengkap rapor seluruh siswa
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                Versi 2025
+                                                                                             224
+

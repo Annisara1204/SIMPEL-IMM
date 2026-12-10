@@ -1,0 +1,18 @@
+              Gambar 261 : Tampilan halaman imput nilai P5 oleh koordinator projek
+
+
+Selanjutnya pilih kelompok projek, nama projek, dimensi, elemen dan sub elemen yang diukur
+dalam projek tersebut.
+Setelah memilih sub elemen, maka akan ditampilkan target capaian sub elemen tersebut dan
+kolom input hasil capaian siswa dalam bentuk predikat MB (Mulai berkembang), SB (Sedang
+Berkembang), BSH (Berkembang Sesuai Harapan) dan SAB (Sangat Berkembang).
+Silakan pilih capaian sub elemen tersebut untuk masing-masing siswa pada kolom Predikat.
+Klik "Simpan Data" untuk menyimpan data nilai/capaian yang telah diinput.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                                Versi 2025
+                                                                                             161
+

@@ -1,0 +1,40 @@
+                             BAB VIII
+           MEMBANGUN LOCAL AREA NETWORK (LAN) SEDERHANA
+                        UNTUK E-RAPOR SMK
+
+
+
+A. Local area network (LAN)
+
+✓ Local area network atau sering disebut LAN adalah jaringan komputer yang cakupannya
+  terbatas pada area lokal. Contoh jaringan LAN termasuk jaringan komputer di kantor, sekolah,
+  cafe, dan rumah.
+✓ Secara sederhana, LAN adalah sistem komunikasi komputer yang terbatas pada jarak
+  beberapa kilometer dan menggunakan koneksi berkecepatan tinggi antara 2 hingga 100 Mbps.
+✓ Pada LAN, setiap komputer dapat mengakses sumber daya yang ada sesuai dengan izin yang
+  telah diberikan.
+✓ LAN memungkinkan berbagi data atau menggunakan printer secara bersama dalam satu
+  jaringan.
+
+
+
+B. Persiapan Instalasi LAN
+
+Untuk membangun LAN, beberapa perlengkapan yang diperlukan diantaranya :
+✓ Komputer yang digunakan sebagai Server dan Client yang telah dilengkapi dengan kartu LAN
+✓ HUB / Switch
+✓ Akses Point
+✓ Kabel LAN (UTP) dengan Conector RJ-45
+
+
+
+
+              Gambar 371 : Gambar perangkat yang diperlukan untuk membangun LAN
+
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                            Versi 2025
+                                                                                          236
+

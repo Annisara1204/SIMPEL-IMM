@@ -1,0 +1,34 @@
+➢ Kop sekolah digunakan saat cetak Transkrip nilai ijazah. Untuk mengubah Kop Sekolah, klik
+  "choose file" pada kolom ganti Ganti Kop Sekolah, kemudian pilih file kop sekolah yang
+  diinginkan, selanjutnya klik tombol "Simpan" pada kolom Kop Sekolah.
+
+
+
+
+               Gambar 64 : Langkah-langkah mengubah dan menghapus kop sekolah
+
+
+   Catatan :
+   Kop Sekolah dibuat dalam format gambar png, dengan dimensi panjang x lebar sesuai
+   ketentuan (misalnya panjang 981px, tinggi 262 px) maksimal ukuran 1 MB, agar tampilan di
+   rapor lebih presisi
+11. Mengelola Data Tanggal Rapor
+
+Tanggal cetak rapor ini berguna untuk memberikan label tempat dan tanggal cetak rapor yang
+akan ditandatangani oleh kepsek. Tanggal cetak rapor ini menunjukkan tanggal berapa rapor
+tersebut dibagikan ke siswa. Untuk membuka tanggal rapor, klik menu "Data Referensi",
+kemudian klik submenu "Data Tanggal Rapor".
+
+
+
+
+                          Gambar 65 : Tampilan halaman tanggal rapor
+
+
+Untuk menambah data tanggal cetak rapor, klik "tambah tanggal".
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                            Versi 2025
+                                                                                         44
+

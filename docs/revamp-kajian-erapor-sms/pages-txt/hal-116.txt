@@ -1,0 +1,23 @@
+          Gambar 164 : Langkah-langkah menambah atau mengubah group mata pelajaran
+
+
+Jika ingin mengubah daftar group mapel ini, silakan lakukan cara yang sama seperti diatas.
+Catatan : Proses group mapel ini wajib dilakukan sebelum proses mapping mapel dan cetak buku
+induk.
+
+2. Mapping Mapel Transkrip Nilai Rapor dan Buku Induk
+
+Mapping mapel transkrip nilai rapor dan buku induk bertujuan untuk mengelompokkan dan
+mengatur nama mata pelajaran yang akan ditampilkan di cetak buku induk maupun cetak
+transkrip nilai rapor setiap siswa, serta diurutkan berdasarkan urutan yang disetting pada
+mapping mapel ini.
+Untuk membuka halaman Data Mapping Mapel, klik menu "Buku Induk & TNR", kemudian klik
+submenu "Mapping Mapel".
+
+
+
+
+                                               Panduan Aplikasi e-Rapor SMK
+                                                                            Versi 2025
+                                                                                         102
+

@@ -1,0 +1,30 @@
+     Gambar 254 : Langkah-langkah menghapus deskripsi ketercapaian kompetensi yang tersimpan
+
+
+
+G. Input Nilai Ekstrakurikuler (Khusus Pembina Ekskul)
+
+Bagi guru yang ditugaskan sebagai pembina ekstrakurikuler, maka pada guru tersebut akan tampil
+menu input nilai esktrakurikuler.
+Untuk menginput nilai esktrakurikuler, klik menu "Input Nilai Ekskul", sehingga tampil halaman
+input nilai seperti gambar.
+
+
+
+
+           Gambar 255 : Tampilan halaman input nilai esktrakurikuler oleh pembina ekskul
+
+
+Selanjutnya, pilih kelas ekskul yang dibina, dan pilih rombel.
+Klik tombol "input nilai ekskul" untuk menginput nilai ekskul tiap siswa di rombel tersebut.
+Setelah tampil halaman input nilai ekskul, silakan isikan predikat nilai ekskul yang diperoleh oleh
+tiap siswa, serta ketikkan deskripsi ketercapaian kompetensi yang telah dicapai oleh masing-
+masing siswa pada kolom deskripsi. Klik "Simpan" nilai untuk menyimpan nilai ekskul yang telah
+diinput.
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                               157
+

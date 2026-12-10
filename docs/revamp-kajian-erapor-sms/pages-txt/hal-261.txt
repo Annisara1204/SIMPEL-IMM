@@ -1,0 +1,32 @@
+       Jika jaringan terhubung dengan baik, Anda akan menerima pesan balasan (reply) dari
+       perangkat lain. Namun, jika instalasi gagal, Anda akan menerima pesan timeout
+
+
+
+
+            Gambar 387 : Tampilan hasil ping server Dapodik dengan status sukses
+
+
+
+➢ Akses Dapodik dari Client atau dari Server e-Rapor
+  • Buka Browser, Misalnya Chroom
+
+
+
+
+   •   Pada URL Ketikkan IP server Dapodik diakhiri dengan : nomor port, yaitu :
+       192.168.1.21:5774
+       kemudian tekan Enter
+
+
+
+
+       Gambar 388 : Tampilan halaman Dapodik ketika sukses dipanggil dengan browser
+
+
+
+
+                                               Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                           247
+

@@ -403,7 +403,7 @@ function reportRows(report: ReportFileData): DrawRow[] {
     org: "Pimpinan Cabang Ikatan Mahasiswa Muhammadiyah Kota Bandung",
     title: report.eventSummary
       ? "LAPORAN KESELURUHAN KEGIATAN DAD"
-      : "RAPOT PERKEMBANGAN PESERTA DAD IMM",
+      : "RAPOR PERKEMBANGAN PESERTA DAD IMM",
     eventName: report.event.name,
     dateLine: `Tanggal kegiatan: ${dateRange(report.event.starts_on, report.event.ends_on)}`,
     keepWithNext: true,

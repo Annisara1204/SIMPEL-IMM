@@ -1,0 +1,33 @@
+Jika anda ingin membuat file Skill Passport untuk siswa tertentu, maka klik tombol "Buat" pada
+kolom cetak ulang Pdf.
+
+
+
+
+                     Gambar 323 : Tampilan generate skill passport setiap siswa
+
+
+Catatan :
+jika ingin membuka/mengunduh file tersebut, klik link yang ada pada kolom File Skill Passport
+Siswa.
+
+
+
+
+                Gambar 324 : Tampilan Hasil generate PDF Skill Passport setiap siswa
+
+
+
+E. Mengelola Data UKK
+
+1. Input Nilai UKK
+
+Untuk membuka input nilai UKK, klik menu "Nilai UKK", kemudian pilih submenu "Input Nilai
+UKK", sehingga tampil seperti contoh pada gambar.
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                206
+

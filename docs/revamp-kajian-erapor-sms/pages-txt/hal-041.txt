@@ -1,0 +1,21 @@
+                Gambar 35 : Langkah-langkah menambah data pengguna e-Rapor
+
+
+Untuk menambah pengguna khusus Guru dan Siswa secara otomatis sekaligus, silakan klik
+tombol "Generate Semua Pengguna".
+
+
+
+
+                   Gambar 36 : Langkah-langkag generate semua pengguna
+
+
+
+
+                     Gambar 37 : Hasil generate pengguna guru dan siswa
+
+
+                                               Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                          27
+

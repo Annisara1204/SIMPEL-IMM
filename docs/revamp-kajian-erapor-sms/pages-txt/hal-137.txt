@@ -1,0 +1,25 @@
+               Gambar 197 : Tampilan Hasil cetak PDF pelengkap rapor seluruh siswa
+
+
+Klik Tombol "Generate Pelengkap Rapor Kelas ini" jika ingin membuat file PDF Pelengkap rapor
+per siswa. Jika rapor dibuat per siswa, maka daftar siswa akan dilengkapi dengan link pdf
+pelengkap rapor pada kolom File pelengkap Rapor.
+Jika anda ingin membuat file Pelengkap Rapor untuk siswa tertentu, maka klik tombol "Buat" pada
+kolom cetak ulang Pdf.
+
+
+
+
+                   Gambar 198 : Tampilan generate pelengkap rapor setiap siswa
+
+
+Catatan :
+jika ingin membuka/mengunduh file tersebut, klik link yang ada pada kolom Pelengkap Rapor.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              123
+

@@ -1,0 +1,22 @@
+ Gambar 123 : Langkah-langkah download dan pengisian format import data Paket Kompetensi beserta
+                                              Unit Kompetensi
+
+
+Selanjutnya untuk proses import, langkahnya :
+✓ Buka halaman Import Paket Kompetensi,
+✓ Pada kolom Pilih File Nilai, klik "choose File".
+✓ Pilih file Paket Kompetensi yang telah diisi dalam format excel.
+✓ klik tombol "Import Peket Kompetensi", tunggu hingga proses selesai.
+
+
+
+
+         Gambar 124: Langkah-langkah Import data Paket Kompetensi dan Unit Kompetensi
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                              74
+

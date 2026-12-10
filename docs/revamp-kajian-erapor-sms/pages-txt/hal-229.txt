@@ -1,0 +1,32 @@
+   Catatan :
+   jika ingin membuka/mengunduh file tersebut, klik link yang ada pada kolom File Transkrip
+   Nilai Rapor.
+
+
+
+
+                  Gambar 338 : Tampilan Hasil generate PDF nilai rapor setiap siswa
+
+
+
+G. Input dan Cetak Transkrip Nilai Ijazah
+
+Input dan Cetak Nilai Transkrip Ijazah ini diperuntukkan khusus untuk wali kelas 12 pada
+semester 2. Proses input dan cetak transkrip nilai ijazah juga dapat dilakukan oleh administrator.
+1. Input Nilai transkrip Ijazah.
+
+Untuk melakukan input nilai ijazah, klik menu "Transkrip Ijazah", kemudian klik submenu
+"Input Nilai Transkrip". Sehingga akan ditampilkan halaman input seperti contoh pada gambar
+dibawah.
+
+
+
+
+                          Gambar 339 : Tampilan halaman input nilai ijazah
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                      Versi 2025
+                                                                                                   215
+

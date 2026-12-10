@@ -1,0 +1,27 @@
+                Gambar 181 : Halaman mapping mata pelajaran transkrip nilai ijazah
+
+
+Mapping mapel rapor ini dilakukan per Tingkat per kurikulum.
+Daftar mata Pelajaran yang ditampilkan didasarkan atas Daftar mapel yang dinyatakan sebagai
+mapel transkrip (diseting melalui menu mata Pelajaran).
+Untuk nenambah dan mengubah mapping mapel, silakan pilih kurikulum sekolah dan tingkat.
+Selanjutnya pada halaman mapping, lengkapi :
+✓ Nama lokal : diisi dengan nama mata pelajaran yang akan ditampilkan di transkrip nilai.
+✓ Kelompok : diisi dengan kelompok mapel tersebut (diambil dari referensi nama kelompok
+    yang aktif pada data kelompok mapel), jika tidak dikelompokkan, maka pada kelompok dipilih
+    umum.
+✓ Nomor urut : diisi dengan nomor urutan mapel tersebut di transkrip nilai.
+Klik "Simpan Perubahan" untuk menyimpan data.
+klik "Hapus" untuk menghapus data yang salah.
+
+
+
+
+    Gambar 182 : Langkah-langkah mengubah dan menghapus mapping mapel pada transkrip ijazah
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              113
+

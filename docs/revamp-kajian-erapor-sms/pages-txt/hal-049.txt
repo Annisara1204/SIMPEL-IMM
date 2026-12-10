@@ -1,0 +1,36 @@
+Untuk mengubah Nama Singkat masing-masing mata pelajaran dan menentukan apakah mapel
+tersebut tampil atau tidak sebagai mapel transkrip nilai ijazah, klik tombol "Edit Mata Pelajaran",
+kemudian pada jendela edit mata pelajaran lengkapi datanya :
+
+
+
+
+                Gambar 50 : Langkah-langkah mengubah nama ringkas mata pelajaran
+
+
+✓ Pada kolom nama singkat isikan nama singkat masing-masing mapel (maksimal 20 karakter).
+    Data ini akan digunakan sebagai header nama mapel pada kolom leger maupun penamaan
+    mapel pada grafik.
+✓ Pada kolom mapel transkrip, tentukan apakah mapel tersebut masuk sebagai mata pelajaran
+    yang digunakan pada transkrip nilai ijazah atau tidak. Pilih ”Ya” jika digunakan dan pilih
+    ”Tidak” jika tidak digunakan.
+✓ Klik simpan perubahan untuk menyimpan data.
+Jika sudah selesai mengedit nama singkat dan penentuan mapel Transkrip, klik "kembali" untuk
+kembali ke halaman mata pelajaran.
+Bila ingin menambahkan mata pelajaran lainnya untuk digunakan dalam pembelajaran secara
+lokal, maka anda dapat menambahkannya dengan cara mengklik tombol "tambah mapel lokal".
+Selanjutnya pada jendela tambah mapel lokal, silakan lengkapi datanya.
+✓ Pada kolom mata pelajaran referensi, silakan pilih mata pelajaran yang akan ditambahkan
+    (referensi mata pelajaran diambil dari data referensi mapel Dapodik), silakan pilih yang paling
+    sesuai.
+✓ Pada kolom nama mapel lokal, silakan ketikkan nama mata pelajaran tersebut di lokal e-Rapor.
+✓ Pada kolom nama ringkas, isikan nama singkat mapel tersebut maksimal 20 karakter.
+✓ Klik simpan perubahan untuk menyimpan data.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                                35
+

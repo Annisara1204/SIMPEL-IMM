@@ -1,0 +1,28 @@
+               Gambar 289 : Tampilan halaman hasil perkembangan nilai rapor siswa
+
+
+Untuk menampilkan daftar Deskripsi ketercapaian kompetensi siswa dikelas tersebut mulai dari
+semester 1 sampai semester 6, pilih kelas dan mata pelajaran, kemudian untuk jenis data dipilih
+Perkembangan Deskripsi Rapor.
+
+
+
+
+    Gambar 290 : Tampilan halaman hasil perkembangan deskripsi ketercapaian kompetensi siswa
+
+
+3. Cek Grafik Perkembangan Nilai Siswa
+
+Grafik Perkembangan Nilai Rapor Siswa menampilkan data grafik dan tabel rata-rata riwayat nilai
+rapor siswa untuk mapel yang diampu mulai semester 1 hingga semester akhir. Untuk membuka
+Grafik Perkembangan Nilai Rapor Siswa, klik menu "Cek Penilaian" dan pilih submenu "Grafik
+Nilai Rapor".
+Untuk menampilkan, pilih kelas, mata pelajaran dan siswa yang akan ditampilkan riwayat datanya.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                               183
+

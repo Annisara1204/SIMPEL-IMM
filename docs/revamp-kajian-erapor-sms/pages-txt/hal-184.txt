@@ -1,0 +1,25 @@
+Catatan:
+bila anda menghapus data perencanaan pastikan bahwa data perencanaan tersebut belum dinilai.
+
+Setelah perencanaan dibuat, berikutnya adalah input nilai PKL sesuai perencanaan tersebut.
+Untuk input nilai PKL, buka data perencanaan yang telah dibuat. Selanjutnya pada kolom aksi,
+klik tombol “aksi” dan pilih “input nilai rapor”, tunggu hingga halaman input nilai ditampilkan.
+Berikutnya silakan isikan data nilai PKL untuk setiap siswa pada tiap tujuan pembelajaran yang
+tersedia. Nilai dibuat dalam bentuk angka skala 0-100. Lengkapi pula deskripsi ketercapaian
+tujuan pembelajaran untuk tiap tujuan pembelajaran sesuai dengan catatan hasil observasi tujuan
+pembelajaran tersebut selama proses PKL.
+Selanjutnya pada kolom catatan silakan diketikkan catatan proses dari pembimbing dan
+instruktur selama pelaksanaan PKL untuk siswa tersebut yang nantinya akan ditampilkan di
+kolom catatan pada rapor. Lengkapi pula data ketidakhadiran yaitu jumlah sakit, izin, tanpa
+keterangan untuk siswa tersebut selama pelaksanaan PKL.
+Jika semua nilai sudah diisi, klik tombol ”Simpan” untuk menyimpan data nilai yang anda telah
+inputkan. Lakukan cara yang sama untuk input nilai pada kelas dan perencanaan penilaian yang
+lainnya.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                            170
+

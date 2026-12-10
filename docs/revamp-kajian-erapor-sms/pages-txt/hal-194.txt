@@ -1,0 +1,31 @@
+✓ Pada kolom Pilih File Nilai Kokurikuler, klik "choose File".
+✓ Pilih file nilai kokurikuler yang telah diisi dalam format excel
+✓ klik tombol "Import Nilai Kokurikuler", tunggu hingga proses selesai.
+
+
+
+
+                       Gambar 285 : Langkah-langkah import nilai kokurikuler
+
+
+Setelah selesai input nilai capaian kokurikuler, langkah terakhir yang dilakukan adalah input
+deskripsi kokurikuler. Deskripsi kokurikuler ini memuat deskripsi pencapaian peserta didik
+terhadap profil lulusan melalui kegiatan kokurikuler.
+Untuk membuat deskripsi kokurikuler tersebut, klik menu "Nilai Kokurikuler", pilih submenu
+"Deskripsi Kokurikuler", sehingga tampil halaman seperti gambar.
+Pilih kelompok kokurikuler, sehingga ditampilkan halaman input deskripsi kokurikuler.
+Setelah tampil halaman input deskripsi, silakan isi deskripsi capaian profil lulusan setiap siswa.
+Untuk membuat deskripsi capaian profil lulusan secara otomatis berdasarkan nilai capaian
+kokurikuler, klik tombol "Generate Otomatis dari Nilai Kokurikuler", maka sistem akan
+membuatkan deskripsi otomatis berdasarkan hasil capaian kokurikuler yang diinpur oleh
+koordinator kokurikuler.
+Silakan disesuaikan setiap deskripsi yang dibuat.
+Jika sudah sesuai, klik tombol "Simpan Data" untuk menyimpan Deskripsi Kokurikuler.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                Versi 2025
+                                                                                              180
+

@@ -1,0 +1,28 @@
+4. Input / Import Nilai Transkrip Ijazah
+
+a. Input Nilai transkrip Ijazah.
+   Input nilai ijazah dapat dilakukan oleh administrator maupun wali kelas. Jika dilakukan oleh
+   wali kelas, maka wali kelas tersebut hanya dapat menginput nilai ijazah hanya pada kelas yang
+   diampu saja.
+   Untuk melakukan input nilai ijazah, klik menu "Transkrip Ijazah", kemudian klik submenu
+   "Input Nilai Transkrip". Sehingga akan ditampilkan halaman input seperti contoh pada
+   gambar dibawah.
+
+
+
+
+                         Gambar 183 : Tampilan halaman input nilai ijazah
+
+
+   Selanjutnya, pilih kelas dan mata pelajaran yang akan diinput nilainya. Kemudian pada
+   halaman input, silakan ketikkan nilai transkrip yang diperoleh oleh masing-masing siswa
+   untuk mapel tersebut.
+   Klik "Simpan" Data untuk menyimpan data nilai tersebut.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                            114
+

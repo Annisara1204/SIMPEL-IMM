@@ -1,0 +1,35 @@
+Catatan :
+Nilai yang ditampilkan pada leger adalah nilai rapor masing-masing mapel yang telah dikirim oleh
+guru mapel.
+Header nama mapel pada leger diambil dari nama ringkas/singkat masing-masing mata pelajaran
+yang telah diinput di menu mata pelajaran
+
+2. Cetak Data Pelengkap Rapor
+
+Cetak perlengkapan rapor adalah membuat halaman depan, identitas sekolah dan identitas siswa
+serta halaman belakang rapor siswa. Halaman ini dibuat setelah semua data siswa diisi dengan
+lengkap. File pelengkap rapor dibuat dalam format PDF.
+Untuk mencetak Pelengkap Rapor, klik menu "Cetak Nilai", pilih submenu "Pelengkap Rapor",
+sehingga tampil halaman cetak seperti gambar.
+
+
+
+
+                    Gambar 196 : Tampilan halaman cetak pelengkap rapor siswa
+
+
+Selanjutnya tentukan ukuran kertas, batas kiri, kanan, atas dan bawah kertas untuk margin hasil
+cetakan. Tentukan pula apakah hasil cetak dilengkapi dengan tanda tangan kepsek dan wali apa
+tanpa tanda tangan.
+Setelah penentuan batas kertas dan penentuan ada tidaknya tanda tangan, selanjutnya pilih kelas
+untuk menampilkan daftar siswa dan tombol pembuatan halaman pelengkap rapor.
+Klik Tombol "Cetak langsung Pelengkap rapor", jika ingin mencetak/download langsung file
+Pelengkap Rapor seluruh siswa dalam 1 File PDF.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                Versi 2025
+                                                                                             122
+

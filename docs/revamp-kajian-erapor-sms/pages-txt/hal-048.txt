@@ -1,0 +1,24 @@
+                  Gambar 48 : Langkah-langkah menghapus data anggota rombel
+
+
+5. Mengelola Data Mata Pelajaran
+
+Halaman data Mata Pelajaran menampilkan seluruh referensi Mata Pelajaran yang terdaftar di e-
+Rapor.
+Data Mata Pelajaran bersumber dari Dapodik dan tidak dapat dihapus walau sudah tidak
+digunakan. Data Mata Pelajaran Otomatis Bertambah jika di Pembelajaran Dapodik Terdapat Mata
+Pelajaran Baru. Untuk membuka halaman Data Mata Pelajaran, klik menu "Data Referensi",
+kemudian klik submenu "Data Mata Pelajaran".
+
+
+
+
+                   Gambar 49 : Tampilan halaman referensi data mata pelajaran
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                                Versi 2025
+                                                                                             34
+

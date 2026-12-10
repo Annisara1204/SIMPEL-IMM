@@ -1,0 +1,33 @@
+Selanjutnya pada halaman mata evaluasi rapor, pilih tahun ajaran dan rombel, sehingga akan
+ditampilkan daftar mata evaluasi yang telah dibuat dan dikirim dari e-Rapor.
+Untuk melihat nilai pada masing-masing mapel, doble klik nama mata pelajaran evaluasi, maka di
+layar sebelah kanan akan ditampilkan data nilai rapor mapel tersebut yang telah dikirim dari e-
+Rapor.
+
+
+
+
+                 Gambar 220 : Langkah-langkah membuka nilai rapor di Dapodik lokal
+
+
+Jika ingin mengunduh rekap nilai rapor kelas tersebut, klik tombol "unduh rekapitulasi".
+
+
+
+
+   Gambar 221 : Langkah-langkah unduh rekapitulasi nilai rapor siswa yang terkirim di Dapodik lokal
+
+
+
+S. Backup dan Restore Data e-Rapor
+
+   e-Rapor SMK menyediakan fasilitas backup dan restore data.
+   Untuk membuka halaman backup & Restore, klik menu "Backcup & Restore" sehingga tampil
+   seperti contoh gambar berikut.
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                  135
+

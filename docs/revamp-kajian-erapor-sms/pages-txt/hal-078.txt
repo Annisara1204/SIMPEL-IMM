@@ -1,0 +1,36 @@
+       Gambar 105 : Langkah-langkah menambah data kegiatan kokurikuler pada setiap kelompok
+
+
+     catatan :
+     Setiap kelompok dapat memilih lebih dari 1 kegiatan jika kelompok tersebut memilih kegiatan
+     kokurikuler yang sama untuk semua siswa.
+     Jika ingin menghapus data kegiatan kokurikuler yang sudah ditambahkan, klik tombol
+     "Hapus" pada nama kegiatan yang ingin dihapus.
+
+
+
+
+      Gambar 106 : Langkah-langkah menghapus daftar kegiatan kokurikuler dari kelompok tertentu
+
+
+
+I.   Mengelola Referensi Skill Passport dan UKK
+
+1. Input Data SKKNI
+
+SKKNI adalah rumusan kemampuan kerja yang mencakup aspek pengetahuan, keterampilan, dan
+sikap kerja yang harus dimiliki oleh seseorang untuk melaksanakan tugas dan pekerjaan sesuai
+dengan syarat jabatan di Indonesia.
+SKKNI ini digunakan sebagai referensi/acuan dalam penyusunan Skill Passport siswa SMK.
+Untuk melakukan input data SKKNI, klik menu "Ref. Skill Pas & UKK" dan pilih submenu "Input
+Data SKKNI".
+Selanjutnya pilih kurikulum, maka akan ditampilkan halaman input SKKNI untuk kurikulum
+tersebut.
+
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                  Versi 2025
+                                                                                                  64
+

@@ -1,0 +1,26 @@
+Untuk membuka input ketercapaian kokurikuler, klik menu "Nilai Kokurikuler", kemudian pilih
+submenu "Input Nilai Kokurikuler", sehingga tampil seperti contoh pada gambar.
+
+
+
+
+                     Gambar 281 : Tampilan halaman input nilai kokurikuler
+
+
+Selanjutnya pilih kelompok, nama kegiatan dan dimensi profil lulusan yang dikembangkan dalam
+kegiatan kokurikuler tersebut.
+Setelah memilih dimensi profil lulusan, maka akan ditampilkan subdimensi profil lulusan dan
+kolom input hasil capaian siswa dalam bentuk predikat Berkembang, Cakap dan Mahir.
+Silakan pilih capaian subdimensi tersebut untuk masing-masing siswa pada kolom Capaian
+Subdimensi Profil Lulusan.
+Klik "Simpan Data" untuk menyimpan data nilai/capaian yang telah diinput.
+Jika ingin mengetahui alur perkembangan kompetensi profil lulusan untuk dimensi dan
+subdimensi tersebut klik tombol ”Alur Perkembangan”
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                          177
+

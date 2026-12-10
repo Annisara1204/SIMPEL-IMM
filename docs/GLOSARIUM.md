@@ -11,7 +11,7 @@ Daftar istilah yang dipakai di aplikasi ini. Ditulis dengan bahasa sederhana sup
 | **Instruktur** | Pengajar kegiatan. Juga bisa menilai bila ditugaskan. Punya subrole sesuai jabatan. |
 | **MoT** | *Master of Training*. Memimpin koordinasi tim instruktur. Boleh memfinalisasi evaluasi. |
 | **Vice MoT** | Wakil MoT. Membantu koordinasi dan siap menggantikan MoT. |
-| **IoT** | *Instructor of Training*. Mengoordinasikan agenda ibadah dan ruhiyah. Tetap mengisi penilaian, tetapi tidak melihat rekap penilaian lengkap. |
+| **IoT** | *Imam of Training*. Mengoordinasikan agenda ibadah dan ruhiyah. Tetap mengisi penilaian, tetapi tidak melihat rekap penilaian lengkap. |
 | **Vice IoT** | Wakil IoT. Membantu kesiapan petugas dan agenda IoT. |
 | **Master of Observer** | Koordinator Observer. Memantau progres penilaian dan menyampaikan ringkasan ke MoT. |
 | **Vice Observer** | Wakil Master of Observer. Membantu memantau penilaian yang belum selesai. |
@@ -66,7 +66,7 @@ Daftar istilah yang dipakai di aplikasi ini. Ditulis dengan bahasa sederhana sup
 | **Snapshot** | Hasil penilaian yang dibekukan saat evaluasi difinalisasi. Tidak bisa diedit atau dihapus. Isinya berisi aspek, indikator, skor, dan catatan kolektif. |
 | **Finalisasi** | Mengunci evaluasi menjadi snapshot. Syaratnya: cakupan minimal 80%, moderasi selesai, keputusan dan alasan terisi. |
 | **Publikasi / Terbit** | Membuka snapshot agar PDF rapor bisa diunduh. Snapshot **Sementara** tidak boleh diterbitkan. |
-| **Rapor / Rapot** | PDF hasil observasi peserta. Hanya memakai snapshot yang sudah diterbitkan. |
+| **Rapor** | PDF hasil observasi peserta. Hanya memakai snapshot yang sudah diterbitkan. Ejaan tunggal yang dipakai aplikasi adalah `rapor` (bukan `rapot`). |
 | **Sementara** | Nilai yang dihitung dari penilaian terkini. Bukan hasil resmi dan tidak mengubah snapshot. |
 | **Final** | Nilai dari snapshot yang sudah diterbitkan untuk versi itu. |
 | **Rata-rata keseluruhan** | Nilai akhir peserta. Bisa berupa rata-rata aspek atau rata-rata nilai materi. |
@@ -96,3 +96,18 @@ Daftar istilah yang dipakai di aplikasi ini. Ditulis dengan bahasa sederhana sup
 - **Nilai materi** = hasil satu materi. **Nilai gabungan** = rata-rata beberapa materi Pelatihan.
 - **Moderasi** = keputusan manusia atas selisih skor. **Revisi** = perubahan yang dicatat dalam riwayat.
 - **Sementara** = boleh dilihat, bukan hasil resmi. **Final/Published** = hasil resmi yang dapat dibagikan.
+
+## Istilah e-Rapor SMK yang bukan padanan istilah IMM
+
+Sumber: Panduan Lengkap eRapor SMK (267 halaman). Istilah di bawah muncul di panduan itu, tetapi artinya di IMM berbeda atau tidak ada. Jangan memakai padanan ini untuk mengganti label aplikasi tanpa keputusan pemilik. Rincian bukti per halaman ada di `docs/RENCANA-REVAMP-ISTILAH-ERAPOR-SMK.md`.
+
+- **Administrator** (e-Rapor) tidak boleh menginput nilai guru. **Admin Sistem** (IMM) justru moderator yang boleh menilai, memfinalisasi, dan menerbitkan.
+- **Guru Mapel** (e-Rapor) adalah satu guru per kelas/mata pelajaran yang mengetik nilai akhir 0–100. **Observer** (IMM) menilai indikator perilaku secara independen per penilai.
+- **Wali Kelas** (e-Rapor) mengelola satu kelas binaan dan boleh mencetak rapor kelasnya. IMM tidak punya wali kelas. **Bidang Kader** hanya menerima rekap, bukan wali kelas.
+- **Siswa** (e-Rapor) terikat rombel dan semester 1–6. **Peserta** (IMM) terikat satu kegiatan DAD.
+- **Semester** (e-Rapor) adalah periode kalender sekolah. **Tahap** (IMM) adalah fase dalam satu kegiatan: Screening, Pelatihan, Rencana Tindak Lanjut.
+- **Mata Pelajaran/Mapel** (e-Rapor) adalah subjek kurikulum sekolah. **Materi** (IMM) adalah topik sesi Pelatihan dalam satu kegiatan.
+- **Tujuan Pembelajaran/TP** (e-Rapor) adalah target per mata pelajaran yang menjadi dasar deskripsi. **Indikator** (IMM) adalah perilaku teramati yang dinilai 1–5.
+- **Instruktur** pada data UKK/PKL (e-Rapor) adalah nama orang dari DUDI, bukan akun penilai. **Instruktur** (IMM) adalah akun login per kegiatan dengan enam subrole.
+- **Sembunyikan dari siswa** (e-Rapor) menyembunyikan berkas hasil generate. **Batalkan terbit** (IMM) mencabut publikasi snapshot dan menulis audit, tanpa mengubah snapshot.
+- **Rapor** adalah ejaan yang dipakai di seluruh panduan e-Rapor. Aplikasi ini memakai ejaan tunggal **rapor**.

@@ -1,0 +1,25 @@
+               Gambar 199 : Tampilan Hasil generate PDF pelengkap rapor setiap siswa
+
+
+Jika File Pelengkap Rapor tersebut ingin dibagikan ke siswa secara daring, klik "Tampilkan pada
+siswa", jika tidak ingin dibagikan ke siswa klik "Sembunyikan dari siswa".
+
+
+
+
+           Gambar 200 : Halaman untuk menampilkan dan menyembunyikan file pelengkap
+
+
+Untuk menampilkan/menyembunyikan seluruh file rapor di kelas tersebut gunakan Tombol Aksi
+
+3. Cetak Nilai Rapor
+
+Cetak nilai rapor adalah membuat halaman nilai rapor siswa. Halaman ini dibuat setelah semua
+guru mata pelajaran dikelas tersebut selesai menginput nilai rapor, deskripsi ketercaaian, nilai
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              124
+

@@ -1,0 +1,33 @@
+✓ Pada kolom Pilih File Nilai, klik "choose File".
+✓ Pilih file nilai rapor yang telah diisi dalam format excel
+✓ klik tombol "Import Nilai", tunggu hingga proses selesai.
+
+
+
+
+                      Gambar 242 : Langkah-langkah import nilai rapor siswa
+
+
+
+E. Mengelola Nilai Sikap / Karakter
+
+1. Input Nilai Profil Pelajar Pancasila (Kurikulum 2013)
+
+Fitur ini aktif saat guru login sebelum tahun ajaran 2025/2026.
+Bagi guru mata pelajaran yang mengajar pada kelas dengan kurikulum 2013, sebelum tahun
+ajaran 2025/2026 maka akan memperoleh menu tambahan ”Input Nilai P3”.
+Untuk Guru yang mengampu mata pelajaran pada Kurikulum 2013, memberikan penilaian sikap
+dalam bentuk penilaian perkembangan profil pelajar pancasila (P3) berdasarkan hasil jurnal
+pengamatan selama 1 semester.
+Untuk membuka input capaian P3, klik menu "Nilai P3 K13", pilih submenu "Input Nilai P3"
+Selanjutnya, Pilih kelas dan Pilih dimensi yang ingin diberikan penilaian.
+Pada halaman input nilai, silakan berikan penilaian pada elemen yang teramati dengan memilih
+predikat capaian sub elemen tersebut untuk masing-masing siswa.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                           150
+

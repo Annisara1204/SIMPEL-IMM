@@ -1,0 +1,26 @@
+Jika ingin menghapus data DUDI, silakan klik tombol     yang terdapat pada kolom Hapus.
+
+
+
+
+                      Gambar 114 : Langkah-Langkah Menghapus data DUDI
+
+
+Selain input langsung, data DUDI dapat diimport langsung dari file excel, namun formatnya harus
+diunduh dari aplikasi e-Rapor ini. Berikut ini adalah langkah input data DUDI melalui metode
+import.
+✓ Klik tombol "Import DUDI"
+✓ Untuk mengunduh Format Import, klik tombol "Download Format Import".
+✓ Buka file excel format tersebut, kemudian lengkapi datanya, setelah diisi, silakan disimpan
+    dalam format xls atau xlsx.
+
+
+
+
+          Gambar 115 : Langkah-langkah download dan pengisian format import data DUDI
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                            69
+

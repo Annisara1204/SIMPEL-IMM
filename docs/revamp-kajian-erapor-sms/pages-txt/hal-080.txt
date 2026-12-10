@@ -1,0 +1,35 @@
+Setelah berhasil menambahkan SKKNI, langkah selanjutnya adalah menambahkan data Kriteria
+Unjuk Kerja (UK) untuk setiap SKKNI tersebut. Untuk menambahkan UK langkahnya klik tombol
+“Tambah UK” pada masing-masing SKKNI.
+Selanjutnya pada jendela tambah Kriteria Unjuk Kerja, lengkapi datanya :
+✓ No. Urut diisi dengan nomor urut kriteria unjuk kerja
+✓ Kriteria Unjuk Kerja diisi dengan deskripsi Kriteria Unjuk Kerja
+Klik tombol ”Simpan” untuk menyimpan datanya.
+
+
+
+
+        Gambar 109 : Langkah-langkah menambah Kriteria Unjuk Kerja pada setiap data SKKNI
+
+
+Lakukan langkah yang sama untuk menambahkan Kriteria Unjuk Kerja yang lainnya.
+Jika ingin menghapus data kriteria Unjuk Kerja klik tombol yang terdapat pada kolom Kriteria
+Unjuk Kerja tersebut.
+
+Jika ingin menghapus data SKKNI, silakan klik tombol         yang terdapat pada kolom Hapus.
+
+Selain input langsung, data SKKNI beserta Kriteria Unjuk Kerja dapat diimport langsung dari file
+excel, namun formatnya harus diunduh dari aplikasi e-Rapor ini. Berikut ini adalah langkah input
+data SKKNI beserta Kriteria Unjuk Kerja melalui metode import.
+✓ Pilih Kurikulum, selanjutnya pada halaman Input SKKNI klik tombol "Import SKKNI"
+✓ Untuk mengunduh Format Import, klik tombol "Download Format Import".
+✓ Buka file excel format tersebut, kemudian lengkapi datanya, setelah diisi, silakan disimpan
+    dalam format xls atau xlsx.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                             66
+

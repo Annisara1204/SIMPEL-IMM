@@ -1,0 +1,64 @@
+Gambar 170 : Tampilan Hasil generate PDF nilai rapor setiap siswa ......................................................................... 106
+Gambar 171 : Tampilan halaman cetak transkrip nilai rapor siswa ........................................................................... 106
+Gambar 172 : Tampilan Hasil cetak PDF transkrip nilai rapor seluruh siswa ........................................................ 107
+Gambar 173 : Tampilan generate transkrip nilai rapor setiap siswa .......................................................................... 108
+Gambar 174 : Tampilan Hasil generate PDF nilai rapor setiap siswa ......................................................................... 108
+Gambar 175 : Halaman untuk menampilkan dan menyembunyikan file transkrip nilai rapor ...................... 109
+Gambar 176 : Langkah-langkah download format import nomor ijazah .................................................................. 110
+Gambar 177 : Tampilan pengisian format import nomor ijazah .................................................................................. 110
+Gambar 178 : Langkah-langkah upload nomor ijazah siswa .......................................................................................... 111
+Gambar 179 : Langkah-langkah mengecek isian nomor ijazah siswa ........................................................................ 111
+Gambar 180 : Langkah-langkah setting tampilan transkrip nilai ijazah ................................................................... 112
+Gambar 181 : Halaman mapping mata pelajaran transkrip nilai ijazah .................................................................... 113
+Gambar 182 : Langkah-langkah mengubah dan menghapus mapping mapel pada transkrip ijazah .......... 113
+Gambar 183 : Tampilan halaman input nilai ijazah ............................................................................................................ 114
+Gambar 184 : Langkah-langkah input transkrip nilai ijazah .......................................................................................... 115
+Gambar 185 : Tampilan halaman import nilai ijazah......................................................................................................... 116
+Gambar 186 : Tombol download format import nilai dan tampilan isian nilai pada format excel ................ 116
+Gambar 187 : Langkah-langkah import nilai mata pelajaran untuk transkrip nilai ijazah ............................... 117
+Gambar 188 : Tampilan halaman cetak transkrip nilai ijazah ....................................................................................... 118
+Gambar 189 : Tombol cetak langsung dan tampilan pdf transkrip nilai ijazah ..................................................... 118
+Gambar 190 : Tombol generate dan tampilan hasil generate transkrip nilai ijazah ............................................ 119
+Gambar 191 : Tampilan PDF hasil generate transkrip nilai ijazah tiap siswa ......................................................... 119
+Gambar 192 : Halaman untuk menampilkan dan menyembunyikan file transkrip nilai ijazah ..................... 120
+Gambar 193 : Langkah-langkah membuka halaman cetak leger nilai ....................................................................... 120
+Gambar 194 : Tombol download leger dan tampilan file excel hasil generate leger nilai siswa ..................... 121
+Gambar 195 : Tombol download leger dan tampilan hasil generate leger nilai semua semester .................. 121
+Gambar 196 : Tampilan halaman cetak pelengkap rapor siswa ................................................................................... 122
+Gambar 197 : Tampilan Hasil cetak PDF pelengkap rapor seluruh siswa ................................................................ 123
+Gambar 198 : Tampilan generate pelengkap rapor setiap siswa .................................................................................. 123
+Gambar 199 : Tampilan Hasil generate PDF pelengkap rapor setiap siswa ............................................................ 124
+Gambar 200 : Halaman untuk menampilkan dan menyembunyikan file pelengkap ........................................... 124
+Gambar 201 : Tampilan halaman cetak nilai rapor siswa ................................................................................................ 125
+Gambar 202 : Tampilan Hasil cetak PDF nilai rapor seluruh siswa ............................................................................ 126
+Gambar 203 : Tampilan generate nilai rapor setiap siswa .............................................................................................. 126
+Gambar 204 : Tampilan Hasil generate PDF nilai rapor setiap siswa ......................................................................... 127
+Gambar 205 : Halaman untuk menampilkan dan menyembunyikan file nilai rapor .......................................... 127
+Gambar 206 : Tampilan halaman cetak Rapor PKL siswa ............................................................................................... 128
+Gambar 207 : Tampilan hasil cetak PDF Rapor PKL seluruh siswa ............................................................................. 128
+Gambar 208 : Tampilan generate Rapor PKL setiap siswa .............................................................................................. 129
+Gambar 209 : Tampilan Hasil generate PDF Rapor PKL setiap siswa......................................................................... 129
+Gambar 210 : Halaman untuk menampilkan dan menyembunyikan file rapor PKL ........................................... 130
+Gambar 211 : Tampilan halaman cetak rapor P5 siswa ................................................................................................... 130
+Gambar 212 : Tampilan Hasil cetak PDF rapor P5 seluruh siswa ................................................................................ 131
+Gambar 213 : Tampilan generate rapor P5 setiap siswa .................................................................................................. 131
+Gambar 214 : Tampilan Hasil generate PDF rapor P5 setiap siswa............................................................................. 132
+Gambar 215 : Halaman untuk menampilkan dan menyembunyikan file rapor P5 .............................................. 132
+Gambar 216 : Tampilan halaman kirim nilai ke Dapodik lokal ..................................................................................... 133
+Gambar 217 : Tampilan proses tes koneksi ke Dapodik lokal ....................................................................................... 134
+Gambar 218 : tampilan proses kirim matev rapor ke Dapodik lokal .......................................................................... 134
+Gambar 219 : tampilan proses kirim nilai rapor ke Dapodik lokal ............................................................................. 134
+Gambar 220 : Langkah-langkah membuka nilai rapor di Dapodik lokal .................................................................. 135
+Gambar 221 : Langkah-langkah unduh rekapitulasi nilai rapor siswa yang terkirim di Dapodik lokal ..... 135
+Gambar 222 : Tampilan halaman Backup dan Restore data e-Rapor .......................................................................... 136
+Gambar 223 : Langkah-langkah proses backup data e-Rapor........................................................................................ 137
+Gambar 224 : Tampilan halaman Restore data e-Rapor ................................................................................................... 138
+Gambar 225 : Langkah-langkah proses Restore data e-Rapor ....................................................................................... 138
+Gambar 226 : Tampilan halaman restore data e-Rapor dari hasil backup Rapor SP 2025 ................................ 139
+Gambar 227 : Langkah-langkah proses Restore data e-Rapor dari hasil Backup Rapor SP 2025 .................. 139
+Gambar 228 : Daftar kerja guru pada aplikasi e-Rapor .................................................................................................... 140
+
+
+
+                                                                               x
+

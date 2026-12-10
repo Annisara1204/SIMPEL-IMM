@@ -1,0 +1,30 @@
+J.   Mengelola Nilai Skill Passport
+
+1. Input Data Skill Passport
+
+Untuk membuka input data skill passport, klik menu "Nilai Skill Passport", kemudian pilih
+submenu "Input Skill Passport", sehingga tampil seperti contoh pada gambar.
+
+
+
+
+                          Gambar 125 : Halaman Input data Skill Passport
+
+
+Selanjutnya pilih kelas dan SKKNI, sehingga akan ditampilkan daftar Kriteria Unjuk Kerja pada
+SKKNI tersebut.
+
+Silakan pilih dengan checklist daftar Kriteria Unjuk Kerja yang akan dinilai, kemudian klik
+tombol “Proses Data Nilai“ untuk menampilkan halaman input nilai.
+
+Berikutnya pada halaman input nilai silakan lengkapi data hasil penilaian diri siswa dan hasil
+penilaian oleh guru. Jika semua sudah diisi, silakan klik tombol “Simpan Data” untuk
+menyimpan data nilai skill passport.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                Versi 2025
+                                                                                                 75
+

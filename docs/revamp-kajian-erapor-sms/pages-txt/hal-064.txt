@@ -1,0 +1,34 @@
+Untuk menambahkan data projek sesuai tema dan fase tersebut, klik tombol "Tambah projek".
+kemudian pada halaman data projek lengkapi datanya :
+✓ Pada Nomor projek, isi nomor urut projek
+✓ Pada Nama Projek : isi dengan nama Projek yang dibuat
+✓ Pada Deskripsi Projek : isi dengan deskripsi lengkap projek tersebut (akan tampil di halaman
+   depan rapor).
+✓ Klik "Simpan" untuk menyimpan data
+
+
+
+
+          Gambar 75 : Langkah-langkah menambah data projek profil pelajar pancasila (P5)
+
+
+Setiap projek yang dimuat, harus ditentukan dimensi, elemen dan sub elemen yang akan
+dikembangkan dalam projek tersebut sehingga memudahkan guru dalam melakukan penilaian
+terhadap proses pengerjaan projek.
+
+
+
+
+                           Gambar 76 : Tampilan hasil penambahan P5
+
+
+Untuk menambah data Dimensi, Elemen dan Sub elemen yang dikembangkan dalam projek
+tersebut, klik tombol "Cek Capaian Profil" pada daftar projek yang telah dibuat.
+Kemudian klik tambah capaian, selanjutnya pilih Dimensi, elemen dan sub elemen yang akan
+dikembangkan pada projek dengan mengklik tombol tambahkan.
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              50
+

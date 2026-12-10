@@ -1,0 +1,31 @@
+Selanjutnya untuk proses import, langkahnya :
+✓ Buka halaman Import DUDI,
+✓ Pada kolom Pilih File Nilai, klik "choose File".
+✓ Pilih file Data DUDI yang telah diisi dalam format excel.
+✓ klik tombol "Import Dudi", tunggu hingga proses selesai.
+
+
+
+
+                         Gambar 116: Langkah-langkah Import data Dudi
+
+
+3. Input Data Asesor / Instruktur / Penguji Ekternal
+
+Data Asesor atau Penguji Eksternal atau Instruktur digunakan untuk mencatat data nama
+penanggung jawab DUDI atau Penilai Ekternal maupun Instruktur dari DUDI yang digunakan pada
+UKK maupun PKL.
+Untuk melakukan input data Data Asesor / Instruktur, klik menu "Ref. Skill Pas & UKK" dan pilih
+submenu " Asesor / Instruktur".
+
+
+
+
+                     Gambar 117 : Tampilan Halaman Data Asesor/Instruktur
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                            70
+

@@ -1,0 +1,19 @@
+                Gambar 145 : Langkah-langkah menambah anggota kelompok PKL
+
+
+Bila ada kesalahan dalam penempatan anggota kelompok PKL, klik tombol “Hapus“ untuk
+mengeluarkan atau menghapus siswa tersebut dari anggota kelompok PKL.
+Bila ingin menghapus semuanya, Klik tombol “Hapus semua anggota” jika sudah selesai silakan
+klik tombol “close” untuk menutup daftar anggota kelompok PKL.
+
+
+
+
+                Gambar 146 : Langkah-langkah menghapus anggota kelompok PKL
+
+
+
+                                               Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                           87
+

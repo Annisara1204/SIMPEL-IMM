@@ -1,0 +1,37 @@
+Setelah berhasil menambahkan Paket Kompetensi, langkah selanjutnya adalah menambahkan
+data Unit Kompetensi (UK) untuk setiap Paket Kompetensi tersebut. Untuk menambahkan Unit
+Kompetensi langkahnya klik tombol “Tambah UK” pada masing-masing Paket Kompetensi.
+Selanjutnya pada jendela tambah Unit Kompetensi, lengkapi datanya :
+✓ No. Urut diisi dengan nomor urut unit kompetensi
+✓ Kode Unit diisi dengan kode Unit Kompetensi tersebut
+✓ Nama Unit Kompetensi diisi dengan deskripsi Nama Unit Kompetensi
+Klik tombol ”Simpan” untuk menyimpan datanya.
+
+
+
+
+    Gambar 122 : Langkah-langkah menambah Unit Kompetensi pada setiap data Paket Kompetensi
+
+
+Lakukan langkah yang sama untuk menambahkan Unit Kompetensi yang lainnya.
+Jika ingin menghapus data kriteria Unit Kompetensi klik tombol yang terdapat pada kolom
+Paket Kompetensi tersebut.
+
+Jika ingin menghapus data Paket Kompetensi, silakan klik tombol       yang terdapat pada kolom
+Hapus.
+
+Selain input langsung, data Paket Kompetensi beserta Unit Kompetensi dapat diimport langsung
+dari file excel, namun formatnya harus diunduh dari aplikasi e-Rapor ini. Berikut ini adalah
+langkah input data Paket Kompetensi beserta Unit Kompetensi melalui metode import.
+✓ Pilih Kompetensi Keahlian dan Kurikulum, selanjutnya pada halaman Input Paket Kompetensi
+    klik tombol "Import Paket Kompetensi"
+✓ Untuk mengunduh Format Import, klik tombol "Download Format Import".
+✓ Buka file excel format tersebut, kemudian lengkapi datanya, setelah diisi, silakan disimpan
+    dalam format xls atau xlsx.
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                              73
+

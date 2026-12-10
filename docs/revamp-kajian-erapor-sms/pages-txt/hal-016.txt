@@ -1,0 +1,37 @@
+                              Gambar 1: Ilustrasi alur data e-Rapor
+
+
+Sesuai gambar diatas,
+✓ Aplikasi e-Rapor dan Dapodik terintegrasi secara lokal di setiap sekolah, artinya e-Rapor dan
+   Dapodik dihubungkan dalam jaringan secara lokal antara aplikasi e-Rapor dan Aplikasi
+   Dapodik Sekolah (ini dapat dilakukan dengan memasang Aplikasi Dapodik dan Aplikasi e-
+   Rapor dalam 1 Komputer ataupun komputer yang berbeda).
+✓ Dalam Aplikasi Dapodik, Operator Sekolah mengentrikan data referensi yang dibutuhkan oleh
+   Aplikasi e-Rapor diantaranya : Data Kurikulum, Data Sekolah, Data Guru, Data Siswa, Data
+   Rombel dan Anggota Rombel, Data Pembelajaran, Data Ekstrakurikuler dan Data Anggota
+   Esktrakurikuler.
+   Selanjutnya seluruh data tersebut ditarik oleh Aplikasi e-Rapor melalui metode tarik data
+   lewat webservice yang telah dipasang pada aplikasi.
+   Dengan metode ini, maka pada Aplikasi e-Rapor tidak perlu lagi melakukan input ulang
+   terhadap data tersebut, melainkan tinggal menarik dari Dapodik. Bila terjadi kesalahan Data
+   terkait Data Master tersebut, maka perbaikannya dilakukan melalui Aplikasi Dapodik,
+   kemudian ditarik kembali melalui Aplikasi e-Rapor.
+✓ Setelah Data master Dapodik di e-Rapor, selanjutnya data tersebut digunakan untuk
+   mengelola nilai Rapor yang dilakukan oleh Administrator, Guru maupun Wali Kelas.
+✓ Hasil Nilai Rapor pada Aplikasi e-Rapor, setelah dicetak dan dibagikan ke orang tua siswa,
+   selanjutnya nilai rapor tersebut dapat dikirim langsung ke Aplikasi Dapodik, sehingga tidak
+   perlu lagi melakukan pengentrian data nilai secara panduan di aplikasi Dapodik
+✓ Data Nilai yang telah tersimpan di Aplikasi Dapodik, selanjutnya dikirim ke server pusat
+   dengan memanfaatkan metode sinkronisasi Dapodik. Proses Sinkron nilai ke server pusat
+   tersebut dapat dilakukan setiap saat seperti halnya sinkronisasi data Dapodik lainnya.
+✓ Data Nilai dan Data Dapodik lainnya yang telah dikirim ke server Dapodik pusat akan
+   terkumpul di server pusdatin untuk selanjutnya dapat dimanfaatkan untuk berbagai
+   kebutuhan sesuai regulasi yang berlaku.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                            2
+

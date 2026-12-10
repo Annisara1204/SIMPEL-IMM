@@ -1,0 +1,35 @@
+untuk mengubah/edit data Siswa, silakan klik tombol "Opsi"
+yang terdapat disebelah kanan masing-masing siswa, kemudian klik "edit".
+Silakan lengkapi seluruh data yang diminta, kemudian "Simpan".
+
+
+
+
+                    Gambar 45 : Langkah-langkah mengubah data pribadi siswa
+
+
+Catatan : Selain data yang dapat diubah tersebut, perubahan harus dilakukan di Dapodik.
+
+4. Mengelola Data Kelas (Rombongan Belajar)
+
+Halaman data Kelas menampilkan seluruh data Rombongan Belajar yang terdaftar di e-Rapor, baik
+untuk Rombel Reguler, Mapel Pilihan maupun Rombel Ekskul.
+Data Kelas bersumber dari Dapodik. Penambahan dan Perbaikan Data Kelas dilakukan melalui
+Dapodik. Pada Aplikasi e-Rapor hanya disediakan tombol untuk menghapus data anggota rombel
+(jika terjadi kesalahan penempatan siswa)
+Data Kelas atau Rombongan Belajar terdiri atas :
+✓ Rombel Reguler : memuat data kelas (Rombongen Belajar) Reguler beserta anggotanya untuk
+    tahun ajaran tersebut.
+✓ Rombel Pilihan : memuat data rombongan belajar mata pelajaran pilihan beserta anggota
+    rombel yang diselenggarakan di sekolah.
+✓ Rombel Ekskul : memuat data kelompok ekstrakurikuler beserta anggotanya.
+Untuk membuka halaman Data Kelas, klik menu "Data Referensi", kemudian klik submenu "Data
+Kelas".
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                           32
+

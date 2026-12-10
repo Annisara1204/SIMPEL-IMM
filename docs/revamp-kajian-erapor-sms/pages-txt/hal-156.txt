@@ -1,0 +1,30 @@
+         Gambar 230 : Tampilan status kerja guru dan wali kelas pada bagian Dashboard guru
+
+
+
+C. Mengelola Tujuan Pembelajaran
+
+Langkah pertama yang dilakukan oleh guru adalah Input Tujuan Pembelajaran (TP). TP ini akan
+menjadi dasar dalam penyusunan deskripsi,. Untuk proses input cukup dilakukan oleh 1 orang
+guru mapel yang mengajar pada tingkat yang sama.
+Untuk membuka input Tujuan Pembelajaran, klik menu "Tujuan Pembelajaran". Kemudian pada
+halaman tujuan pembelajaran pilih mata pelajaran.
+
+
+
+
+                       Gambar 231 : Tampilan halaman tujuan pembelajaran
+
+
+Untuk menambahkan ataupun mengedit tujuan pembelajaran, silakan pilih mata pelajaran yang
+ingin ditambahkan kemudian klik tombol "Tambah/Edit TP".
+Setelah ditampilkan halaman input tambah TP, silakan lengkapi datanya sesuai kolom yang telah
+disediakan, klik "simpan perubahan" untuk menyimpan datanya.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              142
+

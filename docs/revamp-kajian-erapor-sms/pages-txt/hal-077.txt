@@ -1,0 +1,36 @@
+   Pilih asal kelas siswa yang akan ditambahkan, setelah tampil daftar siswa, klik tombol
+   "tambahkan" untuk menambahkan siswa tersebut sebagai anggota kelompok kokurikuler
+   tersebut.
+   jika ingin menambahkan semua anggota kelas sekaligus, klik tombol "tambahkan semua
+   anggota".
+
+
+
+
+             Gambar 103 : Langkah-langkah menambah anggota kelompok kokurikuler
+
+
+   Jika ingin mengeluarkan atau menghapus anggota kelompok, klik tombol "Hapus" pada siswa
+   yang ingin dikeluarkan.
+
+
+
+
+           Gambar 104 : Langkah-langkah menghapus data anggota kelompok kokurikuler
+
+
+c. Menambah data kegiatan kokurikuler yang diambil per kelompok.
+   Untuk menambah Data Kegiatan Kokurikuler yang diambil oleh kelompok tersebut, klik
+   tombol "Data Kokurikuler" untuk tiap kelompok, kemudian pada jendela data kokurikuler
+   klik tombol "Tambah Kokurikuler", maka akan ditampilkan daftar kegiatan kokurikuler yang
+   telah dibuat.
+   Pilih nama kegiatan yang akan dipilih oleh kelompok tersebut dengan mengklik tombol
+   "Tambahkan".
+
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                          63
+

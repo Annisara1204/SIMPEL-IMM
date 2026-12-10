@@ -1,0 +1,33 @@
+jika ingin membuka/mengunduh file tersebut, klik link yang ada pada kolom File Buku Induk
+Siswa.
+
+
+
+
+                 Gambar 170 : Tampilan Hasil generate PDF nilai rapor setiap siswa
+
+
+4. Cetak Transkrip Nilai Rapor
+
+Cetak transkrip nilai rapor adalah membuat halaman rekap nilai rapor dari semester awal hingga
+akhir. File transkrip nilai rapor dibuat dalam format PDF.
+Untuk mencetak transkrip nilai rapor siswa, klik menu " Buku Induk & TNR", pilih submenu
+"Cetak Transkrip Rapor ", sehingga tampil halaman cetak seperti gambar.
+
+
+
+
+                 Gambar 171 : Tampilan halaman cetak transkrip nilai rapor siswa
+
+
+Sebelum melakukan proses cetak, pastikan bahwa Logo dan Kop Sekolah serta tanggal rapor
+sudah selesai diisi di bagian menu referensi.
+Jika ada yang terlewatkan maka proses cetak akan mengalami error.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                     Versi 2025
+                                                                                                  106
+

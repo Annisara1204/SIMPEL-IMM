@@ -1,0 +1,24 @@
+ Gambar 275 : Tombol download format import nilai dan tampilan isian nilai pada format excel
+
+
+Catatan : pengisian format import, harus diketikan langsung dan berupa angka skala 0-100.
+Tidak diperbolehkan mengetik nilai menggunakan Rumus/Formula, karena tidak dapat
+dibaca saat diimport.
+Setelah semua data diisi dengan benar, silakan disimpan file nilai excel tersebut.
+
+Selanjutnya untuk proses Import Nilai PKL tersebut langkahnya :
+✓ Buka kembali halaman import nilai PKL seperti halnya saat proses mengunduh format
+    import.
+✓ Selanjutnya pada Kolom Pilih File nilai : silakan klik "choose file", kemudian pilih File
+    Excel Nilai PKL Siswa untuk kelompok tersebut yang telah diisi sebelumnya. (Tandai File
+    tersebut dan klik "open")
+✓ Setelah nama file excel ditampilkan di kolom File nilai, klik tombol "Import Nilai", tunggu
+    prosesnya hingga selesai.
+
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                               173
+

@@ -1,0 +1,13 @@
+                     Gambar 266 : Langkah-langkah input catatan projek P5
+
+
+Untuk mengambalikan catatan siswa ke catatan yang dibuat sistem secara otomatis klik "Reset
+Catatan", selanjutnya klik "simpan" data untuk menyimpan.
+
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                            Versi 2025
+                                                                                         165
+

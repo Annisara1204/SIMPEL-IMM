@@ -1,0 +1,44 @@
+Setelah semua disiapkan, selanjutnya hubungkan kabel LAN ke masing-masing komputer melalui
+HUB seperti contoh pada gambar berikut :
+
+
+
+
+                        Gambar 372 : Bagan jaringan lokal / LAN sederhana
+
+
+
+C. Mengenal IP dalam Jaringan
+
+1. Pengertian IP (Internet Protocol)
+
+IP (Internet Protocol) adalah protokol utama dalam jaringan komputer yang digunakan untuk
+mengidentifikasi dan mengatur pengalamatan setiap perangkat dalam jaringan. IP
+memungkinkan data untuk dikirim dari satu komputer ke komputer lain melalui internet atau
+jaringan lokal.
+2. Fungsi IP dalam Jaringan
+
+Alamat Identifikasi: Memberikan alamat unik bagi setiap perangkat di jaringan.
+Routing: Menentukan rute terbaik agar data dapat sampai ke tujuan.
+Fragmentasi Data: Memecah data menjadi paket-paket kecil agar dapat dikirim dengan efisien.
+Komunikasi Antar Perangkat: Memungkinkan komunikasi antar perangkat dari lokasi yang
+berbeda.
+
+3. Jenis-Jenis IP Address
+
+Berikut ini adalah beberapa jenis IP yang digunakan dalam jaringan komputer.
+➢ IP Publik
+   IP publik adalah alamat IP yang digunakan oleh perangkat di luar jaringan lokal untuk
+   mengakses internet. Alamat ini unik di seluruh dunia dan diberikan oleh penyedia layanan
+   internet (ISP). IP publik dapat dilihat dan diakses oleh siapa saja di internet.
+➢ IP Privat
+   IP privat adalah alamat IP yang digunakan di dalam jaringan lokal, seperti di rumah atau
+   kantor. Alamat ini tidak dapat diakses dari luar jaringan lokal dan biasanya digunakan untuk
+   mengidentifikasi perangkat yang terhubung di dalam jaringan tersebut.
+➢ IP Statis
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                            237
+

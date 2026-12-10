@@ -1,0 +1,29 @@
+    Gambar 308 : Langkah-langkah input deskripsi sikap / karakter capaian profil pelajar pancasila
+
+
+8. Input Deskripsi DPL (Kurikulum 2013)
+
+Fitur ini aktif saat wali kelas login mulai tahun ajaran 2025/2026.
+Dalam Format Rapor K2013 revisi 2025 berdasarkan PPA K2013, nilai sikap yang sebelumnya
+menguraikan deskripsi profil pelajar pancasila diganti dengan deskripsi ketercapaian profil
+lulusan (DPL). Deskripsi ini dibuat oleh wali kelas berdasarkan jurnal pengamatan ketercapaian
+dimensi profil lulusan dengan mempertimbangkan masukan dari guru yang mengajar siswa
+tersebut.
+Untuk menginput data deskripsi DPL, klik menu "Input Kelengkapan", pilih submenu "Deskripsi
+DPL K2013", sehingga tampil halaman input deskripsi profil lulusan seperti gambar.
+Selanjutnya, pilih kelas.
+Setelah tampil halaman input deskripsi, silakan isi deskripsi capaian profil lulusan setiap siswa.
+Jika ingin membuat deskripsi capaian profil lulusan secara otomatis berdasarkan hasil penilaian
+setiap guru, klik tombol "Generate dari Nilai Guru", maka sistem akan membuatkan deskripsi
+otomatis berdasarkan hasil penilaian oleh semua guru di kelas tersebut.
+Silakan disesuaikan setiap deskripsi yang dibuat.
+Jika sudah sesuai, klik tombol "Simpan Data" untuk menyimpan Deskripsi Ketercapaian Profil
+Lulusan.
+
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                    Versi 2025
+                                                                                                     196
+

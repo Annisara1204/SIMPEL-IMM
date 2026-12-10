@@ -1,0 +1,17 @@
+           Gambar 160 : Langkah-langkah mengecek grafik perkembangan nilai rapor siswa
+
+
+Catatan : jika data ditampilkan untuk semua siswa, maka akan menampilkan rata-rata nilai rapor
+tiap mata pelajaran untuk seluruh siswa tiap semester di kelas tersebut dari semester 1 hingga
+semester akhir
+
+
+
+
+                Gambar 161 : Tampilan grafik perkembangan nilai rapor setiap siswa
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              99
+

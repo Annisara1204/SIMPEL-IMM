@@ -1,0 +1,36 @@
+1. Input Perencanaan dan Nilai PKL
+
+Tahapan yang harus ditempuh untuk mengisi nilai PKL adalah 1) menyusun rencana penilaian, 2)
+menginput nilai PKL sesuai rencana penilaian yang dibuat.
+Untuk menambahkan rencana penilaian langkahnya :
+Buka menu ”Nilai PKL” kemudian pilih submenu ”Input Nilai PKL”, selanjutnya pilih kelompok
+sehingga akan ditampilkan halaman input perencanaan.
+
+
+
+
+                         Gambar 270 : Tampilan input perencanaan PKL
+
+
+Berikutnya silakan Klik tombol “Tambah Rencana” untuk menambahkan data perencanaan. Pada
+halaman tambah perencanaan, silakan isikan data perencanaan yang diperlukan.
+✓ Pada kolom rencan ke isi dengan nomor urut perencanaan di kelas tersebut
+✓ Pada kolom SK penugasan isi dengan nomor SK penugasan pelaksanaan PKL dari sekolah.
+✓ Pada kolom tempat PKL isi dengan alamat tempat pelaksanaan PKL
+✓ Pada kolom pekerjaan atau proyek isi dengan nama pekerjaan atau proyek yang diobservasi
+    selama PKL.
+✓ Pada kolom tanggal mulai isi dengan tanggal mulainya pelaksanaan PKL
+✓ Pada kolom tanggal selesai isi dengan tanggal selesai pelaksanaan PKL
+✓ Pada kolom pembimbing Dudi diisi dengan nama pembimbing Dudi yang nantinya akan
+    menandatangani rapor PKL siswa. Secara default , sistem akan mengisi dengan nama
+    instruktur Dudi tersebut, jika silakan disesuaikan.
+Setelah semua data diisi lengkap silakan klik tombol ”Proses” untuk menyimpan data
+perencanaan.
+
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                           Versi 2025
+                                                                                        168
+

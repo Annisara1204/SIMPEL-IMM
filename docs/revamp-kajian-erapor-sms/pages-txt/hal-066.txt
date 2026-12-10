@@ -1,0 +1,37 @@
+3. Menyusun Kelompok Siswa dan Koordinator Projek
+
+Kelompok Projek dimaksudkan untuk mengumpulkan siswa per tingkat berdasarkan kesamaan
+projek yang diambil. Setiap kelompok projek dikoordinir oleh seorang koordinator/pendamping
+projek yang bertugas untuk memberikan nilai pada projek di kelompok tersebut.
+Untuk mengelola Data Kelompok Projek, klik menu " Referensi P5", pilih submenu "Kelompok
+Projek".
+
+
+
+
+                       Gambar 79 : Tampilan halaman daftar kelompok P5
+
+
+a. Menambah dan mengubah data kelompok projek.
+   Untuk menambahkan data Kelompok Projek, klik tombol "Tambah Kelompok", kemudian
+   lengkapi data yang diminta.
+   1. Pada Kolom Nama Kelompok: diisi dengan nama kelompok projek tersebut.
+   2. Pada Kolom Tingkat Pendidikan : pilih tingkat kelas untuk kelompok tersebut.
+   3. Pada Kolom Fase : pilih Fase sesuai dengan tingkat kelas untuk kelompok tersebut.
+   4. Pada Kolom Koordinator Projek : pilih guru yang ditugaskan sebagai koordinator di
+       kelompok tersebut. Koordinator yang dipilih tersebut nantinya akan bertugas untuk
+       menginput nilai capaian dimensi elemen dan subelemen profil pelajar pancasila projek
+       untuk masing-masing siswa pada kelompok tersebut.
+   Jika semua data sudah diisi lengkap, klik tombol "Simpan" untuk menyimpan datanya.
+   Lakukan hal yang sama untuk menambahkan kelompok yang lainnya.
+
+
+
+
+                   Gambar 80 : Langkah-langkah menambah data kelompok P5
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                           Versi 2025
+                                                                                        52
+

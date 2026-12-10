@@ -1,0 +1,40 @@
+Untuk mengubah nama kelompok mapel, silakan langsung diubah pada kolom Nama Kelompok
+dan pilih status menjadi Aktif (jika kelompok tersebut digunakan) atau Tidak Aktif (jika kelompok
+tersebut tidak digunakan). Jangan lupa klik tombol "Simpan Perubahan" untuk menyimpan data.
+Catatan : nomor urut kelompok mapel tersebut berperan penting untuk menampilkan urutan
+posisi kelompok mata pelajaran yang akan ditampilkan di halaman rapor. Artinya Nama kelompok
+Mapel dengan nomor urut lebih kecil akan ditampilkan lebih diatas dibandingkan dengan nama
+kelompok dengan nomor urut lebih besar.
+
+9. Mengelola Mapping Mata Pelajaran dan Tampilan Rapor
+
+Mapping mapel rapor bertujuan untuk mengelompokkan dan mengatur nama mata pelajaran
+yang akan ditampilkan di cetak rapor siswa, serta diurutkan berdasarkan urutan yang disetting
+pada mapping rapor ini.
+Untuk membuka halaman Data Mapping Mapel Rapor, klik menu "Data Referensi", kemudian klik
+submenu "Data Mapping Rapor".
+
+
+
+
+                       Gambar 57 : Tampilan halaman mapping mapel rapor
+
+
+Mapping mapel rapor ini dilakukan per tingkat.
+Untuk menambah dan mengubah mapping rapor, silakan pilih kurikulum sekolah dan tingkat.
+Selanjutnya pada halaman mapping, lengkapi :
+✓ Nama lokal : diisi dengan nama mata pelajaran yang akan ditampilkan dirapor.
+✓ Kelompok : diisi dengan kelompok mapel tersebut (diambil dari referensi nama kelompok
+    yang aktif pada data kelompok mapel)
+✓ Nomor urut : diisi dengan nomor urutan mapel tersebut di rapor.
+
+Klik "Simpan Perubahan" untuk menyimpan data.
+klik "Hapus" untuk menghapus data yang salah.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                              39
+

@@ -1,0 +1,26 @@
+                      Gambar 321 : Tampilan halaman cetak skill passport siswa
+
+
+Selanjutnya tentukan ukuran kertas, batas kiri, kanan, atas dan bawah kertas untuk margin hasil
+cetakan. Tentukan apakah hasil cetak dilengkapi dengan tanda tangan kepala sekolah dan wali
+kelas atau tanpa tanda tangan.
+Klik Tombol "Cetak langsung Skill Passport", jika ingin mencetak/download langsung file skill
+passport seluruh siswa dalam 1 File PDF.
+
+
+
+
+                  Gambar 322 : Tampilan hasil cetak PDF skill passport seluruh siswa
+
+
+Klik Tombol "Generate Skill Passport Kelas ini" jika ingin membuat file PDF skill passport per
+siswa. Jika skill passport dibuat per siswa, maka daftar siswa akan dilengkapi dengan link pdf skill
+passport pada kolom File Skill Passport Siswa.
+
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                       Versi 2025
+                                                                                                    205
+

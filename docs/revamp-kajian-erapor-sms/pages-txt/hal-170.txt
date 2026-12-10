@@ -1,0 +1,25 @@
+                 Gambar 252 :Langkah-langkah menghapus nilai rapor yang tersimpan
+
+
+2. Mengelola Deskripsi Nilai yang tersimpan
+
+Untuk membuka deskripsi ketercapaian kompetensi yang sudah tersimpan, klik menu "Nilai
+Tersimpan" dan pilih submenu "Cek Deskripsi Rapor". Selanjutnya untuk menampilkan
+deskripsi yang tersimpan, pilih kelas dan mata pelajaran.
+
+
+
+
+  Gambar 253 : Tampilan daftar deskripsi ketercapaian kompetensi yang tersimpan tiap mata pelajaran
+
+
+Jika ingin menghapus nilai yang tersimpan pada wali kelas sehingga tidak tampil pada Rapor, maka
+anda dapat menghapus dengan mengklik tombol "Hapus" pada nilai siswa yang ingin dihapus.
+
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                  Versi 2025
+                                                                                                 156
+

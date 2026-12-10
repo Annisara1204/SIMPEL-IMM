@@ -1,0 +1,20 @@
+                Gambar 233 : Tampilan hasil penambahan data tujuan pembelajaran
+
+
+Untuk sekali proses entri tujuan pembelajaran, penambahan maksimal adalah 10 data. Jika ingin
+menambahkan lagi lakukan cara yang sama (klik tombol "Tambah/Edit TP") untuk mengedit
+sekaligus menambahkah maksimal 10 data tujuan pembelajaran yang baru.
+Jika ada kesalahan input tujuan pembelajaran dan TP tersebut belum digunakan, maka anda dapat
+
+menghapus TP tersebut dengan mengklik tombol          pada kolom opsi.
+
+
+
+
+                  Gambar 234 : Langkah-langkah menghapus tujuan pembelajaran
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                            144
+

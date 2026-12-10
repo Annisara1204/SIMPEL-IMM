@@ -1,0 +1,23 @@
+              Gambar 318 : Tampilan grafik perkembangan nilai rapor seluruh siswa
+
+
+
+D. Mengelola Nilai Skill Passport
+
+1. Input Data Skill Passport
+
+Untuk membuka input data skill passport, klik menu "Nilai Skill Passport", kemudian pilih
+submenu "Input Skill Passport", sehingga tampil seperti contoh pada gambar.
+
+
+
+
+                        Gambar 319 : Halaman Input data Skill Passport
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                            203
+

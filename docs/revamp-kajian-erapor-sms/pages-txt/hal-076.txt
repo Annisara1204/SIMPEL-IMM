@@ -1,0 +1,35 @@
+   Jika sudah selesai, maka akan ditampilkan daftar kelompok seperti contoh gambar berikut.
+
+
+
+
+               Gambar 100 : Tampilan hasil penambahan data kelompok kokurikuler
+
+
+   Jika ingin mengubah data kelompok tersebut silakan klik tombol "edit" pada kolom opsi.
+
+
+
+
+               Gambar 101 : Langkah-langkah mengubah data kelompok kokurikuler
+
+
+   Sedangkan jika ingin menghapus data kelompok, klik tombol "Hapus" pada kolom opsi.
+
+
+
+
+              Gambar 102 : Langkah-langkah menghapus data kelompok kokurikuler
+
+
+b. Menambah data anggota kelompok kokurikuler.
+   Untuk menambah anggota kelompok kokurikuler, klik tombol anggota untuk tiap kelompok,
+   kemudian pada jendela data anggota kelompok klik tombol "Tambah anggota",
+
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                            62
+

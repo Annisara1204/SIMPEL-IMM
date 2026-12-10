@@ -1,0 +1,24 @@
+Setelah tampil halaman input nilai ekskul, silakan isikan predikat nilai ekskul yang diperoleh oleh
+tiap siswa, serta ketikkan deskripsi ketercapaian kompetensi yang telah dicapai oleh masing-
+masing siswa pada kolom deskripsi untuk setiap ekskul yang dipilih oleh siswa tersebut.
+Klik "Simpan" nilai untuk menyimpan nilai ekskul yang telah diinput.
+
+
+
+
+            Gambar 298 : Langkah-langkah menambah dan mengubah nilai esktrakurikuler
+
+
+Catatan :
+Jika data siswa belum tampil di daftar ekskul, artinya pengisian data ekskul di Dapodik belum
+lengkap, silakan koordinasikan dengan admin dan operator sekolah.
+Jika input nilai ekstrakurikuler berhasil, maka akan ditampilkan di halaman input seperti contoh
+gambar berikut.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                               189
+

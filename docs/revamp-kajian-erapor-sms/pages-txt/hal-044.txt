@@ -1,0 +1,23 @@
+                           Gambar 41 : Tampilan halaman data guru
+
+
+untuk mengubah/edit gelar Guru, silakan klik tombol "edit Gelar Guru".
+Selanjutnya lengkapi seluruh Data yang diminta.
+✓ NIP/NIY yang tampil di Rapor : diisi dengan NIP atau NIY yang nantinya tampil pada kolom
+    NIP Wali Kelas pada Cetak Rapor.
+✓ Gelar Depan : diisi dengan Gelar sebelum Nama
+✓ Gelar Belakang : diisi dengan Gelar setelah Nama
+
+
+
+
+                    Gambar 42 : Langkah-langkah mengubah data gelar guru
+
+
+✓ Klik tombol "Simpan Perubahan", untuk menyimpan data
+
+
+                                               Panduan Aplikasi e-Rapor SMK
+                                                                           Versi 2025
+                                                                                        30
+

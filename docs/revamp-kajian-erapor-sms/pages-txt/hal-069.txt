@@ -1,0 +1,35 @@
+         Gambar 86 : Langkah-langkah menambah data projek yang diambil tiap kelompok P5
+
+
+   catatan :
+   Setiap kelompok dapat memilih lebih dari 1 projek jika kelompok tersebut memilih kegiatan
+   projek yang sama untuk semua siswa.
+   Jika ingin menghapus data kegiatan projek yang sudah ditambahkan, klik tombol "Hapus"
+   pada nama projek yang ingin dihapus.
+
+
+
+
+     Gambar 87 : Langkah-langkah menghapus daftar projek P5 yang diambil pada tiap kelompok
+
+
+
+H. Mengelola Data Kokurikuler
+
+1. Mengelola Tema Kokurikuler
+
+Tema Kokurikuler berfungsi mengaitkan kegiatan kokurikuler sesuai dengan konteks sosial
+budaya dan karakteristik murid. Dalam merancang kegiatan kokurikuler, satuan pendidikan
+diharapkan dapat menyusun tema tema sesuai dengan kebutuhan sekolah.
+Dalam e-Rapor, tema – tema kegiatan kokurikuler yang dikembangkan di sekolah dikelola melalui
+menu ini.
+Untuk membuka halaman Tema Kokurikuler, klik menu "Data Kokurikuler", kemudian klik
+submenu "Daftar Tema".
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                              55
+

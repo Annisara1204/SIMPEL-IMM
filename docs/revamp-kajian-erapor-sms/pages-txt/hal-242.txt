@@ -1,0 +1,27 @@
+                 Gambar 358 : Tampilan Hasil generate PDF nilai rapor setiap siswa
+
+
+4. Cetak Nilai PKL
+
+Cetak Rapor PKL adalah membuat halaman nilai PKL siswa dalam format PDF.
+Untuk mencetak Rapor PKL, klik menu "Cetak Nilai ", pilih submenu "Cetak Nilai PKL", sehingga
+tampil halaman cetak seperti gambar.
+
+
+
+
+                      Gambar 359 : Tampilan halaman cetak Rapor PKL siswa
+
+
+Selanjutnya tentukan ukuran kertas, batas kiri, kanan, atas dan bawah kertas untuk margin hasil
+cetakan.
+Klik Tombol "Cetak Langsung Rapor PKL", jika ingin mencetak/download langsung file Rapor
+PKL seluruh siswa dalam 1 File PDF.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                     Versi 2025
+                                                                                                  228
+

@@ -1,0 +1,27 @@
+                  Gambar 214 : Tampilan Hasil generate PDF rapor P5 setiap siswa
+
+
+Jika File Nilai Rapor Projek tersebut ingin dibagikan ke siswa secara daring, klik "Tampilkan pada
+siswa", jika tidak ingin dibagikan ke siswa klik "Sembunyikan dari siswa".
+Untuk menampilkan/menyembunyikan seluruh file rapor di kelas tersebut gunakan Tombol
+"Aksi"
+
+
+
+
+            Gambar 215 : Halaman untuk menampilkan dan menyembunyikan file rapor P5
+
+
+
+R. Mengirim Nilai ke Dapodik dan Mengecek Nilai Terkirim
+
+1. Mengirim Nilai Rapor ke Dapodik
+
+Jika nilai rapor sudah selesai diinput dan dicetak serta dibagikan ke siswa, langkah berikutnya
+adalah mengirim nilai rapor tersebut ke Dapodik. Sebelum mengirim nilai ke Dapodik, pastikan
+bahwa nilai rapor siswa tersebut sudah valid dan tidak ada perubahan lagi. Nilai rapor yang akan
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                132
+

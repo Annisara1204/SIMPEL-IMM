@@ -1,0 +1,32 @@
+                 Gambar 69 : Langkah-langkah mengubah dan menghapus foto siswa
+
+
+Untuk menghapus Foto, klik tombol "Hapus" pada kolom foto siswa yang ingin dihapus.
+Catatan :
+Foto siswa dibuat dalam format gambar jpg atau jpeg maksimal ukuran 1 MB
+
+Upload Foto Siswa secara masal.
+Untuk memproses foto siswa secara masal dapat dilakukan dengan Langkah sebagai berikut :
+a. Siapkan foto semua siswa dan berikan nama foto dengan username masing-masing siswa
+   (secara default adalah NISN siswa tersebut).
+b. Upload dan letakkan seluruh foto siswa tersebut di folder photo yang terletak di
+   C:\appraporsmk25\wwwroot\public\images\photo\
+
+
+
+
+                         Gambar 70 : Contoh tampilan folder photo siswa
+
+
+c. Selanjutnya klik tombol "Reset dan Upload Masal Foto Siswa"
+d. Selanjutnya pilih Jenis Ektensi Foto yang digunakan. Pastikan bahwa extensi yang dipilih
+   sama dengan extensi foto siswa yang diupload.
+e. Klik tombol "Proses" untuk memproses foto siswa, tunggu hingga proses selesai.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                              47
+

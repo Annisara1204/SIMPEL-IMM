@@ -1,0 +1,32 @@
+Untuk membuka capaian nilai rapor siswa klik menu "Rekap Capaian", kemudian pilih
+submenu "Nilai Rapor", sehingga tampil halaman Ketercapaian Nilai Rapor Siswa seperti
+gambar.
+
+
+
+
+                Gambar 368 : Langkah-langkah mengecek perkembangan nilai rapor
+
+
+Catatan :
+
+Tabel capaian nilai rapor iniakan menampilkan data rekap nilai rapor dari semester awal hingga
+semester akhir.
+
+Khusus untuk semester akhir, nilai dalam tabel ini akan disembunyikan dan dapat dilihat pada
+rapor masing-masing setelah diijinkan oleh admin/wali kelas.
+
+
+
+2. Capaian Deskripsi Capaian Rapor
+
+Capaian deskripsi rapor siswa adalah rekap deskripsi capaian nilai rapor yang diperoleh oleh
+siswa tiap mata pelajaran mulai dari semester 1 sampai dengan semester 6.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                               234
+

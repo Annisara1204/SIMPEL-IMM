@@ -1,0 +1,40 @@
+                                BAB VII
+                 PANDUAN PENGGUNAAN APLIKASI E-RAPOR SMK
+                              UNTUK SISWA
+
+
+
+A. Dashboard Siswa
+
+Silakan login/masuk aplikasi e-Rapor SMK.
+Setelah anda berhasil login sebagai siswa, maka anda akan diarahkan ke halaman Dashboard
+Siswa.
+Dashboard Siswa, menampilkan informasi aplikasi dan link panduan penggunaan aplikasi e-Rapor
+Pada halaman Dashboard siswa ini juga ditampilkan data rombel dan kelompok kokurikuler yang
+dimiliki oleh siswa serta menampilkan File Nilai Rapor yang tersedia untuk dapat diunduh
+
+
+
+
+                     Gambar 367 : Tampilan halaman depan (Dashboard) siswa
+
+
+
+Untuk membuka panduan penggunaan aplikasi e-Rapor, silakan klik tombol "Panduan
+penggunaan aplikasi e-Rapor SMK untuk Siswa".
+
+
+
+
+B. Rekap Capaian Rapor Siswa
+
+1. Capaian Rapor Siswa
+
+Capaian nilai rapor siswa adalah rekap nilai rapor yang diperoleh oleh siswa tiap mata pelajaran
+mulai dari semester 1 sampai dengan semester 6.
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                             233
+

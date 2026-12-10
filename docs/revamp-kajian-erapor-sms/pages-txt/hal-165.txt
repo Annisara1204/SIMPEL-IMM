@@ -1,0 +1,26 @@
+           Gambar 243 : Langkah-langkah input nilai karakter profil pelajar pancasila (P3)
+
+
+Selain input langsung, capaian P3 dapat diimport langsung dari file excel, namun formatnya harus
+diunduh dari aplikasi e-Rapor ini. Berikut ini adalah langkah input capaian P3 melalui metode
+import.
+Untuk membuka Import Capaian P3, klik menu "Nilai P3 K13", pilih submenu "Import Nilai P3".
+Selanjutnya pilih kelas dan klik "Download Format".
+
+
+
+
+               Gambar 244 : Langkah-langkah download format excel nilai karakter P3
+
+
+Untuk mengisi Format tersebut, silakan diisikan kolom Nilai capaian untuk masing-masing sub
+elemen yang diamati saja. Nilai capaian dinyatakan dalam angka 1 (Mulai berkembang), 2 (Sedang
+Berkembang), 3 (Berkembang Sesuai Harapan) dan 4 (Sangat Berkembang).
+Kosongkan untuk sub elemen yang tidak teramati.
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                    Versi 2025
+                                                                                                 151
+

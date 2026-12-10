@@ -1,0 +1,31 @@
+        Gambar 23 : Tampilan status kerja administrator pada bagian Dashboard administrator
+
+
+
+C. Setting Web Service Dapodik
+
+Untuk menghubungkan e-Rapor dengan Dapodik diperlukan setting webservice pada kedua
+aplikasi tersebut. Untuk memudahkan pemahaman, berikut ditampilkan contoh bentuk jaringan
+antara Server Dapodik dan Server E-Rapor dalam Jaringan LAN.
+1. Contoh Kasus 1 (Server Dapodik dan e-Rapor berbeda Komputer)
+
+Misalnya dalam Jaringan LAN, server e-Rapor dipisahkan dengan Server Dapodik, namun masih
+berada dalam 1 Jaringan LAN.
+Dalam contoh ini :
+IP server e-Rapor : 192.168.1.20
+IP Server Dapodik : 192.168.1.100
+
+
+
+
+         Gambar 24 : Contoh bagan jaringan LAN untuk server e-Rapor dan Dapodik terpisah
+
+
+Pada Aplikasi Dapodik, silakan buka menu “Pengaturan” klik “Web Service”, selanjutnya klik
+“Tambah” untuk menambahkan data Webservice.
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              20
+

@@ -1,0 +1,22 @@
+                 Gambar 348 : Langkah-langkah membuka halaman cetak leger nilai
+
+
+Klik Tombol "Download Leger" untuk mengunduh Leger Nilai Rapor Siswa dalam bentuk File
+Excel.
+
+
+
+
+     Gambar 349 : Tombol download leger dan tampilan file excel hasil generate leger nilai siswa
+
+
+Jika ingin download Leger nilai rapor semua semester klik tombol "Download Leger Semua
+Semester"
+
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                    Versi 2025
+                                                                                                   222
+

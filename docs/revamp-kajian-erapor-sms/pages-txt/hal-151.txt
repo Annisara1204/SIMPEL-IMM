@@ -1,0 +1,19 @@
+                    Gambar 223 : Langkah-langkah proses backup data e-Rapor
+
+
+Catatan :
+Proses Backup dan Restore Data e-Rapor disarankan langsung dari server e-Rapor bukan melalui
+komputer client.
+
+2. Restore Data e-Rapor
+
+Restore Data merupakan proses pengembalian data hasil backup. Untuk merestore Data Backup
+maka lakukan restore data secara bertahap yang diawali dari file backup semester terlama /
+terdahulu hingga semester sekarang / terakhir.
+Untuk melakukan Restore Data e-Rapor, klik tab "Restore Data", sehingga tampil halaman Restore
+seperti gambar.
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                           137
+

@@ -1,0 +1,32 @@
+                Gambar 380 : Langkah-langkah memasang IP pada komputer client 4
+
+
+3. Uji Koneksi Jaringan LAN
+   Setelah proses instalasi selesai, lakukan tes koneksi LAN dengan langkah-langkah berikut:
+   Pada Setiap Komputer :
+   ✓ Buka Start di Windows.
+   ✓ Buka Command Prompt (CMD).
+   Untuk menguji terhubung dengan server e-Rapor :
+   ✓ Ketik ping 192.168.20
+   ✓ Tekan enter.
+   Untuk menguji terhubung dengan server Dapodik :
+   ✓ Ketik ping 192.168.21
+   ✓ Tekan enter.
+   Jika jaringan terhubung dengan baik, Anda akan menerima pesan balasan (reply) dari
+   perangkat lain. Namun, jika instalasi gagal, Anda akan menerima pesan timeout.
+
+   ➢ Cek Koneksi ke Server e-Rapor dari Client atau dari Server Dapodik
+     • Buka CMD (Run As Administrator)
+
+
+
+
+                            Gambar 381 : Membuka Command Prompt
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                           244
+

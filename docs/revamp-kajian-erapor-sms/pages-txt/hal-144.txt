@@ -1,0 +1,29 @@
+           Gambar 210 : Halaman untuk menampilkan dan menyembunyikan file rapor PKL
+
+
+5. Cetak Rapor P5
+
+Fitur ini aktif saat pengguna login sebelum tahun ajaran 2025/2026.
+Cetak rapor projek (P5) adalah membuat halaman rapor projek penguatan profil pelajar pancasila
+(P5) siswa. Halaman ini dibuat di akhir tahun ajaran (semester 2) setelah semua koordinator
+projek selesai menginput capaian projek masing-masing siswa. File rapor projek siswa dibuat
+dalam format PDF.
+Untuk mencetak Nilai Rapor P5, klik menu "Cetak Nilai", pilih submenu "Rapor P5", sehingga
+tampil halaman cetak seperti gambar.
+
+
+
+
+                       Gambar 211 : Tampilan halaman cetak rapor P5 siswa
+
+
+Selanjutnya tentukan ukuran kertas, batas kiri, kanan, atas dan bawah kertas untuk margin hasil
+cetakan. isikan pula nomor halaman pertama rapor yang nantinya menjadi nomor pada halaman
+pertama serta Tentukan apakah hasil cetak dilengkapi dengan tanda tangan kepsek dan wali apa
+tanpa tanda tangan.
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                           130
+

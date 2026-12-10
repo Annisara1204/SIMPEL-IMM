@@ -1,0 +1,24 @@
+Selanjutnya tentukan ukuran kertas, batas kiri, kanan, atas dan bawah kertas untuk margin hasil
+cetakan.
+Klik Tombol "Cetak Langsung Rapor PKL", jika ingin mencetak/download langsung file Rapor
+PKL seluruh siswa dalam 1 File PDF.
+
+
+
+
+                  Gambar 278 : Tampilan hasil cetak PDF Rapor PKL seluruh siswa
+
+
+Klik Tombol "Generate Rapor PKL Kelompok ini" jika ingin membuat file PDF Rapor PKL per
+siswa. Jika Rapor PKL dibuat per siswa, maka daftar siswa akan dilengkapi dengan link pdf Rapor
+pada kolom File Pdf Rapor PKL Siswa yang Tersedia.
+Jika anda ingin membuat file Rapor PKL untuk siswa tertentu, maka klik tombol "Buat" pada
+kolom cetak ulang Pdf.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                  Versi 2025
+                                                                                               175
+

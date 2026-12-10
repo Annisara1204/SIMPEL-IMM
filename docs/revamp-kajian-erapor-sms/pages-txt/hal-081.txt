@@ -1,0 +1,21 @@
+Gambar 110 : Langkah-langkah download dan pengisian format import data SKKNI beserta Kriteria Unjuk
+                                                     Kerja
+
+
+Selanjutnya untuk proses import, langkahnya :
+✓ Buka halaman Import SKKNI,
+✓ Pada kolom Pilih File Nilai, klik "choose File".
+✓ Pilih file SKKNI yang telah diisi dalam format excel.
+✓ klik tombol "Import SKKNI", tunggu hingga proses selesai.
+
+
+
+
+              Gambar 111: Langkah-langkah Import data SKKNI dan Kriteria Unjuk Kerja
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                                67
+

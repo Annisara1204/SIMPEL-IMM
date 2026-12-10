@@ -1,0 +1,25 @@
+          Gambar 312 : Langkah-langkah mengecek statistik capaian profil pelajar pancasila
+
+
+
+C. Cek Perkembangan Nilai Rapor Siswa
+
+1. Mengecek Perkembangan Nilai Rapor dari Awal Hingga Akhir
+
+Perkembangan capaian nilai rapor siswa dan deskripsi ketercapaian kompetensi siswa untuk tiap
+mapel di kelas tersebut mulai semester 1 hingga semester akhir dapat dilihat melalui menu Cek
+Pencapaian Nilai Rapor.
+Untuk membuka Perkembangan Nilai, klik menu "Perkembangan Nilai" dan pilih submenu
+"Perkembangan Nilai".
+Untuk menampilkan, pilih kelas, maka akan ditampilkan daftar siswa kelas tersebut.
+
+
+
+
+          Gambar 313 : Tampilan halaman untuk mengecek perkembangan nilai rapor siswa
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                  Versi 2025
+                                                                                               199
+

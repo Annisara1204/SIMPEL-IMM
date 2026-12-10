@@ -1,0 +1,20 @@
+          Gambar 336 : Tampilan Hasil cetak PDF transkrip nilai rapor seluruh siswa
+
+
+Klik Tombol "Generate transkrip nilai rapor Kelas ini" jika ingin membuat file PDF
+transkrip nilai rapor per siswa. Jika transkrip nilai rapor dibuat per siswa, maka daftar siswa
+akan dilengkapi dengan link pdf transkrip nilai rapor pada kolom File Transkrip Nilai Rapor
+Siswa.
+Jika anda ingin membuat file transkrip nilai rapor untuk siswa tertentu, maka klik tombol
+"Buat" pada kolom cetak ulang Pdf.
+
+
+
+
+              Gambar 337 : Tampilan generate transkrip nilai rapor setiap siswa
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                                  Versi 2025
+                                                                                               214
+

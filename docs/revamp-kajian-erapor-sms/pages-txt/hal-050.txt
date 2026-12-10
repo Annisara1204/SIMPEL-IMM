@@ -1,0 +1,29 @@
+                  Gambar 51 : Langkah-langkah menambah data mata pelajaran
+
+
+6. Mengelola Data Pembelajaran
+
+Halaman data Pembelajaran menampilkan seluruh Pembelajaran yang terdaftar di e-Rapor.
+Data Pembelajaran bersumber dari dapodik. Perbaikan Data Pembelajaran dilakukan melalui
+Dapodik, namun disediakan pula opsi perbaikan di e-Rapor khususnya untuk mengakomodir
+pembelajaran yang tidak tersedia di Dapodik atau berbeda dengan dapodik namun perlu
+ditampilkan di Rapor.
+Untuk membuka halaman Data Pembelajaran, klik menu “Data Referensi”, kemudian klik sub
+menu “Data Pembelajaran”.
+
+
+
+
+                           Gambar 52 : Tampilan data pembelajaran
+
+
+Jika ada pembelajaran yang tidak diperlukan untuk ditampilkan di rapor, silakan klik tombol
+“Hapus” yang terdapat di sebelah kanan pembelajaran tersebut.
+
+
+
+
+                                               Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                          36
+

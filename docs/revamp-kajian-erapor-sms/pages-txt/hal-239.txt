@@ -1,0 +1,32 @@
+Klik Tombol "Generate Pelengkap Rapor Kelas ini" jika ingin membuat file PDF Pelengkap rapor
+per siswa. Jika rapor dibuat per siswa, maka daftar siswa akan dilengkapi dengan link pdf
+pelengkap rapor pada kolom File pelengkap Rapor.
+Jika anda ingin membuat file Pelengkap Rapor untuk siswa tertentu, maka klik tombol "Buat" pada
+kolom cetak ulang Pdf.
+
+
+
+
+                   Gambar 353 : Tampilan generate pelengkap rapor setiap siswa
+
+
+Catatan :
+jika ingin membuka/mengunduh file tersebut, klik link yang ada pada kolom Pelengkap Rapor.
+
+
+
+
+               Gambar 354 : Tampilan Hasil generate PDF pelengkap rapor setiap siswa
+
+
+3. Cetak Nilai Rapor
+
+Cetak nilai rapor adalah membuat halaman nilai rapor siswa. Halaman ini dibuat setelah semua
+guru mata pelajaran dikelas tersebut selesai menginput nilai rapor, deskripsi ketercaaian, nilai
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              225
+

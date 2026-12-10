@@ -1,0 +1,12 @@
+              Gambar 376 : Langkah-langkah memasang IP pada server Dapodik
+
+
+▪   Mengatur Konfigurasi Jaringan LAN Client 1 (IP : 192.168.1.22)
+
+
+
+
+                                             Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                          241
+

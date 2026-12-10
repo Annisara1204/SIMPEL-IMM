@@ -1,0 +1,23 @@
+                           Gambar 163 : Tampilan halaman group mapel
+
+
+Untuk menambah mapel group klik tombol ”Ubah/Tambah Group Mapel”, selanjutnya lengkapi
+data yang dibutuhkan.
+✓ Pada kolom Mata Pelajaran Akhir : Pilih nama mapel yang digunakan sebagai mata pelajaran
+    akhir hasil yang diinginkan untuk ditampilkan di daftar mapel. Misalnya Pendidikan Pancasila.
+    Bila mata pelajaran tidak ditemukan pada daftar, maka pilih mata pelajaran baru, kemudian
+    pada kolom tambahan mata pelajaran pilih mata pelajaran yang ingin digunakan sebagai
+    mapel group.
+✓ Pada kolom Mata Pelajaran Asal : Silakan cheklist mata pelajaran-mata pelajaran yang akan
+    digabungkan untuk menjadi mata pelajaran akhir tersebut. Misalnya untuk group mapel
+    Pendidikan Pancasila, maka mapel yang dipilih adalah Pendidikan Pancasila, Pendidikan
+    Pancasila dan Kewarganegaraan.
+Klik tombol Simpan untuk untuk menyimpan data tersebut.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                             101
+

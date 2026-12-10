@@ -1,0 +1,32 @@
+Selanjutnya silakan lengkapi data yang diminta diantaranya :
+✓ Tampilan Nama Siswa
+✓ Jml Angka Desimal Nilai
+✓ Tampil atau tidak Baris Rata-Rata Nilai
+✓ Jml Angka Desimal Rata-Rata
+✓ Tempat dan Tanggal Transkrip Nilai Ijazah
+✓ Nama Kepala Sekolah
+✓ NIP Kepala Sekolah
+✓ Isi Tanda Tangan Kepala Sekolah atau tidak
+Setelah semua disetting dengan benar, klik Simpan Data.
+
+
+
+
+                Gambar 180 : Langkah-langkah setting tampilan transkrip nilai ijazah
+
+
+3. Menyusun / Mapping Mapel Transkrip Ijazah
+
+Mapping mapel transkrip ijazah bertujuan untuk mengelompokkan dan mengatur nama mata
+pelajaran yang akan ditampilkan di cetak transkrip Ijazah setiap siswa, serta diurutkan
+berdasarkan urutan yang disetting pada mapping mapel ini.
+Untuk membuka halaman Data Mapping Mapel, klik menu "Transkrip Ijazah", kemudian klik
+submenu "Mapping Mapel".
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                112
+

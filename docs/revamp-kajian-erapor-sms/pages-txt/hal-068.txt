@@ -1,0 +1,38 @@
+b. Menambah data anggota kelompok projek.
+   Untuk menambah anggota kelompok projek, klik tombol anggota untuk tiap kelompok,
+   kemudian pada jendela data anggota kelompok klik tombol "Tambah anggota",
+   Pilih asal kelas siswa yang akan ditambahkan, setelah tampil daftar siswa, klik tombol
+   "tambahkan" untuk menambahkan siswa tersebut sebagai anggota kelompok projek
+   tersebut.
+   jika ingin menambahkan semua anggota kelas sekaligus, klik tombol "tambahkan semua
+   anggota".
+
+
+
+
+                 Gambar 84 : Langkah-langkah menambah anggota kelompok P5
+
+
+   Jika ingin mengeluarkan atau menghapus anggota kelompok, klik tombol "Hapus" pada siswa
+   yang ingin dikeluarkan.
+
+
+
+
+                 Gambar 85 : Langkah-langkah menghapus anggota kelompok P5
+
+
+c. Menambah data projek yang diambil per kelompok.
+   Untuk menambah Data Projek yang diambil oleh kelompok tersebut, klik tombol "Data
+   Projek" untuk tiap kelompok, kemudian pada jendela data projek klik tombol "Tambah
+   Projek", maka akan ditampilkan daftar kegiatan projek yang telah dibuat.
+   Pilih nama projek yang akan dipilih oleh kelompok tersebut dengan mengklik tombol
+   "Tambahkan".
+
+
+
+
+                                               Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                          54
+

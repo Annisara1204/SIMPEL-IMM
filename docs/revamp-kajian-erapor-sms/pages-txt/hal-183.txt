@@ -1,0 +1,18 @@
+                    Gambar 271 : Langkah-langkah menambah perencanaan PKL
+
+
+Jika ingin memperbaiki data perencanaan yang telah dibuat silakan klik tombol aksi yang terdapat
+pada aksi untuk setiap baris perencanaan, kemudian pilih edit rencana. kemudian lengkapi data
+yang akan diubah. Klik tombol ”Proses” untuk menyimpan perubahan data perencanaan.
+Jika ingin menghapus data perencanaan silakan Klik tombol aksi yang terdapat pada kolom opsi
+untuk setiap baris perencanaan kemudian pilih hapus rencana.
+
+
+
+
+             Gambar 272 : Langkah-langkah mengubah dan menghapus perencanaan PKL
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                            169
+

@@ -1,0 +1,29 @@
+Untuk membangun jaringan sesuai contoh diatas, berikut ini beberapa tahapan langkah-langkah
+melakukan setting jaringan tersebut.
+1. Nonaktifkan Pengaturan Jaringan Firewall utamanya pada Server e-Rapor dan Server Dapodik,
+   langkahnya :
+   ✓ Buka Control Panel Windows.
+   ✓ Buka menu System and Security.
+   ✓ Klik Windows Defender Firewall.
+   ✓ Di bagian kiri menu, pilih Turn Windows Defender Firewall on
+       atau off.
+   ✓ Matikan Public Network Settings.
+   ✓ Klik OK untuk menyimpan pengaturan, dan jaringan LAN Anda
+       siap digunakan.
+
+
+
+
+              Gambar 374 : Langkah-langkah nonaktifkan windows firewall pada server
+
+
+2. Mengatur Konfigurasi Jaringan LAN
+   Untuk mengatur konfigurasi jaringan LAN pada masing-masing perangkat, Anda perlu
+   menetapkan alamat IP.
+   Sesuai contoh diatas, berikut ini adalah contoh alamat IP yang diberikan pada masing-masing
+   komputer.
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                Versi 2025
+                                                                                             239
+

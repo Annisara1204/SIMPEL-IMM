@@ -1,0 +1,15 @@
+             Gambar 377 : Langkah-langkah memasang IP pada komputer client 1
+
+
+▪   Mengatur Konfigurasi Jaringan LAN Client 2 (IP : 192.168.1.23)
+
+
+
+
+             Gambar 378 : Langkah-langkah memasang IP pada komputer client 2
+
+
+                                              Panduan Aplikasi e-Rapor SMK
+                                                                           Versi 2025
+                                                                                        242
+

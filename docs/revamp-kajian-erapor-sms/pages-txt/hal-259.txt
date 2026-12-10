@@ -1,0 +1,35 @@
+   •   Ketikkan : ping 192.168.1.20 (Enter)
+
+
+
+
+                    Gambar 382 : Input IP server e-Rapor melalui cmd
+
+
+   •   Perhatikan hasil outputnya :
+       Jika jaringan terhubung dengan baik, Anda akan menerima pesan balasan (reply) dari
+       perangkat lain. Namun, jika instalasi gagal, Anda akan menerima pesan timeout
+
+
+
+
+           Gambar 383 : Tampilan hasil ping server e-Rapor dengan status sukses
+
+
+➢ Akses e-Rapor SMK dari Client atau dari Server Dapodik
+  • Buka Browser, Misalnya Chroom
+
+
+
+
+   •   Pada URL Ketikkan IP server e-Rapor SMK diakhiri dengan : nomor port, yaitu :
+       192.168.1.20:3154
+       kemudian tekan Enter
+
+
+
+
+                                              Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                          245
+

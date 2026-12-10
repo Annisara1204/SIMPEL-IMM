@@ -1,0 +1,33 @@
+Untuk membuka halaman Data Ekstrakurikuler, klik menu "Data Referensi", kemudian klik
+submenu "Data Ekstrakurikuler".
+
+
+
+
+                          Gambar 55 : Tampilan halaman ekstrakurikuler
+
+
+Jika data ekstakurikuler tidak tampil di e-Rapor, silakan dicek isian data ekskul di Dapodik yaitu
+pada menu "rombel ekskul "dan "menu sekolah" tab "ekstra kurikuler", pastikan semua
+datanya sudah lengkap diisi pada kedua menu tersebut.
+
+8. Mengelola Data Referensi Kelompok Mata Pelajaran
+
+Kelompok Mata Pelajaran memuat tetang referensi nama kelompok mata pelajaran kurikulum.
+Nama pada kelompok mapel ini digunakan untuk penamaan kelompok mata pelajaran yang
+nantinya tampil pada rapor.
+Untuk membuka halaman Data Kelompok Mata Pelajaran, klik menu "Data Referensi", kemudian
+klik submenu "Data Kelompok Mapel".
+
+
+
+
+               Gambar 56 : Langkah-langkah mengubah nama kelompok mata pelajaran
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                Versi 2025
+                                                                                               38
+

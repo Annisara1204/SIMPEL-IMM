@@ -1,0 +1,35 @@
+Untuk membuka input capaian dimensi profil lulusan, klik menu "Nilai DPL K2013", pilih
+submenu "Input Nilai DPL"
+Selanjutnya, Pilih kelas yang ingin diberikan penilaian.
+Pada halaman input nilai, silakan berikan penilaian pada dimensi profil lulusan yang dikuatkan
+selama 1 semester dengan menceklist dimensi-dimensi profil lulusan yang sudah dicapai secara
+optimal dan dimensi-dimensi profil lulusan yang masih perlu penguatan untuk masing-masing
+siswa.
+Setelah semua siswa diisi lengkap, klik tombol "Simpan" untuk menyimpan data tersebut.
+
+
+
+
+            Gambar 247 : Langkah-langkah input nilai karakter profil lulusan (pada K2013)
+
+
+Catatan :
+Tiap guru hanya memberikan penilaian pada dimensi profil lulusan yang menjadi target untuk
+dikembangkan selama proses pembelajaran dalam 1 semester.
+Laporan ketercapaian dimensi profil lulusan ini akan menjadi pertimbangan bagi wali kelas dalam
+menyusun deskripsi sikap yang nantinya ditampilkan di rapor siswa.
+
+Selain input langsung, capaian dimensi profil lulusan juga dapat diimport langsung dari file excel,
+namun formatnya harus diunduh dari aplikasi e-Rapor ini. Berikut ini adalah langkah input nilai
+dimensi profil lulusan melalui metode import.
+Untuk membuka Import Capaian DPL, klik menu " Nilai DPL K2013", pilih submenu "Import
+Nilai DPL".
+Selanjutnya pilih kelas dan klik "Download Format Import".
+
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                153
+

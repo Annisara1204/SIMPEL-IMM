@@ -1,0 +1,22 @@
+                      Gambar 276 : Langkah-langkah import nilai PKL siswa
+
+
+   Lakukan Langkah yang sama untuk import nilai PKL yang lainnya sesuai kelompok dan
+   perencanaan PKL yang dipilih.
+
+2. Cetak Rapor PKL
+
+Cetak Rapor PKL adalah membuat halaman nilai PKL siswa dalam format PDF.
+Untuk mencetak Rapor PKL, klik menu " Nilai PKL", pilih submenu "Cetak PKL", sehingga tampil
+halaman cetak seperti gambar.
+
+
+
+
+                     Gambar 277 : Tampilan halaman cetak Rapor PKL siswa
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                            Versi 2025
+                                                                                         174
+

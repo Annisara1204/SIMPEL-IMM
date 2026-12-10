@@ -1,0 +1,30 @@
+      Gambar 369 : Langkah-langkah mengecek perkembangan deskripsi ketercapaian kompetensi
+
+
+
+C. Download Rapor
+
+Untuk membuka halaman daftar rapor siswa yang telah diterbitkan, klik menu Download Rapor,
+sehingga tampil halaman daftar file rapor yang dapat diunduh oleh siswa seperti gambar.
+Untuk mengunduh file Nilai Rapor, Pelengkap rapor, Rapor Projek, maupun Transkrip Nilai
+Ijazah, klik link file rapor yang ingin di download sebagaimana tampil pada kolom Link
+Download.
+
+
+
+
+                        Gambar 370 : Tampilan halaman download file rapor
+
+
+Catatan :
+Daftar file nilai rapor yang bisa diunduh hanya file yang telah diterbitkan serta mendapat ijin
+akses dari admin atau wali kelas. Jika tidak diijinkan, maka file rapor tidak dapat diakses oleh
+siswa.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                                   235
+

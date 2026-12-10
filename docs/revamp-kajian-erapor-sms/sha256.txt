@@ -1,0 +1,14 @@
+9ef4abed4947f94f8a54264538af0587396dbd1fbd2efbf93baa94c876669d49  Panduan-Lengkap-eRapor-SMK.pdf
+Sumber: https://smk.kemendikdasmen.go.id/storage/Panduan%20Lengkap%20eRapor%20SMK.pdf
+Keputusan pemilik 10 Desember 2026: PDF biner 55 MB dan PNG tidak disimpan di repo.
+Yang disimpan di folder ini: erapor-penuh-layout.txt, pages-txt/hal-001.txt sampai hal-267.txt, pdfinfo.txt, dan berkas ini.
+
+Unduh ulang dan verifikasi (PowerShell Windows):
+  curl.exe -L -o Panduan-Lengkap-eRapor-SMK.pdf "https://smk.kemendikdasmen.go.id/storage/Panduan%20Lengkap%20eRapor%20SMK.pdf"
+  Get-FileHash Panduan-Lengkap-eRapor-SMK.pdf -Algorithm SHA256
+
+Ekstrak ulang teks per halaman bila perlu:
+  pdftotext -layout Panduan-Lengkap-eRapor-SMK.pdf erapor-penuh-layout.txt
+  pdftoppm -png -r 150 -f 241 -l 241 Panduan-Lengkap-eRapor-SMK.pdf png-kunci/hal-241
+
+Nomor halaman cetak = nomor halaman PDF - 14 (PDF 15 = cetak 1).

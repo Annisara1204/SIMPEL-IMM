@@ -1,0 +1,17 @@
+     Gambar 194 : Tombol download leger dan tampilan file excel hasil generate leger nilai siswa
+
+
+Jika ingin download Leger nilai rapor semua semester klik tombol "Download Leger Semua
+Semester"
+
+
+
+
+     Gambar 195 : Tombol download leger dan tampilan hasil generate leger nilai semua semester
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                    Versi 2025
+                                                                                                   121
+

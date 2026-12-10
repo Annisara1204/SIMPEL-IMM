@@ -1,0 +1,38 @@
+           Gambar 22 : Tampilan halaman depan administrator pada aplikasi e-Rapor SMK
+
+
+Dashboard Administrator, menampilkan Status Input Nilai, Informasi rekap data, Informasi
+Aplikasi, Link Panduan Penggunaan Aplikasi e-Rapor SMK serta Link Form Pendataan Pengguna
+Aplikasi e-Rapor SMK.
+✓ Status Input Nilai Oleh Guru dan Wali.
+    ➢ Jika status dibuka, artinya Guru dan Wali Kelas diijinkan untuk melakukan input dan edit
+     data nilai untuk semester tersebut. Untuk menutupnya klik tombol                   .
+   ➢ Jika status ditutup, artinya Guru dan Wali Kelas tidak diijinkan untuk melakukan input
+     dan edit data nilai untuk semester tersebut. Untuk membukanya klik tombol
+
+✓ Untuk membuka panduan penggunaan aplikasi e-Rapor, silakan klik tombol
+
+
+
+  Yang terdapat pada kolom Link Form Pendataan dan Panduan Aplikasi
+✓ Untuk membuka dan mengisi Form Pendataan Pengguna aplikasi e-Rapor, silakan klik tombol
+
+
+
+   Yang terdapat pada kolom Link Form Pendataan dan Panduan Aplikasi
+
+Selain menampilkan informasi status input nilai, rekap data dan link panduan aplikasi, halaman
+Dashboard admin juga menampilkan status kerja administrator. Bagian ini akan menampilkan
+informasi rekaman informasi tentang daftar pekerjaan utama e-Rapor yang sudah dilakukan
+(dikerjakan), persentase pekerjaan dan daftar pekerjaan utama uang belum dikerjakan oleh
+administrator.
+Berikut ini adalah contoh tampilan status kerja administrator pada halaman dashboar
+administrator.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                            19
+

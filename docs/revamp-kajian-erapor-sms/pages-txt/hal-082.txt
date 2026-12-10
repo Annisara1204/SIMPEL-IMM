@@ -1,0 +1,28 @@
+2. Input Data DUDI
+
+Data DUDI digunakan untuk mencatat perusahaan, instansi, atau lembaga yang bekerja sama
+dengan sekolah dalam pelaksanaan kegiatan PKL maupun UKK. Data Dudi diperlukan sebagai
+referensi dalam proses penginputan nilai khususnya PKL, UKK maupun Skill Passport.
+Untuk melakukan input data DUDI, klik menu "Ref. Skill Pas & UKK" dan pilih submenu "Data
+DUDI".
+
+
+
+
+                          Gambar 112 : Tampilan Halaman Data DUDI
+
+
+Untuk menambahkan ataupun mengedit data DUDI, klik tombol "Tambah/Edit DUDI".
+Setelah ditampilkan halaman input tambah DUDI, silakan lengkapi datanya sesuai kolom yang
+telah disediakan, klik "Simpan Data" untuk menyimpan datanya.
+
+
+
+
+               Gambar 113 : Langkah-langkah menambah atau mengubah data DUDI
+
+
+                                               Panduan Aplikasi e-Rapor SMK
+                                                                           Versi 2025
+                                                                                        68
+

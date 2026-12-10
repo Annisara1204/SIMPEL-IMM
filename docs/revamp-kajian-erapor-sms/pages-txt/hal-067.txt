@@ -1,0 +1,30 @@
+Jika sudah selesai, maka akan ditampilkan daftar kelompok seperti contoh gambar berikut.
+
+
+
+
+                 Gambar 81 : tampilan hasil penambahan data kelompok P5
+
+
+Jika ingin mengubah data kelompok tersebut silakan klik tombol "edit" pada kolom opsi.
+
+
+
+
+                Gambar 82 : Langkah-langkah mengubah data kelompok P5
+
+
+Sedangkan jika ingin menghapus data kelompok, klik tombol "Hapus" pada kolom opsi.
+
+
+
+
+                Gambar 83 : Langkah-langkah menghapus data kelompok P5
+
+
+
+
+                                             Panduan Aplikasi e-Rapor SMK
+                                                                          Versi 2025
+                                                                                         53
+

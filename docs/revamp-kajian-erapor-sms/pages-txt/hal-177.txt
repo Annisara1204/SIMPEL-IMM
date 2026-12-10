@@ -1,0 +1,28 @@
+                   Gambar 263 : Langkah-langkah download format import nilai P5
+
+
+Untuk mengisi Format tersebut, silakan diisikan kolom Nilai capaian untuk masing-masing sub
+elemen sesuai petunjuk pada format. Nilai capaian dinyatakan dalam predikat MB (Mulai
+berkembang), SB (Sedang Berkembang), BSH (Berkembang Sesuai Harapan) dan SAB (Sangat
+Berkembang).
+
+
+
+
+                    Gambar 264 : Tampilan pengisian nilai P5 pada format import
+
+
+Jangan lupa menyimpan setelah selesai mengisi data.
+Untuk mengimport nilai/capaian projek P5 langkahnya :
+Buka kembali halaman Import Capaian P5.
+Pada Pilih File Nilai silakan klik "choose File" dan Pilih Format Nilai P5 yang sudah diisi kemudian
+"open". Klik "Import Nilai" untuk mengirim dan menyimpan nilai P5, tunggu prosesnya hingga
+selesai.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                  Versi 2025
+                                                                                                163
+

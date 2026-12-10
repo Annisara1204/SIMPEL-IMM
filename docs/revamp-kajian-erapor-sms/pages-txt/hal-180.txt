@@ -1,0 +1,20 @@
+              Gambar 267 : Langkah-langkah membuat catatan projek secara otomatis
+
+
+Data nilai/capaian projek P5 yang telah diinput dapat diunduh oleh masing-masing
+guru/Koordinator Projek untuk disimpan sebagai arsip.
+Untuk mengunduh capaian P5 siswa tiap kelompok, klik menu "Nilai P5", pilih submenu
+"Download Capaian P5", sehingga tampil halaman seperti gambar.
+Pilih kelompok dan nama projek, sehingga tampil tombol "Download Nilai Projek".
+Klik tombol "Download Nilai Projek" tersebut untuk mengunduh Capaian Projek P5 siswa pada
+kelompok tersebut.
+Data hasil download disajikan dalam format excel yang mana nilainya dipisahkan per dimensi, 1
+sheet adalah 1 dimensi yang diukur dalam projek tersebut.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                           166
+

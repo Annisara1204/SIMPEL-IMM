@@ -1,0 +1,29 @@
+ekskul, dan wali kelas juga telah menginput data kehadiran maupun catatan wali kelas. File nilai
+rapor dibuat dalam format PDF.
+Untuk mencetak Nilai Rapor, klik menu "Cetak Nilai", pilih submenu "Nilai Rapor", sehingga
+tampil halaman cetak seperti gambar.
+
+
+
+
+                      Gambar 201 : Tampilan halaman cetak nilai rapor siswa
+
+
+Selanjutnya tentukan ukuran kertas, batas kiri, kanan, atas dan bawah kertas untuk margin hasil
+cetakan. isikan pula nomor halaman pertama rapor yang nantinya menjadi nomor pada halaman
+pertama serta Tentukan apakah hasil cetak dilengkapi dengan tanda tangan kepsek dan wali apa
+tanpa tanda tangan.
+Silakan dipilih juga posisi tanda tangan kepala sekolah dan ketentuan apakah nama wali kelas
+akan ditampilkan atau tidak.
+Setelah penentuan batas kertas dan penentuan ada tidaknya tanda tangan, selanjutnya pilih kelas
+untuk menampilkan daftar siswa dan tombol pembuatan halaman nilai rapor.
+Klik Tombol "Cetak langsung rapor", jika ingin mencetak/download langsung file Nilai Rapor
+seluruh siswa dalam 1 File PDF. atau
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                            125
+

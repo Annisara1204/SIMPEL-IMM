@@ -1,0 +1,19 @@
+                Gambar 328 : Tampilan hasil cetak PDF Sertifikat UKK seluruh siswa
+
+
+Klik Tombol "Generate Sertifikat UKK Kelas ini" jika ingin membuat file PDF Sertifikat UKK per
+siswa. Jika Sertifikat UKK dibuat per siswa, maka daftar siswa akan dilengkapi dengan link pdf
+Sertifikat UKK pada kolom File Sertifikat UKK Siswa.
+Jika anda ingin membuat file Sertifikat UKK untuk siswa tertentu, maka klik tombol "Buat" pada
+kolom cetak ulang Pdf.
+
+
+
+
+                    Gambar 329 : Tampilan generate Sertifikat UKK setiap siswa
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              209
+

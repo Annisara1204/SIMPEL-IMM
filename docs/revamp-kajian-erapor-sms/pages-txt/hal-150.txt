@@ -1,0 +1,33 @@
+                 Gambar 222 : Tampilan halaman Backup dan Restore data e-Rapor
+
+
+   Untuk keamanan, silakan lakukan proses backup data secara rutin dan simpan hasil backup
+   anda pada tempat yang aman.
+   Jika ingin mengembalikan data hasil backup tersebut, maka dapat memanfaatkan fasilitas
+   restore data.
+1. Backup Data e-Rapor
+
+Untuk melakukan backup Data e-Rapor, pada halaman Backup dan Restore, klik tab "Backup
+Data".
+Aplikasi e-Rapor SMK menyediakan 2 mode backup data yaitu backup data per semester dan
+backup semua data.
+➢ Backup data per semester dipergunakan untuk melakukan backup data untuk semester
+    tertentu. Dalam hal ini sistem hanya melakukan backup data referensi dan data rapor hanya
+    pada semester yang dipilih saja sehingga ukuran file backup akan menjadi lebih kecil.
+➢ Backup semua data dipergunakan untuk melakukan backup semua data rapor. Dalam hal ini
+    sistem akan melakukan backup seluruh data yang tersimpan pada aplikasi rapor sehingga
+    ukuran file backup akan menjadi lebih besar.
+Untuk melakukan backup data per semester, silakan pilih semester yang akan dibackup,
+selanjutnya klik tombol “Backup data semester ini”, tunggu prosesnya hingga selesai.
+Untuk melakukan backup semua data, silakan klik tombol “Backup semua data”, tunggu
+prosesnya hingga selesai.
+Setelah proses backup selesai maka akan ditampilkan tombol "download hasil backup", silakan
+klik tombol tersebut dan simpan hasil backup data pada tempat penyimpanan yang paling aman.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              136
+

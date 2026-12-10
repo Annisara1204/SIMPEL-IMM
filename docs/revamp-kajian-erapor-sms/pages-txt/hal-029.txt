@@ -1,0 +1,27 @@
+                     Gambar 16 : Contoh perubahan tampilan aplikasi e-Rapor
+
+
+
+D. Profil Pengguna
+
+Halaman Profile menampilkan informasi pengguna dan form untuk ubah foto Profile serta ubah
+password.
+Untuk membuka halaman profile, klik menu ”Profil” atau dapat juga diakses dengan mengklik
+nama user (dipojok kanan atas) kemudian pilih ”Profil”.
+
+
+
+
+                 Gambar 17 : Langkah-langkah membuka halaman profil pengguna
+
+
+Untuk mengganti foto Profil, silakan klik ”Choose File” pada kolom Ganti Foto Profile, kemudian
+pilih foto anda, selanjutnya klik ”Upload Photo”
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                            15
+

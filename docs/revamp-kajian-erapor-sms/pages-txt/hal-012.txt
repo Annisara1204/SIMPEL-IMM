@@ -1,0 +1,64 @@
+Gambar 229 : Tampilan halaman depan (Dashboard) guru............................................................................................ 141
+Gambar 230 : Tampilan status kerja guru dan wali kelas pada bagian Dashboard guru ................................... 142
+Gambar 231 : Tampilan halaman tujuan pembelajaran ................................................................................................... 142
+Gambar 232 : Langkah-langkah menambah atau mengubah data tujuan pembelajaran tiap mapel ........... 143
+Gambar 233 : Tampilan hasil penambahan data tujuan pembelajaran ..................................................................... 144
+Gambar 234 : Langkah-langkah menghapus tujuan pembelajaran ............................................................................. 144
+Gambar 235 : Langkah-langkah download dan pengisian format import tujuan pembelajaran ................... 145
+Gambar 236 : Langkah-langkah upload tujuan pembelajaran....................................................................................... 145
+Gambar 237 : Tampilan halaman input nilai rapor ............................................................................................................ 146
+Gambar 238 : Langkah-langkah input nilai rapor siswa................................................................................................... 147
+Gambar 239 : Langkah-langkah mengisi dan mengubah deskripsi ketercapaian kompetensi siswa .......... 148
+Gambar 240 : Tampilan halaman import nilai rapor siswa ............................................................................................ 149
+Gambar 241 : Langkah-langkah download dan mengisi format nilai rapor siswa ............................................... 149
+Gambar 242 : Langkah-langkah import nilai rapor siswa ............................................................................................... 150
+Gambar 243 : Langkah-langkah input nilai karakter profil pelajar pancasila (P3) .............................................. 151
+Gambar 244 : Langkah-langkah download format excel nilai karakter P3 .............................................................. 151
+Gambar 245 : Tampilan pengisian nilai karakter P3 pada format excel .................................................................... 152
+Gambar 246 : Langkah-langkah import nilai karakter P3 ............................................................................................... 152
+Gambar 247 : Langkah-langkah input nilai karakter profil lulusan (pada K2013) .............................................. 153
+Gambar 248 : Langkah-langkah download format import nilai karakter profil lulusan (pada K2013) ...... 154
+Gambar 249 : Tampilan pengisian data karakter profil lulusan pada format excel ............................................. 154
+Gambar 250 : Langkah-langkah import nilai karakter profil lulusan (pada K2013) ........................................... 155
+Gambar 251 : Tampilan daftar nilai rapor yang tersimpan tiap mata pelajaran ................................................... 155
+Gambar 252 :Langkah-langkah menghapus nilai rapor yang tersimpan .................................................................. 156
+Gambar 253 : Tampilan daftar deskripsi ketercapaian kompetensi yang tersimpan tiap mata pelajaran 156
+Gambar 254 : Langkah-langkah menghapus deskripsi ketercapaian kompetensi yang tersimpan .............. 157
+Gambar 255 : Tampilan halaman input nilai esktrakurikuler oleh pembina ekskul ........................................... 157
+Gambar 256 : Langkah-langkah mengisi nilai dan deksripsi nilai ekstrakurikuler oleh pembina ekskul . 158
+Gambar 257 : Tampilan hasil input nilai esktrakurikuler oleh pembina ekskul ................................................... 159
+Gambar 258 : Langkah-langkah menghapus nilai ekstrakurikuler ............................................................................. 159
+Gambar 259 : Langkah-langkah download dan mengisi format import nilai ekstrakurikuler ....................... 160
+Gambar 260 : Langkah-langkah import nilai esktrakurikuler ....................................................................................... 160
+Gambar 261 : Tampilan halaman imput nilai P5 oleh koordinator projek .............................................................. 161
+Gambar 262 : Langkah-langkah input nilai P5 untuk setiap target capaian ........................................................... 162
+Gambar 263 : Langkah-langkah download format import nilai P5 ............................................................................. 163
+Gambar 264 : Tampilan pengisian nilai P5 pada format import ................................................................................... 163
+Gambar 265 : Langkah-langkah import nilai P5 .................................................................................................................. 164
+Gambar 266 : Langkah-langkah input catatan projek P5 ................................................................................................. 165
+Gambar 267 : Langkah-langkah membuat catatan projek secara otomatis ............................................................ 166
+Gambar 268 : Langkah-langkah download nilai P5 yang telah terinput ................................................................... 167
+Gambar 269 : Tampilan hasil download nilai P5 dalam format excel ........................................................................ 167
+Gambar 270 : Tampilan input perencanaan PKL ................................................................................................................. 168
+Gambar 271 : Langkah-langkah menambah perencanaan PKL .................................................................................... 169
+Gambar 272 : Langkah-langkah mengubah dan menghapus perencanaan PKL ................................................... 169
+Gambar 273 : Langlah-langkah input nilai PKL .................................................................................................................... 171
+Gambar 274 : Membuka halaman import nilai PKL ........................................................................................................... 172
+Gambar 275 : Tombol download format import nilai dan tampilan isian nilai pada format excel ................ 173
+Gambar 276 : Langkah-langkah import nilai PKL siswa .................................................................................................. 174
+Gambar 277 : Tampilan halaman cetak Rapor PKL siswa ............................................................................................... 174
+Gambar 278 : Tampilan hasil cetak PDF Rapor PKL seluruh siswa ............................................................................. 175
+Gambar 279 : Tampilan generate Rapor PKL setiap siswa .............................................................................................. 176
+Gambar 280 : Tampilan Hasil generate PDF Rapor PKL setiap siswa......................................................................... 176
+Gambar 281 : Tampilan halaman input nilai kokurikuler................................................................................................ 177
+Gambar 282 : Langkah-langkah input nilai ketercapaian profil lulusan untuk setiap kegiatan kokurikuler
+..................................................................................................................................................................................................................... 178
+Gambar 283 : Tampilan halaman import nilai kokurikuler ............................................................................................ 179
+Gambar 284 : Langkah-langkah download dan pengisian format import nilai kokurikuler............................ 179
+Gambar 285 : Langkah-langkah import nilai kokurikuler ............................................................................................... 180
+Gambar 286 : Langkah-langkah input deskripsi kokurikuler ........................................................................................ 181
+
+
+
+                                                                                                          xi
+

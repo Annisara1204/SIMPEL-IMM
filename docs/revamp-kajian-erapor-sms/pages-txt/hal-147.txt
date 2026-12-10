@@ -1,0 +1,35 @@
+dikirim ke Dapodik adalah data nilai yang memiliki referensi yang sesuai dengan referensi
+Dapodik, jika referensi datanya ditambahkan secara manual di e-Rapor, maka data nilaianya tidak
+dapat dikirim ke Dapodik.
+Untuk Mengirim nilai Rapor ke Dapodik lokal, klik menu "Kirim Nilai Ke Dapodik" sehingga
+tampil halaman kirim nilai seperti gambar.
+Silakan lengkapi data webservice Dapodik terlebih dahulu (seperti halnya saat mengambil data
+Dapodik)
+✓ Pada       URL Dapodik diisi dengan alamat IP Server Dapodik, misalnya
+    http://192.168.1.100:5774 (jika dalam jaringan beda server) atau http://localhost:5774
+    (jika dalam 1 server)
+✓ Token/Key : silakan dicopy dari key yang telah digenerate oleh Dapodik.
+✓ NPSN diisi dengan NPSN sekolah sesuai dengan yang terdaftar di Dapodik
+✓ Semester silakan dipilih, semester yang ingin dikirim nilainya.
+
+
+
+
+                    Gambar 216 : Tampilan halaman kirim nilai ke Dapodik lokal
+
+
+Catatan :
+Pengiriman nilai dapat dilakukan bila e-Rapor sudah terhubung dengan Dapodik.
+Proses pengiriman Nilai ke Dapodik disarankan langsung dari server e-Rapor bukan melalui
+komputer client.
+Proses Pengiriman nilai dilakukan secara bertahap, mulai dari Tes Koneksi, Kirim Matev dan
+Terakhir Kirim Nilai.
+➢ Klik tombol "Tes Koneksi" untuk mengecek apakah aplikasi e-Rapor terhubung atau tidak
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              133
+

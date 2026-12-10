@@ -1,0 +1,30 @@
+                 Gambar 245 : Tampilan pengisian nilai karakter P3 pada format excel
+
+
+Jangan lupa menyimpan setelah selesai mengisi data.
+Untuk mengimport nilai/capaian P3 langkahnya :
+Buka kembali halaman Import Capaian P3.
+Pada Pilih File Nilai silakan klik "choose File" dan Pilih Format Nilai P3 yang sudah diisi kemudian
+open. Klik "Import Nilai" untuk mengirim dan menyimpan nilai P3, tunggu prosesnya hingga
+selesai.
+
+
+
+
+                       Gambar 246 : Langkah-langkah import nilai karakter P3
+
+
+2. Input Nilai Profil Lulusan (Kurikulum 2013 Revisi)
+
+Fitur ini aktif saat guru login mulai tahun ajaran 2025/2026.
+Bagi guru mata pelajaran yang mengajar pada kelas dengan kurikulum 2013, mulai tahun ajaran
+2025/2026 maka akan memperoleh menu tambahan ”Nilai DPL K2013”.
+Untuk Guru yang mengampu mata pelajaran pada Kurikulum 2013, memberikan penilaian sikap
+dalam bentuk laporan ketercapaian dimensi profil lulusan (DPL) berdasarkan hasil jurnal
+pengamatan selama 1 semester.
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                152
+

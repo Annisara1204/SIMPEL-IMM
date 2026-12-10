@@ -1,0 +1,28 @@
+                    Gambar 299 : Tampilan hasil menambah nilai esktrakurikuler
+
+
+Jika anda ingin menghapus nilai yang telah diinput, silakan klik tombol "Hapus" pada masing-
+masing nilai siswa tersebut.
+
+
+
+
+          Gambar 300 : Langkah-langkah menghapus nilai esktrakurikuler yang telah diinput
+
+
+
+Selain input langsung, nilai ekskul dapat diimport langsung dari file excel, namun formatnya harus
+diunduh dari aplikasi e-Rapor ini. Berikut ini adalah langkah input nilai ekskul melalui metode
+import.
+✓ Buka menu input nilai ekskul.
+✓ Pilih Kelas yang ingin diisi nilainya.
+✓ Untuk mengunduh Format Import nilai , klik tombol "Download Format Import"
+✓ Buka file excel format tersebut, kemudian lengkapi datanya, setelah diisi, silakan disimpan
+    dalam format xls atau xlsx.
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              190
+

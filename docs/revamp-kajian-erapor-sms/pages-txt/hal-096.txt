@@ -1,0 +1,33 @@
+Catatan :
+jika ingin membuka/mengunduh file tersebut, klik link yang ada pada kolom File Sertifikat UKK
+Siswa.
+
+
+
+
+               Gambar 137 : Tampilan Hasil generate PDF Sertifikat UKK setiap siswa
+
+
+Jika File Sertifikat UKK tersebut ingin dibagikan ke siswa secara daring, klik "Tampilkan pada
+siswa", jika tidak ingin dibagikan ke siswa klik "Sembunyikan dari siswa".
+Untuk menampilkan/menyembunyikan seluruh file sertifikat di kelas tersebut gunakan Tombol
+"Aksi"
+
+
+
+
+         Gambar 138 : Halaman untuk menampilkan dan menyembunyikan file Sertifikat UKK
+
+
+
+L. Mengelola Data PKL
+
+Untuk membuat Rapor PKL, tahapan yang harus ditempuh oleh administrator sebelum proses
+Inut nilai oleh pembimbing adalah : menambahkan data tujuan pembelajaran per elemen CP
+pada tiap kurikulum, menyusun kelompok PKL berdasarkan kesamaan pembimbing internal dan
+instruktur serta menambahkan anggota tiap kelompok PKL.
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              82
+

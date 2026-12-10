@@ -1,0 +1,31 @@
+Jika anda ingin membuat file Transkrip Nilai untuk siswa tertentu, maka klik tombol "Buat" pada
+kolom cetak ulang Pdf.
+
+
+
+
+           Gambar 190 : Tombol generate dan tampilan hasil generate transkrip nilai ijazah
+
+
+Catatan :
+jika ingin membuka/mengunduh file tersebut, klik link yang ada pada kolom File Transkrip Nilai.
+
+
+
+
+              Gambar 191 : Tampilan PDF hasil generate transkrip nilai ijazah tiap siswa
+
+
+
+Jika File Transkrip Nilai tersebut ingin dibagikan ke siswa secara daring, klik "Tampilkan pada
+siswa", jika tidak ingin dibagikan ke siswa klik "sembunyikan dari siswa".
+Untuk menampilkan/menyembunyikan seluruh file transkrip nilai di kelas tersebut gunakan
+Tombol "Aksi"
+
+
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                    Versi 2025
+                                                                                                 119
+

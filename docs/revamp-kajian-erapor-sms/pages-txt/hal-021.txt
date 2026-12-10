@@ -1,0 +1,46 @@
+                                           BAB II
+                                         INSTALASI
+
+
+
+A. Persiapan Instalasi
+
+Untuk menjalankan Aplikasi e-Rapor SMK, di setiap satuan pendidikan diperlukan sebuah server
+yang terhubung dalam jaringan Local area network (LAN).
+a. Syarat Teknis Server :
+   Untuk mendukung instalasi updater e-Rapor diperlukan server atau komputer yang
+   difungsikan sebagai server dengan spesifikasi :
+   ✓ Processor Intel Core i3 atau yang setara atau lebih tinggi;.
+   ✓ Memori Standar 4 GB DDR3 atau lebih tinggi;
+   ✓ hard drive 256 GB SSD/1 TB HDD;
+   ✓ Sistem Operasi Windows 8, 10, 11 atau Windows Server (64 Bit).
+   ✓ Ruang kosong pada drive C minimal 20 GB.
+   ✓ Komputer terpasang aplikasi peramban / web browser terbaru tanpa plugin misalnya
+       chrome atau mozilla firefox.
+   ✓ Untuk tampilan yang optimal, resolusi hardware pengguna di optimalkan dengan resolusi
+       minimal 1024 px
+b. Langkah Persiapan :
+   Agar instalasi dapat berjalan dengan baik, beberapa hal yang harus dipersiapkan antara lain:
+   ✓ Server atau komputer yang difungsikan sebagai server.
+   ✓ Nonaktifkan Windows firewall.
+   ✓ Nonaktifkan anti virus yang terpasang pada server atau komputer saat proses instalasi.
+   ✓ Unduh Aplikasi e-Rapor SMK terbaru melalui web resmi direktorat SMK yaitu :
+       https://smk.kemendikdasmen.go.id
+
+
+
+B. Langkah Instalasi
+
+Proses instalasi aplikasi e-Rapor SMK dengan status normal akan berlangsung sekitar 5 - 10 menit.
+Selengkapnya ikuti langkah-langkah sebagai berikut:
+Siapkan file installer yang sudah diunduh di laman e-Rapor direktorat SMK :
+https://smk.kemendikdasmen.go.id
+Sebelum melakukan instalasi, sangat disarankan untuk menutup semua program lainnya.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                              7
+

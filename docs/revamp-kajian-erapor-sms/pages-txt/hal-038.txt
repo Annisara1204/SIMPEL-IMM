@@ -1,0 +1,29 @@
+             Gambar 29 : Langkah-langkah menambahkan data webservice pada e-Rapor
+
+
+Untuk mengetahui apakah e-Rapor sudah terhubung dengan Dapodik sesuai data webservice yang
+diinput, silakan klik tombol "Tes Koneksi".
+
+Catatan :
+Jika gagal terkoneksi ke Dapodik, silakan pastikan kembali isian webservice pada Dapodik dan e-
+Rapor sesuai contoh dan cek juga dan pastikan firewall pada server Dapodik telah di matikan.
+
+
+D. Ambil Data Dapodik
+
+Untuk mengambil data Dapodik, silakan klik menu "Ambil Data Dapodik".
+Pada halaman ambil data Dapodik akan ditampilkan data webservice yang telah diinput
+sebelumnya.Selanjutnya,
+✓ Pada kolom Semester silakan dipilih, semester yang ingin diakses atau diambil datanya.
+✓ Pada kolom Proses, silakan dipilih jenis akses yang diinginkan, mulailah dari Tes Koneksi
+   Dapodik, jika sudah sukses tes koneksi baru ambil Data Semester dan Ambil Seluruh Data
+   (Lakukan ini secara Bertahap)
+✓ Untuk melakukan proses, klik tombol proses.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                            24
+

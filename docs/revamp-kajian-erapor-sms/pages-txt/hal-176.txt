@@ -1,0 +1,22 @@
+              Gambar 262 : Langkah-langkah input nilai P5 untuk setiap target capaian
+
+
+Lakukan Proses yang sama untuk menginput capaian Dimensi, elemen, sub elemen yang
+lainnya.
+
+Selain input satu-satu seperti sebelumnya, capaian Projek P5 siswa juga dapat diimport, namun
+harus menggunakan format import yang diunduh langsung di aplikasi untuk masing-masing
+kelompok.
+Untuk membuka Import Capaian Projek Klik menu "Nilai P5", pilih submenu "Import Capaian
+P5", sehingga tampil halaman seperti gambar.
+Selanjutnya pilih kelompok projek dan nama projek, sehingga akan ditampilkan format import
+untuk masing-masing dimensi yang dikembangkan pada projek tersebut. Silakan klik "Download
+Format".
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                  Versi 2025
+                                                                                               162
+

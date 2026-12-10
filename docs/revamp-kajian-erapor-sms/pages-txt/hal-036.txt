@@ -1,0 +1,30 @@
+             Gambar 26 : Langkah-langkah menambahkan data webservice pada e-Rapor
+
+
+Untuk mengetahui apakah e-Rapor sudah terhubung dengan Dapodik sesuai data webservice yang
+diinput, silakan klik tombol “Tes Koneksi”.
+
+Catatan :
+Jika gagal terkoneksi ke Dapodik, silakan pastikan kembali isian webservice pada Dapodik dan e-
+Rapor sesuai contoh dan cek juga dan pastikan firewall pada server Dapodik telah di matikan.
+
+2. Contoh Kasus 2 (Server Dapodik dan e-Rapor dalam satu Komputer)
+
+Misalnya dalam Jaringan LAN, server e-Rapor jadi satu dengan Server Dapodik.
+
+
+
+
+    Gambar 27 : Contoh bagan jaringan LAN untuk server e-Rapor dan Dapodik dalam satu komputer
+
+
+Pada Aplikasi Dapodik, silakan buka menu “Pengaturan” klik “Web Service”, selanjutnya klik
+“Tambah” untuk menambahkan data Webservice.
+Selanjutnya pada jendela tambah Web Service :
+✓ Nama Aplikasi diisi dengan nama aplikasinya (nama bebas)
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                Versi 2025
+                                                                                                 22
+

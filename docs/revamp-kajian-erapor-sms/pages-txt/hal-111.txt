@@ -1,0 +1,19 @@
+          Gambar 157 : Tampilan halaman untuk mengecek perkembangan nilai rapor siswa
+
+
+Untuk menampilkan Ketercapaian Nilai Rapor siswa, klik Tombol "Cek Capaian nilai" pada kolom
+Ketuntasan Rapor sehingga akan tampil popup Perkembangan nilai rapor siswa tersebut mulai
+dari semester 1 sampai semester 6.
+
+
+
+
+             Gambar 158 : Langkah-langkah mengecek perkembangan nilai rapor siswa
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                           97
+

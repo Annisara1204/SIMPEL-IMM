@@ -1,0 +1,32 @@
+Setelah penentuan batas kertas dan penentuan ada tidaknya tanda tangan, selanjutnya pilih kelas
+untuk menampilkan daftar siswa dan tombol pembuatan halaman nilai rapor P5.
+Klik Tombol "Cetak langsung rapor projek", jika ingin mencetak/download langsung file Nilai
+Rapor P5 seluruh siswa dalam 1 File PDF. atau
+
+
+
+
+                   Gambar 212 : Tampilan Hasil cetak PDF rapor P5 seluruh siswa
+
+
+Klik Tombol "Generate Rapor Projek Kelas ini" jika ingin membuat file PDF Nilai Rapor projek
+per siswa. Jika rapor dibuat per siswa, maka daftar siswa akan dilengkapi dengan link pdf rapor
+projek pada kolom File Rapor Siswa.
+Jika anda ingin membuat file Rapor Projek untuk siswa tertentu, maka klik tombol "Buat" pada
+kolom cetak ulang Pdf.
+
+
+
+
+                       Gambar 213 : Tampilan generate rapor P5 setiap siswa
+
+
+Catatan :
+jika ingin membuka/mengunduh file tersebut, klik link yang ada pada kolom File Rapor Siswa.
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                  Versi 2025
+                                                                                               131
+

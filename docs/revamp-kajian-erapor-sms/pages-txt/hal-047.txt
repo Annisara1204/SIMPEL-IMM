@@ -1,0 +1,22 @@
+                  Gambar 46 : Tampilan halaman data kelas (rombongan belajar)
+
+
+untuk mengecek data Anggota Rombel masing-masing kelas tersebut, klik Tombol Anggota yang
+terdapat di sebelah kanan masing-masing Kelas / Rombel.
+
+
+
+
+               Gambar 47 : Langkah-langkah mengecek data anggota kelas (rombel)
+
+
+Catatan : Untuk Data Kelas dan Anggota Rombel, e-Rapor akan menjaga seluruh data yang sudah
+pernah diambil, jika di Dapodik sudah dihapus, maka di e-Rapor tidak otomatis terhapus.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                                Versi 2025
+                                                                                             33
+

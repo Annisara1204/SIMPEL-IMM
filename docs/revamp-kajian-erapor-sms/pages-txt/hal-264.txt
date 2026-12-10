@@ -1,0 +1,23 @@
+                  Gambar 391 : Langkah-langkah cek IP komputer server e-Rapor
+
+
+   Setelah Mengetahui IP Server (Pada Contoh : 192.168.1.85), maka anda tinggal panggil IP
+   disertai Port untuk akses aplikasi e-Rapor/Dapodik yang ada di Server.
+
+5. Akses e-Rapor SMK dari Client.
+   • Buka Browser, Misalnya Chroom
+
+
+
+
+   •   Pada URL Ketikkan IP server e-Rapor SMK diakhiri dengan : nomor port, yaitu :
+       192.168.1.85:3154
+       kemudian tekan Enter
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                                Versi 2025
+                                                                                             250
+

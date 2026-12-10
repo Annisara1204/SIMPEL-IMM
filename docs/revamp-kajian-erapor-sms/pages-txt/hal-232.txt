@@ -1,0 +1,13 @@
+     Gambar 342 : Tombol download format import nilai dan tampilan isian nilai pada format excel
+
+
+Catatan : pengisian format import, harus diketikan langsung dan berupa angka skala 0-100. Tidak
+diperbolehkan mengetik nilai menggunakan Rumus/Formula, karena tidak dapat dibaca saat
+diimport.
+Setelah semua data diisi dengan benar, silakan disimpan file nilai excel tersebut.
+Selanjutnya untuk proses Import Nilai Ijazah tersebut langkahnya :
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                   218
+

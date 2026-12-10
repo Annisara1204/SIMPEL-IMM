@@ -1,0 +1,28 @@
+                       Gambar 224 : Tampilan halaman Restore data e-Rapor
+
+
+Silakan klik "Choose File" untuk mengambil file hasil backup yang akan direstore, Pilih lokasi
+penyimpanan file tersebut dan tandai file backup kemudian klik "open".
+Setelah nama file tampil dilayar, klik tombol "Upload dan Restore Data e-Rapor", tunggu hingga
+proses restore data selesai.
+
+
+
+
+                    Gambar 225 : Langkah-langkah proses Restore data e-Rapor
+
+
+Catatan :
+Proses Restore Data e-Rapor disarankan langsung dari server e-Rapor bukan melalui komputer
+client.
+
+3. Restore Data dari Rapor SP 2025
+
+Restore Data dari Rapor SP 2025 diperuntukkan bagi pengguna Rapor SP 2025 yang ingin
+memigrasikan data hasil backup Rapor SP 2025 ke e-Rapor SMK 2025.
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                            138
+

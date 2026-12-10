@@ -1,0 +1,21 @@
+                  Gambar 335 : Tampilan halaman cetak transkrip nilai rapor siswa
+
+
+Sebelum melakukan proses cetak, pastikan bahwa Logo dan Kop Sekolah serta tanggal rapor
+sudah selesai diisi oleh administrator di bagian menu referensi.
+Jika ada yang terlewatkan maka proses cetak akan mengalami error.
+Selanjutnya tentukan ukuran kertas, batas kiri, kanan, atas dan bawah kertas untuk margin hasil
+cetakan. Tentukan apakah hasil cetak dilengkapi dengan tanda tangan kepsek dan wali apa tanpa
+tanda tangan.
+Setelah penentuan batas kertas dan penentuan ada tidaknya tanda tangan, selanjutnya pilih kelas
+untuk menampilkan daftar siswa dan tombol pembuatan halaman transkrip nilai rapor.
+Klik Tombol "Cetak langsung transkrip nilai rapor", jika ingin mencetak/download langsung
+file transkrip nilai rapor seluruh siswa dalam 1 File PDF. atau
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                    Versi 2025
+                                                                                                 213
+

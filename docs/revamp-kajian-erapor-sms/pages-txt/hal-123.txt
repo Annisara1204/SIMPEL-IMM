@@ -1,0 +1,28 @@
+      Gambar 175 : Halaman untuk menampilkan dan menyembunyikan file transkrip nilai rapor
+
+
+
+P. Mengelola Transkrip Nilai Ijazah
+
+Fitur transkrip nilai ijazah ini dipergunakan untuk membantu sekolah dalam mengelola dan
+mencetak transkrip nilai ijazah khususnya pada siswa kelas XII semester 2 yang sudah dinyatakan
+lulus.
+Fitur transkrip nilai ijazah ini akan aktif pada semester 2.
+1. Update Nomor Ijazah Siswa
+
+Dalam transkrip nilai ijazah memuat nomor ijazah, tanggal kelulusan dan nomor transkrip nilai
+yang dikeluarkan oleh sekolah untuk setiap siswa.
+Untuk melengkapi data tersebut dapat dilakukan dengan menggunakan metode import melalui
+menu ini.
+Untuk mengelola nomor ijazah dan nomor transkrip nilai, klik menu "Transkrip Ijazah" dan pilih
+submenu "Import Nomor Ijazah".
+Selanjutnya silakan download Format Import Nomor Ijazah dengan mengklik tombol "Download
+Format Import", kemudian simpan pada folder yang mudah untuk diingat.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                             109
+

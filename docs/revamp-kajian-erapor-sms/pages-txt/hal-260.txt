@@ -1,0 +1,29 @@
+       Gambar 384: Tampilan halaman e-Rapor ketika sukses dipanggil dengan browser
+
+
+➢ Cek Koneksi ke Server Client dari Client atau dari Server e-Rapor
+  • Buka CMD (Run As Administrator)
+
+
+
+
+                        Gambar 385 : Membuka Command Prompt
+
+
+
+   •   Ketikkan : ping 192.168.1.21 (Enter)
+
+
+
+
+                     Gambar 386 : Input IP server Dapodik melalui cmd
+
+
+   •   Perhatikan hasil outputnya :
+
+
+
+                                              Panduan Aplikasi e-Rapor SMK
+                                                                           Versi 2025
+                                                                                        246
+

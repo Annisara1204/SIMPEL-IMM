@@ -1,0 +1,28 @@
+   Gambar 248 : Langkah-langkah download format import nilai karakter profil lulusan (pada K2013)
+
+
+Untuk mengisi Format tersebut, silakan diisikan kolom nilai capaian untuk masing-masing
+dimensi profil lulusan yang dinilai saja.
+Nilai capaian dinyatakan dalam angka 1 (jika dimensi tersebut masih perlu dikuatkan) atau
+dengan memberikan nilai 2 (jika dimensi tersebut sudah dicapai secara optimal).
+
+
+
+
+           Gambar 249 : Tampilan pengisian data karakter profil lulusan pada format excel
+
+
+Jangan lupa menyimpan setelah selesai mengisi data.
+Untuk mengimport nilai/capaian DPL langkahnya :
+Buka kembali halaman Import Capaian DPL.
+Pada Pilih File Nilai DPL silakan klik "choose File" dan Pilih Format Nilai DPL yang sudah diisi
+kemudian "open".
+Klik "Import Nilai" untuk mengirim dan menyimpan nilai profil lulusan siswa tersebut, tunggu
+prosesnya hingga selesai.
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                154
+

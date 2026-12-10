@@ -1,0 +1,33 @@
+Catatan :
+jika ingin membuka/mengunduh file tersebut, klik link yang ada pada kolom File Sertifikat UKK
+Siswa.
+
+
+
+
+               Gambar 330 : Tampilan Hasil generate PDF Sertifikat UKK setiap siswa
+
+
+
+F. Cetak Buku Induk dan Transkrip Nilai Rapor
+
+1.   Cetak Buku Induk
+
+Cetak buku induk adalah membuat halaman buku induk siswa. Halaman ini akan memuat seluruh
+data identitas siswa, rekap perkembangan nilai rapor dari awal hingga akhir, perkembangan nilai
+ekskul maupun absensi. File buku induk dibuat dalam format PDF.
+Untuk mencetak buku induk siswa, klik menu " Buku Induk & TNR", pilih submenu "Buku
+Induk", sehingga tampil halaman cetak seperti gambar.
+
+
+
+
+                      Gambar 331 : Tampilan halaman cetak buku induk siswa
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              210
+

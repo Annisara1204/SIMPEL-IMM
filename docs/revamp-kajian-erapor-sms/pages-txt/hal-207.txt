@@ -1,0 +1,23 @@
+                      Gambar 304 : Langkah-langkah input kenaikan kelas
+
+
+6. Input Data PKL K13
+
+Dalam K2013, PKL tidak sebagai mata pelajaran seperti pada Kurikulum Merdeka, sehingga pada
+Rapor K13, Data PKL menjadi satu dengan rapor intra.
+Pada Rapor K2013, Kolom Praktik Kerja Lapangan memuat informasi tentang Nama Dudi dan
+lokasi PKL serta lamanya siswa mengikuti PKL.
+Untuk menginput data PKL, klik menu "Input Kelengkapan", pilih submenu "Input Data PKL
+K13 ", sehingga tampil halaman input nilai seperti gambar.
+
+
+
+
+                        Gambar 305 : Tampilan halaman input data PKL
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                          Versi 2025
+                                                                                       193
+

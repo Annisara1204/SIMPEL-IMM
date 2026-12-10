@@ -1,0 +1,33 @@
+                 Gambar 7 : Ilustrasi langkah 8 – 9 pada pada proses install e-Rapor
+
+
+✓ Tunggu proses pemasangan aplikasi hingga selesai.
+✓ Setelah Proses selesai, maka akan tampil halaman informasi penutup, silakan klik “Lanjut”.
+
+
+
+
+                   Gambar 8 : Ilustrasi langkah 10 – 11 pada proses install e-Rapor
+
+
+✓ Pada jendela mengakhiri instalasi aplikasi, silakan cheklist lapor sebagai pengguna aplikasi e-
+  Rapor SMK (untuk membuka googleform pendataan pengguna e-Rapor SMK secara online)
+  dan ceklist menjalankan e-Rapor untuk membuka aplikasi e-Rapor SMK, selanjutnya klik
+  “Selesai”.
+
+
+
+
+                         Gambar 9: Mengakhiri proses pemasangan e-Rapor
+
+
+
+Setelah proses instalasi selesai maka akan muncul ikon Aplikasi e-Rapor SMK di halaman
+Desktop.
+Klik ganda pada ikon untuk membuka aplikasi.
+
+
+                                                    Panduan Aplikasi e-Rapor SMK
+                                                                                       Versi 2025
+                                                                                                    9
+

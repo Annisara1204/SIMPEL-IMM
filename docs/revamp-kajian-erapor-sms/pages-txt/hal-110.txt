@@ -1,0 +1,35 @@
+3. Mengecek Grafik Profil Pelajar Pancasila (P3)
+
+Fitur ini aktif saat pengguna login sebelum tahun ajaran 2025/2026.
+Untuk menampilkan grafik dan tabel statistik capaian profil pelajar pancasila siswa dapat dicek
+melalui menu Statistik Nilai P3.
+Untuk membuka Statistik Nilai P3, klik menu "Status Penilaian" dan pilih submenu "Statistik
+Nilai P3".
+Selanjutnya pilih kelas yang akan dicek, maka akan ditampilkan grafik dan tabel statistik capaian
+P3 kelas tersebut.
+
+
+
+
+          Gambar 156 : Langkah-langkah mengecek statistik capaian profil pelajar pancasila
+
+
+
+N. Cek Perkembangan Nilai Rapor Siswa
+
+1. Mengecek Perkembangan Nilai Rapor dari Awal Hingga Akhir
+
+Perkembangan capaian nilai rapor siswa dan deskripsi ketercapaian kompetensi siswa untuk tiap
+mapel di kelas tersebut mulai semester 1 hingga semester akhir dapat dilihat melalui menu Cek
+Pencapaian Nilai Rapor.
+Untuk membuka Perkembangan Nilai, klik menu "Perkembangan Nilai" dan pilih submenu
+"Perkembangan Nilai".
+Untuk menampilkan, pilih kelas, maka akan ditampilkan daftar siswa kelas tersebut.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                  Versi 2025
+                                                                                               96
+

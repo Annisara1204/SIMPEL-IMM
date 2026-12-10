@@ -1,0 +1,32 @@
+Selanjutnya pada jendela tambah Web Service :
+✓ Nama Aplikasi diisi dengan nama aplikasinya (nama bebas)
+✓ Pada IP Address : diisi dengan alamat IP Server e-Rapor, seperti pada contoh ini IP Server e-
+    Rapor 192.168.1.20
+✓ Key akan digenerate otomatis oleh Dapodik
+✓ Klik “Simpan” untuk menyimpan data tersebut
+
+
+
+
+               Gambar 25 : Langkah-langkah menambahkan webservice pada Dapodik
+
+
+Pada Aplikasi e-Rapor, silakan buka menu “Web Service Dapodik”, selanjutnya klik tombol “Edit”
+untuk mengubah data Webservice atau “Tambah Data Webservice” untuk menambah Webservice.
+Selanjutnya pada jendela edit Web Service lengkapi :
+✓ Nama Aplikasi diisi dengan nama aplikasinya (nama bebas)
+✓ Pada IP Server e-Rapor : diisi dengan alamat IP Server e-Rapor, dalam contoh ini :
+    192.168.1.20
+✓ Pada IP Server Dapodik : diisi dengan alamat IP Server Dapodik, dalam contoh ini :
+    192.168.1.100
+✓ Key Web Service : dicopy dari key yang telah digenerate oleh Dapodik.
+✓ NPSN Sekolah : diisi dengan nomor NPSN Sekolah sesuai data Dapodik
+✓ Klik “Simpan” Perubahan untuk menyimpan data tersebut
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                            21
+

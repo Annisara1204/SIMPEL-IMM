@@ -1,0 +1,26 @@
+Selanjutnya pilih Kompetensi Keahlian dan Kurikulum, maka akan ditampilkan halaman input
+Paket Kompetensi untuk kurikulum tersebut.
+
+
+
+
+                    Gambar 120 : Membuka Halaman Input Paket Kompetensi
+
+
+Untuk menambahkan ataupun mengedit data Paket Kompetensi UKK, klik tombol "Tambah/Edit
+Paket".
+Setelah ditampilkan halaman input tambah Paket Kompetensi, silakan lengkapi datanya sesuai
+kolom yang telah disediakan, klik "Simpan Data" untuk menyimpan datanya.
+
+
+
+
+         Gambar 121 : Langkah-langkah menambah atau mengubah data Paket Kompetensi
+
+
+
+
+                                               Panduan Aplikasi e-Rapor SMK
+                                                                           Versi 2025
+                                                                                        72
+

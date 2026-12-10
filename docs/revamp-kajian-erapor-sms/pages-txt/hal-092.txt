@@ -1,0 +1,27 @@
+Catatan :
+jika ingin membuka/mengunduh file tersebut, klik link yang ada pada kolom File Skill Passport
+Siswa.
+
+
+
+
+                Gambar 130 : Tampilan Hasil generate PDF Skill Passport setiap siswa
+
+
+Jika File Skill Passport tersebut ingin dibagikan ke siswa secara daring, klik "Tampilkan pada
+siswa", jika tidak ingin dibagikan ke siswa klik "Sembunyikan dari siswa".
+Untuk menampilkan/menyembunyikan seluruh file rapor di kelas tersebut gunakan Tombol
+"Aksi"
+
+
+
+
+         Gambar 131 : Halaman untuk menampilkan dan menyembunyikan file Skill Passport
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                78
+

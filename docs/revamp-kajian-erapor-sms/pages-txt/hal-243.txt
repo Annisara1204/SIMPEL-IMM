@@ -1,0 +1,26 @@
+                  Gambar 360 : Tampilan hasil cetak PDF Rapor PKL seluruh siswa
+
+
+Klik Tombol "Generate Rapor PKL Kelas ini" jika ingin membuat file PDF Rapor PKL per siswa.
+Jika Rapor PKL dibuat per siswa, maka daftar siswa akan dilengkapi dengan link pdf Rapor pada
+kolom File Pdf Rapor PKL Siswa yang Tersedia.
+Jika anda ingin membuat file Rapor PKL untuk siswa tertentu, maka klik tombol "Buat" pada
+kolom cetak ulang Pdf.
+
+
+
+
+                     Gambar 361 : Tampilan generate Rapor PKL setiap siswa
+
+
+Catatan :
+jika ingin membuka/mengunduh file tersebut, klik link yang ada pada kolom File Pdf Rapor PKL
+Siswa yang Tersedia.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                  Versi 2025
+                                                                                               229
+

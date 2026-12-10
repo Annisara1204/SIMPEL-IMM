@@ -1,0 +1,32 @@
+Lengkapi data nilai UKK seluruh siswa, kemudian klik tombol “Simpan Data” untuk menyimpan
+datanya.
+
+
+
+
+                        Gambar 133 : Langkah-langkah input nilai UKK
+
+2. Cetak Sertifikat UKK
+
+Cetak Sertifikat UKK adalah membuat halaman Sertifikat Hasil UKK siswa dalam format PDF.
+Untuk mencetak Sertifikat UKK, klik menu "Nilai UKK", pilih submenu "Cetak Sertifikat UKK",
+sehingga tampil halaman cetak seperti gambar.
+
+
+
+
+                       Gambar 134 : Tampilan halaman cetak Sertifikat UKK
+
+
+Selanjutnya tentukan ukuran kertas, batas kiri, kanan, atas dan bawah kertas untuk margin hasil
+cetakan. Tentukan Gambar Logo yang akan dipakai pada sertifikat.
+Klik Tombol "Cetak Langsung Sertifikat UKK", jika ingin mencetak/download langsung file
+Sertifikat UKK seluruh siswa dalam 1 File PDF.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                            80
+

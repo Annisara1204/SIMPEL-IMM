@@ -1,0 +1,22 @@
+                 Gambar 168 : Tampilan Hasil cetak PDF buku induk seluruh siswa
+
+
+Klik Tombol "Generate Buku Induk Siswa Kelas ini" jika ingin membuat file PDF buku induk per
+siswa. Jika buku induk dibuat per siswa, maka daftar siswa akan dilengkapi dengan link pdf buku
+induk pada kolom File Buku Induk Siswa.
+Jika anda ingin membuat file buku induk untuk siswa tertentu, maka klik tombol "Buat" pada
+kolom cetak ulang Pdf.
+
+
+
+
+                     Gambar 169 : Tampilan generate buku induk setiap siswa
+
+
+Catatan :
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                                  Versi 2025
+                                                                                               105
+

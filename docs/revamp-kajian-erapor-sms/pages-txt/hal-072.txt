@@ -1,0 +1,27 @@
+                     Gambar 92 : Tampilan halaman data kegiatan kokurikuler
+
+
+Pada halaman data Kegiatan Kokurikuler, pilih tema kokurikuler dan Fase, sehingga tampil daftar
+kegiatan kokurikuler pada teema tersebut.
+a. Menambahkan dan mengedit nama dan tujuan kegiatan kokurikuler.
+    Untuk menambahkan data kegiatan kokurikuler sesuai tema dan fase yyang dipilih, klik
+    tombol "tambah kegiatan".
+    kemudian pada halaman data kegiatan lengkapi datanya :
+    ✓ Pada Nomor urut, isi nomor urut kegiatan.
+    ✓ Pada Nama Kegiatan Kokurikuler : isi dengan nama kegiatan kokurikuler yang dibuat.
+    ✓ Pada Tujuan Akhir Kegiatan: isi dengan deskripsi tujuan akhir kegiatan kokurikuler
+        tersebut.
+        Pengisian data tujuan akhir, hanya memuat kompetensi dan konten kegiatan yang menjadi
+        target akhir kokurikuler tersebut.
+        Pengetikan tujuan akhir diawali dengan huruf kecil.
+        Data tujuan akhir ini digunakan sebagai dasar penyusunan deskripsi capaian profil
+        lulusan.
+    Klik "Simpan" untuk menyimpan data
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                            58
+

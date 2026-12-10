@@ -1,0 +1,19 @@
+Author:          nyoman pasek
+Creator:         Microsoft® Word 2021
+Producer:        Microsoft® Word 2021
+CreationDate:    Mon Nov 10 22:29:15 2025 WIB
+ModDate:         Mon Nov 10 22:31:43 2025 WIB
+Custom Metadata: no
+Metadata Stream: yes
+Tagged:          yes
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           267
+Encrypted:       no
+Page size:       595.32 x 842.04 pts (A4)
+Page rot:        0
+File size:       56944601 bytes
+Optimized:       no
+PDF version:     1.7

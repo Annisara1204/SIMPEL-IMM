@@ -1,0 +1,35 @@
+Klik "hapus" untuk menghapus data capaian akhir fase jika terjadi kesalahan.
+Klik "edit" untuk memperbaiki data target capaian yang telah diinputkan.
+Jika target capaian belum diinputkan, klik "tambah" untuk menambah data target capaian akhir
+fase pada sub elemen tersebut.
+
+
+
+
+                Gambar 73 : Tampilan halaman target capaian profil pelajar pancasila
+
+
+Untuk memperbaiki data target capaian, klik "edit" pada target capaian sub elemen yang ingin
+diperbaiki/ditambah. kemudian pada Capaian, isikan deskripsi target capaian sub elemen
+tersebut, sebagaimana tertuang dalam SK BSAKP No. 009/H/KR/2022.
+Klik "Simpan" untuk menyimpan data.
+
+
+
+
+      Gambar 74 : Langkah-langkah mengubah target capaian sub elemen profil pelajar pancasila
+
+
+2. Mengelola Data Projek Profil Pelajar Pancasila.
+
+Sebelum dinilai oleh guru, Daftar Projek yang ditetapkan di sekolah harus diinput terlebih
+dahulu pada referensi data projek berikut.
+Untuk mengelola Data Projek, klik menu "Referensi P5", pilih submenu "Data Projek".
+Pada halaman data projek, pilih tema projek dan Fase, sehingga tampil daftar projek tema
+tersebetu seperti gambar contoh di samping.
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                49
+

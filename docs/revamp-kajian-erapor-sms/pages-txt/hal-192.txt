@@ -1,0 +1,19 @@
+ Gambar 282 : Langkah-langkah input nilai ketercapaian profil lulusan untuk setiap kegiatan kokurikuler
+
+
+Lakukan Proses yang sama untuk menginput capaian Dimensi dan sub dimensi yang lainnya.
+
+Selain input langsung, ketercapaian profil lulusan tersebut dapat diimport langsung dari file excel,
+namun formatnya harus diunduh dari aplikasi e-Rapor ini. Berikut ini adalah langkah input nilai
+rapor melalui metode import.
+Untuk membuka import ketercapaian kokurikuler, klik menu "Nilai Kokurikuler", kemudian pilih
+submenu "Import Nilai Kokurikuler", kemudian Pilih Kelompok dan Jenis Kegiatan
+Kokurikuler yang ingin diisi nilainya, sehingga tampil seperti contoh gambar berikut.
+
+
+
+
+                                                     Panduan Aplikasi e-Rapor SMK
+                                                                                     Versi 2025
+                                                                                                    178
+

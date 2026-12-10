@@ -1,0 +1,30 @@
+       Gambar 301 : Langkah-langkah download dan mengisi format import nilai ekstrakurikuler
+
+
+Catatan : Dalam pengisian data nilai pada format excel tersebut, baca keterangan pada format
+dengan cermat agar tidak salah dalam pengisian data.
+Selanjutnya untuk proses import, langkahnya :
+Buka kembali halaman input nilai ekstrakurikuler, selanjutnya untuk proses import, klik "choose
+File" pada kolom Pilih File Nilai. Pilih file nilai ekskul yang telah diisi dalam format excel, setelah
+nama file ditampilkan, klik tombol "Import Nilai", tunggu hingga proses selesai.
+
+
+
+
+                      Gambar 302 : Langkah-langkah import nilai ekstrakurikuler
+
+
+4. Input Catatan Wali Kelas
+
+Catatan wali kelas bertujuan untuk memberikan catatan perkembangan atau hal-hal khusus dari
+siswa berdasarkan pengamatan wali kelas, untuk menjadi perhatian orang tua dan siswa tersebut.
+Untuk menginput catatan wali kelas, klik menu "Input Kelengkapan", pilih submenu "Input
+Catatan Walas", sehingga tampil halaman input catatan seperti gambar.
+Selanjutnya, pilih kelas.
+
+
+
+                                                     Panduan Aplikasi e-Rapor SMK
+                                                                                    Versi 2025
+                                                                                                   191
+

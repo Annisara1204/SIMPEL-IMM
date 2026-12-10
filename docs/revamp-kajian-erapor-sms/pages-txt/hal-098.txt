@@ -1,0 +1,37 @@
+Lakukan cara yang sama untuk menambahkan tujuan pembelajaran pada elemen yang lainnya.
+
+Jika ingin memperbaiki tujuan pembelajaran yang telah diinput silakan klik ikon edit ( ) yang
+terdapat pada kolom edit/hapus untuk setiap baris tujuan pembelajaran.
+Jika ingin menghapus tujuan pembelajaran silakan klik ikon hapus () yang terdapat pada kolom
+edit/hapus untuk tiap baris tujuan pembelajaran.
+
+
+
+
+           Gambar 141 : Langkah-langkah mengubah dan menghapus tujuan pembelajaran
+
+
+Catatan :
+Bila anda menghapus tujuan pembelajaran pastikan bahwa tujuan pembelajaran tersebut belum
+dinilai.
+jika sudah dinilai maka tujuan pembelajaran sebaiknya tidak dihapus agar tidak merusak data
+nilai yang sudah diinputkan.
+
+2. Mengelola Data Kelompok PKL
+
+Kelompok PKL merupakan kelompok siswa atau kelas yang disusun berdasarkan kesamaan
+pembimbing dan instruktur dalam pelaksanaan PKL. Langkah menyusun kelompok PKL adalah
+buka menu ”Referensi PKL” kemudian pilih submenu ”Kelompok PKL” sehingga akan
+ditampilkan halaman daftar kelompok PKL yang telah diinput.
+
+
+
+
+                         Gambar 142 : Tampilan Halaman Kelompok PKL
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                            Versi 2025
+                                                                                          84
+

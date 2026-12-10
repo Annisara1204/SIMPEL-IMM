@@ -1,0 +1,24 @@
+                       Gambar 153 : Langkah-langkah import nilai PKL siswa
+
+
+   Lakukan Langkah yang sama untuk import nilai PKL yang lainnya sesuai kelompok dan
+   perencanaan PKL yang dipilih.
+
+
+M. Cek Status Penilaian
+
+1. Mengecek Status Penilaian
+
+Untuk mengecek status data nilai yang sudah diinput oleh guru mapel, dapat memanfaatkan fitur
+cek status penilaian.
+Untuk membuka status penilaian, klik menu "Status Penilaian" dan pilih submenu "Status
+Penilaian".
+Selanjutnya pilih kelas yang akan dicek, maka akan ditampilkan status penilaian kelas tersebut.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                            94
+

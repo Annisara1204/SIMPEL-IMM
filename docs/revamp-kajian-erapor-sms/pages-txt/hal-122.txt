@@ -1,0 +1,25 @@
+                 Gambar 173 : Tampilan generate transkrip nilai rapor setiap siswa
+
+
+   Catatan :
+   jika ingin membuka/mengunduh file tersebut, klik link yang ada pada kolom File Transkrip
+   Nilai Rapor.
+
+
+
+
+                 Gambar 174 : Tampilan Hasil generate PDF nilai rapor setiap siswa
+
+
+Jika File Transkrip Nilai tersebut ingin dibagikan ke siswa secara daring, klik "Tampilkan pada
+siswa", jika tidak ingin dibagikan ke siswa klik "sembunyikan dari siswa".
+Untuk menampilkan/menyembunyikan seluruh file transkrip nilai di kelas tersebut gunakan
+Tombol "Aksi"
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                     Versi 2025
+                                                                                                  108
+

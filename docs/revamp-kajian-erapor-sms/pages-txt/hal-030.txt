@@ -1,0 +1,27 @@
+                   Gambar 18 : Langkah-langkah mengubah foto profil pengguna
+
+
+Untuk mengubah password anda, silakan klik tombol ”Ubah Password”, kemudian isi kolom ubah
+password dengan benar, klik ”Simpan”.
+
+
+
+
+                   Gambar 19 : Langkah-langkah mengubah password pengguna
+
+
+
+E. Info Aplikasi
+
+Halaman Info Aplikasi menampilkan informasi nama dan versi aplikasi, pengembang e-Rapor dan
+daftar perubahan aplikasi e-Rapor SMK serta Link Whatsapp Group Tim Teknis e-Rapor di masing-
+masing wilayah.
+Untuk membuka halaman info aplikasi, klik nama user (dipojok kanan atas) kemudian pilih ”Info
+Aplikasi”.
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                            16
+

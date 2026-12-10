@@ -1,0 +1,29 @@
+C. Mengisi Form Registrasi Pengguna e-Rapor SMK
+
+Setelah proses instalasi selesai maka sistem akan membuka link googleform pendataan pengguna
+aplikasi e-Rapor SMK. Pastikan komputer anda telah terhubung dengan internet.
+Proses pengisian Form Pendataan juga dapat dilakukan melalui halaman depan admin, setelah
+anda login aplikasi e-Rapor sebagai administrator.
+
+
+
+
+                 Gambar 10 : Posisi Link googleform pendataan pengguna e-Rapor
+
+
+Selanjutnya lengkapi seluruh data yang diminta pada google form pendataan tersebut, sehingga
+sekolah anda terdaftar sebagai pengguna Aplikasi e-Rapor SMK.
+Proses pengisian ini dilakukan sekali oleh setiap sekolah.
+
+
+
+
+                       Gambar 11 : Formulir pendataan pengguna e-Rapor
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              10
+

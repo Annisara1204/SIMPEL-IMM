@@ -1,0 +1,33 @@
+                                BAB VI
+                PANDUAN PENGGUNAAN APLIKASI E-RAPOR SMK
+                           UNTUK WALI KELAS
+
+
+
+Bagi guru yang mendapat tugas tambahan sebagai wali kelas akan mendapat tambahan menu wali
+kelas pada saat login aplikasi e-Rapor.
+Adapun tugas guru yang berperan sebagai wali kelas adalah sebagai berikut.
+
+
+
+
+                    Gambar 292 : Daftar kerja wali kelas pada aplikasi e-Rapor
+
+
+
+A. Input Kelengkapan Data Rapor
+
+1. Mengelola Data Siswa
+
+Data Siswa bersumber dari Dapodik. Penambahan dan Perbaikan Data Siswa dilakukan melalui
+Dapodik. Sedangkan untuk Data Pelengkap yang tidak disediakan webservice Dapodik dapat
+disesuaikan di Aplikasi e-Rapor sebelum proses cetak Rapor. Untuk membuka halaman Data
+Siswa, klik menu "Input Kelengkapan", kemudian klik submenu "Update Data Siswa".
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              185
+

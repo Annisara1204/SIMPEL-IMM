@@ -1,0 +1,27 @@
+               Gambar 307 : Langkah-langkah menghapus data PKL yang telah diinput
+
+
+7. Input Deskripsi P3 (Kurikulum 2013)
+
+Fitur ini aktif saat wali kelas login sebelum tahun ajaran 2025/2026.
+Dalam Format Rapor K2013 revisi berdasarkan PPA K2013, nilai sikap sosial dan spiritual diganti
+dengan deskripsi ketercapaian profil pelajar pancasila (P3). Deskripsi ini dibuat oleh wali kelas
+berdasarkan jurnal pengamatan P3 dengan mempertimbangkan masukan dari guru yang
+mengajar siswa tersebut.
+Untuk menginput data deskripsi P3, klik menu "Input Kelengkapan", pilih submenu "Input
+Deskripsi P3", sehingga tampil halaman input deskripsi P3 seperti gambar.
+Selanjutnya, pilih kelas.
+Setelah tampil halaman input deskripsi, silakan isi deskripsi capaian P3 setiap siswa.
+Jika ingin membuat deskripsi capaian P3 secara otomatis berdasarkan hasil penilaian setiap guru,
+klik tombol "Generate Capaian Karakter", maka sistem akan membuatkan deskripsi otomatis
+berdasarkan hasil penilaian oleh semua guru di kelas tersebut.
+Silakan disesuaikan setiap deskripsi yang dibuat.
+Jika sudah sesuai, klik tombol "Simpan Data" untuk menyimpan Deskripsi P3.
+
+
+
+
+                                                  Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                             195
+

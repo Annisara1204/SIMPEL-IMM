@@ -1,0 +1,17 @@
+                           Gambar 273 : Langlah-langkah input nilai PKL
+
+
+Selain dengan cara input manual satu per satu, nilai PKL dapat juga diimport dari file excel, namun
+format import harus diunduh langsung dari aplikasi ini.
+Untuk melakukan proses import nilai PKL sesuai perencanaan yang telah dibuat, klik tombol
+“aksi” dan pilih “input nilai rapor”, tunggu hingga halaman input nilai ditampilkan. Selanjutnya
+klik tombol “Import Nilai”, sehingga akan ditampilkan halaman import seperti contoh pada
+gambar dibawah.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                               171
+

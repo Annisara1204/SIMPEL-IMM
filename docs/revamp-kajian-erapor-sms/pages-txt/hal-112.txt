@@ -1,0 +1,24 @@
+Untuk menampilkan Deskripsi ketercapaian kompetensi siswa, klik Tombol "Cek Deskripsi nilai"
+pada kolom Deskripsi Rapor sehingga akan tampil popup Perkembangan deskripsi capaian
+kompetensi siswa tersebut mulai dari semester 1 sampai semester 6.
+
+
+
+
+   Gambar 159 : Langkah-langkah mengecek perkembangan deskripsi ketercapaian kompetensi siswa
+
+
+2. Mengecek Grafik Perkembangan Nilai Rapor Siswa
+
+Grafik Perkembangan Nilai Rapor Siswa menampilkan data grafik dan tabel rata-rata riwayat nilai
+rapor siswa mulai semester 1 hingga semester akhir. Untuk membuka Grafik Perkembangan Nilai
+Rapor Siswa, klik menu "Perkembangan Nilai" dan pilih submenu "Grafik Nilai Rapor".
+Selanjutnya untuk menampilkan, pilih kelas dan siswa yang akan ditampilkan riwayat datanya.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                              Versi 2025
+                                                                                                98
+

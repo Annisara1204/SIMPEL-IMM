@@ -1,0 +1,43 @@
+Untuk mengelola data Pengguna, admin dapat melakukan hapus pengguna, reset password, reset
+login maupun mengaktifkan /menonaktifkan pengguna dengan menggunakan tombol "aksi" yang
+ada disebelah kanan masing-masing data user.
+
+
+
+
+                     Gambar 38 : Tombol opsi untuk mengelola data pengguna
+
+
+✓ Reset Password : untuk mengubah password user (password akan dibuatkan sistem secara
+  otomatis)
+✓ Nonaktifkan / aktifkan : untuk mengaktifkan / nonaktifkan pengguna e-Rapor.
+✓ Reset login : untuk mengubah status login menjadi offline jika pengguna belum logout pada
+  suatu perangkat. (hanya tampil pada pengguna dengan status online)
+✓ Hapus Pengguna: untuk menghapus data pengguna e-Rapor
+
+
+
+F. Mengelola Data Referensi e-Rapor
+
+Data Referensi pada e-Rapor terdiri atas data referensi yang bersumber dari data Dapodik dan
+data Referensi Lokal yang hanya berlaku di e-Rapor. Perbaikan segala data yang bersumber dari
+Dapodik hanya dapat dilakukan melalui Aplikasi Dapodik, sedangkan untuk data yang tidak
+tersedia di Dapodik dapat disesuaikan melalui Aplikasi e-Rapor. Berikut ini adalah penjelasan
+untuk mengelola data referensi e-Rapor.
+
+1. Mengelola Data Sekolah dan Kepala Sekolah
+
+Halaman data sekolah menampilkan profil sekolah dan nama kepala sekolah.
+Data Sekolah dan Kepala Sekolah bersumber dari Dapodik. Perbaikan Data Sekolah dilakukan
+melalui Dapodik. Sedangkan untuk Gelar Kepala Sekolah dapat disesuaikan di Aplikasi e-Rapor
+sebelum proses cetak Rapor.
+Untuk membuka halaman Data Sekolah, klik menu "Data Referensi", kemudian klik submenu
+"Data Sekolah".
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                          28
+

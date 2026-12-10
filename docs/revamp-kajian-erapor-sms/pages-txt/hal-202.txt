@@ -1,0 +1,27 @@
+                Gambar 296 : Langkah-langkah input rekap data ketidakhadiran siswa
+
+
+3. Input Nilai Ekstrakurikuler
+
+Jika pembina ekstrakurikuler tidak menginputkan nilai ekstrakurikuler, maka input nilai
+ekstrakurikuler tersebut dapat dilakukan oleh wali kelas, namun sumber data nilai diperoleh dari
+pembina ekstrakurikuler.
+Untuk menginput nilai ekskul, klik menu "Input Kelengkapan", pilih submenu "Input Nilai
+Ekskul", sehingga tampil halaman input nilai seperti gambar.
+
+
+
+
+                     Gambar 297 : Tampilan halaman input nilai esktrakurikuler
+
+
+Selanjutnya, pilih kelas untuk menampilkan nilai ekskul siswa kelas tersebut.
+Klik tombol input nilai ekskul untuk menginput nilai ekskul tiap siswa di rombel tersebut.
+
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                 Versi 2025
+                                                                                              188
+

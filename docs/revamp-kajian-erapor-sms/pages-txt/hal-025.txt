@@ -1,0 +1,42 @@
+                                BAB III
+                  PENGGUNAAN UMUM APLIKASI E-RAPOR SMK
+
+
+
+A. Masuk dan Keluar Aplikasi e-Rapor
+
+1. Masuk / login Aplikasi e-Rapor SMK
+
+Untuk memulai Aplikasi e-Rapor anda diwajibkan untuk melalukan login, silakan buka aplikasi e-
+Rapor SMK menggunakan web browser anda.
+Untuk masuk Aplikasi, Klik menu ”Masuk” dan lengkapi data Username, Password, Sekolah dan
+Semester
+✓ Untuk pertama kali masuk sebagai administrator, silakan menggunakan akun admin default
+   berikut :
+   ➢ Username: administrator
+   ➢ Password : administrator
+✓ Untuk pertama kali masuk sebagai guru, silakan menggunakan akun yang telah dibuatkan oleh
+   administrator, jika akun digenerate otomatis oleh admin, default akun adalah :
+   ➢ Username: biasanya menggunakan nomor induk (NIP) masing-masing guru atau nama
+       guru (huruf kecil semua tanpa spasi)
+   ➢ Password : @dikdasmen123456*
+✓ Untuk pertama kali masuk sebagai siswa, silakan menggunakan akun yang telah dibuatkan
+   oleh administrator, jika akun digenerate otomatis oleh admin, default akun adalah :
+   ➢ Username: biasanya menggunakan nomor induk siswa nasional masing-masing siswa atau
+       nama nama siswa (huruf kecil semua tanpa spasi)
+   ➢ Password : erapor2025*
+✓ Pada kolom sekolah, pilih sekolah anda (data sekolah diambil dari data Dapodik).
+   Untuk pertamakali login (Saat aplikasi baru diinstall) dan belum mengambil data dapodik,
+   maka kolom sekolah berisi “Belum Ada Sekolah”, namun jika sudah mengambil data Dapodik,
+   maka kolom sekolah akan berisi data nama sekolah tersebut.
+✓ Pada kolom semester, pilih semester (data semester diambil dari data Dapodik)
+✓ Jika semua kolom sudah diisi, klik tombol Masuk untuk memulai masuk aplikasi.
+✓ Jika sukses, maka akan ditampilkan notifikasi Sukses, silakan klik OK untuk melanjutkan.
+
+
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                            Versi 2025
+                                                                                           11
+

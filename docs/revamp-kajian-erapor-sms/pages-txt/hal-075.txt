@@ -1,0 +1,35 @@
+3. Menyusun Kelompok Siswa dan Koordinator Projek
+
+Kelompok Kokurikuler dimaksudkan untuk mengumpulkan siswa per tingkat berdasarkan
+kesamaan kegiatan kokurikuler yang diambil. Setiap kelompok kokurikuler dikoordinir oleh
+seorang koordinator yang bertugas untuk menginput nilai kokurikuler di kelompok tersebut.
+Untuk mengelola Data Kelompok Kokurikuler, klik menu "Data Kokurikuler", pilih submenu
+"Kelompok Kokurikuler".
+
+
+
+
+                       Gambar 98 : Tampilan halaman kelompok kokurikuler
+
+
+a. Menambah dan mengubah data kelompok kokurikuler.
+   Untuk menambahkan data Kelompok Kokurikuler, klik tombol "Tambah Kelompok",
+   kemudian lengkapi data yang diminta.
+   ✓ Pada Kolom Nama Kelompok: diisi dengan nama kelompok kokurikuler tersebut.
+   ✓ Pada Kolom Tingkat Pendidikan : pilih tingkat kelas untuk kelompok tersebut.
+   ✓ Pada Kolom Fase : pilih Fase sesuai dengan tingkat kelas untuk kelompok tersebut.
+   ✓ Pada Kolom Koordinator : pilih guru yang ditugaskan sebagai koordinator di kelompok
+       tersebut. Koordinator yang dipilih tersebut nantinya akan bertugas untuk menginput nilai
+       capaian kokurikuler untuk masing-masing siswa pada kelompok tersebut.
+   Jika semua data sudah diisi lengkap, klik tombol "Simpan" untuk menyimpan datanya.
+   Lakukan hal yang sama untuk menambahkan kelompok yang lainnya.
+
+
+
+
+                Gambar 99 : Langkah-langkah menambah data kelompok kokurikuler
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                            61
+

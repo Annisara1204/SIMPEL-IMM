@@ -1,0 +1,25 @@
+                      Gambar 154 : Langkah-langkah mengecek status penilaian
+
+
+Data yang ditampilkan pada halaman status nilai adalah jumlah data nilai yang telah diinput pada
+kelas tersebut untuk setiap aspek.
+
+2. Mengecek Statistik Nilai Rapor
+
+Untuk menampilkan grafik dan tabel statistik nilai rapor siswa dapat dicek melalui menu Statistik
+Nilai Rapor.
+Untuk membuka Statistik Nilai Rapor, klik menu "Status Penilaian" dan pilih submenu "Statistik
+Nilai Rapor".
+Selanjutnya pilih kelas yang akan dicek, maka akan ditampilkan grafik dan tabel statistik penilaian
+kelas tersebut.
+
+
+
+
+                 Gambar 155 : Langkah-langkah mengecek statistik nilai rapor siswa
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                     Versi 2025
+                                                                                                  95
+

@@ -1,0 +1,22 @@
+                     Gambar 185 : Tampilan halaman import nilai ijazah
+
+
+Untuk mengunduh format Import untuk kelas tersebut, klik tombol download "Format
+Import Nilai Kelas …", sehingga akan dibuatkan format nilai untuk kelas tersebut.
+Silakan buka file format nilai tersebut dan lengkapi isinya untuk setiap mapel.
+
+
+
+
+ Gambar 186 : Tombol download format import nilai dan tampilan isian nilai pada format excel
+
+
+Catatan : pengisian format import, harus diketikan langsung dan berupa angka skala 0-100.
+Tidak diperbolehkan mengetik nilai menggunakan Rumus/Formula, karena tidak dapat
+dibaca saat diimport.
+
+
+                                                Panduan Aplikasi e-Rapor SMK
+                                                                               Versi 2025
+                                                                                               116
+

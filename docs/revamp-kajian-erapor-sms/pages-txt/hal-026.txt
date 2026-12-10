@@ -1,0 +1,24 @@
+                   Gambar 12 : Ilustrasi langkah-langkah login aplikasi e-Rapor
+
+
+2. Keluar / Logout Aplikasi e-Rapor SMK
+
+Jika anda sudah selesai menggunakan aplikasi e-Rapor, diwajibkan keluar aplikasi menggunakan
+tombol keluar yang telah disediakan.
+Tidak disarankan langsung menutup browser tanpa klik tombol keluar, karena ini menyebabkan
+akun anda masih berstatus online dan akan terkunci jika ingin login kembali.
+Untuk keluar aplikasi e-Rapor, klik menu ”Keluar”.
+Selain itu Keluar aplikasi juga dapat dilakukan dengan mengklik nama akun anda di pojok kanan
+atas kemudian pilih ”Keluar”.
+
+
+
+
+                   Gambar 13 : Ilustrasi langkah-langkah keluar aplikasi e-Rapor
+
+
+
+                                                   Panduan Aplikasi e-Rapor SMK
+                                                                                   Versi 2025
+                                                                                                12
+

@@ -1,0 +1,25 @@
+Selanjutnya, pilih kelas untuk menampilkan data PKL siswa kelas tersebut.
+Klik tombol ”Tambah Data PKL” untuk menginput Data PKL tiap siswa di rombel tersebut.
+Setelah tampil halaman input data PKL, silakan lengkapi Nama Dudi, Lamanya PKL dan
+Keterangan untuk tiap siswa.
+Klik "Simpan" nilai untuk menyimpan data PKL yang telah diinput.
+
+
+
+
+                       Gambar 306 : Langkah-langkah menambah data PKL
+
+
+Lakukan langkah yang sama seperti diatas untuk menambahkan data PKL Lainnya baik untuk
+siswa yang sama maupun untuk siswa lainnya.
+
+Jika anda ingin menghapus data PKL yang telah diinput, silakan klik tombol "Hapus" pada masing-
+masing data PKL siswa tersebut.
+
+
+
+
+                                                 Panduan Aplikasi e-Rapor SMK
+                                                                             Versi 2025
+                                                                                           194
+

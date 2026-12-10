@@ -29,6 +29,15 @@ export type StaffEventSummary = {
   unavailable: boolean;
 };
 
+export type AssignedEventSummary = {
+  id: string;
+  name: string;
+  location: string | null;
+  startsOn: string | null;
+  endsOn: string | null;
+  status: string | null;
+};
+
 export type Phase7Home =
   | { kind: "staff"; events: StaffEventSummary[] }
   | {
@@ -38,6 +47,7 @@ export type Phase7Home =
       submitted: number;
       finalized: number;
       assessedParticipants: number;
+      assignedEvents?: AssignedEventSummary[];
       sessions: {
         eventName: string;
         sessionName: string;
@@ -143,6 +153,7 @@ export async function loadStaffPhase7Home(
 export async function loadPersonalProgressPhase7Home(
   supabase: Supabase,
   userId: string,
+  assignmentKind: "observer" | "instructor" = "observer",
 ): Promise<Phase7Home> {
   const { data: submissions, error: submissionError } = await supabase
     .from("assessment_submissions")
@@ -170,8 +181,54 @@ export async function loadPersonalProgressPhase7Home(
       updatedAt: item.updated_at,
     };
   });
+  // Kegiatan yang ditugaskan ke akun ini (dashboard utama Observer/Instruktur
+  // personal): penugasan nyata, bukan panel simulasi.
+  const assignmentQuery =
+    assignmentKind === "instructor"
+      ? supabase
+          .from("instructor_event_assignments")
+          .select("event_id")
+          .eq("instructor_id", userId)
+      : supabase
+          .from("observer_assignments")
+          .select("event_id")
+          .eq("observer_id", userId);
+  const { data: assignmentRows } = await assignmentQuery;
+  const assignedEventIds = [
+    ...new Set(
+      ((assignmentRows ?? []) as { event_id?: string | null }[])
+        .map((row) => row.event_id)
+        .filter((id): id is string => typeof id === "string"),
+    ),
+  ];
+  const { data: assignedEventRows } = assignedEventIds.length
+    ? await supabase
+        .from("events")
+        .select("id,name,location,starts_on,ends_on,status")
+        .in("id", assignedEventIds)
+        .is("archived_at", null)
+        .order("starts_on", { ascending: false })
+    : { data: [] as never[] };
+  const assignedEvents: AssignedEventSummary[] = (
+    assignedEventRows as {
+      id: string;
+      name: string;
+      location: string | null;
+      starts_on: string | null;
+      ends_on: string | null;
+      status: string | null;
+    }[]
+  ).map((event) => ({
+    id: event.id,
+    name: event.name,
+    location: event.location,
+    startsOn: event.starts_on,
+    endsOn: event.ends_on,
+    status: event.status,
+  }));
   return {
     kind: "personal",
+    assignedEvents,
     total: items.length,
     draft: items.filter((item) => item.status === "draft").length,
     submitted: items.filter((item) => item.status === "submitted").length,

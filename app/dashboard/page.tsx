@@ -123,9 +123,13 @@ export default async function DashboardPage({
     );
     phase7Home = moderator
       ? await loadStaffPhase7Home(supabase)
-      : await loadPersonalProgressPhase7Home(supabase, userId);
+      : await loadPersonalProgressPhase7Home(supabase, userId, "instructor");
   } else if (profile.role === "observer") {
-    phase7Home = await loadPersonalProgressPhase7Home(supabase, userId);
+    phase7Home = await loadPersonalProgressPhase7Home(
+      supabase,
+      userId,
+      "observer",
+    );
   } else if (profile.role === "peserta") {
     phase7Home = await loadParticipantReportPhase7Home(supabase);
   }

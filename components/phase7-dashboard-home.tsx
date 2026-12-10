@@ -3,6 +3,41 @@ import { decisionLabel } from "@/lib/decision-labels";
 import { statusBadgeClass } from "@/lib/badge-class";
 import type { Phase7Home } from "@/lib/phase7-home";
 
+function formatEventDate(value: string | null): string {
+  if (!value) return "tanggal belum tercatat";
+  const date = new Date(`${value}T00:00:00`);
+  return Number.isNaN(date.getTime())
+    ? value
+    : date.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      });
+}
+
+function scheduleState(
+  startsOn: string | null,
+  endsOn: string | null,
+  status: string | null,
+  today: string,
+): { label: string; badgeClass: string } {
+  if (startsOn && endsOn) {
+    if (today < startsOn)
+      return { label: "Akan datang", badgeClass: "badge--neutral" };
+    if (today > endsOn)
+      return { label: "Selesai", badgeClass: "badge--neutral" };
+    return {
+      label: startsOn === endsOn ? "Hari ini" : "Berlangsung",
+      badgeClass: "badge--success",
+    };
+  }
+  if (status === "ongoing")
+    return { label: "Berlangsung", badgeClass: "badge--success" };
+  if (status === "completed")
+    return { label: "Selesai", badgeClass: "badge--neutral" };
+  return { label: "Terencana", badgeClass: "badge--neutral" };
+}
+
 export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
   if (data.kind === "staff")
     return (
@@ -160,6 +195,95 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
   if (data.kind === "personal")
     return (
       <>
+        <section className="event-manage-card">
+          <div className="panel-heading">
+            <div>
+              <h2>Kegiatan yang ditugaskan</h2>
+              <p>Kegiatan dari penugasan akun ini, bukan contoh simulasi.</p>
+            </div>
+          </div>
+          {data.assignedEvents?.length ? (
+            <>
+              {data.assignedEvents.map((event) => {
+                const today = new Date().toISOString().slice(0, 10);
+                const state = scheduleState(
+                  event.startsOn,
+                  event.endsOn,
+                  event.status,
+                  today,
+                );
+                return (
+                  <article
+                    className="assignment-row monitoring-event-row"
+                    key={event.id}
+                  >
+                    <div className="monitoring-event-info">
+                      <strong>{event.name}</strong>
+                      <div className="monitoring-pills">
+                        <span className={`badge ${state.badgeClass}`}>
+                          {state.label}
+                        </span>
+                        <span className="badge badge--neutral">
+                          {formatEventDate(event.startsOn)} —{" "}
+                          {formatEventDate(event.endsOn)}
+                        </span>
+                        {event.location && (
+                          <span className="badge badge--neutral">
+                            {event.location}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <Link
+                      prefetch={false}
+                      className="btn btn--outline btn--sm"
+                      href="/dashboard/observasi"
+                    >
+                      Buka Observasi →
+                    </Link>
+                  </article>
+                );
+              })}
+              <h3>Jadwal hari ini</h3>
+              {data.assignedEvents.filter((event) => {
+                const today = new Date().toISOString().slice(0, 10);
+                return (
+                  event.startsOn &&
+                  event.endsOn &&
+                  today >= event.startsOn &&
+                  today <= event.endsOn
+                );
+              }).length ? (
+                <ul>
+                  {data.assignedEvents
+                    .filter((event) => {
+                      const today = new Date().toISOString().slice(0, 10);
+                      return (
+                        event.startsOn &&
+                        event.endsOn &&
+                        today >= event.startsOn &&
+                        today <= event.endsOn
+                      );
+                    })
+                    .map((event) => (
+                      <li key={`today-${event.id}`}>
+                        {event.name} — {formatEventDate(event.startsOn)} s.d.{" "}
+                        {formatEventDate(event.endsOn)}
+                        {event.location ? ` · ${event.location}` : ""}
+                      </li>
+                    ))}
+                </ul>
+              ) : (
+                <p>Tidak ada kegiatan yang berlangsung hari ini.</p>
+              )}
+            </>
+          ) : (
+            <p>
+              Belum ada kegiatan yang ditugaskan. Minta Admin Sistem menetapkan
+              penugasan.
+            </p>
+          )}
+        </section>
         <div className="section-heading role-heading">
           <div>
             <h2>Progres penilaian saya</h2>

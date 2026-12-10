@@ -9,6 +9,7 @@ import {
   updateUserRole,
 } from "./actions";
 import { DataUnavailable } from "@/components/data-unavailable";
+import { ConfirmFormAction } from "@/components/confirm-form-action";
 
 const roles = [
   ["admin_system", "Admin Sistem"],
@@ -302,9 +303,10 @@ export default async function UsersPage({
                     <td>{request.email}</td>
                     <td>{request.status}</td>
                     <td>
-                      <form
+                      <ConfirmFormAction
                         action={updateAccountRequest}
                         className="role-edit-form"
+                        message="Simpan status permintaan akun ini sesuai pilihan di daftar status?"
                       >
                         <input
                           type="hidden"
@@ -321,7 +323,7 @@ export default async function UsersPage({
                           <option value="done">Selesai dibuat</option>
                         </select>
                         <button type="submit">Simpan</button>
-                      </form>
+                      </ConfirmFormAction>
                     </td>
                   </tr>
                 ))}

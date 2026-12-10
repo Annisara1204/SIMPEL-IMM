@@ -1060,9 +1060,10 @@ export default async function AssessmentSettingsPage({
                               hasil salinan tetap perlu diaktifkan satu per
                               satu.
                             </p>
-                            <form
+                            <ConfirmFormAction
                               action={copyRubricToMaterials}
                               className="rubric-copy-form"
+                              message="Buat draf versi berikutnya di materi terpilih? Rubrik sumber tidak diubah; draf hasil salinan tetap perlu diaktifkan satu per satu."
                             >
                               <input
                                 type="hidden"
@@ -1141,7 +1142,7 @@ export default async function AssessmentSettingsPage({
                                     </label>
                                   ))}
                               </fieldset>
-                            </form>
+                            </ConfirmFormAction>
                           </details>
                         )}
                       {!eventVersions.length && !canManageRubric && (

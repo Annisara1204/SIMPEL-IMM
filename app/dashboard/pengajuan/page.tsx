@@ -7,7 +7,11 @@ import { createSubmission } from "./actions";
 import { DataUnavailable } from "@/components/data-unavailable";
 import { SubmissionCard } from "@/components/submission-card";
 
-export default async function CommissariatApplicationsPage() {
+export default async function CommissariatApplicationsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ duplicate?: string; submissionId?: string }>;
+}) {
   if (
     !process.env.NEXT_PUBLIC_SUPABASE_URL ||
     !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -31,6 +35,9 @@ export default async function CommissariatApplicationsPage() {
     .eq("id", userId)
     .maybeSingle();
   if (profile?.role !== "komisariat") redirect("/dashboard");
+  const query = await searchParams;
+  const duplicateSubmissionId =
+    query.duplicate === "1" ? query.submissionId : undefined;
   if (!profile.commissariat_id)
     return (
       <div className="users-page">
@@ -178,6 +185,7 @@ export default async function CommissariatApplicationsPage() {
             event={event}
             editable={editable}
             canCancel={canCancel}
+            duplicateAcknowledgement={duplicateSubmissionId === submission.id}
           />
         );
       })}

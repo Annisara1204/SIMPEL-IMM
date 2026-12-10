@@ -70,14 +70,14 @@ export function ImportWizard({
       ? prior
       : group.some((row) => String(row.rowNumber) === choice);
   });
+  // Baris tak cocok boleh disimpan lewat peserta yang dipilih manual:
+  // candidates-nya kosong, jadi syarat keanggotaan candidates tidak boleh
+  // dipakai. Kunci validitasnya participantId terisi (server memeriksa UUID)
+  // dan choicesReady mencegah pilihan ganda antarbaris.
   const canSave =
     !savedImport &&
     rows.some((row) => row.include) &&
-    includedRows.every(
-      (row) =>
-        row.participantId &&
-        row.candidates.some((candidate) => candidate.id === row.participantId),
-    ) &&
+    includedRows.every((row) => row.participantId) &&
     choicesReady;
 
   function reset() {

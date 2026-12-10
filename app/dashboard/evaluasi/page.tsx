@@ -1451,9 +1451,10 @@ export default async function CollectiveEvaluationPage({
                       </p>
                     )}
                     {recommendation.status === "draft" && (
-                      <form
+                      <ConfirmFormAction
                         action={approveDevelopmentRecommendation}
                         className="evaluation-recommendation-form"
+                        message="Setujui rekomendasi ini? Teks yang disetujui dapat masuk ke snapshot rapor sesudah finalisasi."
                       >
                         <input
                           type="hidden"
@@ -1463,7 +1464,7 @@ export default async function CollectiveEvaluationPage({
                         <button type="submit" className="btn btn--primary">
                           Setujui rekomendasi
                         </button>
-                      </form>
+                      </ConfirmFormAction>
                     )}
                   </div>
                 ))}

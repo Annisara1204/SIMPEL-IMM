@@ -264,6 +264,22 @@ async function addParticipantImpl(formData: FormData) {
     "mengelola peserta",
   );
   await assertEventActive(supabase, eventId);
+  // Peringatan duplikat (bukan penolakan): nama sama pada komisariat sama
+  // dalam satu kegiatan memicu langkah konfirmasi; pengiriman ulang dengan
+  // acknowledgeDuplicate=1 tetap disimpan karena bisa jadi orang berbeda.
+  if (formData.get("acknowledgeDuplicate") !== "1") {
+    const escaped = displayName.replace(/[%_\\]/g, "\\$&");
+    const { data: duplicates } = await supabase
+      .from("participants")
+      .select("id")
+      .eq("event_id", eventId)
+      .eq("commissariat_id", commissariatId)
+      .ilike("display_name", escaped)
+      .limit(1);
+    if (duplicates?.length) {
+      redirect(`/dashboard/peserta?duplicate=1&eventId=${eventId}`);
+    }
+  }
   const participantId = crypto.randomUUID();
   const photoPath = await uploadParticipantPhoto(
     supabase,

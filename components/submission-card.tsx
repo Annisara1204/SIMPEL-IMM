@@ -1,5 +1,6 @@
 import { PrivateImg } from "@/components/private-img";
 import { ConfirmFormAction } from "@/components/confirm-form-action";
+import { BlockedActionButton } from "@/components/blocked-action-button";
 import { submissionStatusLabel } from "@/lib/submission-status";
 import { statusBadgeClass } from "@/lib/badge-class";
 import {
@@ -39,6 +40,7 @@ type Props = {
   event: { name?: string | null } | null | undefined;
   editable: boolean;
   canCancel: boolean;
+  duplicateAcknowledgement?: boolean;
 };
 
 export function SubmissionCard({
@@ -46,6 +48,7 @@ export function SubmissionCard({
   event,
   editable,
   canCancel,
+  duplicateAcknowledgement,
 }: Props) {
   return (
     <section className="event-manage-card" key={submission.id}>
@@ -149,6 +152,24 @@ export function SubmissionCard({
                 Jika tersedia: jas IMM, latar putih. JPG/PNG, maksimal 5 MB.
               </small>
             </label>
+            {duplicateAcknowledgement && (
+              <>
+                <p className="notice" role="status">
+                  Kemungkinan duplikat: nama yang sama sudah ada dalam pengajuan
+                  ini. Bila memang orang berbeda, centang pernyataan di bawah
+                  lalu simpan ulang.
+                </p>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="acknowledgeDuplicate"
+                    value="1"
+                    required
+                  />{" "}
+                  Ini orang berbeda (nama sama disengaja)
+                </label>
+              </>
+            )}
             <button type="submit">Tambah peserta</button>
           </form>
         </>
@@ -290,15 +311,20 @@ export function SubmissionCard({
             message={`Kirim pengajuan ${event?.name ?? "ini"}? Profil ${submission.participants.length} peserta terkunci sampai Observer mulai meninjau.`}
           >
             <input type="hidden" name="submissionId" value={submission.id} />
-            <button
+            <BlockedActionButton
               className="btn btn--primary btn--lg"
               type="submit"
-              disabled={
+              blocked={
                 !submission.mandate_path || submission.participants.length === 0
+              }
+              reason={
+                !submission.mandate_path
+                  ? "Unggah Surat Mandat terlebih dahulu sebelum mengirim pengajuan."
+                  : "Tambahkan setidaknya satu peserta sebelum mengirim pengajuan."
               }
             >
               Kirim pengajuan
-            </button>
+            </BlockedActionButton>
           </ConfirmFormAction>
           <span>
             {!submission.mandate_path

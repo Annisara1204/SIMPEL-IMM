@@ -661,6 +661,168 @@ async function archiveRubricVersionImpl(formData: FormData) {
   revalidatePath("/dashboard/laporan");
 }
 
+async function restoreRubricVersionImpl(formData: FormData) {
+  const { supabase, userId } = await staffClient(["admin_system"]);
+  const versionId = String(formData.get("versionId") ?? "");
+  if (!uuidPattern.test(versionId))
+    redirect(penilaianErrorUrl("Versi rubrik tidak valid.", formData));
+  const { data: version, error: readError } = await supabase
+    .from("rubric_versions")
+    .select("*")
+    .eq("id", versionId)
+    .maybeSingle();
+  if (readError)
+    redirect(penilaianErrorUrl("Versi rubrik belum dapat dibaca.", formData));
+  if (!version || version.status !== "archived")
+    redirect(
+      penilaianErrorUrl(
+        "Hanya versi terarsip yang dapat dipulihkan.",
+        formData,
+      ),
+    );
+  // RLS UPDATE hanya mengizinkan baris draft/active, jadi baris arsip tidak
+  // bisa diubah statusnya langsung (terbukti 0 baris ter-update tanpa error).
+  // Pulih dilakukan dengan menyalin isi versi arsip menjadi draf baru;
+  // versi arsip asli tetap utuh sebagai riwayat.
+  const scopeQuery = supabase
+    .from("rubric_versions")
+    .select("version")
+    .eq("event_id", version.event_id)
+    .eq("stage", version.stage)
+    .eq("assessment_type_id", version.assessment_type_id);
+  const scoped =
+    version.stage === "training"
+      ? await scopeQuery.eq("material_id", version.material_id)
+      : await scopeQuery;
+  const nextVersion =
+    Math.max(
+      version.version ?? 0,
+      ...((scoped.data ?? []) as { version?: number | null }[]).map(
+        (row) => row.version ?? 0,
+      ),
+    ) + 1;
+  const { data: newVersion, error: insertError } = await supabase
+    .from("rubric_versions")
+    .insert({
+      event_id: version.event_id,
+      stage: version.stage,
+      assessment_type_id: version.assessment_type_id,
+      material_id: version.material_id,
+      competency_framework_version_id: version.competency_framework_version_id,
+      is_trial: version.is_trial,
+      unobserved_aspect_rule: version.unobserved_aspect_rule,
+      version: nextVersion,
+      status: "draft",
+      created_by: userId,
+    })
+    .select("id")
+    .single();
+  if (insertError || !newVersion)
+    redirect(
+      penilaianErrorUrl(
+        "Gagal membuat draf pulihan dari versi arsip.",
+        formData,
+      ),
+    );
+  const { data: oldAspects } = await supabase
+    .from("rubric_aspects")
+    .select("*")
+    .eq("rubric_version_id", versionId);
+  const aspectIdMap = new Map<string, string>();
+  for (const aspect of (oldAspects ?? []) as {
+    id: string;
+    name: string;
+    weight: number;
+    position: number;
+    competency_aspect_id: string | null;
+  }[]) {
+    const newAspectId = crypto.randomUUID();
+    const { error: aspectError } = await supabase
+      .from("rubric_aspects")
+      .insert({
+        id: newAspectId,
+        rubric_version_id: newVersion.id,
+        name: aspect.name,
+        weight: aspect.weight,
+        position: aspect.position,
+        competency_aspect_id: aspect.competency_aspect_id,
+      });
+    if (aspectError)
+      redirect(
+        penilaianErrorUrl("Gagal menyalin aspek versi arsip.", formData),
+      );
+    aspectIdMap.set(aspect.id, newAspectId);
+  }
+  const oldAspectIds = [...aspectIdMap.keys()];
+  if (oldAspectIds.length) {
+    const { data: oldIndicators } = await supabase
+      .from("rubric_indicators")
+      .select("*")
+      .in("aspect_id", oldAspectIds);
+    const indicatorIdMap = new Map<string, string>();
+    for (const indicator of (oldIndicators ?? []) as {
+      id: string;
+      aspect_id: string;
+      name: string;
+      weight: number;
+      target: string | null;
+      position: number;
+      score_descriptors: unknown;
+      competency_indicator_id: string | null;
+      competency_indicator_rubric_version_id: string | null;
+    }[]) {
+      const newIndicatorId = crypto.randomUUID();
+      const { error: indicatorError } = await supabase
+        .from("rubric_indicators")
+        .insert({
+          id: newIndicatorId,
+          aspect_id: aspectIdMap.get(indicator.aspect_id),
+          name: indicator.name,
+          weight: indicator.weight,
+          target: indicator.target,
+          position: indicator.position,
+          score_descriptors: indicator.score_descriptors,
+          competency_indicator_id: indicator.competency_indicator_id,
+          competency_indicator_rubric_version_id:
+            indicator.competency_indicator_rubric_version_id,
+        });
+      if (indicatorError)
+        redirect(
+          penilaianErrorUrl("Gagal menyalin indikator versi arsip.", formData),
+        );
+      indicatorIdMap.set(indicator.id, newIndicatorId);
+    }
+    const { data: oldMappings } = await supabase
+      .from("rubric_indicator_aspects")
+      .select("*")
+      .in("aspect_id", oldAspectIds);
+    for (const mapping of (oldMappings ?? []) as {
+      indicator_id: string;
+      aspect_id: string;
+      weight: number;
+    }[]) {
+      const newIndicatorId = indicatorIdMap.get(mapping.indicator_id);
+      const newAspectId = aspectIdMap.get(mapping.aspect_id);
+      if (!newIndicatorId || !newAspectId) continue;
+      const { error: mappingError } = await supabase
+        .from("rubric_indicator_aspects")
+        .insert({
+          indicator_id: newIndicatorId,
+          aspect_id: newAspectId,
+          weight: mapping.weight,
+        });
+      if (mappingError)
+        redirect(
+          penilaianErrorUrl("Gagal menyalin pemetaan versi arsip.", formData),
+        );
+    }
+  }
+  revalidatePath("/dashboard/penilaian");
+  revalidatePath("/dashboard/observasi");
+  revalidatePath("/dashboard/evaluasi");
+  revalidatePath("/dashboard/laporan");
+}
+
 async function setTrainingMaterialFrameworkImpl(formData: FormData) {
   const { supabase } = await staffClient(["admin_system"]);
   const materialId = String(formData.get("materialId") ?? "");
@@ -1593,6 +1755,9 @@ export async function restoreMaterial(formData: FormData) {
 }
 export async function archiveRubricVersion(formData: FormData) {
   await runPenilaianAction(formData, archiveRubricVersionImpl);
+}
+export async function restoreRubricVersion(formData: FormData) {
+  await runPenilaianAction(formData, restoreRubricVersionImpl);
 }
 export async function setTrainingMaterialFramework(formData: FormData) {
   await runPenilaianAction(formData, setTrainingMaterialFrameworkImpl);

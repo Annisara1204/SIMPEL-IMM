@@ -5,6 +5,7 @@ import {
   addAspect,
   addIndicator,
   archiveRubricVersion,
+  restoreRubricVersion,
   editAspect,
   editIndicator,
   linkIndicatorToAspect,
@@ -14,6 +15,8 @@ import {
 } from "@/app/dashboard/penilaian/rubric-actions";
 import { asRows, firstRelated } from "@/lib/relations";
 import { statusBadgeClass } from "@/lib/badge-class";
+import { ConfirmFormAction } from "@/components/confirm-form-action";
+import { BlockedActionButton } from "@/components/blocked-action-button";
 import { validateRubricForActivation } from "@/lib/rubric-weights";
 import { SCORE_SCALE_LABELS } from "@/lib/scoring";
 
@@ -114,7 +117,11 @@ export function RubricVersionCard({
         </span>
       </div>
       {version.status === "active" && canManageRubric && (
-        <form action={archiveRubricVersion} className="event-archive-form">
+        <ConfirmFormAction
+          action={archiveRubricVersion}
+          className="event-archive-form"
+          message="Arsipkan versi aktif ini? Versi aktif materi ini akan ditutup tanpa pengganti. Nilai dan riwayat tetap tersimpan, dan versi dapat dipulihkan ke Draf dari kartu ini."
+        >
           <input type="hidden" name="versionId" value={version.id} />
           <input type="hidden" name="eventId" value={eventId} />
           <input type="hidden" name="stage" value={selectedStage} />
@@ -130,7 +137,30 @@ export function RubricVersionCard({
             Versi aktif ditutup tanpa menggantinya. Nilai dan riwayat tetap
             tersimpan.
           </small>
-        </form>
+        </ConfirmFormAction>
+      )}
+      {version.status === "archived" && canManageRubric && (
+        <ConfirmFormAction
+          action={restoreRubricVersion}
+          className="event-archive-form"
+          message="Pulihkan isi versi arsip ini sebagai draf versi berikutnya? Versi arsip asli tetap tersimpan utuh; draf baru perlu diperiksa lalu diaktifkan secara sadar."
+        >
+          <input type="hidden" name="versionId" value={version.id} />
+          <input type="hidden" name="eventId" value={eventId} />
+          <input type="hidden" name="stage" value={selectedStage} />
+          {selectedStage === "training" && (
+            <input
+              type="hidden"
+              name="materialId"
+              value={selectedMaterialId ?? ""}
+            />
+          )}
+          <button type="submit">Pulihkan isi ke Draf baru</button>
+          <small>
+            Isi versi arsip disalin menjadi draf versi berikutnya. Aktivasi
+            tetap dilakukan terpisah setelah isi diperiksa.
+          </small>
+        </ConfirmFormAction>
       )}
       {version.status === "draft" &&
         canManageRubric &&
@@ -202,7 +232,11 @@ export function RubricVersionCard({
               </form>
               <details className="rubric-edit">
                 <summary>Hapus aspek dari draf</summary>
-                <form action={removeDraftAspect} className="rubric-add-form">
+                <ConfirmFormAction
+                  action={removeDraftAspect}
+                  className="rubric-add-form"
+                  message="Hapus aspek ini dari draf? Indikator yang hanya terhubung ke aspek ini ikut terhapus dari draf. Versi aktif/arsip tidak terpengaruh."
+                >
                   <input type="hidden" name="aspectId" value={aspect.id} />
                   <p>
                     Indikator yang hanya terhubung ke aspek ini juga akan
@@ -211,7 +245,7 @@ export function RubricVersionCard({
                   <button type="submit" className="remove-button">
                     Hapus aspek ini
                   </button>
-                </form>
+                </ConfirmFormAction>
               </details>
             </>
           )}
@@ -363,9 +397,10 @@ export function RubricVersionCard({
                         </form>
                       )}
                       {linkedAspectIds.size > 1 && (
-                        <form
+                        <ConfirmFormAction
                           action={unlinkIndicatorFromAspect}
                           className="rubric-add-form"
+                          message="Lepas indikator ini dari aspek ini di draf? Pemetaan lain dan indikator tetap ada."
                         >
                           <input
                             type="hidden"
@@ -380,11 +415,12 @@ export function RubricVersionCard({
                           <button type="submit" className="remove-button">
                             Lepas dari aspek ini
                           </button>
-                        </form>
+                        </ConfirmFormAction>
                       )}
-                      <form
+                      <ConfirmFormAction
                         action={removeDraftIndicatorMapping}
                         className="rubric-add-form"
+                        message="Hapus indikator ini dari aspek ini di draf? Tindakan ini menghapus pemetaan draf terkait."
                       >
                         <input
                           type="hidden"
@@ -399,7 +435,7 @@ export function RubricVersionCard({
                         <button type="submit" className="remove-button">
                           Hapus indikator dari aspek ini
                         </button>
-                      </form>
+                      </ConfirmFormAction>
                     </details>
                   )}
                 </div>
@@ -479,15 +515,17 @@ export function RubricVersionCard({
           </form>
           <form action={activateRubric}>
             <input type="hidden" name="versionId" value={version.id} />
-            <button
+            <BlockedActionButton
               className="btn btn--primary btn--lg"
               type="submit"
-              disabled={!valid}
+              blocked={!valid}
+              reason="Lengkapi aspek dan bobot hingga masing-masing 100% sebelum mengaktifkan versi."
+              formAction={activateRubric}
             >
               {valid
                 ? "Aktifkan versi"
                 : "Lengkapi aspek dan bobot hingga masing-masing 100%"}
-            </button>
+            </BlockedActionButton>
           </form>
         </>
       )}

@@ -33,7 +33,11 @@ function CommissariatOptions({
   );
 }
 
-export default async function ParticipantsPage() {
+export default async function ParticipantsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ duplicate?: string; eventId?: string }>;
+}) {
   if (
     !process.env.NEXT_PUBLIC_SUPABASE_URL ||
     !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -58,6 +62,8 @@ export default async function ParticipantsPage() {
     .maybeSingle();
   if (!profile || !["admin_system", "observer"].includes(profile.role ?? ""))
     redirect("/dashboard");
+  const query = await searchParams;
+  const duplicateEventId = query.duplicate === "1" ? query.eventId : undefined;
   const [{ data: events, error }, { data: commissariats }] = await Promise.all([
     supabase
       .from("events")
@@ -206,6 +212,25 @@ export default async function ParticipantsPage() {
                         MB.
                       </small>
                     </label>
+                    {duplicateEventId === event.id && (
+                      <>
+                        <p className="notice" role="status">
+                          Kemungkinan duplikat: nama yang sama pada komisariat
+                          yang sama sudah ada dalam kegiatan ini. Periksa
+                          kembali data di atas. Bila memang orang berbeda,
+                          centang pernyataan di bawah lalu simpan ulang.
+                        </p>
+                        <label>
+                          <input
+                            type="checkbox"
+                            name="acknowledgeDuplicate"
+                            value="1"
+                            required
+                          />{" "}
+                          Ini orang berbeda (nama sama disengaja)
+                        </label>
+                      </>
+                    )}
                     <button type="submit">Tambah peserta</button>
                   </form>
                 </div>

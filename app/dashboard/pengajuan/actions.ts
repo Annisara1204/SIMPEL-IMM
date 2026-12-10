@@ -185,6 +185,22 @@ async function addApplicantImpl(formData: FormData) {
     commissariatId,
   );
   const fields = participantFields(formData);
+  // Peringatan duplikat dalam pengajuan yang sama (komisariat sama):
+  // nama sama persis memicu langkah konfirmasi, bukan penolakan.
+  if (formData.get("acknowledgeDuplicate") !== "1") {
+    const escaped = fields.display_name.replace(/[%_\\]/g, "\\$&");
+    const { data: duplicates } = await supabase
+      .from("commissariat_submission_participants")
+      .select("id")
+      .eq("submission_id", submission.id)
+      .ilike("display_name", escaped)
+      .limit(1);
+    if (duplicates?.length) {
+      redirect(
+        `/dashboard/pengajuan?duplicate=1&submissionId=${submission.id}`,
+      );
+    }
+  }
   const image = await validatePhoto(formData.get("photo"));
   const participantId = crypto.randomUUID();
   const path = image

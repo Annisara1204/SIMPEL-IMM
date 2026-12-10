@@ -326,7 +326,7 @@ Atas permintaan pemilik, pengukuran dijalankan pada produksi `http://43.173.33.1
 |---|---|---:|---:|
 | Observasi (Observer QA, FEB 2026, Pelatihan → Ke-IMM-an → Observasi Rubrik aktif, 35 peserta) | 5 (sidebar Observasi + kegiatan + tahap + materi + jenis); +1 membuka kartu peserta pertama | grid tertutup 3.034 px; kartu pertama terbuka 4.436 px | 3.264 px; kartu terbuka 5.438 px |
 | Evaluasi Kolektif (Instruktur QA, kegiatan sama, peserta pertama dari 35) | 4 (sidebar Evaluasi + kegiatan + buka Pilih peserta + peserta) | tanpa peserta terpilih 1.984 px; formulir tampil 2.504 px | formulir tampil 3.513 px |
-| Penilaian Admin | tidak terukur | tidak terukur | tidak terukur |
+| Penilaian Admin (lokal, 10 Des 2026 sesi UI/UX; baseline 1280 dikoreksi dari pengukuran dini 1.670 ke 3.103 px) | 4 klik dalam halaman ke kartu rubrik (kegiatan, tahap, materi, jenis); +1 per panel yang dibuka | sesudah revamp UI/UX: 1.640 px (sebelum 3.103 px) | sesudah: 2.082 px (sebelum 5.730 px) |
 
 `scrollWidth == clientWidth` pada semua pengukuran di atas (tidak ada overflow horizontal). Penilaian tidak terukur karena URL langsung sebagai Instruktur dialihkan ke dashboard, tidak ada akun Admin QA produksi, dan stack lokal tidak berjalan; baseline klik Admin dari kode (4–5 klik) tetap berlaku. Ukur ulang Penilaian bila stack lokal aktif atau akun Admin QA tersedia.
 
@@ -500,7 +500,7 @@ Belum dilakukan: baris baru di `docs/baseline-pdf-sha256.csv` untuk snapshot pro
 
 ## 16. Hal yang belum selesai
 
-1. Pengukuran tinggi halaman segar pada 1280 px dan 390 px untuk tiga tugas utama (K9/butir 11): Observasi dan Evaluasi sudah terukur read-only di produksi pada 10 Desember 2026 (tabel di Bagian 10); Penilaian Admin belum terukur karena tidak ada akun Admin QA produksi dan stack lokal tidak berjalan di mesin pengukuran. Klik sudah dihitung dari kode dan terverifikasi nyata untuk Observasi (5+1) dan Evaluasi (4).
+1. Pengukuran tinggi halaman segar pada 1280 px dan 390 px untuk tiga tugas utama (K9/butir 11): selesai 10 Desember 2026 — Observasi dan Evaluasi terukur read-only di produksi, Penilaian Admin terukur di stack lokal yang dihidupkan kembali untuk sesi UI/UX (tabel di Bagian 10). Klik terverifikasi nyata untuk ketiganya.
 2. Keputusan pemilik atas 13 butir di Bagian 14. Batch apa pun menunggu jawaban itu.
 3. Label UI kecil pada screenshot PDF yang belum terpetakan (daftar 10 kelompok di akhir Bagian 3). Tidak satu pun yang operasional untuk IMM pada pemeriksaan awal, tetapi daftar itu tetap dinyatakan belum selesai.
 4. Pembaruan `docs/MATRIKS-RPC-AKSES.md` baris `publish_assessment_report` (K2) adalah pekerjaan Batch 0, belum dikerjakan pada tahap rencana ini.

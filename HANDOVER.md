@@ -1,6 +1,6 @@
 # Handover — IMM Observer
 
-**Terakhir diperbarui:** 10 Desember 2026 (revamp istilah eRapor SMK Batch 0 dan 2, commit `c78699e`, deploy ditunda; pengusutan angka 0% di Evaluasi Kolektif/Laporan)
+**Terakhir diperbarui:** 10 Desember 2026 (revamp istilah eRapor `c78699e` terdeploy; revamp UI/UX daftar panjang `3f81f63`–`ef7a6fa` terdeploy; pengusutan angka 0% di Evaluasi Kolektif/Laporan)
 **Lokasi proyek:** `C:\Users\Lenovo\Documents\project` (dev Windows); salinan kerja sesi ini: `/home/ibaysander/Documents/Freelance/SIMPEL-IMM` (Linux)
 
 Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi lama tersimpan verbatim di `docs/archive/`:
@@ -11,6 +11,22 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
 
 Alur lengkap proses rapor HKI sampai 5 Desember 2026 ada di `docs/ALUR-PROSES-RAPOR-HKI-DESEMBER-2026.md`.
+
+## Sesi 10 Desember 2026 — Revamp UI/UX daftar panjang tiga tugas utama (terdeploy `ef7a6fa`)
+
+- Lingkup: hanya pekerjaan terbuka yang sudah diputus. Batch 1 label UI tetap kosong (Admin Sistem, Observer, Materi, Tahap, Peserta, Indikator, “Batalkan terbit”, dua bentuk `follow_up` dipertahankan), Batch 3 skema tetap tidak dibuka, akun/rapor Peserta tetap menunggu domain/TLS. Tidak ada perubahan skor, skema, RLS/RPC, label role/position/stage/status, atau data penilaian produksi; tidak ada dependency atau komponen baru.
+- Stack lokal dihidupkan kembali untuk pengukuran (Supabase lokal dari direktori temp di luar repo, 73 migrasi bersih, akun QA lokal Admin/Observer/Instruktur dibuat di basis data lokal saja). Baseline Penilaian Admin akhirnya terukur di lokal pada data simulasi yang sama sebelum/sesudah. Angka 1280 px awal sesi ini (1.670 px) terbukti terlalu dini sebelum pemilih kerangka selesai dimuat; baseline benar diukur ulang dengan menahan perubahan (`git stash`) = 3.103 px.
+- Perubahan: kotak penugasan Observer/Instruktur di `app/dashboard/penilaian/page.tsx` menjadi `<details>` tertutup berlabel jumlah; pemilih Kerangka DAD di `framework-rubric-picker.tsx` tidak lagi terbuka default; grup moderasi di `app/dashboard/evaluasi/page.tsx` dibungkus satu `<details>` tertutup; kartu Observasi dipadatkan di `app/styles/views.css` (padding dan margin lebih kecil, area sentuh summary justru dibuat 44 px lewat padding summary); kolom grid form catatan/aksi evaluasi dikunci `minmax(0, 1fr)` (`views.css`, `responsive.css`) dan teks tombol aksi boleh membungkus di mobile; breadcrumb topbar boleh terpotong ellipsis di `responsive.css`. Semua memakai pola `<details>`/summary dan token yang sudah ada.
+- Hasil ukur (klik nyata; tinggi `scrollHeight`):
+  - Penilaian Admin (lokal, draf simulasi): klik dalam halaman ke kartu rubrik tetap 4 (kegiatan, tahap, materi, jenis); membuka kotak penugasan atau pemilih kerangka masing-masing +1 hanya bila panel itu dipakai. Tinggi 1280×800: 3.103 → 1.640 px. 390×844: 5.730 → 2.082 px.
+  - Observasi (produksi, kegiatan FEB, materi/jenis sama): klik tetap 5 sampai grid + 1 membuka kartu. Tinggi 1280: tertutup 3.034 → 2.871 px, terbuka 4.436 → 4.278 px. 390: 3.264 → 3.102 px, terbuka 5.438 → 5.280 px.
+  - Evaluasi Kolektif (produksi, peserta sama): klik ke formulir tetap 4; melihat daftar moderasi +1 membuka grupnya. Tinggi total 1280: 2.504 → 2.483 px; 390: 3.513 → 3.478 px; grup moderasi tertutup 56 px.
+  - Overflow horizontal: Penilaian lokal bersih di 320/360/390/428 px. Observasi prod bersih di semua lebar itu. Evaluasi prod semula meluber 369/320 di 320–360 px (grid form catatan/aksi + tombol nowrap + breadcrumb); sesudah perbaikan bersih 320/320, 360/360, 390/390, 428/428.
+  - Kontras teks summary yang diubah: Penilaian 14,97:1, Evaluasi 15,94:1 (di atas 4,5:1). Tinggi summary ketiga panel baru 44 px. Aturan `:focus-visible` untuk summary sudah ada di `base.css`. Screenshot sebelum/sesudah disimpan di `/tmp/opencode/ux-*.png` sesi ini.
+  - Skenario penerimaan 10 Desember diverifikasi ulang di produksi: teks `session:` 0 kemunculan di Laporan; dua kemunculan `0%` di Evaluasi gabungan adalah bagian dari `80%`, bukan angka 0% keliru. Dinding teks bukti adalah snapshot lama sebelum perbaikan 900 karakter, bukan keadaan kode kini.
+- Commit dan deploy berurutan, masing-masing dengan backup penuh (`imm-deploy-backups/`, dump postgres+auth terverifikasi `pg_restore -l`, hash env `0e854f9c` mode 600 tidak berubah): `3f81f63` (backup `20261210-213842`), `bf339f0` (`20261210-214134`), `45f1340` (`20261210-214256`), `70a1179` (`20261210-214425`), `fd5b421` (`20261210-214540`), `ef7a6fa` (`20261210-214900`). Tiap deploy: pull ff-only, `npm ci --include=dev`, build, `pm2 restart imm --update-env`, smoke 200. Hitungan data produksi sebelum deploy UI: 59 peserta, 18 snapshot, 14 publikasi, 95 evaluasi, 72 audit ekspor — sesudah deploy pertama UI sama persis (unduhan QA hanya menambah audit ekspor normal). Rollback tiap deploy: pulihkan `app/` dari backup pasangannya lalu build + restart; tidak ada migrasi.
+- Verifikasi akhir sesi: `npm run check` exit 0 (153 tes) dan `npm run build` exit 0 di Linux. PDF tidak disentuh sesi ini, jadi tidak ada baris baseline baru; `test:phase7` ikut lolos di dalam `check`. `npm run test:sql` tidak dijalankan karena tidak ada migrasi; itu bukan bukti Batch 3. Tidak ada analisis bukti dijalankan ulang, tidak ada draf disetujui, tidak ada finalisasi/terbit oleh sesi ini.
+- Masih terbuka dan butuh keputusan baru pemilik: relabel Batch 1 per butir (saat ini ditutup), Batch 3 skema (ditutup), domain/TLS untuk membuka akun/rapor Peserta, dan tindakan data produksi (analisis ulang bukti, persetujuan draf, finalisasi, terbit) oleh pemilik.
 
 ## Sesi 10 Desember 2026 — Revamp istilah eRapor SMK (Batch 0 dan 2, deploy ditunda)
 

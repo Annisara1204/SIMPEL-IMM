@@ -581,6 +581,12 @@ export function Phase7ReportWorkspace(props: Props) {
 
   const exportIndividual = useCallback(
     async (report: ReportFileData) => {
+      // toReport bisa null saat snapshot_data kosong (mis. DTO rekap Kader);
+      // tanpa guard ini pesan mentah "Cannot read properties of null" tampil.
+      if (!report) {
+        setMessage("Data rapor tidak tersedia untuk diunduh.");
+        return;
+      }
       setBusy(true);
       setMessage("");
       try {

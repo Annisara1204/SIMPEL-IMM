@@ -998,62 +998,64 @@ export default async function CollectiveEvaluationPage({
                 Belum ada rekap aspek pada penilaian ini.
               </p>
             )}
-            <details className="rubric-edit">
-              <summary>
-                Rincian indikator per cakupan ({indicatorAggregates.length}{" "}
-                baris): rata-rata, rentang, N/O, dan status moderasi
-              </summary>
-              <div className="competency-matrix-scroll">
-                <table className="competency-matrix">
-                  <thead>
-                    <tr>
-                      <th scope="col">Indikator</th>
-                      <th scope="col">Cakupan</th>
-                      <th scope="col">Rata-rata</th>
-                      <th scope="col">Penilai valid</th>
-                      <th scope="col">Min–Maks</th>
-                      <th scope="col">Rentang</th>
-                      <th scope="col">N/O</th>
-                      <th scope="col">Pending</th>
-                      <th scope="col">Moderasi</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {indicatorAggregates.map((item) => (
-                      <tr key={`${item.indicatorId}:${item.scopeKey}`}>
-                        <th scope="row">
-                          {indicatorNames.get(item.indicatorId) ??
-                            item.indicatorId}
-                          {indicatorNames.has(item.indicatorId) && (
-                            <small title={item.indicatorId}>
-                              ID: {item.indicatorId.slice(0, 8)}…
-                            </small>
-                          )}
-                        </th>
-                        <td>
-                          {item.scope === "cross_session"
-                            ? "Lintas sesi"
-                            : (scopeNames.get(item.scopeKey) ?? "Sesi")}
-                        </td>
-                        <td>{item.average?.toFixed(1) ?? "—"}</td>
-                        <td>{item.validRatings}</td>
-                        <td>
-                          {item.minimum ?? "—"}–{item.maximum ?? "—"}
-                        </td>
-                        <td>{item.range ?? "—"}</td>
-                        <td>{item.notObserved}</td>
-                        <td>{item.pending}</td>
-                        <td>
-                          {item.reviewStatus === "needs_review"
-                            ? "Perlu ditinjau"
-                            : "Normal"}
-                        </td>
+            {isModerator && (
+              <details className="rubric-edit">
+                <summary>
+                  Rincian indikator per cakupan ({indicatorAggregates.length}{" "}
+                  baris): rata-rata, rentang, N/O, dan status moderasi
+                </summary>
+                <div className="competency-matrix-scroll">
+                  <table className="competency-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Indikator</th>
+                        <th scope="col">Cakupan</th>
+                        <th scope="col">Rata-rata</th>
+                        <th scope="col">Penilai valid</th>
+                        <th scope="col">Min–Maks</th>
+                        <th scope="col">Rentang</th>
+                        <th scope="col">N/O</th>
+                        <th scope="col">Pending</th>
+                        <th scope="col">Moderasi</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </details>
+                    </thead>
+                    <tbody>
+                      {indicatorAggregates.map((item) => (
+                        <tr key={`${item.indicatorId}:${item.scopeKey}`}>
+                          <th scope="row">
+                            {indicatorNames.get(item.indicatorId) ??
+                              item.indicatorId}
+                            {indicatorNames.has(item.indicatorId) && (
+                              <small title={item.indicatorId}>
+                                ID: {item.indicatorId.slice(0, 8)}…
+                              </small>
+                            )}
+                          </th>
+                          <td>
+                            {item.scope === "cross_session"
+                              ? "Lintas sesi"
+                              : (scopeNames.get(item.scopeKey) ?? "Sesi")}
+                          </td>
+                          <td>{item.average?.toFixed(1) ?? "—"}</td>
+                          <td>{item.validRatings}</td>
+                          <td>
+                            {item.minimum ?? "—"}–{item.maximum ?? "—"}
+                          </td>
+                          <td>{item.range ?? "—"}</td>
+                          <td>{item.notObserved}</td>
+                          <td>{item.pending}</td>
+                          <td>
+                            {item.reviewStatus === "needs_review"
+                              ? "Perlu ditinjau"
+                              : "Normal"}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            )}
             {isModerator && (
               <details className="evaluation-moderation-group">
                 <summary>

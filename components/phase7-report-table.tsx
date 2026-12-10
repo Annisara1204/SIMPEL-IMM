@@ -200,33 +200,46 @@ export function Phase7ReportTable({
                     </span>
                   </td>
                   <td>
-                    {row.snapshot_id && row.published_at && (
-                      <button
-                        type="button"
-                        disabled={busy}
-                        onClick={() =>
-                          selectedRow?.participant_id === row.participant_id &&
-                          currentPreview
-                            ? void exportIndividual(currentPreview)
-                            : void exportIndividual(
-                                toReport(
-                                  row,
-                                  event,
-                                  indicatorNames,
-                                  versionInfoBySnapshot[
-                                    row.snapshot_id ?? ""
-                                  ] ?? [],
-                                  instructorNames,
-                                )!,
-                              )
-                        }
-                        aria-label={`Unduh PDF rapor ${row.display_name}${
-                          rowVersion ? ` · ${rowVersion}` : ""
-                        }`}
-                      >
-                        PDF
-                      </button>
-                    )}
+                    {row.snapshot_id &&
+                      row.published_at &&
+                      scoreHiddenForRole && (
+                        <BlockedActionButton
+                          type="button"
+                          blocked
+                          reason="Unduhan PDF rapor hanya untuk Admin Sistem dan koordinator. Bidang Kader hanya menerima rekap."
+                        >
+                          PDF
+                        </BlockedActionButton>
+                      )}
+                    {row.snapshot_id &&
+                      row.published_at &&
+                      !scoreHiddenForRole && (
+                        <button
+                          type="button"
+                          disabled={busy}
+                          onClick={() =>
+                            selectedRow?.participant_id ===
+                              row.participant_id && currentPreview
+                              ? void exportIndividual(currentPreview)
+                              : void exportIndividual(
+                                  toReport(
+                                    row,
+                                    event,
+                                    indicatorNames,
+                                    versionInfoBySnapshot[
+                                      row.snapshot_id ?? ""
+                                    ] ?? [],
+                                    instructorNames,
+                                  )!,
+                                )
+                          }
+                          aria-label={`Unduh PDF rapor ${row.display_name}${
+                            rowVersion ? ` · ${rowVersion}` : ""
+                          }`}
+                        >
+                          PDF
+                        </button>
+                      )}
                     {row.snapshot_id && !row.published_at && (
                       <BlockedActionButton
                         type="button"

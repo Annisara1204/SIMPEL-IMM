@@ -8,6 +8,7 @@ import type { createClient } from "./supabase/server";
 import { asRows, firstRelated, type Relation } from "./relations";
 import { stageLabel } from "./stage-labels";
 import type { ParticipantReport, StaffEventSummaryRow } from "./supabase-rows";
+import { roleLabels } from "./navigation";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 
@@ -25,8 +26,14 @@ export type StaffEventSummary = {
   reviewers: number;
   sessions: number;
   assessmentSubmissions: number;
+  submissionsHidden?: boolean;
   latestActivity: string | null;
   unavailable: boolean;
+};
+
+export type AdminSummary = {
+  usersByRole: { role: string; label: string; count: number }[];
+  configStatus: { label: string; value: number }[];
 };
 
 export type AssignedEventSummary = {
@@ -39,7 +46,11 @@ export type AssignedEventSummary = {
 };
 
 export type Phase7Home =
-  | { kind: "staff"; events: StaffEventSummary[] }
+  | {
+      kind: "staff";
+      events: StaffEventSummary[];
+      adminSummary?: AdminSummary;
+    }
   | {
       kind: "personal";
       total: number;
@@ -86,6 +97,9 @@ type SubmissionJoinRow = {
 async function summarizeEvent(
   supabase: Supabase,
   event: { id: string; name: string },
+  options: { includeSubmissionCount: boolean } = {
+    includeSubmissionCount: true,
+  },
 ): Promise<StaffEventSummary> {
   const { data: versions } = await supabase
     .from("rubric_versions")
@@ -102,7 +116,7 @@ async function summarizeEvent(
     supabase.rpc("get_event_assessment_progress", {
       target_event_id: event.id,
     }),
-    versionIds.length
+    versionIds.length && options.includeSubmissionCount
       ? supabase
           .from("assessment_submissions")
           .select("id,status,updated_at")
@@ -127,6 +141,7 @@ async function summarizeEvent(
         ?.evaluator_count ?? 0,
     sessions: versions?.length ?? 0,
     assessmentSubmissions: submissions?.length ?? 0,
+    submissionsHidden: !options.includeSubmissionCount,
     latestActivity: submissions?.[0]?.updated_at ?? null,
     unavailable: !!(error || progressError || submissionsError),
   };
@@ -135,7 +150,12 @@ async function summarizeEvent(
 /** Ringkasan seluruh kegiatan yang dapat diakses akun ini (staf/koordinator). */
 export async function loadStaffPhase7Home(
   supabase: Supabase,
+  options: {
+    includeSubmissionCount?: boolean;
+    includeAdminSummary?: boolean;
+  } = {},
 ): Promise<Phase7Home> {
+  const includeSubmissionCount = options.includeSubmissionCount ?? true;
   const { data: events } = await supabase
     .from("events")
     .select("id,name")
@@ -143,10 +163,59 @@ export async function loadStaffPhase7Home(
     .order("starts_on", { ascending: false });
   const summaries = await Promise.all(
     (events ?? []).map((event: { id: string; name: string }) =>
-      summarizeEvent(supabase, event),
+      summarizeEvent(supabase, event, { includeSubmissionCount }),
     ),
   );
-  return { kind: "staff", events: summaries };
+  if (!options.includeAdminSummary) {
+    return { kind: "staff", events: summaries };
+  }
+  const [
+    { data: profileRows },
+    { count: activeRubrics },
+    { count: activeRules },
+    { count: commissariats },
+  ] = await Promise.all([
+    supabase.from("profiles").select("role"),
+    supabase
+      .from("rubric_versions")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "active"),
+    supabase
+      .from("readiness_notice_rules")
+      .select("id", { count: "exact", head: true })
+      .eq("enabled", true),
+    supabase.from("commissariats").select("id", { count: "exact", head: true }),
+  ]);
+  const counts = new Map<string, number>();
+  for (const row of (profileRows ?? []) as { role?: string | null }[]) {
+    const role = row.role ?? "tanpa_role";
+    counts.set(role, (counts.get(role) ?? 0) + 1);
+  }
+  const usersByRole = Object.entries(roleLabels).map(([role, label]) => ({
+    role,
+    label,
+    count: counts.get(role) ?? 0,
+  }));
+  const unroled = counts.get("tanpa_role") ?? 0;
+  if (unroled > 0) {
+    usersByRole.push({
+      role: "tanpa_role",
+      label: "Belum ada role",
+      count: unroled,
+    });
+  }
+  return {
+    kind: "staff",
+    events: summaries,
+    adminSummary: {
+      usersByRole,
+      configStatus: [
+        { label: "Versi rubrik aktif", value: activeRubrics ?? 0 },
+        { label: "Aturan pengingat aktif", value: activeRules ?? 0 },
+        { label: "Komisariat terdaftar", value: commissariats ?? 0 },
+      ],
+    },
+  };
 }
 
 /** Progres kiriman asesmen milik akun sendiri (Observer/Instruktur non-koordinator). */

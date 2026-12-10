@@ -77,10 +77,12 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
           <article className="metric-card">
             <small>Kiriman asesmen</small>
             <strong>
-              {data.events.reduce(
-                (sum, item) => sum + item.assessmentSubmissions,
-                0,
-              )}
+              {data.events.some((item) => item.submissionsHidden)
+                ? "—"
+                : data.events.reduce(
+                    (sum, item) => sum + item.assessmentSubmissions,
+                    0,
+                  )}
             </strong>
           </article>
         </div>
@@ -126,6 +128,38 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
             </strong>
           </article>
         </div>
+        {data.adminSummary && (
+          <>
+            <div className="metrics-group-label">Pengguna menurut peran</div>
+            <div className="users-metrics-grid">
+              {data.adminSummary.usersByRole.map((item) => (
+                <article className="metric-card" key={item.role}>
+                  <small>{item.label}</small>
+                  <strong>{item.count}</strong>
+                </article>
+              ))}
+            </div>
+            <section className="event-manage-card">
+              <div className="panel-heading">
+                <div>
+                  <h2>Status konfigurasi sistem</h2>
+                  <p>Hitungan konfigurasi aktif saat ini.</p>
+                </div>
+              </div>
+              {data.adminSummary.configStatus.map((item) => (
+                <article
+                  className="assignment-row monitoring-event-row"
+                  key={item.label}
+                >
+                  <div className="monitoring-event-info">
+                    <strong>{item.label}</strong>
+                  </div>
+                  <strong>{item.value}</strong>
+                </article>
+              ))}
+            </section>
+          </>
+        )}
         <section className="event-manage-card">
           <div className="panel-heading">
             <div>

@@ -116,13 +116,18 @@ export default async function DashboardPage({
   }
   let phase7Home: Phase7Home | null = null;
   if (["admin_system", "bidang_kader"].includes(profile.role)) {
-    phase7Home = await loadStaffPhase7Home(supabase);
+    phase7Home = await loadStaffPhase7Home(supabase, {
+      includeAdminSummary: profile.role === "admin_system",
+      includeSubmissionCount: profile.role === "admin_system",
+    });
   } else if (profile.role === "instruktur") {
     const moderator = instructorAssignmentRows.some((item) =>
       isModeratorPosition(item.position),
     );
     phase7Home = moderator
-      ? await loadStaffPhase7Home(supabase)
+      ? await loadStaffPhase7Home(supabase, {
+          includeSubmissionCount: true,
+        })
       : await loadPersonalProgressPhase7Home(supabase, userId, "instructor");
   } else if (profile.role === "observer") {
     phase7Home = await loadPersonalProgressPhase7Home(

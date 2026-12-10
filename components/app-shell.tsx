@@ -41,6 +41,7 @@ import {
   isActiveNav,
 } from "@/lib/navigation";
 import type { AppRole } from "@/lib/roles";
+import { isModeratorPosition } from "@/lib/phase7-home";
 
 type NavItem = { label: string; icon: LucideIcon; group: string };
 const PROFESSIONAL_MENU: NavItem[] = [
@@ -142,11 +143,13 @@ export function AppShell({
   role,
   displayName,
   isPublic = false,
+  instructorPositions,
   children,
 }: {
   role: AppRole | null;
   displayName?: string;
   isPublic?: boolean;
+  instructorPositions?: string[];
   children: React.ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -207,7 +210,7 @@ export function AppShell({
   };
 
   const pathname = usePathname();
-  const items =
+  const rawItems =
     role === null
       ? []
       : role === "public"
@@ -221,6 +224,20 @@ export function AppShell({
             },
             { label: "Profil saya", icon: UserRound, group: "AKUN" },
           ];
+  // Instruktur yang semua penugasannya non-moderator (IoT/Vice IoT) tidak
+  // dijanjikan menu Evaluasi/Laporan: halamannya memantulkan mereka ke
+  // dashboard. Observasi dan Peringkat Peserta tetap tampil.
+  const items =
+    role === "instruktur" &&
+    instructorPositions &&
+    instructorPositions.length > 0 &&
+    !instructorPositions.some(isModeratorPosition)
+      ? rawItems.filter(
+          (item) =>
+            item.label !== "Evaluasi Kolektif" &&
+            item.label !== "Laporan & Rapor",
+        )
+      : rawItems;
   const groups = [...new Set(items.map((item) => item.group))];
 
   return (

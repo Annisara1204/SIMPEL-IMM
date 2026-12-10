@@ -23,6 +23,20 @@ export default async function DashboardLayout({
     .eq("id", userId)
     .maybeSingle();
 
+  // Posisi penugasan Instruktur diteruskan ke shell agar menu Evaluasi/
+  // Laporan tidak dijanjikan ke subrole non-moderator (IoT/Vice IoT)
+  // yang halamannya memang memantulkan mereka ke dashboard.
+  let instructorPositions: string[] | undefined;
+  if (profile?.role === "instruktur") {
+    const { data: assignmentRows } = await supabase
+      .from("instructor_event_assignments")
+      .select("position")
+      .eq("instructor_id", userId);
+    instructorPositions = (assignmentRows ?? [])
+      .map((row: { position?: string | null }) => row.position)
+      .filter((value): value is string => typeof value === "string");
+  }
+
   const rawRole = profile?.role as AppRole | undefined;
   // Akun tanpa role tetap boleh masuk ke halaman (profil bisa diisi);
   // /dashboard menampilkan arahan "menunggu penetapan akses" untuk mereka.
@@ -32,7 +46,11 @@ export default async function DashboardLayout({
     rawRole && rawRole in roleLabels ? (rawRole as AppRole) : null;
 
   return (
-    <AppShell role={shellRole} displayName={profile?.display_name ?? undefined}>
+    <AppShell
+      role={shellRole}
+      displayName={profile?.display_name ?? undefined}
+      instructorPositions={instructorPositions}
+    >
       <Suspense fallback={null}>
         <ActionErrorBanner />
       </Suspense>

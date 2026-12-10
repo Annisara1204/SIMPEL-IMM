@@ -133,9 +133,13 @@ export default async function DashboardPage({
   } else if (profile.role === "peserta") {
     phase7Home = await loadParticipantReportPhase7Home(supabase);
   }
-  const assessmentData = phase7Home
-    ? null
-    : await loadDashboardAssessmentData(supabase, profile.role);
+  const isModeratorInstructor =
+    profile.role === "instruktur" &&
+    instructorAssignmentRows.some((item) => isModeratorPosition(item.position));
+  const assessmentData =
+    phase7Home && !isModeratorInstructor
+      ? null
+      : await loadDashboardAssessmentData(supabase, profile.role);
   let instructorAssignments: InstructorAssignment[] = [];
   let instructorParticipantEvents: InstructorParticipantEvent[] = [];
   if (profile.role === "instruktur") {
@@ -204,6 +208,15 @@ export default async function DashboardPage({
           mengisi Observasi untuk kegiatan yang ditugaskan.
         </p>
       )}
+      {role === "instruktur" && (
+        <InstructorDutyDashboard
+          assignments={instructorAssignments}
+          participantEvents={instructorParticipantEvents}
+        />
+      )}
+      {role === "instruktur" && isModeratorInstructor && assessmentData && (
+        <DashboardAssessmentResults data={assessmentData} />
+      )}
       {phase7Home ? (
         <Phase7DashboardHome data={phase7Home} />
       ) : (
@@ -216,12 +229,6 @@ export default async function DashboardPage({
             <DashboardAssessmentResults data={assessmentData} />
           )}
         </>
-      )}
-      {role === "instruktur" && (
-        <InstructorDutyDashboard
-          assignments={instructorAssignments}
-          participantEvents={instructorParticipantEvents}
-        />
       )}
       <footer className="page-footer">
         <span>

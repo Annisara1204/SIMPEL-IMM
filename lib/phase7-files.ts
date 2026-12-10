@@ -48,13 +48,13 @@ export type ReportFileData = {
   versionInfo?: string[];
 };
 
-const MAROON = "0.016 0.220 0.455";
-const MAROON_DARK = "0.012 0.176 0.361";
-const MAROON_SOFT = "0.910 0.941 0.973";
+const MAROON = "0.545 0.118 0.247";
+const MAROON_DARK = "0.392 0.078 0.176";
+const MAROON_SOFT = "0.965 0.925 0.937";
 const INK = "0.118 0.141 0.173";
 const MUTED = "0.431 0.459 0.498";
 const SURFACE = "0.976 0.973 0.976";
-const HEAD_BG = "0.016 0.220 0.455";
+const HEAD_BG = "0.957 0.941 0.945";
 const TRACK = "0.878 0.894 0.914";
 const PASS_TEXT = "0.165 0.435 0.286";
 const PASS_BG = "0.918 0.961 0.933";
@@ -1700,9 +1700,9 @@ function drawRow(stream: string[], row: DrawRow, topY: number) {
     row.cols.forEach((col) => {
       const label = col.lines[0] ?? "";
       if (col.align === "right") {
-        drawTextRight(stream, label, col.x, topY - 13, 7.5, "1 1 1", true);
+        drawTextRight(stream, label, col.x, topY - 13, 7.5, MAROON_DARK, true);
       } else {
-        drawText(stream, label, col.x, topY - 13, 7.5, "1 1 1", true);
+        drawText(stream, label, col.x, topY - 13, 7.5, MAROON_DARK, true);
       }
     });
     return;

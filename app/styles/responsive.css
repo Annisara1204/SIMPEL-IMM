@@ -33,7 +33,7 @@
     border: 0;
     background: none;
     font-size: 23px;
-    color: #ffffff;
+    color: var(--muted);
   }
   .scrim {
     display: block;
@@ -58,7 +58,7 @@
     min-height: 44px;
     border: 0;
     background: transparent;
-    color: #ffffff;
+    color: var(--ink-soft);
     font-size: 19px;
     padding: 0;
   }

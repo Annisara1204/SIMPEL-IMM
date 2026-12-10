@@ -68,6 +68,12 @@ test("nilai akhir gabungan adalah rata-rata materi dan memasukkan Peribadahan", 
   );
   assert.equal(result.materialScores?.length, 2);
   assert.equal(result.indicators?.length, 2);
+  // Label snapshot baru adalah nama bersih; bentuk lama "Pelatihan v1 · ..."
+  // dari pemanggil mana pun dibersihkan oleh pembangun gabungan.
+  assert.deepEqual(
+    result.materialScores?.map((item) => item.label),
+    ["AIK", "Peribadahan"],
+  );
 });
 
 test("materi tanpa penilaian tidak menurunkan rata-rata", () => {

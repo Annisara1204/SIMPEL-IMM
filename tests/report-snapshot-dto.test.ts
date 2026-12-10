@@ -50,6 +50,42 @@ test("DTO rekap tidak membawa data privat", () => {
   assert.equal(rekap?.overall?.score, 62);
 });
 
+test("DTO menyelesaikan label beku lama ke nama materi saat ini", () => {
+  const data = {
+    schemaVersion: 1,
+    aggregationMode: "material_average",
+    materialScores: [
+      {
+        versionId: "v-aik",
+        label: "Pelatihan v1 · AIK",
+        score: 70,
+        status: "final",
+        aspects: [],
+      },
+      {
+        versionId: "v-kosong",
+        label: "session:v-kosong",
+        score: null,
+        status: "provisional",
+        aspects: [],
+      },
+    ],
+    aspects: [],
+    indicators: [],
+    overall: { score: 70 },
+  } as never;
+  const withMap = compactReportSnapshot(data, {
+    "v-aik": "Al-Islam Kemuhammadiyahan",
+  });
+  assert.equal(withMap?.materialScores?.[0].label, "Al-Islam Kemuhammadiyahan");
+  assert.equal(
+    withMap?.materialScores?.[1].label,
+    "Nama materi belum tercatat",
+  );
+  const withoutMap = compactReportSnapshot(data);
+  assert.equal(withoutMap?.materialScores?.[0].label, "AIK");
+});
+
 test("DTO mengembalikan null untuk snapshot kosong", () => {
   assert.equal(compactReportSnapshot(null), null);
 });

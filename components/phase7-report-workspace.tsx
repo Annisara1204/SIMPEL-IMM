@@ -22,6 +22,12 @@ import type {
 import { categorizeScore } from "@/lib/scoring";
 import { decisionLabel } from "@/lib/decision-labels";
 import { summarizeParticipants } from "@/lib/participant-summary";
+import {
+  MATERIAL_NAME_FALLBACK,
+  cleanMaterialLabel,
+  resolveMaterialLabel,
+  versionIdFromScopeKey,
+} from "@/lib/material-label";
 import { Phase7ReportTable } from "@/components/phase7-report-table";
 import { ConfirmFormAction } from "@/components/confirm-form-action";
 import { BlockedActionButton } from "@/components/blocked-action-button";
@@ -62,6 +68,8 @@ type Props = {
   indicatorNames?: Record<string, string>;
   instructorNames?: string | null;
   versionInfoBySnapshot?: Record<string, string[]>;
+  /** Nama materi per kegiatan terkini, dipetakan dari ID versi rubrik. */
+  materialNameByVersionId?: Record<string, string>;
   canManage?: boolean;
   canViewPrivate?: boolean;
   canAssignAccounts?: boolean;
@@ -109,25 +117,39 @@ const coverageOf = (row: ReportRow) => {
       ) / weight
     : null;
 };
-/** Snapshot gabungan menyimpan rekap materi di dalam dirinya sendiri. */
-function combinedMaterialData(data?: ReportSnapshotData | null) {
+/**
+ * Snapshot gabungan menyimpan rekap materi di dalam dirinya sendiri.
+ * Label beku lama (mis. "Pelatihan v1 · AIK") diresolusi di lapisan
+ * tampilan ke nama materi saat ini lewat versionId; snapshot_data di
+ * basis data tidak pernah ditulis ulang.
+ */
+function combinedMaterialData(
+  data?: ReportSnapshotData | null,
+  materialNameByVersionId?: Record<string, string>,
+) {
   if (
     data?.aggregationMode !== "material_average" ||
     !Array.isArray(data.materialScores)
   )
     return null;
   const items = data.materialScores;
+  const resolvedLabel = (item: (typeof items)[number]) =>
+    resolveMaterialLabel({
+      versionId: item.versionId,
+      label: item.label,
+      nameByVersionId: materialNameByVersionId,
+    });
   return {
     materialHistory: items
       .filter((item) => typeof item.score === "number")
       .map((item) => ({
-        label: item.label,
+        label: resolvedLabel(item),
         score: item.score,
         aspects: item.aspects,
       })),
     materialRecap: items.map((item) => ({
       versionId: item.versionId ?? "",
-      label: item.label,
+      label: resolvedLabel(item),
       score: item.score,
       status: item.status,
       ready: item.ready ?? false,
@@ -147,6 +169,7 @@ export function Phase7ReportWorkspace(props: Props) {
     indicatorNames = {},
     instructorNames = null,
     versionInfoBySnapshot = {},
+    materialNameByVersionId = {},
     canManage = false,
     canViewPrivate = false,
     canAssignAccounts = false,
@@ -194,16 +217,44 @@ export function Phase7ReportWorkspace(props: Props) {
       ].sort(),
     [rows],
   );
+  // Nama materi terkini per versi rubrik: sumber utama dari halaman Laporan
+  // (rubric_materials.name), dilengkapi label beku materialScores snapshot
+  // gabungan untuk versi yang tidak ikut terpetakan.
+  const nameByVersionId = useMemo(() => {
+    const map: Record<string, string> = { ...materialNameByVersionId };
+    for (const row of rows)
+      for (const item of row.snapshot_data?.materialScores ?? [])
+        if (item.versionId && !map[item.versionId])
+          map[item.versionId] = cleanMaterialLabel(item.label);
+    return map;
+  }, [rows, materialNameByVersionId]);
+  const scopeLabel = useCallback(
+    (scope: string): string => {
+      const versionId = versionIdFromScopeKey(scope);
+      if (versionId)
+        return resolveMaterialLabel({
+          versionId,
+          nameByVersionId,
+        });
+      if (scope === "cross_session") return "Lintas sesi";
+      return cleanMaterialLabel(scope) || MATERIAL_NAME_FALLBACK;
+    },
+    [nameByVersionId],
+  );
   const allScopes = useMemo(
     () =>
       [
         ...new Set(
           rows
-            .flatMap((row) =>
-              indicators(row.snapshot_data).map(
+            .flatMap((row) => {
+              const keys = indicators(row.snapshot_data).map(
                 (item) => item.scopeKey ?? item.scope ?? "",
-              ),
-            )
+              );
+              // Versi pada materialScores juga sesi yang sah untuk filter.
+              for (const item of row.snapshot_data?.materialScores ?? [])
+                if (item.versionId) keys.push(`session:${item.versionId}`);
+              return keys;
+            })
             .filter(Boolean),
         ),
       ].sort(),
@@ -410,7 +461,10 @@ export function Phase7ReportWorkspace(props: Props) {
         );
         if (!report || !row.snapshot_id) return report;
         const full = fullSnapshots.current[row.snapshot_id];
-        const combined = combinedMaterialData(full ?? row.snapshot_data);
+        const combined = combinedMaterialData(
+          full ?? row.snapshot_data,
+          nameByVersionId,
+        );
         const materialRecap =
           combined?.materialRecap ?? recaps[row.participant_id] ?? [];
         return full
@@ -449,7 +503,10 @@ export function Phase7ReportWorkspace(props: Props) {
         ]);
         const full = fullSnapshots.current[report.snapshotId];
         if (full) finalReport = { ...report, snapshotData: full };
-        const combined = combinedMaterialData(full ?? report.snapshotData);
+        const combined = combinedMaterialData(
+          full ?? report.snapshotData,
+          nameByVersionId,
+        );
         if (combined) {
           finalReport = {
             ...finalReport,
@@ -517,6 +574,7 @@ export function Phase7ReportWorkspace(props: Props) {
       loadSnapshots,
       rows,
       versionInfoBySnapshot,
+      nameByVersionId,
     ],
   );
 
@@ -665,7 +723,7 @@ export function Phase7ReportWorkspace(props: Props) {
             .map((item) => ({
               Nama: row.display_name,
               Kelompok: row.group_name ?? "",
-              Materi: item.scopeKey ?? item.scope ?? "",
+              Materi: scopeLabel(item.scopeKey ?? item.scope ?? ""),
               Indikator:
                 indicatorNames[item.indicatorId ?? ""] ??
                 item.indicatorId ??
@@ -718,7 +776,10 @@ export function Phase7ReportWorkspace(props: Props) {
               Observer: rating.observer_name,
               Peserta: row.display_name,
               Kelompok: row.group_name ?? "",
-              Materi: rating.rubric_version_id,
+              Materi: resolveMaterialLabel({
+                versionId: rating.rubric_version_id,
+                nameByVersionId,
+              }),
               Indikator:
                 indicatorNames[rating.indicator_id ?? ""] ??
                 rating.indicator_id ??
@@ -1196,11 +1257,16 @@ export function Phase7ReportWorkspace(props: Props) {
                         }
                       >
                         <option value="all">Semua sesi</option>
-                        {allScopes.map((scope) => (
-                          <option key={scope} value={scope}>
-                            {scope}
-                          </option>
-                        ))}
+                        {allScopes.map((scope) => {
+                          const label = scopeLabel(scope);
+                          return (
+                            <option key={scope} value={scope}>
+                              {label === MATERIAL_NAME_FALLBACK
+                                ? `${label} (${scope})`
+                                : label}
+                            </option>
+                          );
+                        })}
                       </select>
                     </label>
                     <button

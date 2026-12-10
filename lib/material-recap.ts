@@ -5,6 +5,10 @@ import {
 } from "./phase6-scoring.ts";
 import { asRows } from "./relations.ts";
 import { isAssessmentSummaryRow } from "./row-guards.ts";
+import {
+  MATERIAL_NAME_FALLBACK,
+  cleanMaterialLabel,
+} from "./material-label.ts";
 import type {
   AssessmentSummaryRow,
   ReportSnapshotData,
@@ -33,8 +37,12 @@ type FinalSnapshot = {
   snapshot_data: ReportSnapshotData | null;
 };
 
+// Label materi adalah nama per kegiatan itu sendiri (`rubric_materials.name`),
+// bukan awalan versi. Snapshot gabungan lama yang masih berlabel
+// "Pelatihan v1 · ..." dibersihkan di lapisan tampilan (lib/material-label.ts),
+// bukan dengan menulis ulang snapshot_data.
 const labelOf = (version: MaterialRecapVersion) =>
-  `Pelatihan v${version.version} · ${version.name.trim() || "Materi"}`;
+  cleanMaterialLabel(version.name) || MATERIAL_NAME_FALLBACK;
 
 function aspectScore(aspect: SnapshotAspect): number | null {
   if (typeof aspect.scoreOutOf100 === "number") return aspect.scoreOutOf100;

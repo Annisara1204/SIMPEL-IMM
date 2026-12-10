@@ -13,6 +13,10 @@ import { asRow, asRows, firstRelated, relatedRows } from "@/lib/relations";
 import { buildMaterialRecap } from "@/lib/material-recap";
 import { buildCombinedEvaluation } from "@/lib/combined-evaluation";
 import { stageLabel } from "@/lib/stage-labels";
+import {
+  MATERIAL_NAME_FALLBACK,
+  cleanMaterialLabel,
+} from "@/lib/material-label";
 import { isEventModerator } from "@/lib/moderation-access";
 import { isAssessmentSummaryRow } from "@/lib/supabase-rows";
 import type {
@@ -235,7 +239,7 @@ export default async function CollectiveEvaluationPage({
           })),
           versions: trainingVersions.map((version) => ({
             id: version.id,
-            name: firstRelated(version.rubric_materials)?.name ?? "Materi",
+            name: firstRelated(version.rubric_materials)?.name ?? "",
             version: Number(version.version) || 0,
           })),
           summaryRows: asRows<AssessmentSummaryRow>(
@@ -384,7 +388,7 @@ export default async function CollectiveEvaluationPage({
         versions: trainingVersions.map((version) => ({
           id: version.id,
           version: Number(version.version) || 0,
-          name: firstRelated(version.rubric_materials)?.name ?? "Materi",
+          name: firstRelated(version.rubric_materials)?.name ?? "",
           typeName: firstRelated(version.rubric_assessment_types)?.name ?? null,
         })),
         minimumCoverage: Number(policy?.minimum_coverage ?? 80),
@@ -435,7 +439,10 @@ export default async function CollectiveEvaluationPage({
   const scopeNames = new Map(
     versionList.map((version) => [
       `session:${version.id}`,
-      `${stageLabel(version.stage)} · ${firstRelated(version.rubric_materials)?.name ?? "Sesi"}`,
+      // Nama materi per kegiatan adalah label cakupan; tahap tidak perlu
+      // mendahuluinya di tabel peserta/panitia.
+      cleanMaterialLabel(firstRelated(version.rubric_materials)?.name) ||
+        MATERIAL_NAME_FALLBACK,
     ]),
   );
   const evidenceText = Array.isArray(evaluation?.evidence_references)

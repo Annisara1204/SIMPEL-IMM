@@ -261,7 +261,7 @@ export async function loadMaterialRecaps(
   ).map((row) => ({
     id: row.id,
     version: Number(row.version),
-    name: firstRelated(row.rubric_materials)?.name ?? "Materi",
+    name: firstRelated(row.rubric_materials)?.name ?? "",
     typeName: firstRelated(row.rubric_assessment_types)?.name ?? null,
   }));
   const snapshotIds = [

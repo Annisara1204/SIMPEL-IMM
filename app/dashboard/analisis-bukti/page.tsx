@@ -13,6 +13,10 @@ import { EvidenceAnalysisFilters } from "./evidence-analysis-filters";
 import { ConfirmFormAction } from "@/components/confirm-form-action";
 import { statusBadgeClass } from "@/lib/badge-class";
 import { stageLabel } from "@/lib/stage-labels";
+import {
+  MATERIAL_NAME_FALLBACK,
+  cleanMaterialLabel,
+} from "@/lib/material-label";
 
 type Props = {
   searchParams: Promise<{
@@ -49,12 +53,11 @@ function versionLabel(
   materialNames: Map<string, string>,
 ): string {
   const material = version.material_id
-    ? (materialNames.get(version.material_id) ?? "Materi tanpa nama")
+    ? cleanMaterialLabel(materialNames.get(version.material_id)) ||
+      MATERIAL_NAME_FALLBACK
     : "Tanpa materi";
-  const shortMaterial =
-    material.length > 32 ? `${material.slice(0, 31)}…` : material;
   const status = VERSION_STATUS_LABELS[version.status] ?? version.status;
-  return `v${version.version} · ${stageLabel(version.stage)} · ${shortMaterial} · ${status} · ${version.id.slice(0, 8)}`;
+  return `v${version.version} · ${stageLabel(version.stage)} · ${material} · ${status} · ${version.id.slice(0, 8)}`;
 }
 
 function formatReviewedAt(value: string | null): string | null {

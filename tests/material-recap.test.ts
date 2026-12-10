@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { buildMaterialRecap } from "../lib/material-recap.ts";
+import {
+  MATERIAL_NAME_FALLBACK,
+  cleanMaterialLabel,
+  resolveMaterialLabel,
+} from "../lib/material-label.ts";
 import type { AssessmentSummaryRow } from "../lib/supabase-rows.ts";
 
 const AIK = "11111111-1111-4111-8111-111111111111";
@@ -131,6 +136,67 @@ test("materi dengan cakupan belum lengkap tetap tampil sebagai sementara", () =>
   assert.equal(recap[0].status, "provisional");
   assert.equal(recap[0].score, null);
   assert.ok(recap[0].label.includes("Peribadahan"));
+});
+
+test("label rekap adalah nama materi per kegiatan, bukan awalan versi", () => {
+  const recap = buildMaterialRecap({
+    versions: [
+      { id: AIK, name: "Al-Islam Kemuhammadiyahan", version: 2 },
+      { id: PERIBADAHAN, name: " ", version: 1 },
+    ],
+    minimumCoverage: 80,
+    finalSnapshots: [],
+    summaryRows: [],
+  });
+  assert.deepEqual(
+    recap.map((item) => item.label),
+    ["Al-Islam Kemuhammadiyahan", MATERIAL_NAME_FALLBACK],
+  );
+  assert.ok(recap.every((item) => !item.label.startsWith("Pelatihan v")));
+});
+
+test("cleanMaterialLabel membuang awalan versi dan label posisional/kode", () => {
+  assert.equal(cleanMaterialLabel("Pelatihan v1 · AIK"), "AIK");
+  assert.equal(cleanMaterialLabel("Pelatihan v2 · IMM"), "IMM");
+  assert.equal(cleanMaterialLabel("Materi 1 - AIK"), "AIK");
+  assert.equal(cleanMaterialLabel("M1 = AIK"), "AIK");
+  assert.equal(cleanMaterialLabel("Materi 1"), "");
+  assert.equal(cleanMaterialLabel("M1"), "");
+  assert.equal(cleanMaterialLabel(`session:${AIK}`), "");
+  assert.equal(cleanMaterialLabel("cross_session"), "");
+  assert.equal(cleanMaterialLabel(AIK), "");
+  assert.equal(cleanMaterialLabel(null), "");
+  assert.equal(
+    cleanMaterialLabel("Kepemimpinan dan Manajemen Organisasi"),
+    "Kepemimpinan dan Manajemen Organisasi",
+  );
+});
+
+test("resolveMaterialLabel: nama saat ini menang atas label beku lama", () => {
+  assert.equal(
+    resolveMaterialLabel({
+      versionId: AIK,
+      label: "Pelatihan v1 · Nama Beku Lama",
+      nameByVersionId: { [AIK]: "Al-Islam Kemuhammadiyahan" },
+    }),
+    "Al-Islam Kemuhammadiyahan",
+  );
+  assert.equal(
+    resolveMaterialLabel({
+      versionId: AIK,
+      label: "Pelatihan v1 · AIK Beku",
+      nameByVersionId: {},
+    }),
+    "AIK Beku",
+  );
+  assert.equal(
+    resolveMaterialLabel({
+      versionId: AIK,
+      label: `session:${AIK}`,
+      nameByVersionId: { [AIK]: `session:${AIK}` },
+    }),
+    MATERIAL_NAME_FALLBACK,
+  );
 });
 
 test("snapshot Peribadahan memakai aspek sendiri tanpa digabung ke aspek umum", () => {

@@ -1,5 +1,6 @@
 import type { ReportSnapshotData } from "./supabase-rows";
 import type { MaterialRecapItem } from "./material-recap.ts";
+import { materialLabelOrFallback } from "./material-label.ts";
 import { categorizeScore } from "./scoring.ts";
 import { scoreOutOf100 } from "./score-derivation.ts";
 import { decisionLabel } from "./decision-labels.ts";
@@ -480,7 +481,7 @@ function reportRows(report: ReportFileData): DrawRow[] {
   rows.push({ kind: "scoreBand", value: overallScore });
   if (data.aggregationMode === "material_average") {
     const hasPeribadahan = (report.materialHistory ?? []).some((item) =>
-      item.label.includes("Peribadahan"),
+      materialLabelOrFallback(item.label).includes("Peribadahan"),
     );
     const summaryText = `Nilai akhir gabungan adalah rata-rata ${data.materialScores?.length ?? 0} materi Pelatihan yang memiliki penilaian${hasPeribadahan ? ", termasuk Peribadahan. Aspek Peribadahan tetap ditampilkan terpisah." : "."}`;
     wrapWidth(summaryText, CONTENT_W, 8, false).forEach((line) =>
@@ -500,8 +501,10 @@ function reportRows(report: ReportFileData): DrawRow[] {
     const materialSummary = (report.materialHistory ?? []).filter(
       (item) => typeof item.score === "number",
     );
+    // Nama materi bersih (tanpa awalan "Pelatihan v1 ·" dari label beku lama,
+    // tanpa label posisional). Fallback jujur bila nama tidak tercatat.
     const shortMaterialLabel = (label: string) =>
-      label.replace(/^Pelatihan v\d+\s*·\s*/i, "");
+      materialLabelOrFallback(label);
     const score5 = (value: number | null) =>
       value === null ? null : Number(value) / 20;
     rows.push({
@@ -617,13 +620,15 @@ function reportRows(report: ReportFileData): DrawRow[] {
     rows.push({
       kind: "materialTrend",
       items: materialChart.map((item) => ({
-        label: item.label,
+        label: materialLabelOrFallback(item.label),
         value: item.score,
       })),
       keepWithNext: true,
     });
+    // Legenda menyebut nama asli tiap titik dalam urutan yang sama dengan
+    // sumbu grafik dan tabel; tanpa awalan posisional "M1 =".
     const legend = materialChart
-      .map((item, index) => `M${index + 1} = ${item.label}`)
+      .map((item) => materialLabelOrFallback(item.label))
       .join("; ");
     wrapWidth(legend, CONTENT_W, 8, false).forEach((line) =>
       text(line, 8, MUTED),
@@ -652,7 +657,7 @@ function reportRows(report: ReportFileData): DrawRow[] {
           kind: "tableRow",
           zebra: index % 2 === 1,
           cols: [
-            cell(`M${index + 1} - ${item.label}`, 320, 46, 2),
+            cell(materialLabelOrFallback(item.label), 320, 46, 2),
             {
               x: 455,
               align: "right",
@@ -716,7 +721,7 @@ function reportRows(report: ReportFileData): DrawRow[] {
         kind: "tableRow",
         zebra: index % 2 === 1,
         cols: [
-          cell(item.label, 140, 46, 3),
+          cell(materialLabelOrFallback(item.label), 140, 46, 3),
           {
             x: 194,
             bold: item.score !== null,
@@ -1860,15 +1865,28 @@ function drawRow(stream: string[], row: DrawRow, topY: number) {
           false,
         );
       }
-      drawTextCenter(
-        stream,
-        `Materi ${index + 1}`,
-        point.x,
-        baseline - 14,
-        8,
-        INK,
+      // Nama asli materi pada titik yang sama (bukan "Materi N" posisional).
+      // Dibungkus dalam lebar slot sampai tiga baris (ruang di bawah sumbu
+      // pada tinggi baris yang ada); nama penuh tetap utuh di legenda dan
+      // tabel rekap bila masih lebih panjang.
+      wrapWidth(
+        materialLabelOrFallback(row.items[index]?.label),
+        Math.max(28, slot - 6),
+        7,
         false,
-      );
+      )
+        .slice(0, 3)
+        .forEach((line, lineIndex) => {
+          drawTextCenter(
+            stream,
+            line,
+            point.x,
+            baseline - 9 - lineIndex * 9,
+            7,
+            INK,
+            false,
+          );
+        });
     });
     return;
   }

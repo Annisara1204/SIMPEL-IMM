@@ -252,18 +252,20 @@ test("PDF menampilkan grafik rata-rata nilai per materi", async () => {
   for (const section of [
     "LAMPIRAN - GRAFIK DAN REKAP MATERI",
     "GRAFIK RATA-RATA NILAI PER MATERI",
-    "Materi 1",
-    "Materi 2",
     "70.0/100",
     "82.0/100",
     "Rata-rata 76.0",
-    "M1 = AIK",
-    "M2 = Character Building",
+    "AIK",
+    "Character Building",
     "RINGKASAN PER MATERI",
     "PERUBAHAN",
     "+12.0",
   ])
     assert.ok(content.includes(section), `Bagian tidak ditemukan: ${section}`);
+  // Sumbu dan legenda memakai nama asli pada titik yang sama, bukan label
+  // posisional "Materi 1"/"M1 = ...".
+  assert.ok(!content.includes("Materi 1"), "Sumbu tidak boleh posisional");
+  assert.ok(!content.includes("M2 ="), "Legenda tidak boleh posisional");
   assert.ok(content.includes("[3 3] 0 d"), "Garis rata-rata tidak digambar");
 });
 
@@ -297,7 +299,7 @@ test("PDF memuat rekap semua materi berlabel status", async () => {
   );
   for (const section of [
     "REKAP NILAI PER MATERI",
-    "Pelatihan v1",
+    "AIK",
     "Peribadahan",
     "Nilai Hafalan",
     "Nilai Keibadahan",
@@ -308,6 +310,12 @@ test("PDF memuat rekap semua materi berlabel status", async () => {
     "bukan hasil resmi",
   ])
     assert.ok(content.includes(section), `Bagian tidak ditemukan: ${section}`);
+  // Fixture memakai label beku lama "Pelatihan v1 · ..."; PDF harus
+  // menampilkan nama bersihnya, bukan awalan versi mentah.
+  assert.ok(
+    !content.includes("Pelatihan v"),
+    "Awalan versi lama tidak boleh tampil",
+  );
 });
 
 test("PDF menggabung perubahan ke rekap materi bila rekap tersedia", async () => {
@@ -356,6 +364,52 @@ test("PDF menggabung perubahan ke rekap materi bila rekap tersedia", async () =>
     content.indexOf("GRAFIK RATA-RATA NILAI PER MATERI") <
       content.indexOf("REKAP NILAI PER MATERI"),
   );
+});
+
+test("PDF delapan materi simulasi menampilkan nama asli panjang tanpa kode posisional", async () => {
+  const names = [
+    "AIK",
+    "Al-Islam Kemuhammadiyahan",
+    "IMM",
+    "Peribadahan",
+    "Kepemimpinan dan Manajemen Organisasi",
+    "Keorganisasian",
+    "Filsafat Ilmu",
+    "Analisis Sosial",
+  ];
+  const report = {
+    ...sample,
+    publishedAt: "2026-12-05T00:00:00Z",
+    snapshotData: {
+      ...sample.snapshotData,
+      aggregationMode: "material_average" as const,
+      materialScores: [],
+    },
+    // Label beku lama pada history dan rekap: keduanya harus dibersihkan
+    // ke nama yang sama pada titik yang sama.
+    materialHistory: names.map((name, index) => ({
+      label: `Pelatihan v1 · ${name}`,
+      score: 60 + index,
+      aspects: [],
+    })),
+    materialRecap: names.map((name, index) => ({
+      versionId: `v${index}`,
+      label: `Pelatihan v1 · ${name}`,
+      score: 60 + index,
+      status: "final" as const,
+      ready: true,
+      aspects: [{ name: "Aspek", score: 70 }],
+    })),
+  };
+  const content = new TextDecoder().decode(
+    new Uint8Array(await createReportPdf(report).arrayBuffer()),
+  );
+  for (const name of names)
+    assert.ok(content.includes(name), `Nama tidak ditemukan: ${name}`);
+  assert.ok(!content.includes("Pelatihan v"), "Awalan versi lama tampil");
+  assert.ok(!content.includes("Materi 1"), "Label posisional tampil");
+  assert.ok(!content.includes("M1 ="), "Legenda posisional tampil");
+  assert.ok(!content.includes("M1 -"), "Tabel cadangan posisional tampil");
 });
 
 test("PDF snapshot gabungan Published menandai rekap materi sebagai Final", async () => {

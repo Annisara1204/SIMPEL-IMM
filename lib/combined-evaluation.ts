@@ -8,6 +8,7 @@ import type {
   SnapshotIndicator,
 } from "./supabase-rows.ts";
 import type { MaterialRecapItem } from "./material-recap.ts";
+import { materialLabelOrFallback } from "./material-label.ts";
 
 /**
  * Menyusun isi snapshot gabungan dari rekap seluruh materi Pelatihan.
@@ -102,7 +103,7 @@ export function buildCombinedEvaluation({
     : null;
   const incomplete = scored
     .filter((item) => !item.ready)
-    .map((item) => item.label);
+    .map((item) => materialLabelOrFallback(item.label));
   const ready = scored.length > 0 && incomplete.length === 0;
   const reasons = [
     ...(scored.length
@@ -115,7 +116,9 @@ export function buildCombinedEvaluation({
     aggregationMode: "material_average",
     materialScores: recaps.map((item) => ({
       versionId: item.versionId,
-      label: item.label,
+      // Snapshot baru menyimpan nama bersih; snapshot lama dibersihkan saat
+      // render, tidak ditulis ulang (lihat resolveMaterialLabel).
+      label: materialLabelOrFallback(item.label),
       score: item.score,
       status: item.status,
       ready: item.ready,

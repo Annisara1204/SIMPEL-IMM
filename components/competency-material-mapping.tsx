@@ -67,10 +67,13 @@ export function CompetencyMaterialMapping({
             <details className="competency-context-card" key={context.id}>
               <summary>
                 <span>
-                  <small>
-                    {contextKindLabel(context.kind)} · {context.code}
-                  </small>
-                  <strong>{context.name}</strong>
+                  <small>{contextKindLabel(context.kind)}</small>
+                  <strong>
+                    {context.name}{" "}
+                    <span className="competency-context-code">
+                      {context.code}
+                    </span>
+                  </strong>
                 </span>
                 <span className="competency-context-count">
                   {context.mappings.length} indikator →

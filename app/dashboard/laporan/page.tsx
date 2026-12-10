@@ -27,6 +27,7 @@ import {
   compactReportSnapshot,
   compactReportSummarySnapshot,
 } from "@/lib/report-snapshot-dto";
+import { cleanMaterialLabel } from "@/lib/material-label";
 
 type Props = {
   searchParams: Promise<{
@@ -192,6 +193,25 @@ export default async function ReportingPage({ searchParams }: Props) {
     versions,
     (row) => typeof row.id === "string" && "stage" in row,
   );
+  // Nama materi per kegiatan terkini per versi rubrik. Dipakai untuk
+  // menyelesaikan label beku snapshot lama di lapisan tampilan; isi
+  // snapshot_data di basis data tidak diubah.
+  const materialNameByVersionId: Record<string, string> = {};
+  for (const version of versionList) {
+    const name = cleanMaterialLabel(
+      firstRelated(version.rubric_materials)?.name,
+    );
+    if (name) materialNameByVersionId[version.id] = name;
+  }
+  for (const row of reportRows) {
+    row.snapshot_data =
+      role === "bidang_kader"
+        ? compactReportSummarySnapshot(
+            row.snapshot_data,
+            materialNameByVersionId,
+          )
+        : compactReportSnapshot(row.snapshot_data, materialNameByVersionId);
+  }
   const indicatorNames: Record<string, string> = {};
   for (const version of versionList)
     for (const aspect of relatedRows(version.rubric_aspects))
@@ -274,6 +294,7 @@ export default async function ReportingPage({ searchParams }: Props) {
         indicatorNames={indicatorNames}
         instructorNames={instructorNames}
         versionInfoBySnapshot={Object.fromEntries(versionInfoBySnapshot)}
+        materialNameByVersionId={materialNameByVersionId}
         canManage={canManage}
         canViewPrivate={canViewPrivate}
         canAssignAccounts={role === "admin_system"}

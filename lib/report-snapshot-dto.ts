@@ -1,4 +1,5 @@
 import type { ReportSnapshotData } from "./supabase-rows";
+import { resolveMaterialLabel } from "./material-label.ts";
 
 /**
  * Versi ringkas snapshot_data yang dikirim ke komponen Laporan.
@@ -9,6 +10,7 @@ import type { ReportSnapshotData } from "./supabase-rows";
  */
 export function compactReportSnapshot(
   data: ReportSnapshotData | null,
+  materialNameByVersionId?: Record<string, string>,
 ): ReportSnapshotData | null {
   if (!data) return null;
   return {
@@ -20,7 +22,13 @@ export function compactReportSnapshot(
     materialScores: Array.isArray(data.materialScores)
       ? data.materialScores.map((item) => ({
           versionId: item.versionId,
-          label: item.label,
+          // Resolusi tampilan: nama materi saat ini menang atas label beku
+          // snapshot lama. snapshot_data di basis data tidak diubah.
+          label: resolveMaterialLabel({
+            versionId: item.versionId,
+            label: item.label,
+            nameByVersionId: materialNameByVersionId,
+          }),
           score: item.score,
           status: item.status,
           ready: item.ready,
@@ -88,8 +96,9 @@ export function compactReportSnapshot(
  */
 export function compactReportSummarySnapshot(
   data: ReportSnapshotData | null,
+  materialNameByVersionId?: Record<string, string>,
 ): ReportSnapshotData | null {
-  const full = compactReportSnapshot(data);
+  const full = compactReportSnapshot(data, materialNameByVersionId);
   if (!full) return null;
   return {
     schemaVersion: full.schemaVersion,

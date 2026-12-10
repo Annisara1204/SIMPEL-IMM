@@ -7,5 +7,5 @@ const reportLabels: Record<string, string> = {
 
 export function reportStatusLabel(status: string | null | undefined): string {
   if (!status) return "Status belum dikenal";
-  return reportLabels[status] ?? status;
+  return reportLabels[status] ?? "Status belum dikenal";
 }

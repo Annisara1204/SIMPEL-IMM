@@ -649,10 +649,10 @@ export function Phase7ReportWorkspace(props: Props) {
         : [];
       const notices = [
         skipped.length
-          ? `Tidak disertakan (${skipped.length} belum Published): ${skipped.map((row) => row.display_name).join(", ")}`
+          ? `Tidak disertakan (${skipped.length} belum Diterbitkan): ${skipped.map((row) => row.display_name).join(", ")}`
           : "",
         unselected.length
-          ? `${unselected.length} rapor Published tidak dipilih.`
+          ? `${unselected.length} rapor Diterbitkan tidak dipilih.`
           : "",
       ].filter(Boolean);
       if (notices.length) setMessage(notices.join(" "));
@@ -660,7 +660,7 @@ export function Phase7ReportWorkspace(props: Props) {
         await downloadBulkReports(reportFiles, (done, total) =>
           setProgress({ done, total }),
         );
-      else setMessage("Tidak ada rapor Published pada filter ini.");
+      else setMessage("Tidak ada rapor Diterbitkan pada filter ini.");
     } catch (error) {
       setMessage(
         error instanceof Error ? error.message : "Ekspor PDF massal gagal.",
@@ -706,10 +706,10 @@ export function Phase7ReportWorkspace(props: Props) {
           "Coverage (%)": coverageOf(row) ?? "",
           "Status Keputusan": decisionLabel(decisionOf(row)),
           "Status Rapor": row.published_at
-            ? "Published"
+            ? "Diterbitkan"
             : row.snapshot_id
-              ? "Finalized"
-              : "Provisional",
+              ? "Final"
+              : "Sementara",
         }));
       } else if (kind === "material") {
         sheet = "Rekap Materi";
@@ -851,7 +851,7 @@ export function Phase7ReportWorkspace(props: Props) {
       const recurringRecommendations = [...publishedRecommended]
         .filter(([, count]) => count >= 2)
         .map(([recommendation]) => ({ recommendation }));
-      const reportSummary = `Total peserta ${filteredRows.length}; peserta dengan snapshot final ${participantSummaries.length}; rapor Published ${publishedRows.length}; provisional ${provisionalCount}; keputusan terbaru per peserta: Lulus ${decisionsCount.pass}, Tidak Lulus ${decisionsCount.not_pass}, Perlu Pembahasan ${decisionsCount.further}. Nilai akhir peserta adalah rata-rata sederhana dari seluruh snapshot finalnya. Analisis hanya mencakup peserta dengan snapshot final.`;
+      const reportSummary = `Total peserta ${filteredRows.length}; peserta dengan snapshot final ${participantSummaries.length}; rapor Diterbitkan ${publishedRows.length}; sementara ${provisionalCount}; keputusan terbaru per peserta: Lulus ${decisionsCount.pass}, Tidak Lulus ${decisionsCount.not_pass}, Perlu Pembahasan ${decisionsCount.further}. Nilai akhir peserta adalah rata-rata sederhana dari seluruh snapshot finalnya. Analisis hanya mencakup peserta dengan snapshot final.`;
       const eventReport: ReportFileData = {
         participant: { display_name: "Ringkasan keseluruhan kegiatan" },
         event,
@@ -870,7 +870,7 @@ export function Phase7ReportWorkspace(props: Props) {
             summary: reportSummary,
             strengths: `Snapshot final tersedia untuk ${participantSummaries.length} dari ${filteredRows.length} peserta.`,
             developmentAreas: provisionalCount
-              ? `${provisionalCount} peserta masih provisional dan tidak dimasukkan ke rata-rata resmi.`
+              ? `${provisionalCount} peserta masih sementara dan tidak dimasukkan ke rata-rata resmi.`
               : "Seluruh peserta dalam filter memiliki snapshot final.",
           },
           approvedRecommendations: recurringRecommendations,
@@ -1035,7 +1035,14 @@ export function Phase7ReportWorkspace(props: Props) {
               </article>
             </div>
             <p className="data-caption">
-              Masih provisional: {provisionalCount} peserta.
+              Masih sementara: {provisionalCount} peserta.
+              {role === "bidang_kader" && (
+                <>
+                  {" "}
+                  Nilai akhir, keputusan, dan grafik aspek tidak ditampilkan
+                  untuk peran Bidang Kader.
+                </>
+              )}
             </p>
           </section>
           <section className="event-manage-card">
@@ -1061,7 +1068,9 @@ export function Phase7ReportWorkspace(props: Props) {
               ))
             ) : (
               <p>
-                Belum cukup data snapshot final untuk menampilkan grafik aspek.
+                {role === "bidang_kader"
+                  ? "Grafik aspek tidak ditampilkan untuk peran Bidang Kader."
+                  : "Belum cukup data snapshot final untuk menampilkan grafik aspek."}
               </p>
             )}
           </section>
@@ -1176,7 +1185,7 @@ export function Phase7ReportWorkspace(props: Props) {
                       <tr>
                         <th scope="col">Penilaian peserta</th>
                         <th scope="col">Target</th>
-                        <th scope="col">Draft</th>
+                        <th scope="col">Draf</th>
                         <th scope="col">Terkirim</th>
                         <th scope="col">Final</th>
                         <th scope="col">Belum mulai</th>
@@ -1239,6 +1248,7 @@ export function Phase7ReportWorkspace(props: Props) {
               coverageOf={coverageOf}
               scoreOf={scoreOf}
               decisionOf={decisionOf}
+              scoreHiddenForRole={role === "bidang_kader"}
               toReport={toReport}
             />
           }
@@ -1336,7 +1346,7 @@ export function Phase7ReportWorkspace(props: Props) {
                       className="export-button export-button-primary btn--blocked"
                       type="button"
                       blocked={busy || !finalized.length}
-                      reason="Unduhan PDF laporan kegiatan belum tersedia sampai ada rapor Published."
+                      reason="Unduhan PDF laporan kegiatan belum tersedia sampai ada rapor Diterbitkan."
                       onClick={() => void exportEventPdf()}
                     >
                       Unduh PDF laporan kegiatan
@@ -1347,7 +1357,7 @@ export function Phase7ReportWorkspace(props: Props) {
               <p className="privacy-note">
                 Excel internal hanya mencakup sumber penilaian pada snapshot
                 final, dan hanya tersedia bagi Admin Sistem/koordinator. PDF
-                massal hanya berisi rapor Published.
+                massal hanya berisi rapor Diterbitkan.
               </p>
             </section>
           )}
@@ -1358,7 +1368,7 @@ export function Phase7ReportWorkspace(props: Props) {
                 <>
                   <p>
                     {selectedRow.published_at
-                      ? "Rapor Published"
+                      ? "Rapor Diterbitkan"
                       : "Preview staf — belum dapat diunduh sebagai rapor resmi"}
                   </p>
                   <ReportPreview report={currentPreview} />

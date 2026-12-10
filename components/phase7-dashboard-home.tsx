@@ -64,7 +64,7 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
             </strong>
           </article>
           <article className="metric-card metric-card--warning">
-            <small>Provisional</small>
+            <small>Sementara</small>
             <strong>
               {data.events.reduce((sum, item) => sum + item.provisional, 0)}
             </strong>
@@ -178,15 +178,15 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
             </strong>
           </article>
           <article>
-            <small>Draft</small>
+            <small>Draf</small>
             <strong>{data.unavailable ? "—" : data.draft}</strong>
           </article>
           <article>
-            <small>Submitted</small>
+            <small>Terkirim</small>
             <strong>{data.unavailable ? "—" : data.submitted}</strong>
           </article>
           <article>
-            <small>Finalized</small>
+            <small>Final</small>
             <strong>{data.unavailable ? "—" : data.finalized}</strong>
           </article>
         </div>

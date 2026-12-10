@@ -232,8 +232,11 @@ export default async function CompetencyFrameworkPage() {
           </p>
         </div>
         <span className="badge badge--neutral">
-          v{frameworkVersion.version} · {frameworkVersion.status} ·{" "}
-          {framework.is_trial ? "PERCOBAAN" : "RESMI"}
+          v{frameworkVersion.version} ·{" "}
+          {frameworkVersion.status === "trial"
+            ? "uji coba"
+            : frameworkVersion.status}{" "}
+          · {framework.is_trial ? "PERCOBAAN" : "RESMI"}
         </span>
       </header>
       <div className="notice">

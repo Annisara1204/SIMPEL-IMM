@@ -37,6 +37,7 @@ type Props = {
   coverageOf: (row: ReportRow) => number | null;
   scoreOf: (row: ReportRow) => number | null;
   decisionOf: (row: ReportRow) => string;
+  scoreHiddenForRole?: boolean;
   toReport: (
     row: ReportRow,
     event: EventRow | null | undefined,
@@ -72,6 +73,7 @@ export function Phase7ReportTable({
   coverageOf,
   scoreOf,
   decisionOf,
+  scoreHiddenForRole,
   toReport,
 }: Props) {
   const filteredRows = rows;
@@ -81,12 +83,12 @@ export function Phase7ReportTable({
         <div>
           <h2>Peserta dan status rapor</h2>
           <p>
-            {filteredRows.length} baris sesuai filter. Draft/Submitted tidak
+            {filteredRows.length} baris sesuai filter. Draf/Terkirim tidak
             dihitung sebagai hasil resmi.
           </p>
           <p className="data-caption">
-            Centang rapor Published untuk memilih. Tanpa pilihan, tombol ZIP
-            mengunduh semua rapor Published.
+            Centang rapor Diterbitkan untuk memilih. Tanpa pilihan, tombol ZIP
+            mengunduh semua rapor Diterbitkan.
           </p>
         </div>
         <button
@@ -124,7 +126,7 @@ export function Phase7ReportTable({
               <th scope="col">
                 <input
                   type="checkbox"
-                  aria-label="Pilih semua rapor Published"
+                  aria-label="Pilih semua rapor Diterbitkan"
                   checked={
                     publishedRows.length > 0 &&
                     publishedRows.every(
@@ -174,16 +176,24 @@ export function Phase7ReportTable({
                   </td>
                   <td>
                     {row.snapshot_id
-                      ? `${scoreOf(row)?.toFixed(1) ?? "—"}/100`
+                      ? scoreHiddenForRole
+                        ? "Tidak ditampilkan"
+                        : `${scoreOf(row)?.toFixed(1) ?? "—"}/100`
                       : "Belum final"}
                     <small>
                       {" · "}
-                      {coverageOf(row) === null
-                        ? "Coverage belum tersedia"
-                        : `Coverage ${coverageOf(row)!.toFixed(1)}%`}
+                      {scoreHiddenForRole && row.snapshot_id
+                        ? "untuk peran ini"
+                        : coverageOf(row) === null
+                          ? "Coverage belum tersedia"
+                          : `Coverage ${coverageOf(row)!.toFixed(1)}%`}
                     </small>
                   </td>
-                  <td>{decisionLabel(decisionOf(row))}</td>
+                  <td>
+                    {scoreHiddenForRole && row.snapshot_id
+                      ? "Tidak ditampilkan"
+                      : decisionLabel(decisionOf(row))}
+                  </td>
                   <td>
                     <span className={statusBadgeClass(status)}>
                       {reportStatusLabel(status)}

@@ -421,6 +421,12 @@ export default async function CollectiveEvaluationPage({
         })
       : null;
   const overall = combinedCore?.overall ?? materialOverall;
+  const scoredMaterialCount = materialRecaps.filter(
+    (recap) => recap.score !== null,
+  ).length;
+  const hasPeribadahanMaterial = materialRecaps.some((recap) =>
+    recap.label.includes("Peribadahan"),
+  );
   const versionList = asRows<RubricVersionJoined>(
     versions,
     (row) => typeof row.id === "string" && "stage" in row,
@@ -837,7 +843,7 @@ export default async function CollectiveEvaluationPage({
               </strong>
               <p>
                 {isCombined
-                  ? `Nilai akhir gabungan adalah rata-rata ${trainingVersions.length} materi Pelatihan yang memiliki penilaian, termasuk Peribadahan. Aspek Peribadahan tetap tampil di tabel tersendiri. `
+                  ? `Nilai akhir gabungan adalah rata-rata ${scoredMaterialCount} materi Pelatihan yang memiliki penilaian${hasPeribadahanMaterial ? ", termasuk Peribadahan. Aspek Peribadahan tetap tampil di tabel tersendiri." : "."} `
                   : ""}
                 Rata-rata berasal dari penilaian yang sudah dikirim atau
                 selesai. N/O bukan nol. Selisih penilaian mulai{" "}

@@ -34,7 +34,7 @@ export default async function ProfilePage({
   ] = await Promise.all([
     supabase
       .from("profiles")
-      .select("display_name, account_type, username")
+      .select("display_name, account_type, username, role")
       .eq("id", userId)
       .maybeSingle(),
     supabase
@@ -192,9 +192,13 @@ export default async function ProfilePage({
             <span>
               Jenis akun:{" "}
               <strong>
-                {profile.account_type === "temporary"
-                  ? "Sementara · instruktur perbantuan"
-                  : "Permanen · instruktur tetap"}
+                {profile.role === "instruktur"
+                  ? profile.account_type === "temporary"
+                    ? "Sementara · instruktur perbantuan"
+                    : "Permanen · instruktur tetap"
+                  : profile.account_type === "temporary"
+                    ? "Sementara · akun perbantuan"
+                    : "Permanen"}
               </strong>
             </span>
           </div>

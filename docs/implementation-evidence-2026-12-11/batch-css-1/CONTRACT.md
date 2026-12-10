@@ -53,3 +53,11 @@ Tabel ini yang menentukan benar/salah tiap batch. Kanonik = implementasi yang wa
 - D4-4 Hex `#241a1f14` pada bayangan kolom sticky views dipertahankan sebagai pengecualian tercatat satu baris: tidak ada token warna yang sama persis (`--shadow-lg` adalah nilai bayangan utuh dengan rgb dan alpha yang sama, bukan token warna).
 - D4-5 `background: white` satu situs (select material-link) menjadi `var(--color-surface)`.
 - D4-6 Font-size 9px dan 10px menjadi token D4-1. Ukuran huruf lain tetap literal keputusan komponen (tidak ada skala token font selain dua nilai kecil ini pada batch ini).
+
+## Keputusan Batch CSS-5 (ditulis sebelum kode disentuh)
+
+- D5-1 Struktur akhir responsive.css: kelompok breakpoint menurun 1100, 980 (dua blok lama digabung), rentang 761-980, 900, 760 (semua blok lama digabung menjadi satu dengan urutan aturan internal yang sama persis), 680, 640, 600 (dua blok lama digabung), 390, 320. Komentar kepala berkas diperbaiki agar sesuai urutan nyata ini.
+- D5-2 Urutan yang wajib dijaga demi hasil akhir yang sama: padding `.content` 760 sebelum blok 390; grid `.evaluation-notes-grid` 760 sesudah blok 980. Keduanya terpenuhi oleh urutan D5-1. Blok rentang 761-980 tidak tumpang tindih dengan blok 760 sehingga posisinya sebelum 760 tidak mengubah hasil.
+- D5-3 Blok `prefers-reduced-motion` di responsive.css dihapus; sumber tunggalnya `base.css` (isi identik byte per byte, terverifikasi diff skrip agen audit #8).
+- D5-4 Blok `@media` di shell.css (max-height 860px, toggle ≤760px, ciut ≥761px) tidak disentuh pada batch ini; mereka tinggal di berkas definisi dasarnya dan dicatat sebagai sisa terstruktur, bukan digabung paksa.
+- D5-5 Gerbang per lebar: computed dan screenshot harus identik sebelum/sesudah pada 320/360/390/428/1280 untuk permukaan pemakai blok yang disentuh. Perubahan apa pun di luar itu adalah kegagalan batch, bukan klasifikasi disengaja.

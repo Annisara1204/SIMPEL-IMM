@@ -12,6 +12,13 @@ Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMP
 
 Alur lengkap proses rapor HKI sampai 5 Desember 2026 ada di `docs/ALUR-PROSES-RAPOR-HKI-DESEMBER-2026.md`.
 
+## Sesi 11 Desember 2026 — Batch CSS-5: konsolidasi responsive.css P3-24 (commit lokal terpisah, terakhir)
+
+- Baseline baru dari `5878487` pada lima lebar. Keputusan D5-1 sampai D5-5 di kontrak sebelum kode disentuh. `responsive.css` kini 10 blok `@media` (1100, 980 gabungan, rentang 761-980, 900, 760 tunggal, 680, 640, 600 gabungan, 390, 320) dari 27 blok; blok 760 yang tersisa digabung dengan urutan aturan internal yang sama. Blok reduced-motion kembar di responsive.css dihapus; sumber tunggalnya `base.css`. Blok `@media` di shell.css sengaja tidak disentuh (D5-4).
+- Bukti kesetaraan di `docs/implementation-evidence-2026-12-11/batch-css-5/`: multiset ruleset lama lawan baru hanya berbeda satu blok reduced-motion yang dihapus (81 menjadi 80 ruleset, nol berubah, nol bertambah); computed diff total 0 pada 20 pasangan lima lebar (publik, dashboard, evaluasi, observasi, penilaian); screenshot AE 0 pada kesembilan pasangan; overflow 0 di 320-428. Pemeriksa independen R1-R7 semuanya TERBUKTI termasuk probe hidup pada 390/760/761/800/980. `npm run check` exit 0 (153 tes), `npm run build` exit 0, `lib/phase7-files.ts` tidak disentuh.
+- Belum teruji apa adanya: lebar tablet selain sampel, screenshot hanya 390/1280, route selain lima permukaan terukur, emulasi runtime reduced-motion, gulir dalam komponen. Rollback: `git revert <hash commit Batch CSS-5>`.
+- Urutan batch styling selesai sampai di sini tanpa deploy dan tanpa push, menunggu keputusan pemilik terpisah untuk deploy.
+
 ## Sesi 11 Desember 2026 — Batch CSS-4: drift token (commit lokal terpisah)
 
 - Baseline baru dari `2a34f51`. Keputusan D4-1 sampai D4-6 di kontrak sebelum kode disentuh; tokenisasi mekanis oleh skrip sekali pakai `batch-css-4/tokenize.py` lalu diff dibaca baris per baris.

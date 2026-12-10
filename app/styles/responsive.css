@@ -64,9 +64,17 @@
   }
   .topbar-left {
     gap: 8px;
+    min-width: 0;
+  }
+  .breadcrumb {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .topbar-right {
     gap: 12px;
+    flex-shrink: 0;
   }
   .profile-text,
   .safe-pill {

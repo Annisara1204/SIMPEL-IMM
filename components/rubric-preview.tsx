@@ -31,47 +31,51 @@ export function RubricPreview({ items }: { items: RubricPreviewItem[] }) {
                 : "Rubrik belum tersedia"}
             </span>
           </header>
-          <p>{item.description}</p>
-          <dl>
-            <div>
-              <dt>Aspek</dt>
-              <dd>
-                {item.aspectNames.length
-                  ? item.aspectNames.join(", ")
-                  : "Belum dipetakan"}
-              </dd>
-            </div>
-            <div>
-              <dt>Tujuan pengukuran</dt>
-              <dd>{item.measurement_objective}</dd>
-            </div>
-          </dl>
-          <details className="competency-rubric-details">
-            <summary>Lihat anchor skor dan panduan bukti</summary>
-            <div className="competency-anchor-list">
-              {item.anchors.map((anchor) => (
-                <div className="competency-anchor" key={anchor.score}>
-                  <strong>
-                    {anchor.score} · {anchor.label}
-                  </strong>
-                  <p>{anchor.description}</p>
-                </div>
-              ))}
-            </div>
-            <div className="competency-evidence">
-              <strong>Panduan bukti</strong>
-              <p>{item.evidence_guidance}</p>
-            </div>
-            <p className="competency-no-observation">
-              <strong>N/O · Belum diamati:</strong> pilih jika kesempatan atau
-              bukti belum tersedia. N/O bukan skor 0 dan tidak ikut perhitungan.
-            </p>
-            {item.code === "REL-02" && (
+          <details className="competency-rubric-card-details">
+            <summary>Detail indikator</summary>
+            <p>{item.description}</p>
+            <dl>
+              <div>
+                <dt>Aspek</dt>
+                <dd>
+                  {item.aspectNames.length
+                    ? item.aspectNames.join(", ")
+                    : "Belum dipetakan"}
+                </dd>
+              </div>
+              <div>
+                <dt>Tujuan pengukuran</dt>
+                <dd>{item.measurement_objective}</dd>
+              </div>
+            </dl>
+            <details className="competency-rubric-details">
+              <summary>Lihat anchor skor dan panduan bukti</summary>
+              <div className="competency-anchor-list">
+                {item.anchors.map((anchor) => (
+                  <div className="competency-anchor" key={anchor.score}>
+                    <strong>
+                      {anchor.score} · {anchor.label}
+                    </strong>
+                    <p>{anchor.description}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="competency-evidence">
+                <strong>Panduan bukti</strong>
+                <p>{item.evidence_guidance}</p>
+              </div>
               <p className="competency-no-observation">
-                Refleksi bersifat sukarela. Jangan menyimpulkan kadar iman atau
-                menurunkan nilai karena peserta memilih menjaga privasi.
+                <strong>N/O · Belum diamati:</strong> pilih jika kesempatan atau
+                bukti belum tersedia. N/O bukan skor 0 dan tidak ikut
+                perhitungan.
               </p>
-            )}
+              {item.code === "REL-02" && (
+                <p className="competency-no-observation">
+                  Refleksi bersifat sukarela. Jangan menyimpulkan kadar iman
+                  atau menurunkan nilai karena peserta memilih menjaga privasi.
+                </p>
+              )}
+            </details>
           </details>
         </article>
       ))}

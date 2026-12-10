@@ -382,7 +382,8 @@
 @media (max-width: 760px) {
   .notice-actions .link,
   .monitor-row .link,
-  .table td a {
+  .table td a,
+  .competency-matrix th a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;

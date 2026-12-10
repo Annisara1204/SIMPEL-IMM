@@ -167,7 +167,7 @@
 }
 
 .data-caption {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 12px;
 }
@@ -713,6 +713,9 @@
   color: var(--color-primary);
   font-weight: 600;
   font-size: 13px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .event-edit-form,
@@ -1278,6 +1281,7 @@
   font-weight: 700;
   color: var(--ink-strong);
   padding: 6px 0;
+  min-height: 44px;
 }
 
 .observation-participant summary::-webkit-details-marker {
@@ -1394,7 +1398,7 @@
 .observation-cell select,
 .observation-cell textarea {
   width: 100%;
-  min-height: 38px;
+  min-height: 44px;
   border: 1px solid var(--color-border-input);
   border-radius: var(--radius-md);
   padding: 8px 10px;
@@ -1475,7 +1479,7 @@
 }
 
 .score-summary small {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted-warm);
 }
 
@@ -2243,6 +2247,9 @@
   cursor: pointer;
   color: var(--color-primary);
   font-weight: 700;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .rubric-score-guide p {
@@ -2259,7 +2266,7 @@
 .assessment-save-status {
   grid-column: 1/-1;
   color: var(--muted-warm);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .rubric-selected-description {
@@ -2677,6 +2684,19 @@
   border-collapse: separate;
   border-spacing: 0;
   font-size: 14px;
+}
+
+/* Target di dalam tabel: checkbox dan tautan nama peserta tidak boleh
+   menjadi target mandiri <24px (desktop), 44px di mobile lewat responsive.css. */
+.competency-matrix input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+}
+
+.competency-matrix th a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 
 .competency-matrix th,

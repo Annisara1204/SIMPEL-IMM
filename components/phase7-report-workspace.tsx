@@ -1364,7 +1364,11 @@ export function Phase7ReportWorkspace(props: Props) {
                       Unduh Excel evaluasi akhir
                     </button>
                     <BlockedActionButton
-                      className="btn btn--primary btn--blocked"
+                      className={
+                        busy || !finalized.length
+                          ? "btn btn--primary btn--blocked"
+                          : "btn btn--primary"
+                      }
                       type="button"
                       blocked={busy || !finalized.length}
                       reason="Unduhan PDF laporan kegiatan belum tersedia sampai ada rapor Diterbitkan."

@@ -1,0 +1,61 @@
+{
+  "computed-laporan-1280.json": [
+    "computed-laporan-1280.elements.pdfKegiatan.contrastTextOnBg: 8.92 -> 6.32",
+    "computed-laporan-1280.elements.pdfKegiatan.styles.backgroundColor: 'rgb(139, 30, 63)' -> 'rgb(251, 246, 248)'",
+    "computed-laporan-1280.elements.pdfKegiatan.styles.color: 'rgb(255, 255, 255)' -> 'rgb(98, 89, 93)'"
+  ],
+  "computed-laporan-hover.json": [
+    "computed-laporan-hover.elements.pdfKegiatan.contrastTextOnBg: 12.5 -> 6.32",
+    "computed-laporan-hover.elements.pdfKegiatan.styles.backgroundColor: 'rgb(100, 20, 45)' -> 'rgb(251, 246, 248)'",
+    "computed-laporan-hover.elements.pdfKegiatan.styles.color: 'rgb(255, 255, 255)' -> 'rgb(98, 89, 93)'"
+  ],
+  "computed-laporan-afterclick.json": [
+    "computed-laporan-afterclick.elements.pdfKegiatan.contrastTextOnBg: 12.5 -> 6.32",
+    "computed-laporan-afterclick.elements.pdfKegiatan.styles.backgroundColor: 'rgb(100, 20, 45)' -> 'rgb(251, 246, 248)'",
+    "computed-laporan-afterclick.elements.pdfKegiatan.styles.color: 'rgb(255, 255, 255)' -> 'rgb(98, 89, 93)'"
+  ],
+  "computed-laporan-390.json": [
+    "computed-laporan-390.elements.pdfKegiatan.contrastTextOnBg: 8.92 -> 6.32",
+    "computed-laporan-390.elements.pdfKegiatan.styles.backgroundColor: 'rgb(139, 30, 63)' -> 'rgb(251, 246, 248)'",
+    "computed-laporan-390.elements.pdfKegiatan.styles.color: 'rgb(255, 255, 255)' -> 'rgb(98, 89, 93)'"
+  ],
+  "computed-evaluasi-1280.json": [
+    "computed-evaluasi-1280.elements.finalisasi.cls: 'btn btn--primary' -> 'btn btn--primary btn--blocked'",
+    "computed-evaluasi-1280.elements.finalisasi.contrastTextOnBg: 8.92 -> 6.32",
+    "computed-evaluasi-1280.elements.finalisasi.rect.w: 241.16 -> 243.16",
+    "computed-evaluasi-1280.elements.finalisasi.styles.backgroundColor: 'rgb(139, 30, 63)' -> 'rgb(251, 246, 248)'",
+    "computed-evaluasi-1280.elements.finalisasi.styles.borderTopColor: 'rgb(255, 255, 255)' -> 'rgb(201, 181, 190)'",
+    "computed-evaluasi-1280.elements.finalisasi.styles.borderTopWidth: '0px' -> '1px'",
+    "computed-evaluasi-1280.elements.finalisasi.styles.color: 'rgb(255, 255, 255)' -> 'rgb(98, 89, 93)'",
+    "computed-evaluasi-1280.elements.finalisasi.styles.cursor: 'pointer' -> 'not-allowed'"
+  ],
+  "computed-evaluasi-hover-simpan.json": [
+    "computed-evaluasi-hover-simpan.elements.finalisasi.cls: 'btn btn--primary' -> 'btn btn--primary btn--blocked'",
+    "computed-evaluasi-hover-simpan.elements.finalisasi.contrastTextOnBg: 8.92 -> 6.32",
+    "computed-evaluasi-hover-simpan.elements.finalisasi.rect.w: 241.16 -> 243.16",
+    "computed-evaluasi-hover-simpan.elements.finalisasi.styles.backgroundColor: 'rgb(139, 30, 63)' -> 'rgb(251, 246, 248)'",
+    "computed-evaluasi-hover-simpan.elements.finalisasi.styles.borderTopColor: 'rgb(255, 255, 255)' -> 'rgb(201, 181, 190)'",
+    "computed-evaluasi-hover-simpan.elements.finalisasi.styles.borderTopWidth: '0px' -> '1px'",
+    "computed-evaluasi-hover-simpan.elements.finalisasi.styles.color: 'rgb(255, 255, 255)' -> 'rgb(98, 89, 93)'",
+    "computed-evaluasi-hover-simpan.elements.finalisasi.styles.cursor: 'pointer' -> 'not-allowed'"
+  ],
+  "computed-evaluasi-hover-finalisasi.json": [
+    "computed-evaluasi-hover-finalisasi.elements.finalisasi.cls: 'btn btn--primary' -> 'btn btn--primary btn--blocked'",
+    "computed-evaluasi-hover-finalisasi.elements.finalisasi.contrastTextOnBg: 12.5 -> 6.32",
+    "computed-evaluasi-hover-finalisasi.elements.finalisasi.rect.w: 241.16 -> 243.16",
+    "computed-evaluasi-hover-finalisasi.elements.finalisasi.styles.backgroundColor: 'rgb(100, 20, 45)' -> 'rgb(251, 246, 248)'",
+    "computed-evaluasi-hover-finalisasi.elements.finalisasi.styles.borderTopColor: 'rgb(255, 255, 255)' -> 'rgb(201, 181, 190)'",
+    "computed-evaluasi-hover-finalisasi.elements.finalisasi.styles.borderTopWidth: '0px' -> '1px'",
+    "computed-evaluasi-hover-finalisasi.elements.finalisasi.styles.color: 'rgb(255, 255, 255)' -> 'rgb(98, 89, 93)'",
+    "computed-evaluasi-hover-finalisasi.elements.finalisasi.styles.cursor: 'pointer' -> 'not-allowed'"
+  ],
+  "computed-evaluasi-390.json": [
+    "computed-evaluasi-390.elements.finalisasi.cls: 'btn btn--primary' -> 'btn btn--primary btn--blocked'",
+    "computed-evaluasi-390.elements.finalisasi.contrastTextOnBg: 8.92 -> 6.32",
+    "computed-evaluasi-390.elements.finalisasi.styles.backgroundColor: 'rgb(139, 30, 63)' -> 'rgb(251, 246, 248)'",
+    "computed-evaluasi-390.elements.finalisasi.styles.borderTopColor: 'rgb(255, 255, 255)' -> 'rgb(201, 181, 190)'",
+    "computed-evaluasi-390.elements.finalisasi.styles.borderTopWidth: '0px' -> '1px'",
+    "computed-evaluasi-390.elements.finalisasi.styles.color: 'rgb(255, 255, 255)' -> 'rgb(98, 89, 93)'",
+    "computed-evaluasi-390.elements.finalisasi.styles.cursor: 'pointer' -> 'not-allowed'"
+  ]
+}

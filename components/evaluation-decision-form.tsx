@@ -217,7 +217,11 @@ export function EvaluationDecisionForm({
                 Simpan draf evaluasi
               </button>
               <BlockedActionButton
-                className="btn btn--primary"
+                className={
+                  overall.status !== "ready_for_collective_evaluation"
+                    ? "btn btn--primary btn--blocked"
+                    : "btn btn--primary"
+                }
                 type="submit"
                 formAction={finalizeCollectiveEvaluation}
                 blocked={overall.status !== "ready_for_collective_evaluation"}

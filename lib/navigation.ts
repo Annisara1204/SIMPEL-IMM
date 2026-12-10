@@ -142,7 +142,7 @@ export function isActiveNav(pathname: string, href: string): boolean {
 /** Segmen path → label menu, untuk breadcrumb topbar. */
 export function breadcrumbLabel(pathname: string): string {
   if (pathname === "/") return "Dashboard";
-  if (pathname === "/dashboard") return "Ringkasan";
+  if (pathname === "/dashboard") return "Dashboard";
   const destination = navDestinations.find(
     (item) => pathname === item.href || pathname.startsWith(`${item.href}?`),
   );

@@ -48,7 +48,7 @@ export default async function InstructorProfilesPage() {
       <div className="users-heading">
         <div>
           <p className="login-eyebrow">PROFIL INSTRUKTUR</p>
-          <h1>Daftar Instruktur</h1>
+          <h1>Profil Instruktur</h1>
           <p>Nama lengkap dan foto instruktur yang sudah mengisi profil.</p>
         </div>
         <span className="tag">UNTUK PENGGUNA MASUK</span>

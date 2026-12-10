@@ -561,7 +561,7 @@ export default async function CollectiveEvaluationPage({
       <div className="users-heading">
         <div>
           <p className="login-eyebrow">EVALUASI KOLEKTIF</p>
-          <h1>Rekap dan Evaluasi DAD</h1>
+          <h1>Evaluasi Kolektif</h1>
           <p>
             Agregasi skor Observer terpisah dari nilai sumber; keputusan
             kelulusan tetap ditetapkan melalui pembahasan kolektif.

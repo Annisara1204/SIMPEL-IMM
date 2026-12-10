@@ -76,7 +76,7 @@ export default async function UsersPage({
       <div className="users-heading">
         <div>
           <p className="login-eyebrow">PENGELOLAAN AKUN</p>
-          <h1>Pengguna dan role</h1>
+          <h1>Pengguna</h1>
           <p>
             Kelola akun, tetapkan role, lalu tugaskan subrole Instruktur per
             kegiatan.

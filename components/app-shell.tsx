@@ -42,43 +42,43 @@ const PROFESSIONAL_MENU: NavItem[] = [
   { label: "Dashboard", icon: LayoutDashboard, group: "MENU UTAMA" },
 ];
 const menuByRole: Record<AppRole, NavItem[]> = {
-  public: [{ label: "Dashboard", icon: LayoutDashboard, group: "INFORMASI" }],
+  public: [{ label: "Dashboard", icon: LayoutDashboard, group: "MENU UTAMA" }],
   admin_system: [
     ...PROFESSIONAL_MENU,
-    { label: "Kegiatan DAD", icon: CalendarDays, group: "MENU UTAMA" },
-    { label: "Peserta", icon: UserRound, group: "MENU UTAMA" },
-    { label: "Seleksi Komisariat", icon: ClipboardCheck, group: "MENU UTAMA" },
-    { label: "Observasi", icon: Eye, group: "PENILAIAN & LAPORAN" },
+    { label: "Kegiatan DAD", icon: CalendarDays, group: "KEGIATAN" },
+    { label: "Peserta", icon: UserRound, group: "KEGIATAN" },
+    { label: "Seleksi Komisariat", icon: ClipboardCheck, group: "KEGIATAN" },
+    { label: "Kerangka DAD", icon: FileText, group: "PENILAIAN" },
+    {
+      label: "Pengaturan Penilaian",
+      icon: SlidersHorizontal,
+      group: "PENILAIAN",
+    },
+    { label: "Observasi", icon: Eye, group: "PENILAIAN" },
     {
       label: "Evaluasi Kolektif",
       icon: MessagesSquare,
-      group: "PENILAIAN & LAPORAN",
-    },
-    {
-      label: "Laporan & Rapor",
-      icon: ClipboardList,
-      group: "PENILAIAN & LAPORAN",
-    },
-    {
-      label: "Peringkat Peserta",
-      icon: Trophy,
-      group: "PENILAIAN & LAPORAN",
+      group: "PENILAIAN",
     },
     {
       label: "Analitik & Rekap",
       icon: BarChart3,
-      group: "PENILAIAN & LAPORAN",
+      group: "LAPORAN",
     },
-    { label: "Analisis Bukti", icon: ScanText, group: "PENILAIAN & LAPORAN" },
-    { label: "Impor Hasil Tes", icon: Upload, group: "PENILAIAN & LAPORAN" },
+    { label: "Analisis Bukti", icon: ScanText, group: "LAPORAN" },
+    {
+      label: "Peringkat Peserta",
+      icon: Trophy,
+      group: "LAPORAN",
+    },
+    {
+      label: "Laporan & Rapor",
+      icon: ClipboardList,
+      group: "LAPORAN",
+    },
+    { label: "Impor Hasil Tes", icon: Upload, group: "LAPORAN" },
     { label: "Pengguna", icon: GraduationCap, group: "PENGATURAN & MASTER" },
     { label: "Komisariat", icon: Building2, group: "PENGATURAN & MASTER" },
-    {
-      label: "Pengaturan Penilaian",
-      icon: SlidersHorizontal,
-      group: "PENGATURAN & MASTER",
-    },
-    { label: "Kerangka DAD", icon: FileText, group: "PENGATURAN & MASTER" },
     {
       label: "Pengaturan Pengingat",
       icon: BellRing,
@@ -87,49 +87,48 @@ const menuByRole: Record<AppRole, NavItem[]> = {
   ],
   bidang_kader: [
     ...PROFESSIONAL_MENU,
+    { label: "Kerangka DAD", icon: FileText, group: "PENILAIAN" },
     {
       label: "Pengaturan Penilaian",
       icon: SlidersHorizontal,
-      group: "PEMANTAUAN",
+      group: "PENILAIAN",
     },
-    { label: "Kerangka DAD", icon: FileText, group: "PEMANTAUAN" },
     {
       label: "Evaluasi Kolektif",
       icon: MessagesSquare,
-      group: "DATA & LAPORAN",
+      group: "PENILAIAN",
     },
-    { label: "Analitik & Rekap", icon: BarChart3, group: "DATA & LAPORAN" },
-    { label: "Laporan & Rapor", icon: ClipboardList, group: "DATA & LAPORAN" },
+    { label: "Analitik & Rekap", icon: BarChart3, group: "LAPORAN" },
+    { label: "Laporan & Rapor", icon: ClipboardList, group: "LAPORAN" },
   ],
   observer: [
     ...PROFESSIONAL_MENU,
-    { label: "Kegiatan DAD", icon: CalendarDays, group: "MENU UTAMA" },
-    { label: "Peserta", icon: UserRound, group: "MENU UTAMA" },
-    { label: "Observasi", icon: Eye, group: "PEMANTAUAN" },
-    { label: "Peringkat Peserta", icon: Trophy, group: "PEMANTAUAN" },
-    { label: "Kerangka DAD", icon: FileText, group: "PEMANTAUAN" },
-    { label: "Seleksi Komisariat", icon: ClipboardCheck, group: "PEMANTAUAN" },
+    { label: "Kegiatan DAD", icon: CalendarDays, group: "KEGIATAN" },
+    { label: "Peserta", icon: UserRound, group: "KEGIATAN" },
+    { label: "Seleksi Komisariat", icon: ClipboardCheck, group: "KEGIATAN" },
+    { label: "Kerangka DAD", icon: FileText, group: "PENILAIAN" },
+    { label: "Observasi", icon: Eye, group: "PENILAIAN" },
+    { label: "Peringkat Peserta", icon: Trophy, group: "LAPORAN" },
   ],
   instruktur: [
     ...PROFESSIONAL_MENU,
-    { label: "Profil Peserta", icon: UserRound, group: "MENU UTAMA" },
-    { label: "Profil Instruktur", icon: GraduationCap, group: "MENU UTAMA" },
+    { label: "Profil Peserta", icon: UserRound, group: "KEGIATAN" },
+    { label: "Kerangka DAD", icon: FileText, group: "PENILAIAN" },
     { label: "Observasi", icon: Eye, group: "PENILAIAN" },
     { label: "Evaluasi Kolektif", icon: MessagesSquare, group: "PENILAIAN" },
-    { label: "Peringkat Peserta", icon: Trophy, group: "PENILAIAN" },
-    { label: "Laporan & Rapor", icon: ClipboardList, group: "PENILAIAN" },
-    { label: "Kerangka DAD", icon: FileText, group: "PENILAIAN" },
+    { label: "Peringkat Peserta", icon: Trophy, group: "LAPORAN" },
+    { label: "Laporan & Rapor", icon: ClipboardList, group: "LAPORAN" },
   ],
   komisariat: [
     ...PROFESSIONAL_MENU,
-    { label: "Pengajuan Peserta", icon: Upload, group: "MENU UTAMA" },
+    { label: "Pengajuan Peserta", icon: Upload, group: "KEGIATAN" },
   ],
   peserta: [
     ...PROFESSIONAL_MENU,
     {
       label: "Laporan & Rapor",
       icon: ClipboardList,
-      group: "INFORMASI PRIBADI",
+      group: "LAPORAN",
     },
   ],
 };
@@ -154,15 +153,11 @@ export function AppShell({
         ? menuByRole[role]
         : [
             ...menuByRole[role],
-            ...(role === "instruktur"
-              ? []
-              : [
-                  {
-                    label: "Profil Instruktur",
-                    icon: GraduationCap,
-                    group: "INFORMASI",
-                  },
-                ]),
+            {
+              label: "Profil Instruktur",
+              icon: GraduationCap,
+              group: "INFORMASI",
+            },
             { label: "Profil saya", icon: UserRound, group: "AKUN" },
           ];
   const groups = [...new Set(items.map((item) => item.group))];

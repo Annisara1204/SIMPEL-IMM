@@ -109,7 +109,7 @@ export default async function CommissariatApplicationsPage() {
       <div className="users-heading">
         <div>
           <p className="login-eyebrow">RUANG KERJA KOMISARIAT</p>
-          <h1>Pengajuan peserta</h1>
+          <h1>Pengajuan Peserta</h1>
           <p>Kirim profil peserta dan berkas untuk seleksi kegiatan.</p>
         </div>
         <span className="tag">{commissariat?.name ?? "Komisariat"}</span>

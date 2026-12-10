@@ -294,7 +294,7 @@ export default async function EvidenceAnalysisPage({ searchParams }: Props) {
       <div className="users-heading">
         <div>
           <p className="login-eyebrow">DATA &amp; LAPORAN</p>
-          <h1>Analisis Bukti Observasi</h1>
+          <h1>Analisis Bukti</h1>
           <p>
             Rekap kode dari bukti observasi dan draf ringkasan per peserta.
             Hanya Admin Sistem dan koordinator kegiatan yang dapat mengakses.

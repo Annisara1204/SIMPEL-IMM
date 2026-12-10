@@ -105,7 +105,7 @@ export default async function ReportingPage({ searchParams }: Props) {
   if (!selectedEvent)
     return (
       <div className="users-page">
-        <h1>Laporan dan Rapor</h1>
+        <h1>Laporan &amp; Rapor</h1>
         <DataUnavailable />
       </div>
     );

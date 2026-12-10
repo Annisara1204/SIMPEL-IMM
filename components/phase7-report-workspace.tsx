@@ -892,7 +892,7 @@ export function Phase7ReportWorkspace(props: Props) {
     if (!participantReport)
       return (
         <div className="users-page">
-          <h1>Rapor Saya</h1>
+          <h1>Laporan &amp; Rapor</h1>
           <p className="notice">
             {reportError ??
               "Rapor belum diterbitkan. Setelah diterbitkan, rapor akan tampil di sini."}
@@ -942,7 +942,7 @@ export function Phase7ReportWorkspace(props: Props) {
       <div className="users-heading">
         <div>
           <p className="login-eyebrow">LAPORAN, RAPOR & EKSPOR</p>
-          <h1>Laporan dan Rapor DAD</h1>
+          <h1>Laporan &amp; Rapor</h1>
           <p>
             Hasil resmi berasal dari snapshot final. Rapor web ini ringkas; PDF
             tetap lengkap.

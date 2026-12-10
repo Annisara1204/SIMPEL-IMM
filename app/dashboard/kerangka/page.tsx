@@ -41,7 +41,7 @@ export default async function CompetencyFrameworkPage() {
     return (
       <div className="users-page">
         <section className="event-manage-card">
-          <h1>Kerangka Kompetensi DAD</h1>
+          <h1>Kerangka DAD</h1>
           <p>Kerangka belum siap. Hubungi Admin sistem.</p>
         </section>
       </div>
@@ -63,7 +63,7 @@ export default async function CompetencyFrameworkPage() {
     return (
       <div className="users-page">
         <section className="event-manage-card">
-          <h1>Kerangka Kompetensi DAD</h1>
+          <h1>Kerangka DAD</h1>
           <p>Versi trial belum tersedia.</p>
         </section>
       </div>

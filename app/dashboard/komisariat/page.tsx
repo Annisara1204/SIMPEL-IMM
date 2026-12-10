@@ -57,7 +57,7 @@ export default async function CommissariatsPage({
       <div className="users-heading">
         <div>
           <p className="login-eyebrow">PENGELOLAAN DATA</p>
-          <h1>Daftar Komisariat</h1>
+          <h1>Komisariat</h1>
           <p>
             Tambah, ganti nama, atau nonaktifkan Komisariat. Entri yang
             dinonaktifkan tetap tersimpan untuk menjaga riwayat.

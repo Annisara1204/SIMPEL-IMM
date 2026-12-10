@@ -14,7 +14,7 @@
     var(--color-primary-dark)
   );
   border-right: 1px solid var(--color-primary-dark);
-  color: #fbe9ee;
+  color: var(--color-on-primary);
   padding: 16px 14px 14px;
   display: flex;
   flex-direction: column;
@@ -28,7 +28,7 @@
    putih terhadap maroon melampaui 3:1 untuk indikator fokus. */
 .sidebar :focus-visible,
 .topbar :focus-visible {
-  outline-color: #ffffff;
+  outline-color: var(--color-surface);
 }
 
 .brand {
@@ -41,7 +41,7 @@
 .brand-mark {
   height: 38px;
   width: 38px;
-  border-radius: 12px;
+  border-radius: var(--radius-xl);
   background: linear-gradient(
     135deg,
     var(--color-primary),
@@ -76,21 +76,21 @@
 }
 
 .brand strong {
-  color: #ffffff;
+  color: var(--color-surface);
 }
 
 .brand small {
   display: block;
-  color: #e8b7c6;
-  font-size: 10px;
+  color: var(--color-on-primary-muted);
+  font-size: var(--font-size-10);
   letter-spacing: 1.25px;
   margin-top: 3px;
   font-weight: 700;
 }
 
 .event-switch {
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgb(from var(--color-surface) r g b / 0.18);
+  background: rgb(from var(--color-surface) r g b / 0.08);
   border-radius: var(--radius-md);
   padding: 9px 11px;
   display: flex;
@@ -103,8 +103,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.18);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 4px rgb(from var(--color-surface) r g b / 0.18);
 }
 
 .event-switch div {
@@ -114,8 +114,8 @@
 
 .event-switch small {
   display: block;
-  color: #e8b7c6;
-  font-size: 10px;
+  color: var(--color-on-primary-muted);
+  font-size: var(--font-size-10);
   font-weight: 700;
   letter-spacing: 0.65px;
 }
@@ -123,7 +123,7 @@
 .event-switch strong {
   display: block;
   font-size: 13px;
-  color: #ffffff;
+  color: var(--color-surface);
   margin-top: 3px;
   white-space: nowrap;
 }
@@ -134,8 +134,8 @@
 
 .nav-group > p,
 .nav-group-details > summary {
-  font-size: 10px;
-  color: #e8b7c6;
+  font-size: var(--font-size-10);
+  color: var(--color-on-primary-muted);
   font-weight: 700;
   letter-spacing: 0.08em;
   margin: 0 10px 4px;
@@ -168,7 +168,7 @@
 .nav-link {
   border: 0;
   background: transparent;
-  color: #fbe9ee;
+  color: var(--color-on-primary);
   text-decoration: none;
   width: 100%;
   min-height: 36px;
@@ -187,13 +187,13 @@
 }
 
 .nav-link:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background: rgb(from var(--color-surface) r g b / 0.1);
+  color: var(--color-surface);
 }
 
 .nav-link.active {
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  background: rgb(from var(--color-surface) r g b / 0.16);
+  color: var(--color-surface);
   font-weight: 700;
 }
 
@@ -202,17 +202,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #e8b7c6;
+  color: var(--color-on-primary-muted);
   flex: 0 0 17px;
 }
 
 .active .nav-icon {
-  color: #ffffff;
+  color: var(--color-surface);
 }
 
 .sidebar-bottom {
   margin-top: auto;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid rgb(from var(--color-surface) r g b / 0.18);
   padding: 17px 2px 1px;
   display: flex;
   align-items: center;
@@ -226,8 +226,8 @@
 
 .sidebar-bottom small {
   display: block;
-  color: #e8b7c6;
-  font-size: 10px;
+  color: var(--color-on-primary-muted);
+  font-size: var(--font-size-10);
   margin-top: 3px;
 }
 
@@ -273,17 +273,17 @@
   justify-content: center;
   width: 36px;
   min-height: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgb(from var(--color-surface) r g b / 0.35);
   border-radius: var(--radius-md);
   background: transparent;
-  color: #fbe9ee;
+  color: var(--color-on-primary);
   cursor: pointer;
   flex: 0 0 auto;
 }
 
 .sidebar-toggle:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  background: rgb(from var(--color-surface) r g b / 0.12);
+  color: var(--color-surface);
 }
 
 @media (max-width: 760px) {
@@ -344,27 +344,27 @@
 
 .breadcrumb {
   font-size: 13px;
-  color: #fbe9ee;
+  color: var(--color-on-primary);
 }
 
 .breadcrumb span {
   padding: 0 9px;
-  color: #e8b7c6;
+  color: var(--color-on-primary-muted);
 }
 
 .breadcrumb b {
-  color: #ffffff;
+  color: var(--color-surface);
   font-weight: 600;
 }
 
 .topbar .btn--outline {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.55);
-  color: #ffffff;
+  background: rgb(from var(--color-surface) r g b / 0.12);
+  border-color: rgb(from var(--color-surface) r g b / 0.55);
+  color: var(--color-surface);
 }
 
 .topbar .btn--outline:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgb(from var(--color-surface) r g b / 0.22);
 }
 
 .topbar-right,
@@ -397,11 +397,11 @@
   font:
     600 13px var(--font-dm-sans),
     sans-serif;
-  color: #ffffff;
+  color: var(--color-surface);
 }
 
 .profile small {
-  color: #fbe9ee;
+  color: var(--color-on-primary);
   font-size: 11px;
   display: block;
   margin-top: 2px;

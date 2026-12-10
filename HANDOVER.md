@@ -12,6 +12,13 @@ Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMP
 
 Alur lengkap proses rapor HKI sampai 5 Desember 2026 ada di `docs/ALUR-PROSES-RAPOR-HKI-DESEMBER-2026.md`.
 
+## Sesi 11 Desember 2026 — Batch CSS-4: drift token (commit lokal terpisah)
+
+- Baseline baru dari `2a34f51`. Keputusan D4-1 sampai D4-6 di kontrak sebelum kode disentuh; tokenisasi mekanis oleh skrip sekali pakai `batch-css-4/tokenize.py` lalu diff dibaca baris per baris.
+- Hasil: hex di luar token tersisa 1 pengecualian tercatat (`#241a1f14` bayangan sticky, D4-4); `#ffffff` menjadi `var(--color-surface)`, tint maroon menjadi token baru `--color-on-primary`/`--color-on-primary-muted`; radius px seskala dan 4/7/9px kini token (7 token baru, nilai sama persis; pengecualian tercatat hanya `border-radius: 2px` titik eyebrow dan `50%` lingkaran); font 9px/10px kini `--font-size-9/10`; `rgba(255,255,255,alpha)` shell menjadi rgb-relatif dari token surface (serialisasi computed berubah format menjadi `color(srgb 1 1 1 / alpha)`, kanal dan alpha sama, screenshot 0 piksel). Sembilan permukaan lokal identik piksel sebelum/sesudah; computed diff hanya 24 entri serialisasi itu. `npm run check` exit 0 (153 tes), `npm run build` exit 0, `lib/phase7-files.ts` tidak disentuh. Pemeriksa independen Z1-Z7 semuanya TERBUKTI.
+- Belum teruji apa adanya: `.rubric-selected-description` radius 4px tidak hadir hidup pada tangkapan sesi ini (terbukti dari nilai token yang sama); sebagian tint alpha (border/latar event-switch) hanya tercakup screenshot identik, bukan label computed tersendiri.
+- Rollback: `git revert <hash commit Batch CSS-4>`. Lanjut otomatis ke Batch CSS-5 konsolidasi responsive terakhir.
+
 ## Sesi 11 Desember 2026 — Batch CSS-3: satukan pola hidup paralel (commit lokal terpisah)
 
 - Baseline baru dari `93fd407` di `docs/implementation-evidence-2026-12-11/batch-css-3/baseline/` (18 permukaan lokal termasuk observasi dengan kartu terbuka). Keputusan D3-1 sampai D3-12 di kontrak sebelum kode disentuh.

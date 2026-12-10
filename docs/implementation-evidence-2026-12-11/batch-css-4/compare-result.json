@@ -1,0 +1,43 @@
+{
+  "computed-dashboard-1280.json": [
+    "computed-dashboard-1280.elements.btnOutline.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.12)' -> 'color(srgb 1 1 1 / 0.12)'",
+    "computed-dashboard-1280.elements.btnOutline.first.styles.borderTopColor: 'rgba(255, 255, 255, 0.55)' -> 'color(srgb 1 1 1 / 0.55)'",
+    "computed-dashboard-1280.elements.navLink.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.16)' -> 'color(srgb 1 1 1 / 0.16)'",
+    "computed-dashboard-1280.elements.navLinkActive.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.16)' -> 'color(srgb 1 1 1 / 0.16)'"
+  ],
+  "computed-impor-1280.json": [
+    "computed-impor-1280.elements.btnOutline.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.12)' -> 'color(srgb 1 1 1 / 0.12)'",
+    "computed-impor-1280.elements.btnOutline.first.styles.borderTopColor: 'rgba(255, 255, 255, 0.55)' -> 'color(srgb 1 1 1 / 0.55)'",
+    "computed-impor-1280.elements.navLinkActive.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.16)' -> 'color(srgb 1 1 1 / 0.16)'"
+  ],
+  "computed-kegiatan-1280.json": [
+    "computed-kegiatan-1280.elements.btnOutline.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.12)' -> 'color(srgb 1 1 1 / 0.12)'",
+    "computed-kegiatan-1280.elements.btnOutline.first.styles.borderTopColor: 'rgba(255, 255, 255, 0.55)' -> 'color(srgb 1 1 1 / 0.55)'",
+    "computed-kegiatan-1280.elements.navLinkActive.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.16)' -> 'color(srgb 1 1 1 / 0.16)'"
+  ],
+  "computed-kerangka-1280.json": [
+    "computed-kerangka-1280.elements.btnOutline.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.12)' -> 'color(srgb 1 1 1 / 0.12)'",
+    "computed-kerangka-1280.elements.btnOutline.first.styles.borderTopColor: 'rgba(255, 255, 255, 0.55)' -> 'color(srgb 1 1 1 / 0.55)'",
+    "computed-kerangka-1280.elements.navLinkActive.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.16)' -> 'color(srgb 1 1 1 / 0.16)'"
+  ],
+  "computed-login-1280.json": [],
+  "computed-observasi-1280.json": [
+    "computed-observasi-1280.elements.btnOutline.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.12)' -> 'color(srgb 1 1 1 / 0.12)'",
+    "computed-observasi-1280.elements.btnOutline.first.styles.borderTopColor: 'rgba(255, 255, 255, 0.55)' -> 'color(srgb 1 1 1 / 0.55)'",
+    "computed-observasi-1280.elements.navLinkActive.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.16)' -> 'color(srgb 1 1 1 / 0.16)'"
+  ],
+  "computed-pengguna-1280.json": [
+    "computed-pengguna-1280.elements.btnOutline.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.12)' -> 'color(srgb 1 1 1 / 0.12)'",
+    "computed-pengguna-1280.elements.btnOutline.first.styles.borderTopColor: 'rgba(255, 255, 255, 0.55)' -> 'color(srgb 1 1 1 / 0.55)'",
+    "computed-pengguna-1280.elements.navLinkActive.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.16)' -> 'color(srgb 1 1 1 / 0.16)'"
+  ],
+  "computed-peserta-1280.json": [
+    "computed-peserta-1280.elements.btnOutline.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.12)' -> 'color(srgb 1 1 1 / 0.12)'",
+    "computed-peserta-1280.elements.btnOutline.first.styles.borderTopColor: 'rgba(255, 255, 255, 0.55)' -> 'color(srgb 1 1 1 / 0.55)'",
+    "computed-peserta-1280.elements.navLinkActive.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.16)' -> 'color(srgb 1 1 1 / 0.16)'"
+  ],
+  "computed-publik-1280.json": [
+    "computed-publik-1280.elements.navLink.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.16)' -> 'color(srgb 1 1 1 / 0.16)'",
+    "computed-publik-1280.elements.navLinkActive.first.styles.backgroundColor: 'rgba(255, 255, 255, 0.16)' -> 'color(srgb 1 1 1 / 0.16)'"
+  ]
+}

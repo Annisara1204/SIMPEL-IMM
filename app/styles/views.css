@@ -33,7 +33,7 @@
 }
 
 .metric-row span {
-  font-size: 9px;
+  font-size: var(--font-size-9);
   color: var(--muted);
 }
 
@@ -44,7 +44,7 @@
 }
 
 .privacy-note {
-  font-size: 9px;
+  font-size: var(--font-size-9);
   color: var(--muted);
 }
 
@@ -61,7 +61,7 @@
   justify-content: space-between;
   border-top: 1px solid var(--color-border-soft);
   padding: 10px 0;
-  font-size: 10px;
+  font-size: var(--font-size-10);
   color: var(--color-label);
 }
 
@@ -85,7 +85,7 @@
   place-items: center;
   background: var(--color-primary-soft);
   color: var(--color-primary);
-  font-size: 10px;
+  font-size: var(--font-size-10);
   font-weight: 700;
 }
 
@@ -159,7 +159,7 @@
 .role-edit-form select {
   min-width: 145px;
   flex: 1;
-  border-radius: 7px;
+  border-radius: var(--radius-7);
   padding: 0 8px;
 }
 
@@ -217,7 +217,7 @@
 .login-mark {
   width: 42px;
   height: 42px;
-  border-radius: 12px;
+  border-radius: var(--radius-xl);
   background: var(--color-primary);
   color: var(--color-surface);
   display: grid;
@@ -292,7 +292,7 @@
   background: var(--color-primary);
   color: var(--color-surface);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-weight: 700;
   cursor: pointer;
 }
@@ -302,7 +302,7 @@
   background: var(--color-danger-soft);
   color: var(--color-danger);
   padding: 10px;
-  border-radius: 7px;
+  border-radius: var(--radius-7);
   font-size: 13px;
 }
 
@@ -409,7 +409,7 @@
 
 .event-edit-form select {
   width: 100%;
-  border-radius: 7px;
+  border-radius: var(--radius-7);
   padding: 0 10px;
 }
 
@@ -445,7 +445,7 @@
   gap: 12px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   padding: 16px;
   margin: 0 0 18px;
 }
@@ -479,7 +479,7 @@
   background: var(--color-success-soft);
   color: var(--color-success-deep);
   border: 1px solid var(--color-success-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 11px 14px;
   font-size: 13px;
 }
@@ -492,7 +492,7 @@
 .participant-profile-form select,
 .participant-edit-form select {
   width: 100%;
-  border-radius: 7px;
+  border-radius: var(--radius-7);
   padding: 0 10px;
 }
 
@@ -524,7 +524,7 @@
   padding: 12px;
   background: var(--color-surface-soft);
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .participant-edit-form > * {
@@ -571,12 +571,12 @@
   object-fit: cover;
   object-position: top;
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--color-surface-soft);
 }
 
 .photo-missing {
-  font-size: 10px;
+  font-size: var(--font-size-10);
   color: var(--muted-warm);
 }
 
@@ -591,7 +591,7 @@
 .participant-profile-form label small,
 .participant-edit-form label small {
   white-space: normal;
-  font-size: 10px;
+  font-size: var(--font-size-10);
   font-weight: 400;
   color: var(--muted-warm);
   line-height: 1.4;
@@ -612,7 +612,7 @@
 
 .rubric-aspect {
   border: 1px solid var(--color-border);
-  border-radius: 9px;
+  border-radius: var(--radius-9);
   padding: 14px;
   margin: 12px 0;
   background: var(--color-surface);
@@ -678,7 +678,7 @@
   margin: 14px 0;
   padding: 14px;
   border: 1px solid var(--color-border);
-  border-radius: 9px;
+  border-radius: var(--radius-9);
   background: var(--color-surface-soft);
 }
 
@@ -728,7 +728,7 @@
 .assignment-box select {
   height: 36px;
   border: 1px solid var(--color-border-input);
-  border-radius: 7px;
+  border-radius: var(--radius-7);
   padding: 0 9px;
   background: var(--color-surface);
 }
@@ -890,7 +890,7 @@
 
 .observation-participant {
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
   padding: 8px 14px;
   margin-bottom: 8px;
@@ -1055,7 +1055,7 @@
   grid-column: 1/-1;
   border-top: 1px solid var(--color-border-soft);
   padding-top: 5px;
-  font-size: 10px;
+  font-size: var(--font-size-10);
 }
 
 .observation-history summary {
@@ -1077,7 +1077,7 @@
   flex-wrap: wrap;
   margin: 12px 0;
   padding: 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-surface-soft);
   color: var(--color-label);
   font-size: 12px;
@@ -1096,7 +1096,7 @@
   gap: 4px;
   margin: 12px 0;
   padding: 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-primary-wash);
   color: var(--color-primary);
 }
@@ -1141,7 +1141,7 @@
 .import-columns select,
 .import-review select {
   width: 100%;
-  border-radius: 7px;
+  border-radius: var(--radius-7);
   padding: 0 9px;
 }
 
@@ -1155,7 +1155,7 @@
 .import-columns {
   margin-top: 16px;
   padding: 15px;
-  border-radius: 9px;
+  border-radius: var(--radius-9);
   background: var(--color-surface-soft);
 }
 
@@ -1190,7 +1190,7 @@
   display: block;
   max-width: 240px;
   color: var(--color-warning);
-  font-size: 10px;
+  font-size: var(--font-size-10);
   line-height: 1.4;
   margin-top: 5px;
 }
@@ -1199,7 +1199,7 @@
   margin: 12px 0;
   padding: 13px;
   border: 1px solid var(--color-primary-border);
-  border-radius: 9px;
+  border-radius: var(--radius-9);
   background: var(--color-primary-wash);
 }
 
@@ -1269,7 +1269,7 @@
   flex-wrap: wrap;
   margin: 14px 0;
   padding: 14px;
-  border-radius: 9px;
+  border-radius: var(--radius-9);
   background: var(--color-surface-soft);
 }
 
@@ -1293,13 +1293,13 @@
   min-height: 36px;
   max-width: 100%;
   border: 1px solid var(--color-border-input);
-  border-radius: 7px;
+  border-radius: var(--radius-7);
   padding: 6px;
   background: var(--color-surface);
 }
 
 .application-file-form small {
-  font-size: 10px;
+  font-size: var(--font-size-10);
   font-weight: 400;
   color: var(--muted-warm);
 }
@@ -1323,7 +1323,7 @@
 
 .application-actions > span,
 .application-cancel-form small {
-  font-size: 10px;
+  font-size: var(--font-size-10);
   color: var(--muted-warm);
 }
 
@@ -1392,7 +1392,7 @@
 .observer-decision-form textarea {
   width: 100%;
   border: 1px solid var(--color-border-input);
-  border-radius: 7px;
+  border-radius: var(--radius-7);
   padding: 8px;
   background: var(--color-surface);
   color: var(--ink);
@@ -1414,7 +1414,7 @@
 
 .observer-decision-summary {
   padding: 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-surface-soft);
   font-size: 12px;
 }
@@ -1428,7 +1428,7 @@
   margin-top: 14px;
   padding: 14px;
   background: var(--color-surface-soft);
-  border-radius: 9px;
+  border-radius: var(--radius-9);
 }
 
 .published-results h3 {
@@ -1611,9 +1611,9 @@
 
 .score-category {
   display: inline-block;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 3px 7px;
-  font-size: 10px;
+  font-size: var(--font-size-10);
 }
 
 .score-category.development {
@@ -1712,7 +1712,7 @@
   background: var(--color-success-soft);
   color: var(--color-success-deep);
   border: 1px solid var(--color-success-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 11px 14px;
   font-size: 13px;
 }
@@ -1733,7 +1733,7 @@
   width: 100%;
   resize: vertical;
   border: 1px solid var(--color-border-input);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 10px 12px;
   font: inherit;
   font-size: 14px;
@@ -1769,7 +1769,7 @@
   width: 112px;
   height: 112px;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: var(--radius-xl);
   border: 1px solid var(--color-border);
   margin: 4px 0 18px;
 }
@@ -1779,7 +1779,7 @@
   gap: 5px;
   padding: 12px;
   background: var(--color-surface-soft);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   color: var(--muted);
   font-size: 12px;
 }
@@ -1792,7 +1792,7 @@
   height: 44px;
   width: 100%;
   border: 1px solid var(--color-border-input);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 0 12px;
   background: var(--color-surface);
   color: var(--ink);
@@ -1813,7 +1813,7 @@
   width: 100%;
   min-height: 62px;
   border: 1px solid var(--color-border-input);
-  border-radius: 7px;
+  border-radius: var(--radius-7);
   padding: 8px;
   resize: vertical;
   font: inherit;
@@ -1825,7 +1825,7 @@
 .observer-notes-readonly {
   grid-column: 1/-1;
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-surface-soft);
   padding: 10px 12px;
   font-size: 11px;
@@ -1868,7 +1868,7 @@
   margin: 0;
   padding: 8px 10px;
   border-left: 3px solid var(--color-primary);
-  border-radius: 4px;
+  border-radius: var(--radius-4);
   background: var(--color-primary-wash);
   color: var(--color-label);
   font-size: 11px;
@@ -1883,7 +1883,7 @@
   flex-wrap: wrap;
   padding: 10px;
   border: 1px solid var(--color-border-danger);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-danger-soft);
   color: var(--color-danger-ink);
   font-size: 11px;
@@ -1898,7 +1898,7 @@
 .observation-conflict button {
   min-height: 34px;
   border: 1px solid var(--color-primary);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-primary);
   padding: 0 10px;
@@ -1942,7 +1942,7 @@
 .observer-note-editor textarea {
   width: 100%;
   border: 1px solid var(--color-border-input);
-  border-radius: 7px;
+  border-radius: var(--radius-7);
   padding: 8px;
   font: inherit;
   font-size: 12px;
@@ -1951,7 +1951,7 @@
 
 .observer-note-editor > small {
   color: var(--muted-warm);
-  font-size: 10px;
+  font-size: var(--font-size-10);
 }
 
 .observer-notes-readonly {
@@ -1978,7 +1978,7 @@
 
 .observer-notes-readonly article small {
   color: var(--muted-warm);
-  font-size: 10px;
+  font-size: var(--font-size-10);
 }
 
 .competency-framework-page {
@@ -2000,7 +2000,7 @@
 .competency-aspect-card {
   padding: 1rem;
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: var(--radius-2xl);
   background: var(--color-surface-tint);
 }
 
@@ -2032,7 +2032,7 @@
 .competency-rubric-card {
   padding: 1rem;
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: var(--radius-2xl);
   background: var(--color-surface);
 }
 
@@ -2062,7 +2062,7 @@
 .competency-rubric-card dl div {
   padding: 0.7rem;
   background: var(--color-surface-soft);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
 }
 
 .competency-rubric-card dt {
@@ -2100,7 +2100,7 @@
   grid-template-columns: minmax(120px, 0.7fr) 2fr;
   gap: 0.75rem;
   padding: 0.75rem;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--color-surface-soft);
 }
 
@@ -2119,7 +2119,7 @@
 .competency-no-observation {
   margin-top: 0.7rem;
   padding: 0.75rem;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--color-primary-wash);
 }
 
@@ -2135,7 +2135,7 @@
 
 .competency-context-card {
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: var(--radius-2xl);
   padding: 14px;
   background: var(--color-surface);
 }
@@ -2205,7 +2205,7 @@
 .competency-context-mapping {
   min-width: 0;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius-xl);
   padding: 12px;
   background: var(--color-surface-raised);
 }
@@ -2229,7 +2229,7 @@
 
 .competency-context-mapping .badge {
   flex: 0 0 auto;
-  font-size: 10px;
+  font-size: var(--font-size-10);
 }
 
 .competency-context-mapping dl {
@@ -2245,7 +2245,7 @@
 
 .competency-context-mapping dt {
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--font-size-10);
   text-transform: uppercase;
 }
 
@@ -2257,7 +2257,7 @@
 
 .competency-context-guidance {
   padding: 10px;
-  border-radius: 9px;
+  border-radius: var(--radius-9);
   background: var(--color-surface-tint);
   color: var(--ink-soft);
   font-size: 12px;
@@ -2268,7 +2268,7 @@
   max-width: 100%;
   overflow: auto;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius-xl);
 }
 
 .competency-matrix {
@@ -2365,7 +2365,7 @@
 
 .competency-context-footnote {
   padding: 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--color-warning-soft);
   color: var(--color-warning-ink);
   font-size: 12px;
@@ -2376,7 +2376,7 @@
   margin: 14px 0;
   padding: 14px;
   border: 1px solid var(--color-border-strong);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--color-primary-wash);
 }
 
@@ -2402,7 +2402,7 @@
 .framework-rubric-choice {
   min-width: 0;
   border: 1px solid var(--color-border-strong);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 10px;
 }
 
@@ -2475,7 +2475,7 @@
   height: 36px;
   min-width: 0;
   border: 1px solid var(--color-border-input);
-  border-radius: 7px;
+  border-radius: var(--radius-7);
   padding: 0 9px;
 }
 
@@ -2503,7 +2503,7 @@
   gap: 8px;
   min-width: 0;
   border: 1px solid var(--color-border-soft);
-  border-radius: 7px;
+  border-radius: var(--radius-7);
   padding: 9px 10px;
   font-size: 12px;
   line-height: 1.35;
@@ -2527,7 +2527,7 @@
   margin: 8px 0;
   padding: 9px;
   border: 1px solid var(--color-border);
-  border-radius: 9px;
+  border-radius: var(--radius-9);
 }
 
 .assessment-material-row .assessment-event-option {
@@ -2550,9 +2550,9 @@
 
 .assessment-material-link-form select {
   border: 1px solid var(--color-border-input);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 5px;
-  background: white;
+  background: var(--color-surface);
 }
 
 .framework-rubric-apply {
@@ -2679,7 +2679,7 @@
   gap: 7px;
   padding: 12px;
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
 }
 
 .report-aspect-grid .bar-track {
@@ -2712,7 +2712,7 @@
 
 .report-narrative {
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--color-surface-soft);
   padding: 9px 12px;
   margin: 8px 0;
@@ -2738,7 +2738,7 @@
 
 .report-export-group {
   border: 1px solid var(--color-border-soft);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--color-surface-soft);
   padding: 12px 14px 14px;
   min-width: 0;
@@ -2774,7 +2774,7 @@
   min-width: 0;
   max-width: 100%;
   border: 1px solid var(--color-border-input);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 0 10px;
 }
 
@@ -2792,7 +2792,7 @@
 .assessment-penilaian-tab {
   padding: 8px 14px;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--color-surface-soft);
   color: var(--ink);
   font-size: 12px;
@@ -2844,7 +2844,7 @@
   background: transparent;
   color: var(--color-primary);
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 700;
 }
@@ -2885,7 +2885,7 @@
 .event-manage-card .evaluation-moderation-item {
   padding: 0;
   border: 1px solid var(--color-border);
-  border-radius: 9px;
+  border-radius: var(--radius-9);
   background: var(--color-surface-soft);
 }
 
@@ -2929,7 +2929,7 @@
 .evaluation-moderation-body select {
   height: 36px;
   border: 1px solid var(--color-border-input);
-  border-radius: 7px;
+  border-radius: var(--radius-7);
   padding: 0 9px;
   background: var(--color-surface);
 }

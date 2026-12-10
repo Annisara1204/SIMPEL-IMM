@@ -12,6 +12,8 @@
   --color-primary-ink: #7b2038;
   --color-primary-mark: #f1c5d1;
   --color-primary-glow: #8b1e3f12;
+  --color-on-primary: #fbe9ee;
+  --color-on-primary-muted: #e8b7c6;
 
   /* Permukaan dan garis */
   --color-surface: #ffffff;
@@ -56,12 +58,19 @@
   --color-heat-high: #e7f4ec;
 
   /* Bentuk */
+  --radius-4: 4px;
   --radius-sm: 6px;
+  --radius-7: 7px;
   --radius-md: 8px;
+  --radius-9: 9px;
   --radius-lg: 10px;
   --radius-xl: 12px;
   --radius-2xl: 14px;
   --radius-pill: 999px;
+
+  /* Ukuran teks kecil */
+  --font-size-9: 9px;
+  --font-size-10: 10px;
 
   /* Bayangan dan penutup layar */
   --scrim: #64142d55;

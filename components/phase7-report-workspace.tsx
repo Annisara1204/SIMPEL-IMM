@@ -381,17 +381,17 @@ export function Phase7ReportWorkspace(props: Props) {
     }, [finalized]);
   const aspectSummary = useMemo(() => {
     const weightByName = new Map(
-      aspectColumns.map((column) => [column.name, column.weight ?? 0]),
+      aspectColumns.map((column) => [column.name, column.weight]),
     );
     const aspectStats = new Map<
       string,
-      { name: string; weight: number; sum: number; count: number }
+      { name: string; weight: number | null; sum: number; count: number }
     >();
     for (const person of participantSummaries)
       for (const [name, score] of person.aspectScores) {
         const entry = aspectStats.get(name) ?? {
           name,
-          weight: weightByName.get(name) ?? 0,
+          weight: weightByName.get(name) ?? null,
           sum: 0,
           count: 0,
         };
@@ -833,7 +833,7 @@ export function Phase7ReportWorkspace(props: Props) {
       await doAudit("event_report_pdf", { group: groupFilter });
       const aspectsAgg = aspectSummary.map((aspect) => ({
         aspectName: aspect.name,
-        weight: aspect.weight,
+        weight: aspect.weight ?? undefined,
         score: aspect.average,
         scoreOutOf100: (aspect.average / 5) * 100,
       }));
@@ -1043,7 +1043,10 @@ export function Phase7ReportWorkspace(props: Props) {
               aspectSummary.map((aspect) => (
                 <div className="report-aspect-row" key={aspect.name}>
                   <span>
-                    {aspect.name} · {aspect.weight}%
+                    {aspect.name}
+                    {aspect.weight === null
+                      ? " · Bobot belum tersedia"
+                      : ` · ${aspect.weight}%`}
                   </span>
                   <b>{aspect.average.toFixed(1)}/5</b>
                   <div className="bar-track">
@@ -1072,7 +1075,11 @@ export function Phase7ReportWorkspace(props: Props) {
                       {aspectColumns.map((aspect) => (
                         <th key={aspect.id} scope="col">
                           {aspect.name}
-                          <small>Bobot {aspect.weight ?? "—"}%</small>
+                          <small>
+                            {aspect.weight === null
+                              ? "Bobot belum tersedia"
+                              : `Bobot ${aspect.weight}%`}
+                          </small>
                         </th>
                       ))}
                       <th scope="col">Nilai akhir</th>
@@ -1188,7 +1195,8 @@ export function Phase7ReportWorkspace(props: Props) {
                         <td>{observerProgress[0].incomplete_count}</td>
                         <td>
                           {observerProgress[0].expected_submissions
-                            ? `${Math.round(((observerProgress[0].draft_count + observerProgress[0].submitted_count + observerProgress[0].finalized_count) / observerProgress[0].expected_submissions) * 100)}%`
+                            ? // submitted_count dari RPC sudah termasuk slot finalized.
+                              `${Math.round(((observerProgress[0].draft_count + observerProgress[0].submitted_count) / observerProgress[0].expected_submissions) * 100)}%`
                             : "—"}
                         </td>
                       </tr>

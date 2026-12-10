@@ -199,6 +199,86 @@ test("resolveMaterialLabel: nama saat ini menang atas label beku lama", () => {
   );
 });
 
+test("snapshot gabungan tidak mengulang skor gabungan untuk setiap materi", () => {
+  const recap = buildMaterialRecap({
+    versions,
+    minimumCoverage: 80,
+    finalSnapshots: [
+      {
+        rubric_version_ids: [AIK, PERIBADAHAN],
+        snapshot_data: {
+          schemaVersion: 1,
+          aggregationMode: "material_average",
+          materialScores: [
+            {
+              versionId: AIK,
+              label: "Pelatihan v1 · AIK",
+              score: 65,
+              status: "provisional",
+              ready: true,
+              aspects: [{ name: "Disiplin & tanggung jawab", score: 80 }],
+            },
+            {
+              versionId: PERIBADAHAN,
+              label: "Pelatihan v1 · Peribadahan",
+              score: 80,
+              status: "provisional",
+              ready: true,
+              aspects: [{ name: "Nilai Hafalan", score: 80 }],
+            },
+          ],
+          aspects: [
+            { aspectName: "Disiplin & tanggung jawab", scoreOutOf100: 71.5 },
+          ],
+          indicators: [],
+          overall: { score: 71.5 },
+          collective: {},
+        },
+      },
+    ],
+    summaryRows: [],
+  });
+  assert.deepEqual(
+    recap.map((item) => item.score),
+    [65, 80],
+  );
+  assert.ok(recap.every((item) => item.status === "final" && item.ready));
+  assert.equal(recap[0].aspects[0].score, 80);
+});
+
+test("snapshot gabungan tanpa entri materi jatuh ke agregat sementara", () => {
+  const recap = buildMaterialRecap({
+    versions: [versions[0]],
+    minimumCoverage: 80,
+    finalSnapshots: [
+      {
+        rubric_version_ids: [AIK, PERIBADAHAN],
+        snapshot_data: {
+          schemaVersion: 1,
+          aggregationMode: "material_average",
+          materialScores: [],
+          aspects: [],
+          indicators: [],
+          overall: { score: 71.5 },
+          collective: {},
+        },
+      },
+    ],
+    summaryRows: [
+      row({
+        versionId: AIK,
+        aspectId: "a1",
+        aspectName: "Disiplin & tanggung jawab",
+        aspectWeight: 100,
+        indicatorId: "i1",
+        average: 4,
+      }),
+    ],
+  });
+  assert.equal(recap[0].status, "provisional");
+  assert.equal(recap[0].score, 80);
+});
+
 test("snapshot Peribadahan memakai aspek sendiri tanpa digabung ke aspek umum", () => {
   const recap = buildMaterialRecap({
     versions: [versions[1]],

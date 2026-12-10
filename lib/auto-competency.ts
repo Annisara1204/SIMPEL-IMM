@@ -73,7 +73,12 @@ export function buildAutoCompetencyMap({
   const columns = new Map<string, number>();
   const addAspectName = (name: string, weight: number) => {
     const trimmed = name.trim() || "Aspek";
-    if (!columns.has(trimmed)) columns.set(trimmed, Number(weight) || 0);
+    const value = Number(weight) || 0;
+    const existing = columns.get(trimmed);
+    // Kemunculan pertama tanpa bobot tidak boleh mengunci kolom menjadi 0%;
+    // bobot nyata dari kemunculan berikutnya tetap dipakai.
+    if (existing === undefined || (!existing && value > 0))
+      columns.set(trimmed, value);
   };
   for (const row of summaryRows)
     addAspectName(row.aspect_name, row.aspect_weight);

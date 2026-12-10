@@ -284,9 +284,10 @@ export function calculateOverallScore(aspects: AspectAggregate[]) {
         : ("ready_for_collective_evaluation" as const),
     reasons: aspects
       .filter((aspect) => !aspect.valid || aspect.score === null)
-      .map(
-        (aspect) =>
-          `${aspect.aspectName}: coverage ${aspect.coverage.toFixed(1)}% (${aspect.assessedIndicators}/${aspect.coverageDenominator} indikator valid)`,
+      .map((aspect) =>
+        aspect.coverageDenominator === 0
+          ? `${aspect.aspectName}: coverage belum tersedia (0/0 indikator valid)`
+          : `${aspect.aspectName}: coverage ${aspect.coverage.toFixed(1)}% (${aspect.assessedIndicators}/${aspect.coverageDenominator} indikator valid)`,
       ),
   };
 }

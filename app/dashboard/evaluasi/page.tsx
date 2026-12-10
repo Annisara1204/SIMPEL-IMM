@@ -963,7 +963,11 @@ export default async function CollectiveEvaluationPage({
                             ? "Belum ada skor"
                             : `${aspect.score.toFixed(1)} / 5 (${aspect.scoreOutOf100?.toFixed(1)})`}
                         </td>
-                        <td>{aspect.coverage.toFixed(1)}%</td>
+                        <td>
+                          {aspect.coverageDenominator === 0
+                            ? `${aspect.assessedIndicators}/${aspect.coverageDenominator} · belum tersedia`
+                            : `${aspect.coverage.toFixed(1)}%`}
+                        </td>
                         <td>
                           {aspect.assessedIndicators}/{aspect.plannedIndicators}{" "}
                           · N/O {aspect.notObservedIndicators} · tunggu{" "}

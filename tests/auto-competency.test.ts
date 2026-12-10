@@ -70,6 +70,36 @@ test("peserta dengan snapshot memakai nilai gabungan final", () => {
   );
 });
 
+test("bobot pertama yang kosong tidak mengunci kolom menjadi 0%", () => {
+  const result = buildAutoCompetencyMap({
+    participants: [{ id: "p1", display_name: "Final" }],
+    summaryRows: [
+      {
+        ...summaryRow("p1", "i1", "a1", 4),
+        aspect_weight: 0,
+      },
+    ],
+    snapshotRows: [
+      {
+        ...snapshotRow("p1", "Final", 62),
+        snapshot_data: {
+          overall: { score: 62 },
+          collective: { decision: "pass" },
+          aspects: [
+            {
+              aspectName: "Disiplin & tanggung jawab",
+              weight: 20,
+              score: 3.1,
+            },
+          ],
+        },
+      },
+    ],
+    minimumCoverage: 80,
+  });
+  assert.equal(result.columns[0].weight, 20);
+});
+
 test("nilai sementara multi-versi adalah rata-rata per versi, bukan normalisasi", () => {
   const versionA = "11111111-1111-4111-8111-111111111111";
   const versionB = "22222222-2222-4222-8222-222222222222";

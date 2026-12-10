@@ -242,6 +242,28 @@ test("alasan overall memakai penyebut coverage, bukan jumlah indikator direncana
   assert.doesNotMatch(reasons[0], /1\/2 indikator valid/);
 });
 
+test("semua N/O: alasan overall menyebut coverage belum tersedia, bukan 0%", () => {
+  const planned = [
+    plan(),
+    plan({ localIndicatorId: "i2", competencyIndicatorId: "ci2" }),
+  ];
+  const indicators = aggregateIndicators(planned, [
+    rating({ responseStatus: "not_observed", score: null }),
+    rating({
+      localIndicatorId: "i2",
+      observerId: "o1",
+      responseStatus: "not_observed",
+      score: null,
+    }),
+  ]);
+  const aspect = calculateAspectAggregates(planned, indicators, 80)[0];
+  assert.equal(aspect.coverageDenominator, 0);
+  const reasons = calculateOverallScore([aspect]).reasons;
+  assert.equal(reasons.length, 1);
+  assert.match(reasons[0], /coverage belum tersedia \(0\/0 indikator valid\)/);
+  assert.doesNotMatch(reasons[0], /0\.0%/);
+});
+
 test("bobot indikator dipakai untuk nilai aspek", () => {
   const planned = [
     plan({ indicatorWeight: 75 }),

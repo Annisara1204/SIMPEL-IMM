@@ -60,6 +60,26 @@ function fromSnapshot(
     const versionIds = snapshot.rubric_version_ids ?? [];
     if (!versionIds.includes(version.id)) continue;
     const data = snapshot.snapshot_data;
+    // Snapshot gabungan memuat semua versi rubrik, tetapi angkanya adalah
+    // nilai akhir gabungan. Untuk satu materi, pakai entri materi di dalam
+    // snapshot itu; tanpa entri, jangan klaim materi ini final dari sana.
+    if (data?.aggregationMode === "material_average") {
+      const entry = (data.materialScores ?? []).find(
+        (item) => item.versionId === version.id,
+      );
+      if (!entry) continue;
+      return {
+        versionId: version.id,
+        label: labelOf(version),
+        score: entry.score,
+        status: "final",
+        ready: entry.ready ?? false,
+        aspects: entry.aspects.map((aspect) => ({
+          name: aspect.name.trim() || "Aspek",
+          score: aspect.score,
+        })),
+      };
+    }
     return {
       versionId: version.id,
       label: labelOf(version),

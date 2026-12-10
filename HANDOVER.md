@@ -1,6 +1,6 @@
 # Handover — IMM Observer
 
-**Terakhir diperbarui:** 10 Desember 2026 (penggabungan tabel materi di lampiran rapor menjadi satu tabel)
+**Terakhir diperbarui:** 10 Desember 2026 (pengusutan angka 0% di Evaluasi Kolektif/Laporan: bobot dan coverage kosong, rekap materi gabungan, rumus progres)
 **Lokasi proyek:** `C:\Users\Lenovo\Documents\project` (dev Windows); salinan kerja sesi ini: `/home/ibaysander/Documents/Freelance/SIMPEL-IMM` (Linux)
 
 Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi lama tersimpan verbatim di `docs/archive/`:
@@ -11,6 +11,20 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
 
 Alur lengkap proses rapor HKI sampai 5 Desember 2026 ada di `docs/ALUR-PROSES-RAPOR-HKI-DESEMBER-2026.md`.
+
+## Sesi 10 Desember 2026 — Pengusutan angka 0%
+
+- Screenshot pemilik adalah halaman **Evaluasi Kolektif**, tab Gabungan pelatihan, akun Instruktur HKI (role Instruktur), peserta ID awal `9783c317` pada kegiatan `DAD PK IMM HKI UM Bandung` (dicocokkan dari enam nilai aspek dan nilai akhir 71,5). Pada potongan gambar yang diterima sesi ini tidak ada angka 0% yang terlihat; yang terlihat justru delapan materi semuanya 71,5. Semua kandidat % diperiksa satu per satu terhadap data mentah produksi secara baca-saja.
+- Hitung ulang dari data mentah peserta itu: 12 submission `submitted`, rating `scored` 108 dan `unrated` 34, `not_observed` 0. Coverage per aspek per materi semuanya 100,0% (3/3, Peribadahan 1/1), bobot aspek 20% (umum) dan 50% (Peribadahan). Jadi 0% bukan nol yang sah untuk peserta pada screenshot. Progres kegiatan (replika RPC): 2 penilai, target 72 slot (9×8), draft 0, submitted 71, finalized 0, belum mulai 1 → 71/72 = 99%, bukan 0%. Snapshot gabungan memang tidak menyimpan `weight`/`coverage` pada aspeknya (0 dari 56 aspek gabungan), sedangkan snapshot per materi menyimpannya.
+- Bug terbukti dan diperbaiki (tanpa mengubah snapshot lama, rumus skor, ambang 80%, arti N/O, atau status draft):
+  1. `lib/material-recap.ts`: `fromSnapshot` memakai snapshot gabungan untuk setiap materi, sehingga delapan baris Materi Pelatihan mengulang skor gabungan 71,5. Kini diambil entri `materialScores` untuk versi itu (AIK 65, IMM 62, Teknik Persidangan 70, Kepemimpinan 74, Critical Thinking 83, Ansos 60, FGD 78, Peribadahan 80; rata-rata 71,5); tanpa entri materi, jatuh ke agregat sementara.
+  2. `components/phase7-report-workspace.tsx`: bagian Rata-rata aspek menampilkan `· 0%` karena bobot aspek gabungan memang tidak ada (`weight ?? 0`). Kini menampilkan "Bobot belum tersedia" (termasuk header Peta kompetensi peserta yang sebelumnya "Bobot —%").
+  3. `lib/phase6-scoring.ts` dan `app/dashboard/evaluasi/page.tsx`: penyebut coverage 0 (semua indikator hanya N/O) kini ditulis "coverage belum tersedia (0/0 ...)" / "0/0 · belum tersedia", bukan "0,0%". Coverage untuk penyebut > 0 tidak berubah.
+  4. `lib/auto-competency.ts`: kolom bobot tidak lagi terkunci 0% bila kemunculan pertama nama aspek tidak membawa bobot.
+  5. `components/phase7-report-workspace.tsx` (Progres kiriman): `submitted_count` dari RPC sudah termasuk slot finalized, jadi finalized tidak dijumlahkan lagi. Pada data HKI saat ini hasilnya tetap 99%; rumus lama akan menunjukkan 200% bila semua slot finalized.
+- Skor/coverage per aspek, rumus skor, dan snapshot lama tidak diubah. Tes regresi baru gagal sebelum perbaikan dan lulus sesudahnya: `tests/material-recap.test.ts` (2 tes), `tests/phase6-scoring.test.ts` (1 tes), `tests/auto-competency.test.ts` (1 tes).
+- Verifikasi: `typecheck` lolos, `lint` lolos, `npm test` 141 tes lolos (17 + 23 + 56 + 45), `npm run build` exit 0, dan 8 berkas yang diubah bersih dari Prettier. `npm run check` keseluruhan berhenti di `format:check` hanya karena `tests/assessment-type-scope.test.ts`, berkas pekerjaan lain yang belum ter-commit dan tidak disentuh sesi ini. Tidak ada perubahan RPC/migrasi dari sesi ini, jadi `npm run test:sql` tidak dijalankan.
+- **Belum deploy dan belum commit.** Produksi hanya dibaca (read-only); tidak ada penulisan data. Halaman yang sama belum dibuka ulang di browser dengan akun pada screenshot karena kata sandinya tidak tersedia pada sesi ini dan Supabase lokal tidak berjalan; verifikasi memakai fungsi librari yang sama dengan halaman dan data mentah produksi. Langkah berikutnya menunggu persetujuan pemilik untuk commit dan deploy, lalu pemilik membuka Evaluasi Kolektif tab gabungan peserta tersebut (Ctrl+F5) dan Laporan & Rapor kegiatan HKI untuk memeriksa tabel materi dan bagian Rata-rata aspek.
 
 ## Sesi 10 Desember 2026 — Nama materi asli di semua permukaan (bukan kode/`session:<uuid>`)
 

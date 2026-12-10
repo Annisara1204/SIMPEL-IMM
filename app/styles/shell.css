@@ -374,25 +374,6 @@
   gap: 22px;
 }
 
-.safe-pill {
-  color: var(--muted);
-  font-size: 10px;
-  background: var(--color-success-soft);
-  border-radius: var(--radius-pill);
-  padding: 7px 10px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.safe-pill i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-success);
-  display: inline-block;
-}
-
 .profile {
   display: flex;
   align-items: center;

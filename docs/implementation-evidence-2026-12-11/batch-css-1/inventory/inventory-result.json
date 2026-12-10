@@ -1,0 +1,42 @@
+{
+  "css_files": {
+    "tokens.css": {
+      "classes_defined": 0
+    },
+    "base.css": {
+      "classes_defined": 1
+    },
+    "primitives.css": {
+      "classes_defined": 37
+    },
+    "shell.css": {
+      "classes_defined": 32
+    },
+    "views.css": {
+      "classes_defined": 252
+    },
+    "responsive.css": {
+      "classes_defined": 80
+    }
+  },
+  "total_defined_unique": 311,
+  "class_tokens_total": 1176,
+  "class_tokens_unique": 303,
+  "dead_candidates": {},
+  "dead_dynamic_alive_note": {
+    "development": "lib/scoring.ts category id",
+    "adequate": "lib/scoring.ts category id",
+    "good": "lib/scoring.ts category id",
+    "excellent": "lib/scoring.ts category id",
+    "done": "components/simulated-panels.tsx schedule color",
+    "live": "components/simulated-panels.tsx schedule color",
+    "next": "components/simulated-panels.tsx schedule color"
+  },
+  "undefined_in_tsx": [
+    "assessment-rating-cell",
+    "competency-rubric-card-details",
+    "draft-text",
+    "metric-card",
+    "rubric-edit"
+  ]
+}

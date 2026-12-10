@@ -1,0 +1,62 @@
+{
+  "css_files": {
+    "tokens.css": {
+      "classes_defined": 0
+    },
+    "base.css": {
+      "classes_defined": 1
+    },
+    "primitives.css": {
+      "classes_defined": 38
+    },
+    "shell.css": {
+      "classes_defined": 33
+    },
+    "views.css": {
+      "classes_defined": 254
+    },
+    "responsive.css": {
+      "classes_defined": 84
+    }
+  },
+  "total_defined_unique": 318,
+  "class_tokens_total": 1176,
+  "class_tokens_unique": 303,
+  "dead_candidates": {
+    "btn--block": {
+      "primitives.css": [107]
+    },
+    "monitor-row": {
+      "responsive.css": [382]
+    },
+    "notice-actions": {
+      "responsive.css": [382]
+    },
+    "report-icon": {
+      "views.css": [182]
+    },
+    "report-row": {
+      "views.css": [175, 192, 199, 204]
+    },
+    "safe-pill": {
+      "shell.css": [377, 388],
+      "responsive.css": [79]
+    }
+  },
+  "dead_dynamic_alive_note": {
+    "development": "lib/scoring.ts category id",
+    "adequate": "lib/scoring.ts category id",
+    "good": "lib/scoring.ts category id",
+    "excellent": "lib/scoring.ts category id",
+    "done": "components/simulated-panels.tsx schedule color",
+    "live": "components/simulated-panels.tsx schedule color",
+    "next": "components/simulated-panels.tsx schedule color"
+  },
+  "undefined_in_tsx": [
+    "assessment-rating-cell",
+    "competency-rubric-card-details",
+    "draft-text",
+    "metric-card",
+    "rubric-edit"
+  ]
+}

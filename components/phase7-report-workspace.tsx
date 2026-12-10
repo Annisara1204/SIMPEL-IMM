@@ -1281,7 +1281,7 @@ export function Phase7ReportWorkspace(props: Props) {
                   <p className="report-export-title">Rekap peserta</p>
                   <div className="report-export-controls">
                     <button
-                      className="export-button"
+                      className="btn btn--outline"
                       type="button"
                       disabled={busy}
                       onClick={() => void exportExcel("summary")}
@@ -1310,7 +1310,7 @@ export function Phase7ReportWorkspace(props: Props) {
                       </select>
                     </label>
                     <button
-                      className="export-button"
+                      className="btn btn--outline"
                       type="button"
                       disabled={busy}
                       onClick={() => void exportExcel("material")}
@@ -1342,7 +1342,7 @@ export function Phase7ReportWorkspace(props: Props) {
                         </select>
                       </label>
                       <button
-                        className="export-button"
+                        className="btn btn--outline"
                         type="button"
                         disabled={busy}
                         onClick={() => void exportExcel("observer")}
@@ -1356,7 +1356,7 @@ export function Phase7ReportWorkspace(props: Props) {
                   <p className="report-export-title">Hasil akhir</p>
                   <div className="report-export-controls">
                     <button
-                      className="export-button"
+                      className="btn btn--outline"
                       type="button"
                       disabled={busy || !finalized.length}
                       onClick={() => void exportExcel("evaluation")}
@@ -1364,7 +1364,7 @@ export function Phase7ReportWorkspace(props: Props) {
                       Unduh Excel evaluasi akhir
                     </button>
                     <BlockedActionButton
-                      className="export-button export-button-primary btn--blocked"
+                      className="btn btn--primary btn--blocked"
                       type="button"
                       blocked={busy || !finalized.length}
                       reason="Unduhan PDF laporan kegiatan belum tersedia sampai ada rapor Diterbitkan."

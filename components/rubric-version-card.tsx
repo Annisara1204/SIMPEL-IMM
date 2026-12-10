@@ -13,6 +13,7 @@ import {
   unlinkIndicatorFromAspect,
 } from "@/app/dashboard/penilaian/rubric-actions";
 import { asRows, firstRelated } from "@/lib/relations";
+import { statusBadgeClass } from "@/lib/badge-class";
 import { validateRubricForActivation } from "@/lib/rubric-weights";
 import { SCORE_SCALE_LABELS } from "@/lib/scoring";
 
@@ -104,7 +105,11 @@ export function RubricVersionCard({
             diamati akan dikecualikan dan bobot aspek lain dinormalisasi ulang.
           </p>
         </div>
-        <span className={`badge ${version.is_trial ? "tag" : "done"}`}>
+        <span
+          className={statusBadgeClass(
+            version.is_trial ? "provisional" : "published",
+          )}
+        >
           {version.is_trial ? "Percobaan" : "Resmi"}
         </span>
       </div>

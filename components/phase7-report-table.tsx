@@ -206,6 +206,7 @@ export function Phase7ReportTable({
                         <BlockedActionButton
                           type="button"
                           blocked
+                          className="btn btn--outline btn--sm"
                           reason="Unduhan PDF rapor hanya untuk Admin Sistem dan koordinator. Bidang Kader hanya menerima rekap."
                         >
                           PDF
@@ -216,6 +217,7 @@ export function Phase7ReportTable({
                       !scoreHiddenForRole && (
                         <button
                           type="button"
+                          className="btn btn--outline btn--sm"
                           disabled={busy}
                           onClick={() =>
                             selectedRow?.participant_id ===

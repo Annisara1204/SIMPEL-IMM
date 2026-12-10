@@ -3205,39 +3205,6 @@
   padding: 0 10px;
 }
 
-.export-button {
-  min-height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--color-border-input);
-  border-radius: 8px;
-  background: var(--color-surface);
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.export-button:not(:disabled):hover {
-  border-color: var(--color-primary);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-dark);
-}
-
-.export-button-primary {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-surface);
-}
-
-.export-button-primary:not(:disabled):hover {
-  background: var(--color-primary-dark);
-  color: var(--color-surface);
-}
-
-.export-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 .login-form button,
 .state-page button,
 .rubric-add-form button,

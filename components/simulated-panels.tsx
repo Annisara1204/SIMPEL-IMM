@@ -10,6 +10,7 @@
 import Link from "next/link";
 import { CalendarDays, ClipboardList, Sparkles } from "lucide-react";
 import { instructorPositionLabel } from "@/lib/instructor-roles";
+import { statusBadgeClass } from "@/lib/badge-class";
 import type { AppRole } from "@/lib/roles";
 import type { InstructorAssignment } from "./instructor-duty-dashboard";
 
@@ -120,7 +121,9 @@ export function DashboardContent({
                   <small>{item.time}</small>
                   <strong>{item.title}</strong>
                 </div>
-                <span className={`badge ${item.color}`}>{item.status}</span>
+                <span className={statusBadgeClass(item.color)}>
+                  {item.status}
+                </span>
               </div>
             ))}
           </section>

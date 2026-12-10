@@ -1,3 +1,5 @@
+import { statusBadgeClass } from "@/lib/badge-class";
+
 export type CompetencyMappingCell = {
   code: string;
   name: string;
@@ -95,7 +97,9 @@ export function CompetencyMaterialMapping({
                           <strong>{mapping.name}</strong>
                         </div>
                         <span
-                          className={`badge ${mapping.rubricAvailable ? "done" : "next"}`}
+                          className={statusBadgeClass(
+                            mapping.rubricAvailable ? "published" : "next",
+                          )}
                         >
                           {mapping.rubricAvailable
                             ? "Rubrik tersedia"

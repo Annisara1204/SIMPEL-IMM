@@ -1,3 +1,5 @@
+import { statusBadgeClass } from "@/lib/badge-class";
+
 export type RubricPreviewItem = {
   code: string;
   name: string;
@@ -22,7 +24,9 @@ export function RubricPreview({ items }: { items: RubricPreviewItem[] }) {
               <h3>{item.name}</h3>
             </div>
             <span
-              className={`badge ${item.rubricStatus === "published" ? "done" : "next"}`}
+              className={statusBadgeClass(
+                item.rubricStatus === "published" ? "published" : "next",
+              )}
             >
               {item.rubricStatus === "published"
                 ? item.rubricVersion !== null

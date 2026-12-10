@@ -11,7 +11,6 @@
   --color-primary-border: #f0e3e8;
   --color-primary-ink: #7b2038;
   --color-primary-mark: #f1c5d1;
-  --color-primary-focus: #8b1e3f44;
   --color-primary-glow: #8b1e3f12;
 
   /* Permukaan dan garis */
@@ -26,7 +25,6 @@
   --color-border-strong: #c9b5be;
   --color-border-danger: #e3a4b4;
   --line: var(--color-border);
-  --color-disabled: #d6cbd0;
 
   /* Teks */
   --ink: #302a2d;
@@ -71,5 +69,5 @@
     0 1px 3px rgba(48, 28, 36, 0.06), 0 1px 2px rgba(48, 28, 36, 0.04);
   --shadow-md:
     0 14px 34px rgba(48, 28, 36, 0.09), 0 3px 8px rgba(48, 28, 36, 0.05);
-  --shadow-lg: 12px 0 35px rgba(21, 43, 32, 0.08);
+  --shadow-lg: 12px 0 35px rgba(36, 26, 31, 0.08);
 }

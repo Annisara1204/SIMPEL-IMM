@@ -101,7 +101,7 @@ export function ObservationParticipantCard({
           </span>
           {participant.display_name}
         </span>
-        <span className={`badge ${statusBadgeClass(status)}`}>
+        <span className={statusBadgeClass(status)}>
           {submissionStatusLabel(status)}
         </span>
       </summary>

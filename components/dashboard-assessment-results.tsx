@@ -1,4 +1,5 @@
 import { scoreCategories } from "@/lib/scoring";
+import { statusBadgeClass } from "@/lib/badge-class";
 import { stageCards } from "@/lib/stage-labels";
 import type {
   DashboardAssessmentData,
@@ -83,7 +84,9 @@ export function DashboardAssessmentResults({
                         </small>
                       </div>
                       <span
-                        className={`badge ${result.isOfficial ? "done" : "next"}`}
+                        className={statusBadgeClass(
+                          result.isOfficial ? "published" : "provisional",
+                        )}
                       >
                         {result.isOfficial ? "Nilai resmi" : "Nilai sementara"}
                       </span>

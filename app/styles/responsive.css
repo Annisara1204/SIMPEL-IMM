@@ -330,8 +330,7 @@
   .report-export-controls {
     align-items: stretch;
   }
-  .export-filter,
-  .export-button {
+  .export-filter {
     width: 100%;
   }
 }

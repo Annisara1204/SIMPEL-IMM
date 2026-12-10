@@ -130,7 +130,7 @@ export default async function ActivitiesPage({
       {createStatus === "failed" && <DataUnavailable />}
       {profile.role === "admin_system" && !showArchived && (
         <details
-          className="event-manage-card collapsible-action-card"
+          className="panel event-manage-card collapsible-action-card"
           open={createStatus === "invalid" || createStatus === "failed"}
         >
           <summary className="collapsible-action-summary">
@@ -193,7 +193,9 @@ export default async function ActivitiesPage({
                 Tanggal selesai
                 <input required type="date" name="endsOn" />
               </label>
-              <button type="submit">Buat kegiatan</button>
+              <button type="submit" className="btn btn--primary">
+                Buat kegiatan
+              </button>
             </form>
           </div>
         </details>
@@ -208,7 +210,7 @@ export default async function ActivitiesPage({
         </p>
       ) : (
         events.map((event) => (
-          <section className="event-manage-card" key={event.id}>
+          <section className="panel event-manage-card" key={event.id}>
             <div className="event-manage-title">
               <div>
                 <h2>{event.name}</h2>
@@ -229,7 +231,9 @@ export default async function ActivitiesPage({
                 {statusNames[event.status as keyof typeof statusNames] ??
                   "Status tidak dikenal"}
               </span>
-              {event.archived_at && <span className="badge">Arsip</span>}
+              {event.archived_at && (
+                <span className="badge badge--neutral">Arsip</span>
+              )}
             </div>
             <p className="participant-total">
               <strong>{event.participants.length}</strong> peserta terdaftar
@@ -245,7 +249,7 @@ export default async function ActivitiesPage({
                 className="event-archive-form"
               >
                 <input type="hidden" name="id" value={event.id} />
-                <button type="submit">
+                <button type="submit" className="btn btn--outline">
                   {showArchived ? "Pulihkan kegiatan" : "Arsipkan kegiatan"}
                 </button>
               </ConfirmFormAction>
@@ -326,7 +330,9 @@ export default async function ActivitiesPage({
                     <option value="completed">Selesai</option>
                   </select>
                 </label>
-                <button type="submit">Simpan kegiatan</button>
+                <button type="submit" className="btn btn--primary">
+                  Simpan kegiatan
+                </button>
               </form>
             </details>
           </section>

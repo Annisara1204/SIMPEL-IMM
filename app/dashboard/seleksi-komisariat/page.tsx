@@ -117,7 +117,7 @@ export default async function CommissariatReviewPage() {
           decisions.length === submission.participants.length;
         const editable = submission.status === "under_review";
         return (
-          <section className="event-manage-card" key={submission.id}>
+          <section className="panel event-manage-card" key={submission.id}>
             <div className="event-manage-title">
               <div>
                 <h2>{eventName}</h2>
@@ -233,7 +233,9 @@ export default async function CommissariatReviewPage() {
                             placeholder="Hanya dapat dilihat Observer yang ditugaskan dan Admin Sistem"
                           />
                         </label>
-                        <button type="submit">Simpan keputusan</button>
+                        <button type="submit" className="btn btn--primary">
+                          Simpan keputusan
+                        </button>
                       </form>
                     ) : decision ? (
                       <div className="observer-decision-summary">

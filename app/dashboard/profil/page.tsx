@@ -202,7 +202,9 @@ export default async function ProfilePage({
               </strong>
             </span>
           </div>
-          <button type="submit">Simpan profil</button>
+          <button type="submit" className="btn btn--primary">
+            Simpan profil
+          </button>
         </form>
       </section>
     </div>

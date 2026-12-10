@@ -437,7 +437,7 @@ export function AppShell({
             )}
             {!isPublic && role !== null && (
               <form action="/auth/signout" method="post">
-                <button className="signout-button" type="submit">
+                <button className="btn btn--outline btn--lg" type="submit">
                   Keluar
                 </button>
               </form>

@@ -144,7 +144,9 @@ export default async function UsersPage({
             placeholder="Minimal 10 karakter"
           />
         </label>
-        <button type="submit">Buat akun perbantuan</button>
+        <button type="submit" className="btn btn--primary">
+          Buat akun perbantuan
+        </button>
       </form>
       {error ? (
         <DataUnavailable />
@@ -214,7 +216,9 @@ export default async function UsersPage({
                               </option>
                             ))}
                           </select>
-                          <button type="submit">Tautkan</button>
+                          <button type="submit" className="btn btn--primary">
+                            Tautkan
+                          </button>
                         </form>
                       ) : (
                         <form
@@ -237,7 +241,9 @@ export default async function UsersPage({
                               </option>
                             ))}
                           </select>
-                          <button type="submit">Tautkan</button>
+                          <button type="submit" className="btn btn--primary">
+                            Tautkan
+                          </button>
                         </form>
                       )
                     ) : (
@@ -264,7 +270,9 @@ export default async function UsersPage({
                             </option>
                           ))}
                         </select>
-                        <button type="submit">Simpan role</button>
+                        <button type="submit" className="btn btn--primary">
+                          Simpan role
+                        </button>
                       </form>
                     )}
                   </td>
@@ -274,7 +282,7 @@ export default async function UsersPage({
           </table>
         </div>
       )}
-      <section className="event-manage-card">
+      <section className="panel event-manage-card">
         <h2>Permintaan akun Instruktur</h2>
         <p>
           Permintaan dari halaman daftar. Buat akun permanen setelah permintaan
@@ -322,7 +330,9 @@ export default async function UsersPage({
                           <option value="rejected">Tolak</option>
                           <option value="done">Selesai dibuat</option>
                         </select>
-                        <button type="submit">Simpan</button>
+                        <button type="submit" className="btn btn--primary">
+                          Simpan
+                        </button>
                       </ConfirmFormAction>
                     </td>
                   </tr>

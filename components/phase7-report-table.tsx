@@ -78,7 +78,7 @@ export function Phase7ReportTable({
 }: Props) {
   const filteredRows = rows;
   return (
-    <section className="event-manage-card">
+    <section className="panel event-manage-card">
       <div className="panel-heading">
         <div>
           <h2>Peserta dan status rapor</h2>
@@ -207,7 +207,7 @@ export function Phase7ReportTable({
                         <BlockedActionButton
                           type="button"
                           blocked
-                          className="btn btn--outline btn--sm"
+                          className="btn btn--outline btn--sm btn--blocked"
                           reason="Unduhan PDF rapor hanya untuk Admin Sistem dan koordinator. Bidang Kader hanya menerima rekap."
                         >
                           PDF
@@ -247,7 +247,7 @@ export function Phase7ReportTable({
                       <BlockedActionButton
                         type="button"
                         blocked
-                        className="btn btn--outline btn--sm"
+                        className="btn btn--outline btn--sm btn--blocked"
                         reason="PDF rapor belum tersedia karena snapshot final belum diterbitkan. Tekan 'Terbitkan rapor' untuk mengaktifkannya."
                         href={`/dashboard/laporan?eventId=${event?.id ?? ""}`}
                       >
@@ -266,6 +266,7 @@ export function Phase7ReportTable({
                           />
                           <ConfirmSubmitButton
                             type="submit"
+                            className="btn btn--primary btn--sm"
                             message="Terbitkan rapor ini? Statusnya menjadi Diterbitkan dan PDF dapat diunduh akun yang berwenang."
                           >
                             Terbitkan rapor
@@ -284,6 +285,7 @@ export function Phase7ReportTable({
                           />
                           <ConfirmSubmitButton
                             type="submit"
+                            className="btn btn--outline btn--sm"
                             message="Batalkan penerbitan rapor ini? Status kembali menjadi Final. PDF yang sudah terunduh tetap tidak dapat ditarik kembali; tindakan ini tercatat di audit."
                           >
                             Batalkan terbit
@@ -316,7 +318,9 @@ export function Phase7ReportTable({
                               ))}
                             </select>
                           </label>
-                          <button type="submit">Hubungkan akun</button>
+                          <button type="submit" className="btn btn--primary">
+                            Hubungkan akun
+                          </button>
                         </form>
                       </details>
                     )}

@@ -34,7 +34,7 @@ export function HomeHero({
         </p>
       </div>
       {isPublic && (
-        <Link prefetch={false} className="period-button" href="/login">
+        <Link prefetch={false} className="btn btn--outline" href="/login">
           Login pengguna <span>→</span>
         </Link>
       )}

@@ -93,27 +93,11 @@ export default async function InstructorParticipantProfilesPage({
         <>
           <form
             method="get"
-            className="event-manage-card"
-            style={{
-              display: "flex",
-              gap: 12,
-              alignItems: "end",
-              flexWrap: "wrap",
-            }}
+            className="panel event-manage-card participant-profile-form"
           >
-            <label style={{ display: "grid", gap: 6, minWidth: 280 }}>
+            <label>
               Kegiatan DAD
-              <select
-                name="eventId"
-                defaultValue={selected?.id}
-                style={{
-                  height: 40,
-                  border: "1px solid #ded7da",
-                  borderRadius: 7,
-                  padding: "0 10px",
-                  background: "white",
-                }}
-              >
+              <select name="eventId" defaultValue={selected?.id}>
                 {events.map((event) => (
                   <option key={event.id} value={event.id}>
                     {event.name}
@@ -121,7 +105,7 @@ export default async function InstructorParticipantProfilesPage({
                 ))}
               </select>
             </label>
-            <button className="period-button" type="submit">
+            <button className="btn btn--outline" type="submit">
               Tampilkan
             </button>
           </form>

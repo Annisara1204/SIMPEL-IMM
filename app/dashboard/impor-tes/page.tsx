@@ -64,7 +64,7 @@ export default async function TestImportPage() {
       ) : (
         <p className="notice notice--empty">Belum ada kegiatan.</p>
       )}
-      <section className="event-manage-card">
+      <section className="panel event-manage-card">
         <div className="event-manage-title">
           <div>
             <h2>Riwayat impor</h2>

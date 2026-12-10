@@ -271,7 +271,7 @@ export function ImportWizard({
   }
 
   return (
-    <section className="event-manage-card import-card">
+    <section className="panel event-manage-card import-card">
       {savedImport ? (
         <>
           <div className="notice" role="status">
@@ -331,7 +331,11 @@ export function ImportWizard({
                 required
               />
             </label>
-            <button type="submit" disabled={isPending}>
+            <button
+              type="submit"
+              className="btn btn--primary"
+              disabled={isPending}
+            >
               {isPending ? "Membaca…" : "Baca berkas"}
             </button>
           </form>

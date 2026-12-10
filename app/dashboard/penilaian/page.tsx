@@ -216,7 +216,7 @@ export default async function AssessmentSettingsPage({
         materialsError ||
         instructorAssignmentsError) && <DataUnavailable />}
       {!requestedEventId && (
-        <section className="event-manage-card">
+        <section className="panel event-manage-card">
           <div className="event-manage-title">
             <div>
               <h2>Pilih kegiatan DAD</h2>
@@ -434,7 +434,7 @@ export default async function AssessmentSettingsPage({
             ).filter((assignment) => assignment.event_id === event.id);
             const availableInstructors = instructors ?? [];
             return (
-              <section className="event-manage-card" key={event.id}>
+              <section className="panel event-manage-card" key={event.id}>
                 <div className="event-manage-title">
                   <div>
                     <p className="login-eyebrow">KEGIATAN TERPILIH</p>
@@ -489,7 +489,7 @@ export default async function AssessmentSettingsPage({
                           />
                           <button
                             type="submit"
-                            className="remove-button"
+                            className="btn btn--outline btn--sm"
                             aria-label={`Cabut akses ${
                               observers?.find(
                                 (observer) =>
@@ -530,6 +530,7 @@ export default async function AssessmentSettingsPage({
                       </label>
                       <button
                         type="submit"
+                        className="btn btn--primary"
                         disabled={!availableObservers.length}
                       >
                         Tugaskan
@@ -572,7 +573,7 @@ export default async function AssessmentSettingsPage({
                           />
                           <button
                             type="submit"
-                            className="remove-button"
+                            className="btn btn--outline btn--sm"
                             aria-label={`Cabut tugas ${
                               instructors?.find(
                                 (instructor) =>
@@ -623,6 +624,7 @@ export default async function AssessmentSettingsPage({
                       </label>
                       <button
                         type="submit"
+                        className="btn btn--primary"
                         disabled={!availableInstructors.length}
                       >
                         Tugaskan
@@ -636,7 +638,7 @@ export default async function AssessmentSettingsPage({
                   </details>
                 )}
                 {!selectedStage && (
-                  <div className="event-manage-card">
+                  <div className="panel event-manage-card">
                     <h3>Pilih tahapan penilaian</h3>
                     <p>
                       Setiap tahap memiliki hasil rubrik dan kategori sendiri.
@@ -731,7 +733,9 @@ export default async function AssessmentSettingsPage({
                                       >
                                         <strong>{material.name}</strong>
                                         {material.archived_at && (
-                                          <span className="badge">Arsip</span>
+                                          <span className="badge badge--neutral">
+                                            Arsip
+                                          </span>
                                         )}
                                         <span>
                                           {frameworkMaterials?.find(
@@ -780,7 +784,10 @@ export default async function AssessmentSettingsPage({
                                               )}
                                             </select>
                                           </label>
-                                          <button type="submit">
+                                          <button
+                                            type="submit"
+                                            className="btn btn--primary"
+                                          >
                                             Simpan konteks
                                           </button>
                                         </form>
@@ -814,7 +821,10 @@ export default async function AssessmentSettingsPage({
                                             name="stage"
                                             value={selectedStage}
                                           />
-                                          <button type="submit">
+                                          <button
+                                            type="submit"
+                                            className="btn btn--outline"
+                                          >
                                             {material.archived_at
                                               ? "Pulihkan materi"
                                               : "Arsipkan materi"}
@@ -860,7 +870,12 @@ export default async function AssessmentSettingsPage({
                                         ))}
                                       </select>
                                     </label>
-                                    <button type="submit">Tambah materi</button>
+                                    <button
+                                      type="submit"
+                                      className="btn btn--primary"
+                                    >
+                                      Tambah materi
+                                    </button>
                                   </form>
                                 )}
                               </>
@@ -914,7 +929,7 @@ export default async function AssessmentSettingsPage({
                                 >
                                   <strong>{type.name}</strong>
                                   {type.material_id ? (
-                                    <span className="badge">
+                                    <span className="badge badge--neutral">
                                       Materi ini saja
                                     </span>
                                   ) : null}
@@ -965,7 +980,12 @@ export default async function AssessmentSettingsPage({
                                         Untuk semua materi
                                       </label>
                                     )}
-                                    <button type="submit">Tambah jenis</button>
+                                    <button
+                                      type="submit"
+                                      className="btn btn--primary"
+                                    >
+                                      Tambah jenis
+                                    </button>
                                   </form>
                                 )}
                             </div>
@@ -1026,7 +1046,7 @@ export default async function AssessmentSettingsPage({
                               name="assessmentTypeId"
                               value={selectedTypeId}
                             />
-                            <button type="submit">
+                            <button type="submit" className="btn btn--primary">
                               {eventVersions.length
                                 ? `Buat versi ${Math.max(...eventVersions.map((version) => version.version)) + 1} (draf baru)`
                                 : "Buat versi 1 (draf)"}
@@ -1119,7 +1139,10 @@ export default async function AssessmentSettingsPage({
                                       ))}
                                   </select>
                                 </label>
-                                <button type="submit">
+                                <button
+                                  type="submit"
+                                  className="btn btn--primary"
+                                >
                                   Salin ke materi terpilih
                                 </button>
                               </div>

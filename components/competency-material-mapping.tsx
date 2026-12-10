@@ -54,7 +54,7 @@ export function CompetencyMaterialMapping({
 
   return (
     <>
-      <section className="event-manage-card">
+      <section className="panel event-manage-card">
         <div className="event-manage-title">
           <div>
             <h2>Materi dan aktivitas penilaian</h2>
@@ -155,7 +155,7 @@ export function CompetencyMaterialMapping({
         </div>
       </section>
 
-      <section className="event-manage-card">
+      <section className="panel event-manage-card">
         <div className="event-manage-title">
           <div>
             <h2>Matriks materi/aktivitas × indikator</h2>

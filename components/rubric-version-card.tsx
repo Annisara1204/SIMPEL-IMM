@@ -132,7 +132,9 @@ export function RubricVersionCard({
               value={selectedMaterialId ?? ""}
             />
           )}
-          <button type="submit">Arsipkan versi</button>
+          <button type="submit" className="btn btn--outline">
+            Arsipkan versi
+          </button>
           <small>
             Versi aktif ditutup tanpa menggantinya. Nilai dan riwayat tetap
             tersimpan.
@@ -155,7 +157,9 @@ export function RubricVersionCard({
               value={selectedMaterialId ?? ""}
             />
           )}
-          <button type="submit">Pulihkan isi ke Draf baru</button>
+          <button type="submit" className="btn btn--outline">
+            Pulihkan isi ke Draf baru
+          </button>
           <small>
             Isi versi arsip disalin menjadi draf versi berikutnya. Aktivasi
             tetap dilakukan terpisah setelah isi diperiksa.
@@ -228,7 +232,9 @@ export function RubricVersionCard({
                     defaultValue={aspect.weight ?? undefined}
                   />
                 </label>
-                <button type="submit">Simpan aspek</button>
+                <button type="submit" className="btn btn--primary">
+                  Simpan aspek
+                </button>
               </form>
               <details className="rubric-edit">
                 <summary>Hapus aspek dari draf</summary>
@@ -242,7 +248,7 @@ export function RubricVersionCard({
                     Indikator yang hanya terhubung ke aspek ini juga akan
                     dihapus dari draf. Versi aktif/arsip tidak terpengaruh.
                   </p>
-                  <button type="submit" className="remove-button">
+                  <button type="submit" className="btn btn--outline btn--sm">
                     Hapus aspek ini
                   </button>
                 </ConfirmFormAction>
@@ -357,7 +363,9 @@ export function RubricVersionCard({
                             />
                           </label>
                         ))}
-                        <button type="submit">Simpan indikator</button>
+                        <button type="submit" className="btn btn--primary">
+                          Simpan indikator
+                        </button>
                       </form>
                       {linkableAspects.length > 0 && (
                         <form
@@ -393,7 +401,9 @@ export function RubricVersionCard({
                               name="weight"
                             />
                           </label>
-                          <button type="submit">Tambahkan pemetaan</button>
+                          <button type="submit" className="btn btn--primary">
+                            Tambahkan pemetaan
+                          </button>
                         </form>
                       )}
                       {linkedAspectIds.size > 1 && (
@@ -412,7 +422,10 @@ export function RubricVersionCard({
                             name="indicatorId"
                             value={indicator.id}
                           />
-                          <button type="submit" className="remove-button">
+                          <button
+                            type="submit"
+                            className="btn btn--outline btn--sm"
+                          >
                             Lepas dari aspek ini
                           </button>
                         </ConfirmFormAction>
@@ -432,7 +445,10 @@ export function RubricVersionCard({
                           name="indicatorId"
                           value={indicator.id}
                         />
-                        <button type="submit" className="remove-button">
+                        <button
+                          type="submit"
+                          className="btn btn--outline btn--sm"
+                        >
                           Hapus indikator dari aspek ini
                         </button>
                       </ConfirmFormAction>
@@ -481,7 +497,9 @@ export function RubricVersionCard({
                   />
                 </label>
               ))}
-              <button type="submit">Tambah indikator</button>
+              <button type="submit" className="btn btn--primary">
+                Tambah indikator
+              </button>
             </form>
           )}
         </div>
@@ -511,12 +529,18 @@ export function RubricVersionCard({
                 name="weight"
               />
             </label>
-            <button type="submit">Tambah aspek</button>
+            <button type="submit" className="btn btn--primary">
+              Tambah aspek
+            </button>
           </form>
           <form action={activateRubric}>
             <input type="hidden" name="versionId" value={version.id} />
             <BlockedActionButton
-              className="btn btn--primary btn--lg"
+              className={
+                valid
+                  ? "btn btn--primary btn--lg"
+                  : "btn btn--primary btn--lg btn--blocked"
+              }
               type="submit"
               blocked={!valid}
               reason="Lengkapi aspek dan bobot hingga masing-masing 100% sebelum mengaktifkan versi."

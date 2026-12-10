@@ -334,7 +334,7 @@ export default async function DashboardPage({
       {phase7Home ? (
         <Phase7DashboardHome data={phase7Home} />
       ) : role === "komisariat" ? (
-        <section className="event-manage-card">
+        <section className="panel event-manage-card">
           <div className="panel-heading">
             <div>
               <h2>Kegiatan komisariat Anda</h2>

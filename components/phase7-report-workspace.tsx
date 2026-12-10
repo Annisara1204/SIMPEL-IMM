@@ -927,6 +927,7 @@ export function Phase7ReportWorkspace(props: Props) {
           </div>
           <button
             type="button"
+            className="btn btn--primary"
             disabled={busy}
             onClick={() => void exportIndividual(report)}
           >
@@ -956,7 +957,7 @@ export function Phase7ReportWorkspace(props: Props) {
         </div>
       </div>
       {events.length > 0 && (
-        <section className="event-manage-card">
+        <section className="panel event-manage-card">
           <label>
             Pilih kegiatan
             <select
@@ -981,7 +982,7 @@ export function Phase7ReportWorkspace(props: Props) {
       )}
       {event && (
         <>
-          <section className="event-manage-card">
+          <section className="panel event-manage-card">
             <h2>{event.name}</h2>
             <p>
               {event.theme || "Tema belum diisi"} ·{" "}
@@ -1051,7 +1052,7 @@ export function Phase7ReportWorkspace(props: Props) {
               )}
             </p>
           </section>
-          <section className="event-manage-card">
+          <section className="panel event-manage-card">
             <h2>Rata-rata aspek</h2>
             {aspectSummary.length ? (
               aspectSummary.map((aspect) => (
@@ -1081,7 +1082,7 @@ export function Phase7ReportWorkspace(props: Props) {
             )}
           </section>
           {aspectColumns.length > 0 && (
-            <section className="event-manage-card">
+            <section className="panel event-manage-card">
               <h2>Peta kompetensi peserta</h2>
               <div
                 className="competency-matrix-scroll"
@@ -1141,7 +1142,7 @@ export function Phase7ReportWorkspace(props: Props) {
               </div>
             </section>
           )}
-          <section className="event-manage-card">
+          <section className="panel event-manage-card">
             <h2>Indikator yang perlu perhatian</h2>
             {attentionRows.length ? (
               <div
@@ -1187,7 +1188,7 @@ export function Phase7ReportWorkspace(props: Props) {
             )}
           </section>
           {canManage && (
-            <section className="event-manage-card">
+            <section className="panel event-manage-card">
               <h2>Progres penilaian</h2>
               <p>
                 Cukup satu peran yang mengisi, Observer atau Instruktur. Satu
@@ -1274,7 +1275,7 @@ export function Phase7ReportWorkspace(props: Props) {
             />
           }
           {canManage && (
-            <section className="event-manage-card">
+            <section className="panel event-manage-card">
               <h2>Ekspor dan laporan</h2>
               <div className="report-export-groups">
                 <div className="report-export-group">
@@ -1387,7 +1388,7 @@ export function Phase7ReportWorkspace(props: Props) {
             </section>
           )}
           {participantId && selectedRow && (
-            <section className="event-manage-card">
+            <section className="panel event-manage-card">
               <h2>Preview rapor · {selectedRow.display_name}</h2>
               {currentPreview ? (
                 <>
@@ -1407,7 +1408,9 @@ export function Phase7ReportWorkspace(props: Props) {
                         name="snapshotId"
                         value={selectedRow.snapshot_id!}
                       />
-                      <button type="submit">Terbitkan rapor ini</button>
+                      <button type="submit" className="btn btn--primary">
+                        Terbitkan rapor ini
+                      </button>
                     </ConfirmFormAction>
                   )}
                 </>
@@ -1485,7 +1488,7 @@ function ReportPreview({ report }: { report: ReportFileData }) {
       ? Number(data.overall.score)
       : null;
   return (
-    <article className="event-manage-card report-preview">
+    <article className="panel event-manage-card report-preview">
       <h2>Rapor Kompetensi DAD</h2>
       <p>
         <strong>{report.event.name}</strong> · {report.event.starts_on}—

@@ -59,7 +59,7 @@ export function SubmissionControls({
       )}
       {status === "submitted" && role !== "admin_system" && (
         <button
-          className="remove-button"
+          className="btn btn--outline btn--sm"
           type="button"
           disabled={pending}
           onClick={() => run("draft")}

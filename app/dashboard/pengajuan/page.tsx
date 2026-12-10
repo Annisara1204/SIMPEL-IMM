@@ -137,7 +137,7 @@ export default async function CommissariatApplicationsPage({
         </p>
       )}
       {availableEvents.length > 0 && commissariat?.is_active && (
-        <section className="event-manage-card">
+        <section className="panel event-manage-card">
           <div className="event-manage-title">
             <div>
               <h2>Ajukan untuk kegiatan</h2>
@@ -168,7 +168,9 @@ export default async function CommissariatApplicationsPage({
                   </small>
                 </div>
                 <input type="hidden" name="eventId" value={event.id} />
-                <button type="submit">Buat draf pengajuan</button>
+                <button type="submit" className="btn btn--primary">
+                  Buat draf pengajuan
+                </button>
               </form>
             ))}
           </div>

@@ -110,7 +110,9 @@ export default async function AnalitikPage() {
             catatan pribadi, atau bukti observasi.
           </p>
         </div>
-        <span className="temporary-pill">AGREGAT · BUKAN DATA PRIBADI</span>
+        <span className="badge badge--warning">
+          AGREGAT · BUKAN DATA PRIBADI
+        </span>
       </div>
 
       <section className="panel" aria-label="Total lintas kegiatan">

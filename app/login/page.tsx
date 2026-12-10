@@ -101,7 +101,9 @@ export default function LoginPage() {
               {error}
             </p>
           )}
-          <button disabled={loading}>{loading ? "Memeriksa…" : "Masuk"}</button>
+          <button className="btn btn--primary" disabled={loading}>
+            {loading ? "Memeriksa…" : "Masuk"}
+          </button>
         </form>
         <p className="login-footnote">
           Instruktur dapat{" "}

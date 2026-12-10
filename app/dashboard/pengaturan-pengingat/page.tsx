@@ -64,7 +64,7 @@ export default async function ReadinessSettingsPage() {
             muncul. Pengingat tidak menghalangi pekerjaan pengguna.
           </p>
         </div>
-        <span className="temporary-pill">ADMIN SISTEM</span>
+        <span className="badge badge--warning">ADMIN SISTEM</span>
       </div>
 
       {error && (

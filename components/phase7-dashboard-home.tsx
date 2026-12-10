@@ -139,7 +139,7 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
                 </article>
               ))}
             </div>
-            <section className="event-manage-card">
+            <section className="panel event-manage-card">
               <div className="panel-heading">
                 <div>
                   <h2>Status konfigurasi sistem</h2>
@@ -160,7 +160,7 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
             </section>
           </>
         )}
-        <section className="event-manage-card">
+        <section className="panel event-manage-card">
           <div className="panel-heading">
             <div>
               <h2>Monitoring per kegiatan</h2>
@@ -243,7 +243,7 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
   if (data.kind === "personal")
     return (
       <>
-        <section className="event-manage-card">
+        <section className="panel event-manage-card">
           <div className="panel-heading">
             <div>
               <h2>Kegiatan yang ditugaskan</h2>
@@ -362,7 +362,7 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
             <strong>{data.unavailable ? "—" : data.finalized}</strong>
           </article>
         </div>
-        <section className="event-manage-card">
+        <section className="panel event-manage-card">
           <h2>Form yang pernah Anda buka</h2>
           {data.sessions.length ? (
             <div
@@ -461,7 +461,7 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
           </article>
         </div>
       ) : (
-        <section className="event-manage-card">
+        <section className="panel event-manage-card">
           <p>
             Rapor akan muncul setelah akun Anda ditautkan ke data peserta dan
             hasil kegiatan diterbitkan. Hubungi Admin Sistem jika akun atau

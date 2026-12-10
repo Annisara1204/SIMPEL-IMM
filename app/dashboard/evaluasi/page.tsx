@@ -590,7 +590,7 @@ export default async function CollectiveEvaluationPage({
         scopeKey={`evaluasi:${eventId ?? ""}:${participantId ?? ""}:${isCombined ? "combined" : (selectedVersionId ?? "")}`}
       />
       {!eventId && (
-        <section className="event-manage-card">
+        <section className="panel event-manage-card">
           <h2>Pilih kegiatan</h2>
           {(events ?? []).map((event) => (
             <Link
@@ -612,7 +612,7 @@ export default async function CollectiveEvaluationPage({
         </p>
       )}
       {selectedEvent && !selectedParticipant && (
-        <section className="event-manage-card">
+        <section className="panel event-manage-card">
           <Link
             prefetch={false}
             className="users-back"
@@ -786,7 +786,7 @@ export default async function CollectiveEvaluationPage({
       )}
       {displayParticipant && selectedEvent && (
         <>
-          <section className="event-manage-card">
+          <section className="panel event-manage-card">
             <Link
               prefetch={false}
               className="users-back"
@@ -1309,7 +1309,10 @@ export default async function CollectiveEvaluationPage({
                                   }
                                 />
                               </label>
-                              <button type="submit">
+                              <button
+                                type="submit"
+                                className="btn btn--primary"
+                              >
                                 Simpan catatan moderasi
                               </button>
                             </form>

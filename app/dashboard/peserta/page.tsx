@@ -115,7 +115,7 @@ export default async function ParticipantsPage({
         </p>
       ) : (
         eventsWithPhotos.map((event) => (
-          <section className="event-manage-card" key={event.id}>
+          <section className="panel event-manage-card" key={event.id}>
             <div className="event-manage-title">
               <div>
                 <h2>{event.name}</h2>
@@ -231,7 +231,9 @@ export default async function ParticipantsPage({
                         </label>
                       </>
                     )}
-                    <button type="submit">Tambah peserta</button>
+                    <button type="submit" className="btn btn--primary">
+                      Tambah peserta
+                    </button>
                   </form>
                 </div>
               </details>
@@ -370,7 +372,12 @@ export default async function ParticipantsPage({
                                   maks. 5 MB.
                                 </small>
                               </label>
-                              <button type="submit">Simpan perubahan</button>
+                              <button
+                                type="submit"
+                                className="btn btn--primary"
+                              >
+                                Simpan perubahan
+                              </button>
                             </form>
                             <ConfirmFormAction
                               action={removeParticipant}
@@ -383,7 +390,7 @@ export default async function ParticipantsPage({
                                 value={person.id}
                               />
                               <button
-                                className="remove-button"
+                                className="btn btn--outline btn--sm"
                                 type="submit"
                                 aria-label={`Hapus ${person.display_name}`}
                               >

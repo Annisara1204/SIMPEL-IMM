@@ -59,7 +59,9 @@ export default async function RegisterPage({
               placeholder="nama@email.com"
             />
           </label>
-          <button type="submit">Kirim permintaan</button>
+          <button type="submit" className="btn btn--primary">
+            Kirim permintaan
+          </button>
         </form>
         <p className="login-footnote">
           Instruktur perbantuan dibuat oleh Admin menggunakan username dan kata

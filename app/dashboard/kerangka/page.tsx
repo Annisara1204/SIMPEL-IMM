@@ -40,7 +40,7 @@ export default async function CompetencyFrameworkPage() {
   if (!framework)
     return (
       <div className="users-page">
-        <section className="event-manage-card">
+        <section className="panel event-manage-card">
           <h1>Kerangka DAD</h1>
           <p>Kerangka belum siap. Hubungi Admin sistem.</p>
         </section>
@@ -62,7 +62,7 @@ export default async function CompetencyFrameworkPage() {
   if (!frameworkVersion)
     return (
       <div className="users-page">
-        <section className="event-manage-card">
+        <section className="panel event-manage-card">
           <h1>Kerangka DAD</h1>
           <p>Versi trial belum tersedia.</p>
         </section>
@@ -257,7 +257,7 @@ export default async function CompetencyFrameworkPage() {
       {masterLoadError && <DataUnavailable />}
       {!masterLoadError && (
         <>
-          <section className="event-manage-card">
+          <section className="panel event-manage-card">
             <h2>Aspek kompetensi</h2>
             <div className="competency-aspect-grid">
               {(aspects ?? []).map((aspect) => (
@@ -284,7 +284,7 @@ export default async function CompetencyFrameworkPage() {
               (indicator) => indicator.code,
             )}
           />
-          <section className="event-manage-card">
+          <section className="panel event-manage-card">
             <div className="event-manage-title">
               <div>
                 <h2>Bank rubrik indikator</h2>

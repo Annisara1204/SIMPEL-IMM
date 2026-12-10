@@ -281,7 +281,9 @@ export default async function ObservationsPage({
             Riwayat perubahan tersimpan pada basis data.
           </p>
         </div>
-        <span className="temporary-pill">AKSES BERDASARKAN PENUGASAN</span>
+        <span className="badge badge--warning">
+          AKSES BERDASARKAN PENUGASAN
+        </span>
       </div>
       {(eventsError ||
         versionsError ||
@@ -299,7 +301,7 @@ export default async function ObservationsPage({
       )}
 
       {!requestedEventId && (
-        <section className="event-manage-card">
+        <section className="panel event-manage-card">
           <h2>Pilih kegiatan DAD</h2>
           <p>
             {profile.role === "observer"
@@ -364,7 +366,7 @@ export default async function ObservationsPage({
               )}
           </div>
           {!selectedStage && (
-            <section className="event-manage-card">
+            <section className="panel event-manage-card">
               <div className="event-manage-title">
                 <div>
                   <h2>{selectedEvent.name}</h2>
@@ -396,7 +398,7 @@ export default async function ObservationsPage({
           {selectedEvent &&
             selectedStage === "training" &&
             !selectedMaterialId && (
-              <section className="event-manage-card">
+              <section className="panel event-manage-card">
                 <Link
                   prefetch={false}
                   className="users-back"
@@ -440,7 +442,7 @@ export default async function ObservationsPage({
             selectedPhaseIsValid &&
             (selectedStage !== "training" || selectedMaterial) &&
             !selectedTypeId && (
-              <section className="event-manage-card">
+              <section className="panel event-manage-card">
                 <Link
                   prefetch={false}
                   className="users-back"
@@ -510,7 +512,7 @@ export default async function ObservationsPage({
             selectedType &&
             (selectedStage !== "training" || selectedMaterial) && (
               <>
-                <section className="event-manage-card">
+                <section className="panel event-manage-card">
                   <div className="event-manage-title observation-header">
                     <div>
                       <p className="login-eyebrow">

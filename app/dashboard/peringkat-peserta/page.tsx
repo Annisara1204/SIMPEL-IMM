@@ -170,7 +170,7 @@ export default async function ParticipantRankingPage({ searchParams }: Props) {
             sesuai penugasan kegiatan.
           </p>
         </div>
-        <span className="temporary-pill">SNAPSHOT FINAL</span>
+        <span className="badge badge--warning">SNAPSHOT FINAL</span>
       </div>
       <ReadinessNotices
         notices={readinessNotices}

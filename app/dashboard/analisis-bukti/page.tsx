@@ -300,7 +300,7 @@ export default async function EvidenceAnalysisPage({ searchParams }: Props) {
             Hanya Admin Sistem dan koordinator kegiatan yang dapat mengakses.
           </p>
         </div>
-        <span className="temporary-pill">PRIVAT · DRAF</span>
+        <span className="badge badge--warning">PRIVAT · DRAF</span>
       </div>
 
       <section className="panel" aria-label="Pilih kegiatan dan rubrik">

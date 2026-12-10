@@ -51,7 +51,7 @@ export function SubmissionCard({
   duplicateAcknowledgement,
 }: Props) {
   return (
-    <section className="event-manage-card" key={submission.id}>
+    <section className="panel event-manage-card" key={submission.id}>
       <div className="event-manage-title">
         <div>
           <h2>{event?.name ?? "Kegiatan"}</h2>
@@ -86,7 +86,7 @@ export function SubmissionCard({
                   PDF, maksimal 10 MB. Satu berkas untuk seluruh pengajuan.
                 </small>
               </label>
-              <button type="submit">
+              <button type="submit" className="btn btn--primary">
                 {submission.mandate_path
                   ? "Ganti Surat Mandat"
                   : "Unggah Surat Mandat"}
@@ -170,7 +170,9 @@ export function SubmissionCard({
                 </label>
               </>
             )}
-            <button type="submit">Tambah peserta</button>
+            <button type="submit" className="btn btn--primary">
+              Tambah peserta
+            </button>
           </form>
         </>
       )}
@@ -275,7 +277,9 @@ export function SubmissionCard({
                               accept="image/jpeg,image/png"
                             />
                           </label>
-                          <button type="submit">Simpan perubahan</button>
+                          <button type="submit" className="btn btn--primary">
+                            Simpan perubahan
+                          </button>
                         </form>
                         <ConfirmFormAction
                           action={removeApplicant}
@@ -287,7 +291,10 @@ export function SubmissionCard({
                             name="participantId"
                             value={person.id}
                           />
-                          <button className="remove-button" type="submit">
+                          <button
+                            className="btn btn--outline btn--sm"
+                            type="submit"
+                          >
                             Hapus dari draf
                           </button>
                         </ConfirmFormAction>
@@ -312,7 +319,11 @@ export function SubmissionCard({
           >
             <input type="hidden" name="submissionId" value={submission.id} />
             <BlockedActionButton
-              className="btn btn--primary btn--lg"
+              className={
+                !submission.mandate_path || submission.participants.length === 0
+                  ? "btn btn--primary btn--lg btn--blocked"
+                  : "btn btn--primary btn--lg"
+              }
               type="submit"
               blocked={
                 !submission.mandate_path || submission.participants.length === 0
@@ -342,7 +353,7 @@ export function SubmissionCard({
           className="application-cancel-form"
         >
           <input type="hidden" name="submissionId" value={submission.id} />
-          <button className="remove-button" type="submit">
+          <button className="btn btn--outline btn--sm" type="submit">
             Batalkan pengajuan
           </button>
           {!editable && (

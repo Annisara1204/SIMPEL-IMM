@@ -80,7 +80,9 @@ export default async function CommissariatsPage({
             placeholder="Contoh: Komisariat Simulasi 04"
           />
         </label>
-        <button type="submit">Tambah Komisariat</button>
+        <button type="submit" className="btn btn--primary">
+          Tambah Komisariat
+        </button>
       </form>
       {error ? (
         <DataUnavailable />
@@ -131,7 +133,9 @@ export default async function CommissariatsPage({
                         defaultValue={item.name}
                         aria-label={`Nama baru untuk ${item.name}`}
                       />
-                      <button type="submit">Simpan</button>
+                      <button type="submit" className="btn btn--primary">
+                        Simpan
+                      </button>
                     </form>
                   </td>
                   <td>
@@ -142,7 +146,10 @@ export default async function CommissariatsPage({
                         name="active"
                         value={String(!item.is_active)}
                       />
-                      <button className="remove-button" type="submit">
+                      <button
+                        className="btn btn--outline btn--sm"
+                        type="submit"
+                      >
                         {item.is_active ? "Nonaktifkan" : "Aktifkan"}
                       </button>
                     </form>

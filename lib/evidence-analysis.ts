@@ -1,5 +1,26 @@
 import { STOPWORDS, type AnalysisCode } from "./evidence-analysis-codebook.ts";
-import { AUTOFILL_MARKER } from "./evaluation-autofill.ts";
+import {
+  EVIDENCE_DRAFT_MAX_CHARS,
+  normalizeForDedupe,
+  shortenQuoteForFinal,
+  truncateAtSentenceOrWord,
+} from "./evidence-summary.ts";
+
+export {
+  EVIDENCE_DRAFT_MAX_CHARS,
+  EVIDENCE_FINAL_QUOTE_MAX_CHARS,
+  EVIDENCE_SUMMARY_MAX_BULLETS,
+  EVIDENCE_SUMMARY_MAX_CHARS,
+  buildFinalEvidenceSummary,
+  cleanEvidenceSummaryText,
+  evidenceSummaryBullets,
+  parseEvidenceBullets,
+  shortenQuoteForFinal,
+  truncateAtSentenceOrWord,
+  truncateAtWord,
+  type ApprovedEvidenceEntry,
+  type EvidenceSummarySource,
+} from "./evidence-summary.ts";
 
 export type EvidenceItem = {
   ratingId: string;
@@ -201,38 +222,79 @@ export function analyzeEvidence(
 }
 
 /**
- * Draf per peserta. Memakai kutipan yang sudah diredaksi dan tidak memuat
- * skor, angka kelulusan, atau penilaian karakter.
+ * Draf per peserta untuk satu materi. Layar verifikasi tetap memakai
+ * kutipan penuh dari tabel kutipan; draf ini hanya poin tema kanonik
+ * terkuat dan paling banyak satu kutipan pendek yang sudah diredaksi.
+ * Tidak memuat penanda draf, boilerplate persetujuan, skor, angka
+ * kelulusan, atau penilaian karakter.
  */
 export function buildParticipantDraft(
   participantId: string,
   recap: AnalysisRecap,
-  maxLabels = 4,
-  maxQuotes = 2,
+  maxLabels = 3,
+  maxQuotes = 1,
 ): string {
   const relevant = recap.quotes.filter(
     (quote) => quote.participantId === participantId,
   );
-  const labelByName = new Map<string, string>();
+  type CodeStat = {
+    label: string;
+    canonical: number;
+    total: number;
+  };
+  const stats = new Map<string, CodeStat>();
   for (const quote of relevant) {
     const code = recap.codes.find((item) => item.code === quote.code);
-    if (code) labelByName.set(code.label, code.label);
+    if (!code) continue;
+    const current = stats.get(code.code) ?? {
+      label: code.label,
+      canonical: 0,
+      total: 0,
+    };
+    current.total += 1;
+    if (!quote.uncertain) current.canonical += 1;
+    stats.set(code.code, current);
   }
-  const labels = [...labelByName.keys()]
-    .sort((a, b) => a.localeCompare(b, "id-ID"))
-    .slice(0, maxLabels);
-  const labelText = labels.length
-    ? labels.join(", ")
-    : "belum ada kode rubrik yang cocok";
-  const quotes = [
-    ...new Set(relevant.map((quote) => quote.excerptRedacted)),
-  ].slice(0, maxQuotes);
-  const quoteText = quotes.length
-    ? ` Contoh kutipan: ${quotes.map((item) => `“${item}”`).join("; ")}.`
-    : "";
-  return (
-    `${AUTOFILL_MARKER}Draf otomatis dari pencocokan kata: bukti yang tercatat berkaitan dengan ${labelText}.` +
-    quoteText +
-    " Teks ini belum disetujui dan bukan kesimpulan akhir; koordinator wajib memeriksanya."
+  const ranked = [...stats.values()].sort(
+    (a, b) =>
+      b.canonical - a.canonical ||
+      b.total - a.total ||
+      a.label.localeCompare(b.label, "id-ID"),
   );
+  const labels: string[] = [];
+  const seenLabels = new Set<string>();
+  for (const pass of ["canonical", "uncertain"] as const) {
+    for (const item of ranked) {
+      if (labels.length >= maxLabels) break;
+      if (pass === "canonical" && item.canonical === 0) continue;
+      if (pass === "uncertain" && item.canonical > 0) continue;
+      const key = normalizeForDedupe(item.label);
+      if (seenLabels.has(key)) continue;
+      seenLabels.add(key);
+      labels.push(item.label);
+    }
+    if (labels.length >= maxLabels) break;
+  }
+  const bullets: string[] = labels.length
+    ? [...labels]
+    : ["Belum ada kode rubrik yang cocok pada materi ini"];
+  if (maxQuotes > 0 && relevant.length) {
+    const candidate = [...relevant].sort(
+      (a, b) =>
+        Number(a.uncertain) - Number(b.uncertain) ||
+        a.excerptRedacted.length - b.excerptRedacted.length ||
+        a.excerptRedacted.localeCompare(b.excerptRedacted, "id-ID"),
+    )[0];
+    const shortQuote = shortenQuoteForFinal(candidate.excerptRedacted);
+    if (shortQuote && !seenLabels.has(normalizeForDedupe(shortQuote)))
+      bullets.push(`Contoh bukti: “${shortQuote}”`);
+  }
+  let text = bullets.map((bullet) => `- ${bullet}`).join("\n");
+  while (text.length > EVIDENCE_DRAFT_MAX_CHARS && bullets.length > 1) {
+    bullets.pop();
+    text = bullets.map((bullet) => `- ${bullet}`).join("\n");
+  }
+  if (text.length > EVIDENCE_DRAFT_MAX_CHARS)
+    text = `- ${truncateAtSentenceOrWord(bullets[0] ?? "", EVIDENCE_DRAFT_MAX_CHARS - 2)}`;
+  return text;
 }

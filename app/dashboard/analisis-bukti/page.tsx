@@ -17,6 +17,11 @@ import {
   MATERIAL_NAME_FALLBACK,
   cleanMaterialLabel,
 } from "@/lib/material-label";
+import { EvidenceDraftTextarea } from "@/components/evidence-draft-textarea";
+import {
+  cleanEvidenceSummaryText,
+  evidenceSummaryBullets,
+} from "@/lib/evidence-summary";
 
 type Props = {
   searchParams: Promise<{
@@ -477,12 +482,10 @@ export default async function EvidenceAnalysisPage({ searchParams }: Props) {
                     />
                     <label>
                       Teks draf
-                      <textarea
-                        name="editedText"
-                        defaultValue={
-                          selectedDraft.edited_text ?? selectedDraft.draft_text
-                        }
-                        rows={4}
+                      <EvidenceDraftTextarea
+                        defaultValue={cleanEvidenceSummaryText(
+                          selectedDraft.edited_text ?? selectedDraft.draft_text,
+                        )}
                       />
                     </label>
                     <div className="evaluation-actions">
@@ -514,9 +517,13 @@ export default async function EvidenceAnalysisPage({ searchParams }: Props) {
                   </ConfirmFormAction>
                 </div>
               ) : (
-                <p className="privacy-note draft-text">
-                  {selectedDraft.edited_text ?? selectedDraft.draft_text}
-                </p>
+                <ul className="privacy-note draft-text">
+                  {evidenceSummaryBullets(
+                    selectedDraft.edited_text ?? selectedDraft.draft_text,
+                  ).map((bullet, index) => (
+                    <li key={`${index}-${bullet}`}>{bullet}</li>
+                  ))}
+                </ul>
               )}
               {selectedEvidence.length > 0 && (
                 <details className="draft-evidence" open>

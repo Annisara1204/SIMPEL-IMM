@@ -146,3 +146,7 @@ Urutan mengikuti `docs/STATUS-PRODUKSI-SATU-VERSI.md` sebagai otoritas:
 ## 5. Status
 
 Revisi 1 selesai. Masuk ke implementasi.
+
+## 6. Addendum 10 Desember 2026 — anggaran final
+
+Template awal menghasilkan dinding teks di rapor: draf per materi menempelkan kutipan sampai 240 karakter, lalu delapan materi digabung polos dengan penanda draf ikut terbawa. Keputusan 10 Desember 2026 di `BLUEPRINT.md` menetapkan satu anggaran final per peserta lintas semua materi (`EVIDENCE_SUMMARY_MAX_CHARS = 900`, maksimal 6 poin, kutipan final maksimal 90 karakter di batas kata). Layar verifikasi koordinator tetap memakai kutipan penuh dan status lemah; hanya teks disetujui yang dipendekkan sebagai poin per tema. Persetujuan menolak teks yang melebihi anggaran. Finalisasi menggabungkan duplikat lintas materi dan menyimpan provenance per materi di snapshot. `CODEBOOK_VERSION` tetap `"1"` karena aturan pencocokan dan sinonim tidak berubah.

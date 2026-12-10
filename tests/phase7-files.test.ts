@@ -191,6 +191,63 @@ test("PDF hanya memuat ringkasan bukti yang sudah disetujui", async () => {
   assert.ok(!content.includes("RINGKASAN BUKTI OBSERVASI"));
 });
 
+test("PDF menampilkan bukti sebagai poin, menyatukan teks lama, tanpa boilerplate draf", async () => {
+  const oldWall = Array.from(
+    { length: 8 },
+    () =>
+      "[DRAF OTOMATIS] Draf otomatis dari pencocokan kata: bukti yang tercatat berkaitan dengan Keaktifan dalam diskusi. Contoh kutipan: “aktif dalam diskusi kelompok”. Teks ini belum disetujui dan bukan kesimpulan akhir; koordinator wajib memeriksanya.",
+  ).join("\n\n");
+  const withOldWall = {
+    ...sample,
+    snapshotData: {
+      ...sample.snapshotData,
+      collective: {
+        ...sample.snapshotData.collective,
+        evidenceSummary: oldWall,
+        evidenceSummaryApprovedAt: "2026-12-01T00:00:00Z",
+      },
+    },
+  };
+  const content = new TextDecoder().decode(
+    new Uint8Array(await createReportPdf(withOldWall).arrayBuffer()),
+  );
+  assert.ok(content.includes("RINGKASAN BUKTI OBSERVASI"));
+  assert.ok(content.includes("- Keaktifan dalam diskusi"));
+  assert.equal(
+    (content.match(/Keaktifan dalam diskusi/g) ?? []).length,
+    1,
+    "label yang sama lintas materi hanya tampil sekali",
+  );
+  assert.ok(!content.includes("[DRAF OTOMATIS]"));
+  assert.ok(!content.includes("belum disetujui"));
+  assert.ok(!content.includes("bukan kesimpulan akhir"));
+
+  const withBullets = {
+    ...sample,
+    snapshotData: {
+      ...sample.snapshotData,
+      collective: {
+        ...sample.snapshotData.collective,
+        evidenceSummary:
+          "- Keaktifan dalam diskusi\n- Kedisiplinan dan tanggung jawab",
+        evidenceSummaryApprovedAt: "2026-12-01T00:00:00Z",
+      },
+    },
+  };
+  const bulletContent = new TextDecoder().decode(
+    new Uint8Array(await createReportPdf(withBullets).arrayBuffer()),
+  );
+  assert.ok(bulletContent.includes("- Keaktifan dalam diskusi"));
+  assert.ok(bulletContent.includes("- Kedisiplinan dan tanggung jawab"));
+  const pagesOf = (text: string) =>
+    Number(text.match(/halaman 1 dari (\d+)/)?.[1] ?? 0);
+  assert.equal(
+    pagesOf(content),
+    pagesOf(bulletContent),
+    "dinding teks lama yang disatukan tidak menambah halaman dibanding poin final",
+  );
+});
+
 test("PDF menampilkan placeholder yang jelas untuk data kosong", async () => {
   const empty = {
     ...sample,

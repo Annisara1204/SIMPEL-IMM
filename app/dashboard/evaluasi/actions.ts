@@ -30,6 +30,11 @@ import {
   type MaterialRecapVersion,
 } from "@/lib/material-recap";
 import { buildCombinedEvaluation } from "@/lib/combined-evaluation";
+import {
+  buildFinalEvidenceSummary,
+  cleanEvidenceSummaryText,
+  type EvidenceSummarySource,
+} from "@/lib/evidence-summary";
 
 type ActionResult<T> = { ok: true; value: T } | { ok: false; message: string };
 
@@ -890,6 +895,7 @@ async function runFinalize(
   let evidenceSummaryRunId: string | null = null;
   let evidenceSummaryApprovedBy: string | null = null;
   let evidenceSummaryApprovedAt: string | null = null;
+  let evidenceSummarySources: EvidenceSummarySource[] = [];
   const { data: activeRuns } = await supabase
     .from("evidence_analysis_runs")
     .select("id,rubric_version_id")
@@ -897,8 +903,29 @@ async function runFinalize(
     .eq("is_active", true)
     .in("rubric_version_id", versionIds);
   if (activeRuns?.length) {
-    const approvedTexts: string[] = [];
-    for (const run of activeRuns ?? []) {
+    const { data: materialRows } = await supabase
+      .from("rubric_versions")
+      .select("id,rubric_materials(name)")
+      .in("id", versionIds);
+    const materialLabelByVersion = new Map<string, string>();
+    for (const row of materialRows ?? []) {
+      const label = firstRelated<{ name?: unknown }>(
+        (row as { rubric_materials?: unknown }).rubric_materials as
+          { name?: unknown } | { name?: unknown }[] | null | undefined,
+      )?.name;
+      if (row.id && label)
+        materialLabelByVersion.set(String(row.id), String(label));
+    }
+    const sortedRuns = [...(activeRuns ?? [])].sort((a, b) =>
+      (
+        materialLabelByVersion.get(String(a.rubric_version_id)) ?? ""
+      ).localeCompare(
+        materialLabelByVersion.get(String(b.rubric_version_id)) ?? "",
+        "id-ID",
+      ),
+    );
+    const entries = [];
+    for (const run of sortedRuns) {
       const { data: approvedDraft } = await supabase
         .from("evidence_analysis_participant_drafts")
         .select("edited_text,draft_text,approved_by,approved_at")
@@ -911,15 +938,31 @@ async function runFinalize(
         return failed(
           "Setujui draf ringkasan bukti untuk peserta ini sebelum finalisasi.",
         );
-      const text = String(
-        approvedDraft.edited_text ?? approvedDraft.draft_text ?? "",
-      ).trim();
-      if (text) approvedTexts.push(text);
-      evidenceSummaryRunId = String(run.id);
-      evidenceSummaryApprovedBy = approvedDraft.approved_by as string | null;
-      evidenceSummaryApprovedAt = approvedDraft.approved_at as string | null;
+      entries.push({
+        rubricVersionId: String(run.rubric_version_id),
+        runId: String(run.id),
+        approvedBy: approvedDraft.approved_by as string | null,
+        approvedAt: approvedDraft.approved_at as string | null,
+        materialLabel:
+          materialLabelByVersion.get(String(run.rubric_version_id)) ?? null,
+        text: String(
+          approvedDraft.edited_text ?? approvedDraft.draft_text ?? "",
+        ),
+      });
     }
-    evidenceSummary = approvedTexts.join("\n\n");
+    // Gabung terstruktur lintas materi: duplikat dibuang, tema yang berulang
+    // didahulukan, total dibatasi anggaran final per peserta. Provenance
+    // lengkap per materi disimpan di snapshot; kolom run lama hanya
+    // menunjuk sumber pertama untuk kompatibilitas, bukan run terakhir.
+    const built = buildFinalEvidenceSummary(entries);
+    evidenceSummary = built.text;
+    evidenceSummarySources = built.sources;
+    const latestSource = [...built.sources].sort((a, b) =>
+      String(b.approvedAt ?? "").localeCompare(String(a.approvedAt ?? "")),
+    )[0];
+    evidenceSummaryRunId = built.sources[0]?.runId ?? null;
+    evidenceSummaryApprovedBy = latestSource?.approvedBy ?? null;
+    evidenceSummaryApprovedAt = latestSource?.approvedAt ?? null;
   } else {
     const { data: stored } = await supabase
       .from("collective_evaluations")
@@ -928,13 +971,26 @@ async function runFinalize(
       )
       .eq("id", evaluation.id)
       .maybeSingle();
-    evidenceSummary = String(stored?.evidence_summary ?? "");
+    evidenceSummary = cleanEvidenceSummaryText(
+      String(stored?.evidence_summary ?? ""),
+    );
     evidenceSummaryRunId =
       (stored?.evidence_summary_run_id as string | null) ?? null;
     evidenceSummaryApprovedBy =
       (stored?.evidence_summary_approved_by as string | null) ?? null;
     evidenceSummaryApprovedAt =
       (stored?.evidence_summary_approved_at as string | null) ?? null;
+    if (evidenceSummary && evidenceSummaryRunId) {
+      evidenceSummarySources = [
+        {
+          rubricVersionId: input.rubricVersionId ?? versionIds[0] ?? "",
+          runId: evidenceSummaryRunId,
+          approvedBy: evidenceSummaryApprovedBy,
+          approvedAt: evidenceSummaryApprovedAt,
+          materialLabel: null,
+        },
+      ];
+    }
   }
   const { error: provenanceError } = await supabase
     .from("collective_evaluations")
@@ -1045,6 +1101,7 @@ async function runFinalize(
       recommendationSummary: fields.recommendation_summary,
       evidenceSummary,
       evidenceSummaryApprovedAt,
+      evidenceSummarySources,
       decision,
       decisionRationale: rationale,
     },

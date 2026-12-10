@@ -90,6 +90,14 @@ export type CollectiveBlock = {
   /** Ringkasan bukti yang sudah disetujui koordinator; bukan hasil otomatis langsung. */
   evidenceSummary?: string;
   evidenceSummaryApprovedAt?: string;
+  /** Provenance per materi untuk ringkasan gabungan; snapshot lama tidak punya field ini. */
+  evidenceSummarySources?: {
+    rubricVersionId?: string;
+    runId?: string | null;
+    approvedBy?: string | null;
+    approvedAt?: string | null;
+    materialLabel?: string | null;
+  }[];
   decision?: string;
   decisionRationale?: string;
 };

@@ -31,6 +31,7 @@ import {
 import { Phase7ReportTable } from "@/components/phase7-report-table";
 import { ConfirmFormAction } from "@/components/confirm-form-action";
 import { BlockedActionButton } from "@/components/blocked-action-button";
+import { evidenceSummaryBullets } from "@/lib/evidence-summary";
 
 export type ReportRow = {
   participant_id: string;
@@ -1496,10 +1497,17 @@ function ReportPreview({ report }: { report: ReportFileData }) {
         <p>{data.collective?.developmentAreas || "Belum ada catatan."}</p>
       </details>
       {data.collective?.evidenceSummary &&
-        data.collective.evidenceSummaryApprovedAt && (
+        data.collective.evidenceSummaryApprovedAt &&
+        evidenceSummaryBullets(data.collective.evidenceSummary).length > 0 && (
           <details className="report-narrative">
             <summary>Ringkasan bukti observasi (disetujui)</summary>
-            <p>{data.collective.evidenceSummary}</p>
+            <ul>
+              {evidenceSummaryBullets(data.collective.evidenceSummary).map(
+                (bullet, index) => (
+                  <li key={`${index}-${bullet}`}>{bullet}</li>
+                ),
+              )}
+            </ul>
           </details>
         )}
       <details className="report-narrative">

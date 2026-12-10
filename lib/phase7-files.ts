@@ -4,6 +4,7 @@ import { materialLabelOrFallback } from "./material-label.ts";
 import { categorizeScore } from "./scoring.ts";
 import { scoreOutOf100 } from "./score-derivation.ts";
 import { decisionLabel } from "./decision-labels.ts";
+import { evidenceSummaryBullets } from "./evidence-summary.ts";
 
 export type ReportFileData = {
   participantId?: string | null;
@@ -869,15 +870,22 @@ function reportRows(report: ReportFileData): DrawRow[] {
     rows.push({ kind: "space", height: 12 });
   }
 
+  const evidenceBullets = report.eventSummary
+    ? []
+    : evidenceSummaryBullets(collective.evidenceSummary);
   if (
     !report.eventSummary &&
-    collective.evidenceSummary &&
+    evidenceBullets.length &&
     collective.evidenceSummaryApprovedAt
   ) {
     rows.push({
       kind: "callout",
       title: "RINGKASAN BUKTI OBSERVASI (DISETUJUI)",
-      lines: wrapWidth(collective.evidenceSummary, 490, 9, false),
+      // Tiap poin dibungkus terpisah dan diawali "- "; teks lama digabung
+      // sebagai poin yang sama, bukan satu paragraf wrapWidth panjang.
+      lines: evidenceBullets.flatMap((bullet) =>
+        wrapWidth(`- ${bullet}`, 478, 9, false),
+      ),
       accent: MAROON,
     });
     rows.push({ kind: "space", height: 12 });

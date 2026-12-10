@@ -17,6 +17,10 @@ import {
   buildParticipantDraft,
   type EvidenceItem,
 } from "@/lib/evidence-analysis";
+import {
+  EVIDENCE_SUMMARY_MAX_CHARS,
+  cleanEvidenceSummaryText,
+} from "@/lib/evidence-summary";
 
 const PAGE = "/dashboard/analisis-bukti";
 
@@ -301,8 +305,17 @@ export async function approveEvidenceDraft(formData: FormData) {
         .select("draft_text,participant_id,rubric_version_id,run_id")
         .eq("id", draftId)
         .maybeSingle();
-      const text = edited.trim() || String(current?.draft_text ?? "").trim();
+      const rawText = edited.trim() || String(current?.draft_text ?? "").trim();
+      if (!rawText) throw new Error("Teks draf tidak boleh kosong.");
+      // Penanda draf dan kalimat boilerplate persetujuan tidak boleh masuk
+      // ke teks terpilih. Bersihkan dulu, lalu tolak bila masih melebihi
+      // anggaran final; jangan potong diam-diam.
+      const text = cleanEvidenceSummaryText(rawText, Number.POSITIVE_INFINITY);
       if (!text) throw new Error("Teks draf tidak boleh kosong.");
+      if (text.length > EVIDENCE_SUMMARY_MAX_CHARS)
+        throw new Error(
+          `Teks ringkasan bukti melebihi anggaran final ${EVIDENCE_SUMMARY_MAX_CHARS} karakter (${text.length} karakter). Ringkas poinnya sebelum disetujui.`,
+        );
       const { error } = await supabase
         .from("evidence_analysis_participant_drafts")
         .update({
@@ -323,7 +336,7 @@ export async function approveEvidenceDraft(formData: FormData) {
               participant_id: current.participant_id,
               rubric_version_id: current.rubric_version_id,
               updated_by: userId,
-              evidence_summary: text.slice(0, 5000),
+              evidence_summary: text,
               evidence_summary_run_id: current.run_id,
               evidence_summary_approved_by: userId,
               evidence_summary_approved_at: new Date().toISOString(),

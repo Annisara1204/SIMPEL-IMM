@@ -77,6 +77,17 @@ export function compactReportSnapshot(
           recommendationSummary: data.collective.recommendationSummary,
           evidenceSummary: data.collective.evidenceSummary,
           evidenceSummaryApprovedAt: data.collective.evidenceSummaryApprovedAt,
+          evidenceSummarySources: Array.isArray(
+            data.collective.evidenceSummarySources,
+          )
+            ? data.collective.evidenceSummarySources.map((item) => ({
+                rubricVersionId: item.rubricVersionId,
+                runId: item.runId ?? null,
+                approvedBy: item.approvedBy ?? null,
+                approvedAt: item.approvedAt ?? null,
+                materialLabel: item.materialLabel ?? null,
+              }))
+            : undefined,
           decision: data.collective.decision,
           decisionRationale: data.collective.decisionRationale,
         }

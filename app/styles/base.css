@@ -85,6 +85,11 @@ summary:focus-visible,
   outline-offset: 2px;
 }
 
+/* Tujuan skip-link bukan kontrol interaktif; tanpa ini seluruh <main> terbungkus outline sesudah lompat. */
+#main-content:focus {
+  outline: none;
+}
+
 .skip-link {
   position: fixed;
   top: -60px;

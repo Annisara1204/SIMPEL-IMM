@@ -93,6 +93,7 @@ export function Phase7ReportTable({
         </div>
         <button
           type="button"
+          className="btn btn--outline"
           disabled={busy || !publishedRows.length}
           onClick={() => void exportBulk()}
         >
@@ -246,6 +247,7 @@ export function Phase7ReportTable({
                       <BlockedActionButton
                         type="button"
                         blocked
+                        className="btn btn--outline btn--sm"
                         reason="PDF rapor belum tersedia karena snapshot final belum diterbitkan. Tekan 'Terbitkan rapor' untuk mengaktifkannya."
                         href={`/dashboard/laporan?eventId=${event?.id ?? ""}`}
                       >

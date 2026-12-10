@@ -20,6 +20,7 @@
   flex-direction: column;
   z-index: 5;
   overflow-y: auto;
+  transition: width 0.18s ease;
 }
 
 /* Outline fokus maroon dari base.css tidak terlihat di atas gradien maroon
@@ -260,6 +261,68 @@
 .main-area {
   margin-left: 250px;
   min-height: 100vh;
+  transition: margin-left 0.18s ease;
+}
+
+/* Tombol ciutkan/buka bilah sisi (desktop). Di mobile drawer tetap
+   memakai tombol burger + tutup yang sudah ada. */
+.sidebar-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  min-height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: #fbe9ee;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.sidebar-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+@media (max-width: 760px) {
+  .sidebar-toggle {
+    display: none;
+  }
+}
+
+/* Keadaan ciut hanya desktop: rel ikon 76px, drawer mobile tidak berubah. */
+@media (min-width: 761px) {
+  .app-shell--collapsed .sidebar {
+    width: 76px;
+    padding-inline: 10px;
+  }
+  .app-shell--collapsed .main-area {
+    margin-left: 76px;
+  }
+  .app-shell--collapsed .brand > div:not(.brand-mark) {
+    display: none;
+  }
+  .app-shell--collapsed .event-switch,
+  .app-shell--collapsed .sidebar-bottom {
+    display: none;
+  }
+  .app-shell--collapsed .nav-group > p {
+    display: none;
+  }
+  .app-shell--collapsed .nav-group-details > summary {
+    font-size: 0;
+    justify-content: center;
+  }
+  .app-shell--collapsed .nav-group-details > summary::after {
+    font-size: 14px;
+  }
+  .app-shell--collapsed .nav-link {
+    justify-content: center;
+    padding: 0;
+    font-size: 0;
+  }
 }
 
 .topbar {

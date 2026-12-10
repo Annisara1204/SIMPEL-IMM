@@ -9,8 +9,30 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
+
+function subscribeCollapsed(onStoreChange: () => void): () => void {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener("imm-sidebar-collapsed", onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener("imm-sidebar-collapsed", onStoreChange);
+  };
+}
+
+function getCollapsedSnapshot(): boolean {
+  try {
+    return window.localStorage.getItem("imm-sidebar-collapsed") === "1";
+  } catch {
+    return false;
+  }
+}
+
+function getCollapsedServerSnapshot(): boolean {
+  return false;
+}
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -23,6 +45,8 @@ import {
   LayoutDashboard,
   Menu,
   MessagesSquare,
+  PanelLeftClose,
+  PanelLeftOpen,
   SlidersHorizontal,
   Upload,
   UserRound,
@@ -153,6 +177,25 @@ export function AppShell({
   children: React.ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  // Keadaan ciut desktop dibaca dari localStorage lewat store eksternal:
+  // cocok untuk hidrasi (server selalu false) dan berubah antar-tab.
+  const collapsed = useSyncExternalStore(
+    subscribeCollapsed,
+    getCollapsedSnapshot,
+    getCollapsedServerSnapshot,
+  );
+
+  const toggleCollapsed = () => {
+    try {
+      window.localStorage.setItem(
+        "imm-sidebar-collapsed",
+        collapsed ? "0" : "1",
+      );
+    } catch {
+      // abaikan bila penyimpanan tidak tersedia
+    }
+    window.dispatchEvent(new Event("imm-sidebar-collapsed"));
+  };
   const sidebarRef = useRef<HTMLElement | null>(null);
   const burgerRef = useRef<HTMLButtonElement | null>(null);
   const drawerCloseRef = useRef<HTMLButtonElement | null>(null);
@@ -241,7 +284,7 @@ export function AppShell({
   const groups = [...new Set(items.map((item) => item.group))];
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${collapsed ? "app-shell--collapsed" : ""}`}>
       <a className="skip-link" href="#main-content">
         Lewati ke konten
       </a>
@@ -258,6 +301,20 @@ export function AppShell({
             <strong>IMM Observer</strong>
             <small>KOTA BANDUNG</small>
           </div>
+          <button
+            type="button"
+            className="sidebar-toggle"
+            onClick={toggleCollapsed}
+            aria-expanded={!collapsed}
+            aria-label={collapsed ? "Buka bilah sisi" : "Ciutkan bilah sisi"}
+            title={collapsed ? "Buka bilah sisi" : "Ciutkan bilah sisi"}
+          >
+            {collapsed ? (
+              <PanelLeftOpen size={19} aria-hidden="true" />
+            ) : (
+              <PanelLeftClose size={19} aria-hidden="true" />
+            )}
+          </button>
           <button
             ref={drawerCloseRef}
             className="mobile-close"

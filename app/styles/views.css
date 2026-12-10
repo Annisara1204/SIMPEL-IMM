@@ -2693,8 +2693,8 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  background: var(--color-surface-tint);
-  color: var(--ink-strong);
+  background: var(--color-primary-dark);
+  color: #ffffff;
   font-size: 12px;
   font-weight: 700;
 }
@@ -2702,7 +2702,7 @@
 .competency-matrix thead th small {
   display: block;
   margin-top: 3px;
-  color: var(--muted);
+  color: #bcd8f5;
   font-size: 11px;
   font-weight: 500;
 }
@@ -2725,7 +2725,7 @@
 
 .competency-matrix thead th:first-child {
   z-index: 2;
-  background: var(--color-surface-tint);
+  background: var(--color-primary-dark);
 }
 
 .competency-matrix tbody th span,
@@ -2991,41 +2991,41 @@
   gap: 6px;
   min-width: 0;
   padding: 16px 18px;
-  border: 1px solid var(--color-border);
-  border-top: 3px solid var(--color-border-strong);
-  border-radius: var(--radius-xl);
-  background: var(--color-surface);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: #1e40af;
+  color: #ffffff;
   box-shadow: var(--shadow-sm);
 }
 
 .users-metrics-grid > article.metric-card--primary {
-  border-top-color: var(--color-primary);
+  background: #6d28d9;
 }
 
 .users-metrics-grid > article.metric-card--info {
-  border-top-color: var(--color-info);
+  background: #2563eb;
 }
 
 .users-metrics-grid > article.metric-card--success {
-  border-top-color: var(--color-success);
+  background: #16a34a;
 }
 
 .users-metrics-grid > article.metric-card--warning {
-  border-top-color: var(--color-warning);
+  background: #b45309;
 }
 
 .users-metrics-grid > article.metric-card--danger {
-  border-top-color: var(--color-danger);
+  background: #b91c1c;
 }
 
 .users-metrics-grid small {
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.88);
   font-size: 12px;
   font-weight: 600;
 }
 
 .users-metrics-grid strong {
-  color: var(--ink-strong);
+  color: #ffffff;
   font-family: var(--font-manrope), sans-serif;
   font-size: 26px;
   font-weight: 800;

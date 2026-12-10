@@ -2,40 +2,40 @@
    Semua nilai di berkas CSS lain harus memakai token ini. */
 
 :root {
-  /* Brand merah maroon IMM */
-  --color-primary: #8b1e3f;
-  --color-primary-dark: #64142d;
-  --color-primary-soft: #f8eef1;
-  --color-primary-wash: #fbf6f8;
-  --color-primary-line: #bc8799;
-  --color-primary-border: #f0e3e8;
-  --color-primary-ink: #7b2038;
-  --color-primary-mark: #f1c5d1;
-  --color-primary-focus: #8b1e3f44;
-  --color-primary-glow: #8b1e3f12;
+  /* Brand biru mengikuti sistem visual eRapor SMK (sampel screenshot: sidebar/table header #043874, primary #0b5cad) */
+  --color-primary: #0b5cad;
+  --color-primary-dark: #043874;
+  --color-primary-soft: #e8f0f8;
+  --color-primary-wash: #f2f6fa;
+  --color-primary-line: #7ea6cf;
+  --color-primary-border: #d5e3f2;
+  --color-primary-ink: #043874;
+  --color-primary-mark: #bcd8f5;
+  --color-primary-focus: #0b5cad55;
+  --color-primary-glow: #0b5cad14;
 
   /* Permukaan dan garis */
   --color-surface: #ffffff;
-  --color-surface-soft: #faf7f8;
-  --color-surface-raised: #fffdfd;
-  --color-surface-tint: #f6f1f3;
-  --canvas: #f3eff1;
-  --color-border: #e6dde1;
-  --color-border-soft: #efe9ec;
-  --color-border-input: #d2c6cb;
-  --color-border-strong: #c9b5be;
+  --color-surface-soft: #f4f7fa;
+  --color-surface-raised: #ffffff;
+  --color-surface-tint: #eef2f7;
+  --canvas: #e9edf2;
+  --color-border: #d3dae3;
+  --color-border-soft: #e3e9f0;
+  --color-border-input: #b4c2d1;
+  --color-border-strong: #9db1c4;
   --color-border-danger: #e3a4b4;
   --line: var(--color-border);
-  --color-disabled: #d6cbd0;
+  --color-disabled: #ccd4dd;
 
   /* Teks */
-  --ink: #302a2d;
-  --ink-strong: #301c24;
-  --ink-soft: #51454a;
-  --color-label: #62595d;
-  --muted: #6f5a64;
+  --ink: #1f2933;
+  --ink-strong: #12263a;
+  --ink-soft: #3d4c5c;
+  --color-label: #4b5b6b;
+  --muted: #5b6b7a;
   --muted-warm: var(--muted);
-  --color-subtle: #746b70;
+  --color-subtle: #6b7a89;
 
   /* Status: hijau dipakai untuk makna sukses/selesai */
   --color-success: #3e7c57;
@@ -58,18 +58,18 @@
   --color-heat-high: #e7f4ec;
 
   /* Bentuk */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --radius-xl: 12px;
-  --radius-2xl: 14px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
   --radius-pill: 999px;
 
   /* Bayangan dan penutup layar */
-  --scrim: #64142d55;
+  --scrim: #04387455;
   --shadow-sm:
-    0 1px 3px rgba(48, 28, 36, 0.06), 0 1px 2px rgba(48, 28, 36, 0.04);
+    0 1px 3px rgba(31, 41, 51, 0.08), 0 1px 2px rgba(31, 41, 51, 0.05);
   --shadow-md:
-    0 14px 34px rgba(48, 28, 36, 0.09), 0 3px 8px rgba(48, 28, 36, 0.05);
+    0 14px 34px rgba(31, 41, 51, 0.12), 0 3px 8px rgba(31, 41, 51, 0.06);
   --shadow-lg: 12px 0 35px rgba(21, 43, 32, 0.08);
 }

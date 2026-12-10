@@ -3495,6 +3495,7 @@
 .evaluation-action-form,
 .evaluation-recommendation-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 10px;
   margin: 12px 0;

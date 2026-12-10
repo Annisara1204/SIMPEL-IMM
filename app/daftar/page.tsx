@@ -8,7 +8,10 @@ export default async function RegisterPage({
 }) {
   const query = await searchParams;
   return (
-    <main className="login-page">
+    <main id="main-content" tabIndex={-1} className="login-page">
+      <a className="skip-link" href="#main-content">
+        Lewati ke konten
+      </a>
       <Link prefetch={false} href="/login" className="login-back">
         ← Kembali ke login
       </Link>

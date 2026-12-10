@@ -660,7 +660,12 @@ export default async function CollectiveEvaluationPage({
                 berarti belum ada nilai.
               </p>
               {trainingMatrix && trainingMatrix.columns.length ? (
-                <div className="competency-matrix-scroll">
+                <div
+                  className="competency-matrix-scroll"
+                  role="region"
+                  aria-label="Tabel rekap penilaian pelatihan"
+                  tabIndex={0}
+                >
                   <table className="competency-matrix">
                     <thead>
                       <tr>
@@ -710,7 +715,12 @@ export default async function CollectiveEvaluationPage({
                   sederhana, tanpa normalisasi bobot lintas versi. Materi
                   terarsipkan tidak ikut dalam nilai sementara.
                 </p>
-                <div className="competency-matrix-scroll">
+                <div
+                  className="competency-matrix-scroll"
+                  role="region"
+                  aria-label="Tabel peta kompetensi otomatis"
+                  tabIndex={0}
+                >
                   <table className="competency-matrix">
                     <thead>
                       <tr>
@@ -861,7 +871,12 @@ export default async function CollectiveEvaluationPage({
             {isCombined ? (
               <div className="evaluation-recap-stack">
                 {combinedAspects.length > 0 ? (
-                  <div className="competency-matrix-scroll">
+                  <div
+                    className="competency-matrix-scroll"
+                    role="region"
+                    aria-label="Tabel rekap penilaian gabungan"
+                    tabIndex={0}
+                  >
                     <table className="competency-matrix evaluation-compact-table">
                       <thead>
                         <tr>
@@ -899,7 +914,12 @@ export default async function CollectiveEvaluationPage({
                   </p>
                 )}
                 {materialRecaps.length > 0 && (
-                  <div className="competency-matrix-scroll">
+                  <div
+                    className="competency-matrix-scroll"
+                    role="region"
+                    aria-label="Tabel materi pelatihan peserta"
+                    tabIndex={0}
+                  >
                     <table className="competency-matrix evaluation-compact-table">
                       <thead>
                         <tr>
@@ -947,7 +967,12 @@ export default async function CollectiveEvaluationPage({
                 )}
               </div>
             ) : aspectAggregates.length > 0 ? (
-              <div className="competency-matrix-scroll">
+              <div
+                className="competency-matrix-scroll"
+                role="region"
+                aria-label="Tabel aspek penilaian"
+                tabIndex={0}
+              >
                 <table className="competency-matrix evaluation-compact-table">
                   <thead>
                     <tr>
@@ -1004,7 +1029,12 @@ export default async function CollectiveEvaluationPage({
                   Rincian indikator per cakupan ({indicatorAggregates.length}{" "}
                   baris): rata-rata, rentang, N/O, dan status moderasi
                 </summary>
-                <div className="competency-matrix-scroll">
+                <div
+                  className="competency-matrix-scroll"
+                  role="region"
+                  aria-label="Tabel rincian indikator per cakupan"
+                  tabIndex={0}
+                >
                   <table className="competency-matrix">
                     <thead>
                       <tr>

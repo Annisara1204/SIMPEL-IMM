@@ -89,7 +89,12 @@ export default async function CommissariatsPage({
           Belum ada Komisariat. Tambahkan nama simulasi di atas.
         </p>
       ) : (
-        <div className="table-wrap">
+        <div
+          className="table-wrap"
+          role="region"
+          aria-label="Tabel daftar komisariat"
+          tabIndex={0}
+        >
           <table className="table">
             <thead>
               <tr>

@@ -375,9 +375,9 @@ export function AssessmentRatingCell(props: Props) {
           </p>
         ))}
       </details>
-      <small className="assessment-save-status" role="status">
-        {status}
-      </small>
+      {/* Status simpan per sel hanya teks visual; pengumuman tunggal lewat
+          wilayah global autosave (announceSave), bukan role=status per sel. */}
+      <small className="assessment-save-status">{status}</small>
       {saveFailed && !conflict && (
         <button
           type="button"

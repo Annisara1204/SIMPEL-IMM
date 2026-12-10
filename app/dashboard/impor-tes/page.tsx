@@ -75,7 +75,12 @@ export default async function TestImportPage() {
           </div>
         </div>
         {imports?.length ? (
-          <div className="table-wrap">
+          <div
+            className="table-wrap"
+            role="region"
+            aria-label="Tabel riwayat impor tes"
+            tabIndex={0}
+          >
             <table className="table">
               <thead>
                 <tr>

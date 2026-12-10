@@ -342,6 +342,15 @@
   border-radius: var(--radius-lg);
 }
 
+/* Petunjuk geser yang selalu terlihat untuk tabel lebar di desktop. */
+.table-wrap--hint::before {
+  content: "Geser tabel ke samping untuk kolom Tahun, Jabatan, dan Aksi →";
+  display: block;
+  padding: 8px 12px 0;
+  font-size: 12px;
+  color: var(--muted-warm);
+}
+
 .table {
   width: 100%;
   border-collapse: collapse;

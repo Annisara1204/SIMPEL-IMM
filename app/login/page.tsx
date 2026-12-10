@@ -41,7 +41,10 @@ export default function LoginPage() {
     }
   }
   return (
-    <main className="login-page">
+    <main id="main-content" tabIndex={-1} className="login-page">
+      <a className="skip-link" href="#main-content">
+        Lewati ke konten
+      </a>
       <Link prefetch={false} href="/" className="login-back">
         ← Kembali ke informasi publik
       </Link>
@@ -76,7 +79,7 @@ export default function LoginPage() {
                 type={showPassword ? "text" : "password"}
                 autoComplete="current-password"
                 required
-                placeholder="Masukkan kata sandi"
+                placeholder="Kata sandi"
               />
               <button
                 type="button"

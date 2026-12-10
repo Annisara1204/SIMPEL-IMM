@@ -226,7 +226,12 @@ export default async function ParticipantRankingPage({ searchParams }: Props) {
             </p>
           ) : (
             <>
-              <div className="table-wrap">
+              <div
+                className="table-wrap"
+                role="region"
+                aria-label="Tabel peringkat peserta"
+                tabIndex={0}
+              >
                 <table className="table">
                   <caption className="data-caption">
                     Peringkat peserta berdasarkan rata-rata nilai materi

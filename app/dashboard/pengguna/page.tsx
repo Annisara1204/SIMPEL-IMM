@@ -150,7 +150,12 @@ export default async function UsersPage({
       ) : !users?.length ? (
         <p className="notice notice--empty">Belum ada profil pengguna.</p>
       ) : (
-        <div className="table-wrap">
+        <div
+          className="table-wrap"
+          role="region"
+          aria-label="Tabel daftar pengguna"
+          tabIndex={0}
+        >
           <table className="table">
             <thead>
               <tr>
@@ -275,7 +280,12 @@ export default async function UsersPage({
           disetujui, lalu tetapkan perannya di tabel pengguna.
         </p>
         {accountRequests?.length ? (
-          <div className="table-wrap">
+          <div
+            className="table-wrap"
+            role="region"
+            aria-label="Tabel permintaan akun Instruktur"
+            tabIndex={0}
+          >
             <table className="table">
               <thead>
                 <tr>

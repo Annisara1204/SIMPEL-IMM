@@ -1083,7 +1083,12 @@ export function Phase7ReportWorkspace(props: Props) {
           {aspectColumns.length > 0 && (
             <section className="event-manage-card">
               <h2>Peta kompetensi peserta</h2>
-              <div className="competency-matrix-scroll">
+              <div
+                className="competency-matrix-scroll"
+                role="region"
+                aria-label="Tabel peta kompetensi peserta"
+                tabIndex={0}
+              >
                 <table className="competency-matrix">
                   <thead>
                     <tr>
@@ -1139,7 +1144,12 @@ export function Phase7ReportWorkspace(props: Props) {
           <section className="event-manage-card">
             <h2>Indikator yang perlu perhatian</h2>
             {attentionRows.length ? (
-              <div className="competency-matrix-scroll">
+              <div
+                className="competency-matrix-scroll"
+                role="region"
+                aria-label="Tabel indikator yang perlu perhatian"
+                tabIndex={0}
+              >
                 <table className="competency-matrix">
                   <thead>
                     <tr>
@@ -1185,7 +1195,12 @@ export function Phase7ReportWorkspace(props: Props) {
                 mana pun yang ditugaskan.
               </p>
               {observerProgress.length ? (
-                <div className="competency-matrix-scroll">
+                <div
+                  className="competency-matrix-scroll"
+                  role="region"
+                  aria-label="Tabel progres penilaian peserta"
+                  tabIndex={0}
+                >
                   <table className="competency-matrix">
                     <thead>
                       <tr>

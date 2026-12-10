@@ -56,7 +56,12 @@ export function ImportReviewTable({
           <summary>
             {group.title} ({group.items.length} baris)
           </summary>
-          <div className="table-wrap">
+          <div
+            className="table-wrap"
+            role="region"
+            aria-label="Tabel hasil pencocokan impor"
+            tabIndex={0}
+          >
             <table className="table">
               <thead>
                 <tr>

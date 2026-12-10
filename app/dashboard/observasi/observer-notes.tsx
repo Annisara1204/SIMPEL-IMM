@@ -307,7 +307,9 @@ function NoteEditor({
           placeholder={noteTypes.find((type) => type.id === noteType)?.hint}
         />
       </label>
-      <small role="status" aria-busy={pending}>
+      {/* Sama seperti sel penilaian: teks visual saja, pengumuman tunggal
+          lewat wilayah global. */}
+      <small aria-busy={pending}>
         {locked
           ? "Terkunci setelah dikirim; buka kembali untuk revisi."
           : displayedStatus}

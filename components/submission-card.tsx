@@ -154,7 +154,12 @@ export function SubmissionCard({
         </>
       )}
       {submission.participants.length > 0 ? (
-        <div className="table-wrap">
+        <div
+          className="table-wrap"
+          role="region"
+          aria-label="Tabel peserta pengajuan"
+          tabIndex={0}
+        >
           <table className="table participant-table">
             <thead>
               <tr>

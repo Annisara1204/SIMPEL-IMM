@@ -79,7 +79,12 @@ export default async function ReadinessSettingsPage() {
         {!rules.length ? (
           <p className="empty-state">Belum ada aturan pengingat.</p>
         ) : (
-          <div className="table-wrap">
+          <div
+            className="table-wrap"
+            role="region"
+            aria-label="Tabel aturan pengingat kesiapan"
+            tabIndex={0}
+          >
             <table className="table">
               <caption className="data-caption">
                 Kode aturan, judul, peran, halaman, dan status

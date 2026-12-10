@@ -152,7 +152,12 @@ export default async function AnalitikPage() {
         {recaps.length === 0 ? (
           <p className="empty-state">Belum ada kegiatan.</p>
         ) : (
-          <div className="table-wrap">
+          <div
+            className="table-wrap"
+            role="region"
+            aria-label="Tabel analitik dan rekap"
+            tabIndex={0}
+          >
             <table className="table">
               <caption className="data-caption">
                 Rekap jumlah peserta, peserta final, rapor diterbitkan, dan

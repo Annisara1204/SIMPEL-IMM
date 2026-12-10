@@ -364,7 +364,12 @@ export default async function EvidenceAnalysisPage({ searchParams }: Props) {
             {activeRun.codebook_version} · sidik{" "}
             {activeRun.config_hash.slice(0, 12)}
           </p>
-          <div className="table-wrap">
+          <div
+            className="table-wrap"
+            role="region"
+            aria-label="Tabel rekap kode analisis bukti"
+            tabIndex={0}
+          >
             <table className="table">
               <caption className="data-caption">
                 Rekap kode per kegiatan

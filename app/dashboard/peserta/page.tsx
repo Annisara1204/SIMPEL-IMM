@@ -212,7 +212,12 @@ export default async function ParticipantsPage() {
               </details>
             )}
             {event.participants.length ? (
-              <div className="table-wrap">
+              <div
+                className="table-wrap table-wrap--hint"
+                role="region"
+                aria-label="Tabel daftar peserta"
+                tabIndex={0}
+              >
                 <table className="table participant-table">
                   <thead>
                     <tr>

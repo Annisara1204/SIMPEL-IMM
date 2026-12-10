@@ -193,7 +193,12 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
         <section className="event-manage-card">
           <h2>Form yang pernah Anda buka</h2>
           {data.sessions.length ? (
-            <div className="competency-matrix-scroll">
+            <div
+              className="competency-matrix-scroll"
+              role="region"
+              aria-label="Tabel form penilaian yang pernah dibuka"
+              tabIndex={0}
+            >
               <table className="competency-matrix">
                 <thead>
                   <tr>

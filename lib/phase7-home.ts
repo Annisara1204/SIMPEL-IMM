@@ -15,6 +15,9 @@ type Supabase = Awaited<ReturnType<typeof createClient>>;
 export type StaffEventSummary = {
   id: string;
   name: string;
+  startsOn: string | null;
+  endsOn: string | null;
+  status: string | null;
   participants: number;
   finalized: number;
   published: number;
@@ -96,7 +99,13 @@ type SubmissionJoinRow = {
 
 async function summarizeEvent(
   supabase: Supabase,
-  event: { id: string; name: string },
+  event: {
+    id: string;
+    name: string;
+    starts_on?: string | null;
+    ends_on?: string | null;
+    status?: string | null;
+  },
   options: { includeSubmissionCount: boolean } = {
     includeSubmissionCount: true,
   },
@@ -128,6 +137,9 @@ async function summarizeEvent(
   return {
     id: event.id,
     name: event.name,
+    startsOn: event.starts_on ?? null,
+    endsOn: event.ends_on ?? null,
+    status: event.status ?? null,
     participants: row?.participants ?? 0,
     finalized: row?.finalized ?? 0,
     published: row?.published ?? 0,
@@ -158,12 +170,18 @@ export async function loadStaffPhase7Home(
   const includeSubmissionCount = options.includeSubmissionCount ?? true;
   const { data: events } = await supabase
     .from("events")
-    .select("id,name")
+    .select("id,name,starts_on,ends_on,status")
     .is("archived_at", null)
     .order("starts_on", { ascending: false });
   const summaries = await Promise.all(
-    (events ?? []).map((event: { id: string; name: string }) =>
-      summarizeEvent(supabase, event, { includeSubmissionCount }),
+    (events ?? []).map(
+      (event: {
+        id: string;
+        name: string;
+        starts_on?: string | null;
+        ends_on?: string | null;
+        status?: string | null;
+      }) => summarizeEvent(supabase, event, { includeSubmissionCount }),
     ),
   );
   if (!options.includeAdminSummary) {

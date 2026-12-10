@@ -181,6 +181,20 @@ export function Phase7DashboardHome({ data }: { data: Phase7Home }) {
                     <small>Data snapshot Fase 6 belum tersedia</small>
                   ) : (
                     <div className="monitoring-pills">
+                      <span
+                        className={`badge ${scheduleState(item.startsOn, item.endsOn, item.status, new Date().toISOString().slice(0, 10)).badgeClass}`}
+                      >
+                        {
+                          scheduleState(
+                            item.startsOn,
+                            item.endsOn,
+                            item.status,
+                            new Date().toISOString().slice(0, 10),
+                          ).label
+                        }{" "}
+                        · {formatEventDate(item.startsOn)} —{" "}
+                        {formatEventDate(item.endsOn)}
+                      </span>
                       <span className="badge badge--neutral">
                         {item.participants} peserta
                       </span>

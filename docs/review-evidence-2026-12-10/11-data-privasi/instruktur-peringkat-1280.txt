@@ -1,0 +1,73 @@
+Lewati ke konten
+i
+•
+IMM Observer
+KOTA BANDUNG
+KEGIATAN AKTIF
+Kegiatan DAD
+
+MENU UTAMA
+
+Dashboard
+
+KEGIATAN
+
+Profil Peserta
+
+PENILAIAN
+
+Kerangka DAD
+Observasi
+Evaluasi Kolektif
+
+LAPORAN
+
+Peringkat Peserta
+Laporan & Rapor
+
+INFORMASI
+
+Profil Instruktur
+
+AKUN
+
+Profil saya
+Butuh bantuan?
+Hubungi Admin atau panitia kegiatan
+Dashboard / Peringkat Peserta
+QA
+QA Prod Instruktur MoT
+Instruktur
+Keluar
+
+DATA & LAPORAN
+
+Peringkat Peserta
+
+Urutan peserta berdasarkan rata-rata nilai materi Pelatihan yang sudah final. Hanya untuk Observer, Instruktur, dan Admin Sistem sesuai penugasan kegiatan.
+
+SNAPSHOT FINAL
+Yang perlu ditindaklanjuti
+
+Data belum muncul karena ada langkah yang belum selesai. Pengingat ini tidak menghalangi pekerjaan lain.
+
+Sebagian peserta belum masuk peringkat
+
+Peserta dengan kurang dari dua nilai materi final belum ditampilkan. Lengkapi penilaian atau finalisasi materi terkait.
+
+Lihat evaluasi
+Tutup
+Kegiatan
+Kegiatan DAD
+Pilih kegiatan
+DAD PK IMM FEB 2026
+Tampilkan
+DAD PK IMM FEB 2026
+
+Nilai berasal dari snapshot final per materi versi terpilih. Peserta harus memiliki minimal dua nilai materi. Peserta dengan nilai sama mendapat peringkat yang sama. 1 peserta belum memenuhi syarat atau belum memiliki snapshot final.
+
+Peringkat peserta berdasarkan rata-rata nilai materi
+PERINGKAT	PESERTA	KOMISARIAT	RATA-RATA (0–100)
+1	ANGGA WAHYUDIN	PK IMM FEB UM Bandung	66.3
+2	FADILLA MARTA KUSUMA	PK IMM FEB UM Bandung	59.5
+Unduh Excel

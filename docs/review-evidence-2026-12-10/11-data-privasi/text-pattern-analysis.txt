@@ -1,0 +1,41 @@
+
+=== session-colon ===
+
+=== Materi-N-positional ===
+
+=== M1-marker ===
+
+=== Pelatihan-v ===
+
+=== 0pct-standalone ===
+
+=== zero-score-0.0 ===
+
+=== raw-status ===
+instruktur-dashboard-1280.txt:83: Provisional
+instruktur-laporan-1280.txt:82: Masih provisional: 32 peserta.
+instruktur-laporan-1280.txt:118: Penilaian peserta	Target	Draft	Terkirim	Final	Belum mulai	Progres kiriman
+instruktur-laporan-1280.txt:122: 35 baris sesuai filter. Draft/Submitted tidak dihitung sebagai hasil resmi.
+instruktur-laporan-1280.txt:124: Centang rapor Published untuk memilih. Tanpa pilihan, tombol ZIP mengunduh semua rapor Published.
+instruktur-laporan-1280.txt:263: Excel internal hanya mencakup sumber penilaian pada snapshot final, dan hanya tersedia bagi Admin Sistem/koordinator. PDF massal hanya berisi rapor Published.
+instruktur-laporan-390.txt:45: Masih provisional: 32 peserta.
+instruktur-laporan-390.txt:81: Penilaian peserta	Target	Draft	Terkirim	Final	Belum mulai	Progres kiriman
+instruktur-laporan-390.txt:85: 35 baris sesuai filter. Draft/Submitted tidak dihitung sebagai hasil resmi.
+instruktur-laporan-390.txt:87: Centang rapor Published untuk memilih. Tanpa pilihan, tombol ZIP mengunduh semua rapor Published.
+instruktur-laporan-390.txt:226: Excel internal hanya mencakup sumber penilaian pada snapshot final, dan hanya tersedia bagi Admin Sistem/koordinator. PDF massal hanya berisi rapor Published.
+kader-dashboard-1280.txt:63: Provisional
+kader-laporan-1280.txt:69: Masih provisional: 32 peserta.
+kader-laporan-1280.txt:81: 35 baris sesuai filter. Draft/Submitted tidak dihitung sebagai hasil resmi.
+kader-laporan-1280.txt:83: Centang rapor Published untuk memilih. Tanpa pilihan, tombol ZIP mengunduh semua rapor Published.
+observer-dashboard-1280.txt:55: Draft
+observer-dashboard-1280.txt:57: Submitted
+observer-dashboard-1280.txt:59: Finalized
+
+=== two-decimal ===
+instruktur-dashboard-1280.txt:102: Aktivitas asesmen terakhir: 26/11/2026, 22.06.48
+
+=== simulasi ===
+publik-root-1280.txt:38: Seluruh data pada fase ini bersifat simulasi
+publik-root-390.txt:26: Seluruh data pada fase ini bersifat simulasi
+
+=== percent-overflow ===

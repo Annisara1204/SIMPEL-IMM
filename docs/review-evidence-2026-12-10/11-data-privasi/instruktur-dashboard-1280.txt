@@ -1,0 +1,153 @@
+Lewati ke konten
+i
+•
+IMM Observer
+KOTA BANDUNG
+KEGIATAN AKTIF
+Kegiatan DAD
+
+MENU UTAMA
+
+Dashboard
+
+KEGIATAN
+
+Profil Peserta
+
+PENILAIAN
+
+Kerangka DAD
+Observasi
+Evaluasi Kolektif
+
+LAPORAN
+
+Peringkat Peserta
+Laporan & Rapor
+
+INFORMASI
+
+Profil Instruktur
+
+AKUN
+
+Profil saya
+Butuh bantuan?
+Hubungi Admin atau panitia kegiatan
+Dashboard / Dashboard
+QA
+QA Prod Instruktur MoT
+Instruktur
+Keluar
+DASHBOARD KEGIATAN
+Rekap hasil penilaian
+
+Ruang kerja Instruktur.
+
+Yang perlu ditindaklanjuti
+
+Data belum muncul karena ada langkah yang belum selesai. Pengingat ini tidak menghalangi pekerjaan lain.
+
+Evaluasi menunggu finalisasi
+
+Ada evaluasi dengan keputusan yang belum difinalisasi. Nilai belum masuk rapor sampai finalisasi dilakukan.
+
+Buka evaluasi
+Tutup
+Rapor belum diterbitkan
+
+Snapshot final sudah tersedia tetapi belum diterbitkan. Rapor baru dapat diunduh setelah tombol terbit ditekan.
+
+Buka laporan
+Tutup
+Ringkasan kegiatan dan hasil final
+
+Data berasal dari peserta dan snapshot evaluasi di basis data.
+
+OPERASIONAL & PARTISIPASI
+Kegiatan dapat diakses
+1
+Peserta
+35
+Sesi/rubrik aktif
+6
+Penilai ditugaskan
+4
+Kiriman asesmen
+229
+PROGRES & KEPUTUSAN RAPOR
+Rapor selesai
+3
+Rapor diterbitkan
+3
+Provisional
+32
+Lulus
+1
+Tidak lulus
+1
+Perlu pembahasan
+1
+Monitoring per kegiatan
+
+Ringkasan progres penilaian dan penerbitan rapor per kegiatan
+
+DAD PK IMM FEB 2026
+35 peserta
+6 sesi · 4 penilai
+3 selesai
+3 terbit
+32 sementara
+Rata-rata 50.3
+Aktivitas asesmen terakhir: 26/11/2026, 22.06.48
+Buka laporan →
+Tugas sesuai subrole
+
+Tandai tugas sebagai selesai setelah dikerjakan. Tugas hanya terlihat pada akun dan kegiatan yang ditugaskan.
+
+TUGAS KEGIATAN
+PK IMM FEB UM Bandung
+
+Master of Training (MoT)
+
+Pimpin koordinasi instruktur dan pantau kesiapan kegiatan.
+
+Koordinasikan evaluasi akhir dan laporan pasca pelatihan
+Fasilitasi koordinasi awal dengan panitia dan instruktur
+Pastikan rencana program, materi, jadwal, dan target siap
+Koordinasikan pembagian tugas instruktur dan kebutuhan kegiatan
+Catat kendala penting dan hasil keputusan koordinasi
+DAD PK IMM FEB 2026
+
+Master of Training (MoT)
+
+Pimpin koordinasi instruktur dan pantau kesiapan kegiatan.
+
+Fasilitasi koordinasi awal dengan panitia dan instruktur
+Pastikan rencana program, materi, jadwal, dan target siap
+Koordinasikan pembagian tugas instruktur dan kebutuhan kegiatan
+Catat kendala penting dan hasil keputusan koordinasi
+Koordinasikan evaluasi akhir dan laporan pasca pelatihan
+Peserta kegiatan
+
+Profil dan hasil hanya berasal dari kegiatan yang ditugaskan kepada akun ini.
+
+DAD PK IMM FEB 2026
+
+35 peserta
+
+Buka profil →
+Fadilla Marta Kusuma
+PK IMM FEB UM Bandung
+Naufal Faris Afery
+PK IMM FEB UM Bandung
+Khoerul umam
+PK IMM FEB UM Bandung
+Rayhan Syahrudin
+PK IMM FEB UM Bandung
+
+dan 31 peserta lainnya
+
+Tugas checklist disediakan sebagai panduan operasional. Penugasan Instruktur juga memberi akses input penilaian hanya pada kegiatan tersebut; setiap perubahan skor/catatan mencatat nama akun dan waktunya.
+
+IMM Observer · Tahap uji coba

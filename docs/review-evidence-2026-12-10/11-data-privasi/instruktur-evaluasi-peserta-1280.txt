@@ -1,0 +1,125 @@
+Lewati ke konten
+i
+•
+IMM Observer
+KOTA BANDUNG
+KEGIATAN AKTIF
+Kegiatan DAD
+
+MENU UTAMA
+
+Dashboard
+
+KEGIATAN
+
+Profil Peserta
+
+PENILAIAN
+
+Kerangka DAD
+Observasi
+Evaluasi Kolektif
+
+LAPORAN
+
+Peringkat Peserta
+Laporan & Rapor
+
+INFORMASI
+
+Profil Instruktur
+
+AKUN
+
+Profil saya
+Butuh bantuan?
+Hubungi Admin atau panitia kegiatan
+Dashboard / Evaluasi Kolektif
+QA
+QA Prod Instruktur MoT
+Instruktur
+Keluar
+
+EVALUASI KOLEKTIF
+
+Evaluasi Kolektif
+
+Agregasi skor Observer terpisah dari nilai sumber; keputusan kelulusan tetap ditetapkan melalui pembahasan kolektif.
+
+Analisis bukti observasi →
+Yang perlu ditindaklanjuti
+
+Data belum muncul karena ada langkah yang belum selesai. Pengingat ini tidak menghalangi pekerjaan lain.
+
+Ringkasan bukti belum disetujui
+
+Analisis bukti sudah dijalankan tetapi ringkasan peserta ini belum disetujui. Finalisasi evaluasi menunggu persetujuan.
+
+Tinjau bukti
+Tutup
+← Daftar peserta
+Albian Nagata Putra Dhafiro
+
+NIM belum diisi · Kelompok belum diisi · PK IMM FEB UM Bandung · DAD PK IMM FEB 2026
+
+Gabungan pelatihan
+Pelatihan · Observasi · Islamic Technopreneur
+Pelatihan · Observasi · IMM
+Pelatihan · Observasi · Character Building
+Pelatihan · Observasi · AIK
+Pelatihan · Observasi · Menumbuhkan Rasa Memiliki dan Menciptakan Komitmen Dalam Organisasi
+Pelatihan · Observasi · Ke-IMM-an
+Skor agregat 55.3 / 100
+
+Nilai akhir gabungan adalah rata-rata 6 materi Pelatihan yang memiliki penilaian, termasuk Peribadahan. Aspek Peribadahan tetap tampil di tabel tersendiri. Rata-rata berasal dari penilaian yang sudah dikirim atau selesai. N/O bukan nol. Selisih penilaian mulai 2 poin; cakupan penilaian minimal 80%.
+
+1 · Rekap penilaian
+Aspek gabungan	Skor (1–5)	Skor (0–100)
+Disiplin & tanggung jawab	3.2	64.0
+Komunikasi & kerja sama	2.8	56.0
+Partisipasi & inisiatif	2.5	50.0
+Pemahaman & refleksi materi	2.9	57.0
+Sikap & etika berorganisasi	2.9	58.7
+Intelektualitas	3.0	60.0
+Komitmen dan Tindak Lanjut	3.0	60.0
+Materi Pelatihan	Status	Skor (0–100)	Cakupan
+Islamic Technopreneur	Sementara	57.0	Lengkap
+IMM	Sementara	58.0	Lengkap
+Character Building	Sementara	75.0	Lengkap
+AIK	Final	31.0	Lengkap
+Menumbuhkan Rasa Memiliki dan Menciptakan Komitmen Dalam Organisasi	Sementara	—	Belum lengkap
+Ke-IMM-an	Sementara	—	Belum lengkap
+Rincian indikator per cakupan (78 baris): rata-rata, rentang, N/O, dan status moderasi
+Moderasi
+2 · Catatan, rekomendasi, dan keputusan
+
+Penilaian yang difinalisasi pada bagian ini: gabungan 6 materi Pelatihan aktif. Catatan, bukti, rekomendasi, dan keputusan ditulis sekali untuk seluruh materi.
+
+Isi otomatis (draf)
+
+Bila draf evaluasi belum ada, tombol ini membuat draf kosong lebih dulu. Hanya kolom yang masih kosong yang diisi. Teks berawalan DRAF OTOMATIS wajib diperiksa sebelum disimpan atau difinalisasi. Keputusan kelulusan dan alasannya tidak diisi otomatis.
+
+Kekuatan
+Area pengembangan
+Catatan lanjutan (4 kolom): bukti, pembahasan, kesimpulan, dan rekomendasi
+Keputusan kelulusan
+Belum diputuskan
+Lulus
+Tidak Lulus
+Perlu Pembahasan Lanjutan
+Alasan keputusan
+Simpan draf evaluasi
+Finalisasi dan simpan snapshot
+Setujui, finalisasi, terbitkan, dan unduh rapor
+
+Pilih keputusan kelulusan dan isi alasan minimal 10 karakter sebelum finalisasi. Simpan draf tetap bisa dilakukan tanpa keduanya. Tombol finalisasi juga dinonaktifkan bila coverage belum memenuhi minimal 80% pada setiap aspek.
+
+Sistem membuat satu draf rekomendasi dari indikator dengan rata-rata di bawah 3/5. Angka skor tidak ditulis. Koordinator dapat menyunting draf sebelum menyetujuinya.
+
+Buat atau perbarui draf rekomendasi
+3 · Tindak lanjut
+
+Finalisasi semua evaluasi gabungan pada kegiatan ini yang sudah memiliki keputusan dan alasan. Setiap peserta menghasilkan satu snapshot gabungan; evaluasi yang belum siap dilewati.
+
+Finalisasi semua evaluasi gabungan yang siap
+Riwayat snapshot final

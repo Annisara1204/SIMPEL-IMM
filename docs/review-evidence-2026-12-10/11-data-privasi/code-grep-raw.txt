@@ -1,0 +1,352 @@
+
+=== session-colon /session:/ ===
+app/dashboard/evaluasi/actions.ts:72: * indikator tersebut; seluruh baris `session:<id>` cocok persis.
+app/dashboard/evaluasi/actions.ts:81: const sessionKey = row.assessment_scope_key.startsWith("session:")
+app/dashboard/evaluasi/actions.ts:82: ? row.assessment_scope_key.slice("session:".length)
+app/dashboard/evaluasi/page.tsx:361: const sessionKey = row.assessment_scope_key.startsWith("session:")
+app/dashboard/evaluasi/page.tsx:362: ? row.assessment_scope_key.slice("session:".length)
+app/dashboard/evaluasi/page.tsx:441: `session:${version.id}`,
+app/dashboard/evaluasi/page.tsx:1079: "session:",
+app/dashboard/evaluasi/page.tsx:1081: ? item.scopeKey.slice("session:".length)
+components/phase7-report-workspace.tsx:256: if (item.versionId) keys.push(`session:${item.versionId}`);
+lib/auto-competency.ts:19: const session = row.assessment_scope_key.startsWith("session:")
+lib/auto-competency.ts:20: ? row.assessment_scope_key.slice("session:".length)
+lib/combined-evaluation.ts:38: const sessionKey = row.assessment_scope_key.startsWith("session:")
+lib/combined-evaluation.ts:39: ? row.assessment_scope_key.slice("session:".length)
+lib/material-label.ts:11: *   (`session:<rubric_version_id>`, UUID) — bukan nama, jangan ditampilkan
+lib/material-label.ts:19: /** Versi rubrik dari kunci cakupan `session:<uuid>`; null bila bukan sesi. */
+lib/material-label.ts:22: const match = scopeKey.trim().match(/^session:(.+)$/);
+lib/material-label.ts:29: * `session:<uuid>`, atau hanya UUID), supaya pemanggil bisa memakai
+lib/material-label.ts:44: if (/^(materi\s+\d+|m\d+|session:.+|cross_session)$/i.test(value)) return "";
+lib/material-recap.ts:131: row.assessment_scope_key === `session:${version.id}` ||
+lib/training-recap.ts:38: row.assessment_scope_key === `session:${rubricVersionId}` ||
+
+=== Materi-brace-index /Materi\s*\{|Materi\s*\+|Materi\s*\$/ ===
+
+=== Materi-N-positional /\bMateri\s+\d|\bMateri \{/ ===
+lib/material-label.ts:10: * - label posisional (`Materi 1`, `M1`) dan kunci sesi mentah
+lib/material-label.ts:28: * label tidak memuat nama (kosong, hanya posisi `Materi 1`/`M1`, hanya
+
+=== M1-marker /\bM1\b|M\{index|M\$\{/ ===
+lib/material-label.ts:10: * - label posisional (`Materi 1`, `M1`) dan kunci sesi mentah
+lib/material-label.ts:28: * label tidak memuat nama (kosong, hanya posisi `Materi 1`/`M1`, hanya
+lib/phase7-files.ts:630: // sumbu grafik dan tabel; tanpa awalan posisional "M1 =".
+
+=== Pelatihan-v /Pelatihan v|Pelatihan\s+v\d/ ===
+components/phase7-report-workspace.tsx:123: * Label beku lama (mis. "Pelatihan v1 · AIK") diresolusi di lapisan
+lib/material-label.ts:7: * - awalan versi pada label beku snapshot lama (mis. "Pelatihan v1 · AIK",
+lib/material-recap.ts:42: // "Pelatihan v1 · ..." dibersihkan di lapisan tampilan (lib/material-label.ts),
+lib/phase7-files.ts:505: // Nama materi bersih (tanpa awalan "Pelatihan v1 ·" dari label beku lama,
+
+=== toFixed /toFixed\(/ ===
+app/dashboard/evaluasi/actions.ts:1093: ? Number(overall.score.toFixed(2))
+app/dashboard/evaluasi/page.tsx:679: : score.toFixed(1)}
+app/dashboard/evaluasi/page.tsx:730: {score === undefined ? "—" : score.toFixed(1)}
+app/dashboard/evaluasi/page.tsx:737: : row.finalScore.toFixed(1)}
+app/dashboard/evaluasi/page.tsx:836: : `Skor agregat ${overall.score?.toFixed(1)} / 100`}
+app/dashboard/evaluasi/page.tsx:876: ? aspect.score.toFixed(1)
+app/dashboard/evaluasi/page.tsx:881: ? aspect.scoreOutOf100.toFixed(1)
+app/dashboard/evaluasi/page.tsx:933: : recap.score.toFixed(1)}
+app/dashboard/evaluasi/page.tsx:964: : `${aspect.score.toFixed(1)} / 5 (${aspect.scoreOutOf100?.toFixed(1)})`}
+app/dashboard/evaluasi/page.tsx:969: : `${aspect.coverage.toFixed(1)}%`}
+app/dashboard/evaluasi/page.tsx:1032: <td>{item.average?.toFixed(1) ?? "—"}</td>
+app/dashboard/evaluasi/page.tsx:1486: ).toFixed(1)}{" "}
+app/dashboard/kerangka/page.tsx:248: : `Aspek berbobot total ${totalWeight.toFixed(2)}%.`}
+app/dashboard/kerangka/page.tsx:260: {aspect.code} · {Number(aspect.weight).toFixed(0)}%
+app/dashboard/peringkat-peserta/page.tsx:248: <td>{row.average.toFixed(1)}</td>
+app/page.tsx:95: {group.average_score.toFixed(1)}
+components/dashboard-assessment-results.tsx:99: : `${result.averageScore.toFixed(1)} / 100`}
+components/dashboard-assessment-results.tsx:116: {participant.score.toFixed(1)} ·{" "}
+components/observation-participant-card.tsx:113: ? `Pratinjau penilaian akun ini: ${calculated.value.toFixed(1)} / 100`
+components/observation-participant-card.tsx:114: : `Pratinjau penilaian Anda: ${calculated.value.toFixed(1)} / 100`}
+components/observation-participant-card.tsx:149: {aspect.name} <small>{Number(aspect.weight).toFixed(1)}%</small>
+components/observation-participant-card.tsx:191: Bobot {Number(mapping.weight).toFixed(1)}% dalam aspek ·{" "}
+components/participant-ranking-export.tsx:24: "Rata-rata (0-100)": Number(row.average.toFixed(1)),
+components/phase7-dashboard-home.tsx:134: : item.averageScore.toFixed(1)}
+components/phase7-dashboard-home.tsx:264: ? `${report.snapshot_data.overall.score.toFixed(1)}/100`
+components/phase7-report-table.tsx:177: ? `${scoreOf(row)?.toFixed(1) ?? "—"}/100`
+components/phase7-report-table.tsx:183: : `Coverage ${coverageOf(row)!.toFixed(1)}%`}
+components/phase7-report-workspace.tsx:1025: {averageOverall === null ? "—" : averageOverall.toFixed(1)}
+components/phase7-report-workspace.tsx:1052: <b>{aspect.average.toFixed(1)}/5</b>
+components/phase7-report-workspace.tsx:1107: {score === null ? "—" : score.toFixed(1)}
+components/phase7-report-workspace.tsx:1114: : person.finalScore.toFixed(1)}
+components/phase7-report-workspace.tsx:1148: : Number(item.average).toFixed(1)}
+components/phase7-report-workspace.tsx:1466: {final === null ? "Belum tersedia" : `${final.toFixed(1)}/100`} ·{" "}
+components/phase7-report-workspace.tsx:1479: : `${Number(aspect.score).toFixed(1)}/5`}
+components/rubric-version-card.tsx:103: Bobot aspek: {aspectTotal.toFixed(2)}% · Aspek tanpa indikator
+components/rubric-version-card.tsx:168: {aspect.name} <span>{Number(aspect.weight).toFixed(2)}%</span>
+components/rubric-version-card.tsx:259: {Number(mapping.weight).toFixed(2)}% pada aspek ini
+lib/combined-evaluation.ts:84: const scoreOutOf100 = Number((entry.sum / entry.count).toFixed(2));
+lib/combined-evaluation.ts:88: score: Number((scoreOutOf100 / 20).toFixed(3)),
+lib/combined-evaluation.ts:101: ).toFixed(2),
+lib/phase6-scoring.ts:290: : `${aspect.aspectName}: coverage ${aspect.coverage.toFixed(1)}% (${aspect.assessedIndicators}/${aspect.coverageDenominator} indikator valid)`,
+lib/phase7-files.ts:537: lines: [aspect5 === null ? "-" : aspect5.toFixed(2)],
+lib/phase7-files.ts:544: lines: [material5 === null ? "-" : material5.toFixed(2)],
+lib/phase7-files.ts:573: lines: [aspectAverage === null ? "-" : aspectAverage.toFixed(2)],
+lib/phase7-files.ts:586: lines: [materialAverage === null ? "-" : materialAverage.toFixed(2)],
+lib/phase7-files.ts:670: : `${Number(item.score).toFixed(1)}/100`,
+lib/phase7-files.ts:681: : `${delta >= 0 ? "+" : ""}${delta.toFixed(1)}`,
+lib/phase7-files.ts:733: : `${item.score.toFixed(1)}/100`,
+lib/phase7-files.ts:743: : `${delta >= 0 ? "+" : ""}${delta.toFixed(1)}`,
+lib/phase7-files.ts:764: : `${aspect.score.toFixed(1)}/100`
+lib/phase7-files.ts:793: `${aspect.aspectName ?? aspect.aspect_name ?? "Aspek"} - ${aspectScore === null ? "-" : `${aspectScore.toFixed(1)}/100`} · bobot ${aspect.weight == null ? "Belum tercatat" : `${Number(aspect.weight)}%`}`,
+lib/phase7-files.ts:1095: `${color} rg BT /${bold ? "F2" : "F1"} ${size} Tf 1 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)} Tm (${pdfEscape(value)}) Tj ET`,
+lib/phase7-files.ts:1134: `${color} rg ${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`,
+lib/phase7-files.ts:1148: `${color} RG ${lineWidth} w ${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re S`,
+lib/phase7-files.ts:1164: `${color} RG ${lineWidth} w [3 3] 0 d ${x1.toFixed(1)} ${y1.toFixed(1)} m ${x2.toFixed(1)} ${y2.toFixed(1)} l S [] 0 d`,
+lib/phase7-files.ts:1168: `${color} RG ${lineWidth} w ${x1.toFixed(1)} ${y1.toFixed(1)} m ${x2.toFixed(1)} ${y2.toFixed(1)} l S`,
+lib/phase7-files.ts:1184: `${(cx + r).toFixed(2)} ${cy.toFixed(2)} m`,
+lib/phase7-files.ts:1185: `${(cx + r).toFixed(2)} ${(cy + k).toFixed(2)} ${(cx + k).toFixed(2)} ${(cy + r).toFixed(2)} ${cx.toFixed(2)} ${(cy + r).toFixed(2)} c`,
+lib/phase7-files.ts:1186: `${(cx - k).toFixed(2)} ${(cy + r).toFixed(2)} ${(cx - r).toFixed(2)} ${(cy + k).toFixed(2)} ${(cx - r).toFixed(2)} ${cy.toFixed(2)} c`,
+lib/phase7-files.ts:1187: `${(cx - r).toFixed(2)} ${(cy - k).toFixed(2)} ${(cx - k).toFixed(2)} ${(cy - r).toFixed(2)} ${cx.toFixed(2)} ${(cy - r).toFixed(2)} c`,
+lib/phase7-files.ts:1188: `${(cx + k).toFixed(2)} ${(cy - r).toFixed(2)} ${(cx + r).toFixed(2)} ${(cy - k).toFixed(2)} ${(cx + r).toFixed(2)} ${cy.toFixed(2)} c`,
+lib/phase7-files.ts:1238: `${point.x.toFixed(1)} ${point.y.toFixed(1)} ${index === 0 ? "m" : "l"}`,
+lib/phase7-files.ts:1240: .join(" ")} ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)} l`;
+lib/phase7-files.ts:1389: const scoreStr = row.overallScore.toFixed(1);
+lib/phase7-files.ts:1462: : `Skor: ${row.value.toFixed(1)}/100 (${category(row.value)})`;
+lib/phase7-files.ts:1490: const valText = clamped.toFixed(1);
+lib/phase7-files.ts:1567: : `${aspect.value.toFixed(1)}/100`;
+lib/phase7-files.ts:1637: row.value === null ? "Belum tersedia" : `${row.value.toFixed(1)}/100`,
+lib/phase7-files.ts:1823: const avgText = `Rata-rata ${average.toFixed(1)}`;
+lib/phase7-files.ts:1849: `${point.x.toFixed(1)} ${point.y.toFixed(1)} ${index === 0 ? "m" : "l"}`,
+lib/phase7-files.ts:1857: const label = `${point.value.toFixed(1)}/100`;
+
+=== nullish0 /\?\?\s*0\b/ ===
+app/dashboard/analisis-bukti/actions.ts:129: position: Number(aspect.position ?? 0),
+app/dashboard/analisis-bukti/actions.ts:137: position: Number(indicator.position ?? 0),
+app/dashboard/analisis-bukti/page.tsx:216: const count = quoteCountByCode.get(quote.code) ?? 0;
+app/dashboard/analitik/page.tsx:55: const finalized = summary?.finalized ?? 0;
+app/dashboard/analitik/page.tsx:56: const passed = summary?.passed ?? 0;
+app/dashboard/analitik/page.tsx:57: const notPassed = summary?.not_passed ?? 0;
+app/dashboard/analitik/page.tsx:58: const furtherDiscussion = summary?.further_discussion ?? 0;
+app/dashboard/analitik/page.tsx:63: participants: error ? null : (summary?.participants ?? 0),
+app/dashboard/analitik/page.tsx:65: published: summary?.published ?? 0,
+app/dashboard/analitik/page.tsx:82: acc.participants += recap.participants ?? 0;
+app/dashboard/evaluasi/actions.ts:1212: (participantCount ?? 0) - (evaluations ?? []).length,
+app/dashboard/evaluasi/page.tsx:1485: snapshot.snapshot_data?.overall?.score ?? 0,
+app/dashboard/laporan/actions.ts:272: new Date(b.published_at ?? 0).getTime() -
+app/dashboard/laporan/actions.ts:273: new Date(a.published_at ?? 0).getTime(),
+app/dashboard/observasi/assessment-rating-cell.tsx:177: revision: Number(row.revision ?? 0),
+app/dashboard/observasi/observer-notes.tsx:89: if (draft.savedRevision === (record?.revision ?? 0)) return draft;
+app/dashboard/observasi/observer-notes.tsx:100: const [revision, setRevision] = useState(record?.revision ?? 0);
+app/dashboard/observasi/observer-notes.tsx:103: revision: record?.revision ?? 0,
+app/dashboard/penilaian/assessment-actions.ts:30: (input.score ?? 0) < 1 ||
+app/dashboard/penilaian/assessment-actions.ts:31: (input.score ?? 0) > 5
+app/dashboard/penilaian/rubric-actions.ts:348: return sum + Number(aspect?.weight ?? 0);
+app/dashboard/penilaian/rubric-actions.ts:402: version: (versions?.[0]?.version ?? 0) + 1,
+app/page.tsx:42: total_participants: Number(row.total_participants ?? 0),
+components/observation-participant-card.tsx:145: .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
+components/observation-participant-card.tsx:164: (firstRelated(a.rubric_indicators)?.position ?? 0) -
+components/observation-participant-card.tsx:165: (firstRelated(b.rubric_indicators)?.position ?? 0),
+components/phase7-report-workspace.tsx:110: (sum: number, item) => sum + Number(item.weight ?? 0),
+components/phase7-report-workspace.tsx:116: sum + Number(item.coverage) * Number(item.weight ?? 0),
+components/phase7-report-workspace.tsx:733: Jumlah_penilai: item.validRatings ?? 0,
+components/phase7-report-workspace.tsx:734: Jumlah_N_O: item.notObserved ?? 0,
+components/phase7-report-workspace.tsx:848: (publishedRecommended.get(text) ?? 0) + 1,
+components/phase7-report-workspace.tsx:1412: `Gabungan ${row.snapshot_data.materialScores?.length ?? 0} materi Pelatihan`,
+components/phase7-report-workspace.tsx:1484: width: `${Math.max(0, Math.min(100, Number(aspect.score ?? 0) * 20))}%`,
+components/rubric-version-card.tsx:83: .sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+components/rubric-version-card.tsx:216: (firstRelated(a.rubric_indicators)?.position ?? 0) -
+components/rubric-version-card.tsx:217: (firstRelated(b.rubric_indicators)?.position ?? 0),
+lib/auto-competency.ts:89: Number(aspect.weight ?? 0),
+lib/dashboard-results.ts:196: ? scored.reduce((sum, item) => sum + (item.score ?? 0), 0) /
+lib/participant-summary.ts:52: ) || (b.publication_revision ?? 0) - (a.publication_revision ?? 0),
+lib/phase6-scoring.ts:229: (row) => !aggregateFor(row) || (aggregateFor(row)?.pending ?? 0) > 0,
+lib/phase6-scoring.ts:235: return aggregate?.average === null && (aggregate?.notObserved ?? 0) > 0;
+lib/phase7-files.ts:398: return Number(out ?? scoreOutOf100(score) ?? 0);
+lib/phase7-files.ts:487: const summaryText = `Nilai akhir gabungan adalah rata-rata ${data.materialScores?.length ?? 0} materi Pelatihan yang memiliki penilaian${hasPeribadahan ? ", termasuk Peribadahan. Aspek Peribadahan tetap ditampilkan terpisah." : "."}`;
+lib/phase7-files.ts:1254: pointAt(index, Math.max(0, Math.min(1, (item.value ?? 0) / 100))),
+lib/phase7-files.ts:1840: y: baseline + ((values[index] ?? 0) / 100) * plotHeight,
+lib/phase7-home.ts:107: participants: row?.participants ?? 0,
+lib/phase7-home.ts:108: finalized: row?.finalized ?? 0,
+lib/phase7-home.ts:109: published: row?.published ?? 0,
+lib/phase7-home.ts:110: provisional: row?.provisional ?? 0,
+lib/phase7-home.ts:111: passed: row?.passed ?? 0,
+lib/phase7-home.ts:112: notPassed: row?.not_passed ?? 0,
+lib/phase7-home.ts:113: furtherDiscussion: row?.further_discussion ?? 0,
+lib/phase7-home.ts:117: ?.evaluator_count ?? 0,
+lib/phase7-home.ts:118: sessions: versions?.length ?? 0,
+lib/phase7-home.ts:119: assessmentSubmissions: submissions?.length ?? 0,
+lib/score-derivation.ts:7: return scoreOutOf100(score) ?? 0;
+lib/scoring.ts:75: const value = scoreOutOf100(averageOnFivePointScale) ?? 0;
+
+=== raw-status-en /\b(Draft|Submitted|Finalized|Provisional|Published)\b/ ===
+app/dashboard/analitik/page.tsx:192: Rapor hanya dihitung dari publikasi eksplisit. Draft dan Submitted
+app/dashboard/laporan/actions.ts:205: * Published; materi lain dihitung dari agregat penilaian dan diberi status
+components/phase7-dashboard-home.tsx:67: <small>Provisional</small>
+components/phase7-dashboard-home.tsx:181: <small>Draft</small>
+components/phase7-dashboard-home.tsx:185: <small>Submitted</small>
+components/phase7-dashboard-home.tsx:189: <small>Finalized</small>
+components/phase7-report-table.tsx:84: {filteredRows.length} baris sesuai filter. Draft/Submitted tidak
+components/phase7-report-table.tsx:88: Centang rapor Published untuk memilih. Tanpa pilihan, tombol ZIP
+components/phase7-report-table.tsx:89: mengunduh semua rapor Published.
+components/phase7-report-table.tsx:127: aria-label="Pilih semua rapor Published"
+components/phase7-report-table.tsx:152: ? "Published"
+components/phase7-report-table.tsx:154: ? "Finalized"
+components/phase7-report-table.tsx:155: : "Provisional";
+components/phase7-report-workspace.tsx:422: status: row.snapshot_id ? "Snapshot final" : "Provisional",
+components/phase7-report-workspace.tsx:652: ? `Tidak disertakan (${skipped.length} belum Published): ${skipped.map((row) => row.display_name).join(", ")}`
+components/phase7-report-workspace.tsx:655: ? `${unselected.length} rapor Published tidak dipilih.`
+components/phase7-report-workspace.tsx:663: else setMessage("Tidak ada rapor Published pada filter ini.");
+components/phase7-report-workspace.tsx:709: ? "Published"
+components/phase7-report-workspace.tsx:711: ? "Finalized"
+components/phase7-report-workspace.tsx:712: : "Provisional",
+components/phase7-report-workspace.tsx:854: const reportSummary = `Total peserta ${filteredRows.length}; peserta dengan snapshot final ${participantSummaries.length}; rapor Published ${publishedRows.length}; provisional ${provisionalCount}; keputusan terbaru per peserta: Lulus ${decisionsCount.pass}, Ti
+components/phase7-report-workspace.tsx:1179: <th scope="col">Draft</th>
+components/phase7-report-workspace.tsx:1339: reason="Unduhan PDF laporan kegiatan belum tersedia sampai ada rapor Published."
+components/phase7-report-workspace.tsx:1350: massal hanya berisi rapor Published.
+components/phase7-report-workspace.tsx:1361: ? "Rapor Published"
+lib/material-recap.ts:107: * Published memakai angka final; sisanya dihitung dari agregat penilaian dan
+lib/phase7-files.ts:38: /** Snapshot Published lain untuk peserta yang sama, dipakai grafik perkembangan. */
+lib/phase7-files.ts:931: "Skor dan distribusi dihitung dari snapshot final. Data Draft/Submitted dan catatan internal penilai tidak digunakan.",
+lib/phase7-home.ts:186: /** Rapor Published milik akun Peserta yang sedang masuk. */
+lib/report-status.ts:3: Provisional: "Sementara",
+lib/report-status.ts:4: Finalized: "Final",
+lib/report-status.ts:5: Published: "Diterbitkan",
+
+=== simulasi-footer /simulasi/ ===
+app/dashboard/komisariat/page.tsx:89: Belum ada Komisariat. Tambahkan nama simulasi di atas.
+app/dashboard/komisariat/page.tsx:152: Daftar contoh ini memakai nama simulasi. Nama nyata dapat dimasukkan
+app/dashboard/page.tsx:227: <span>Seluruh data pada fase ini bersifat simulasi</span>
+app/page.tsx:125: <span>Seluruh data pada fase ini bersifat simulasi</span>
+components/simulated-panels.tsx:6: * profil instruktur simulasi) yang diberi tag "CONTOH SIMULASI" di UI.
+components/simulated-panels.tsx:198: Angka hanya untuk simulasi antarmuka
+components/simulated-panels.tsx:318: <p>Data simulasi untuk rancangan</p>
+lib/phase6-recommendations.ts:25: "Latih melalui simulasi kasus dan diskusi perspektif: peserta mendengarkan pengalaman pihak lain, merangkum kebutuhannya, lalu memilih respons yang menghargai.",
+
+=== BlockedAction /BlockedActionButton/ ===
+components/blocked-action-button.tsx:18: export function BlockedActionButton({
+components/evaluation-decision-form.tsx:8: import { BlockedActionButton } from "@/components/blocked-action-button";
+components/evaluation-decision-form.tsx:219: <BlockedActionButton
+components/evaluation-decision-form.tsx:229: </BlockedActionButton>
+components/phase7-report-table.tsx:4: import { BlockedActionButton } from "@/components/blocked-action-button";
+components/phase7-report-table.tsx:221: <BlockedActionButton
+components/phase7-report-table.tsx:228: </BlockedActionButton>
+components/phase7-report-workspace.tsx:33: import { BlockedActionButton } from "@/components/blocked-action-button";
+components/phase7-report-workspace.tsx:1335: <BlockedActionButton
+components/phase7-report-workspace.tsx:1343: </BlockedActionButton>
+
+=== ConfirmForm /ConfirmFormAction/ ===
+app/dashboard/analisis-bukti/page.tsx:13: import { ConfirmFormAction } from "@/components/confirm-form-action";
+app/dashboard/analisis-bukti/page.tsx:465: <ConfirmFormAction
+app/dashboard/analisis-bukti/page.tsx:496: </ConfirmFormAction>
+app/dashboard/analisis-bukti/page.tsx:497: <ConfirmFormAction
+app/dashboard/analisis-bukti/page.tsx:517: </ConfirmFormAction>
+app/dashboard/evaluasi/page.tsx:44: import { ConfirmFormAction } from "@/components/confirm-form-action";
+app/dashboard/evaluasi/page.tsx:1433: <ConfirmFormAction
+app/dashboard/evaluasi/page.tsx:1448: </ConfirmFormAction>
+app/dashboard/kegiatan/page.tsx:2: import { ConfirmFormAction } from "@/components/confirm-form-action";
+app/dashboard/kegiatan/page.tsx:238: <ConfirmFormAction
+app/dashboard/kegiatan/page.tsx:251: </ConfirmFormAction>
+app/dashboard/pengaturan-pengingat/page.tsx:7: import { ConfirmFormAction } from "@/components/confirm-form-action";
+app/dashboard/pengaturan-pengingat/page.tsx:176: <ConfirmFormAction
+app/dashboard/pengaturan-pengingat/page.tsx:185: </ConfirmFormAction>
+app/dashboard/penilaian/page.tsx:2: import { ConfirmFormAction } from "@/components/confirm-form-action";
+app/dashboard/penilaian/page.tsx:476: <ConfirmFormAction
+app/dashboard/penilaian/page.tsx:502: </ConfirmFormAction>
+app/dashboard/penilaian/page.tsx:559: <ConfirmFormAction
+app/dashboard/penilaian/page.tsx:585: </ConfirmFormAction>
+app/dashboard/penilaian/page.tsx:789: <ConfirmFormAction
+app/dashboard/penilaian/page.tsx:822: </ConfirmFormAction>
+app/dashboard/peserta/page.tsx:13: import { ConfirmFormAction } from "@/components/confirm-form-action";
+app/dashboard/peserta/page.tsx:345: <ConfirmFormAction
+app/dashboard/peserta/page.tsx:362: </ConfirmFormAction>
+app/dashboard/seleksi-komisariat/page.tsx:15: import { ConfirmFormAction } from "@/components/confirm-form-action";
+app/dashboard/seleksi-komisariat/page.tsx:151: <ConfirmFormAction
+app/dashboard/seleksi-komisariat/page.tsx:168: </ConfirmFormAction>
+app/dashboard/seleksi-komisariat/page.tsx:259: <ConfirmFormAction
+app/dashboard/seleksi-komisariat/page.tsx:281: </ConfirmFormAction>
+components/confirm-form-action.tsx:13: export function ConfirmFormAction({
+components/phase7-report-workspace.tsx:32: import { ConfirmFormAction } from "@/components/confirm-form-action";
+components/phase7-report-workspace.tsx:1366: <ConfirmFormAction
+components/phase7-report-workspace.tsx:1376: </ConfirmFormAction>
+components/submission-card.tsx:2: import { ConfirmFormAction } from "@/components/confirm-form-action";
+components/submission-card.tsx:254: <ConfirmFormAction
+components/submission-card.tsx:267: </ConfirmFormAction>
+components/submission-card.tsx:283: <ConfirmFormAction
+components/submission-card.tsx:297: </ConfirmFormAction>
+components/submission-card.tsx:308: <ConfirmFormAction
+components/submission-card.tsx:322: </ConfirmFormAction>
+
+=== ConfirmSubmit /ConfirmSubmitButton/ ===
+components/confirm-submit-button.tsx:12: export function ConfirmSubmitButton({
+components/evaluation-decision-form.tsx:7: import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
+components/evaluation-decision-form.tsx:230: <ConfirmSubmitButton
+components/evaluation-decision-form.tsx:238: </ConfirmSubmitButton>
+components/phase7-report-table.tsx:3: import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
+components/phase7-report-table.tsx:240: <ConfirmSubmitButton
+components/phase7-report-table.tsx:245: </ConfirmSubmitButton>
+components/phase7-report-table.tsx:258: <ConfirmSubmitButton
+components/phase7-report-table.tsx:263: </ConfirmSubmitButton>
+
+=== heavy-words /Terbitkan|Finalisasi|Hapus|Setujui|Kirim|Batalkan terbit|Terbitkan ulang|arsip/ ===
+app/daftar/page.tsx:22: Kirim nama dan email untuk diajukan. Admin Sistem akan membuat akun
+app/daftar/page.tsx:59: <button type="submit">Kirim permintaan</button>
+app/dashboard/analisis-bukti/actions.ts:291: /** Setujui draf. Teks yang dipakai adalah hasil suntingan koordinator. */
+app/dashboard/analisis-bukti/page.tsx:47: archived: "Diarsipkan",
+app/dashboard/analisis-bukti/page.tsx:468: message="Setujui draf ini? Teksnya akan masuk ke evaluasi dan dapat dipakai dalam rapor."
+app/dashboard/analisis-bukti/page.tsx:493: Setujui
+app/dashboard/evaluasi/actions.ts:939: "Setujui draf ringkasan bukti untuk peserta ini sebelum finalisasi.",
+app/dashboard/evaluasi/actions.ts:1146: return failed("Finalisasi berhasil tetapi ID snapshot tidak dikembalikan.");
+app/dashboard/evaluasi/page.tsx:550: Finalisasi semua: {batchResult.ok} berhasil, {batchResult.skipped}{" "}
+app/dashboard/evaluasi/page.tsx:705: terarsipkan tidak ikut dalam nilai sementara.
+app/dashboard/evaluasi/page.tsx:1426: Setujui rekomendasi
+app/dashboard/evaluasi/page.tsx:1435: message={`Finalisasi semua evaluasi gabungan ${selectedEvent?.name ?? "pada kegiatan ini"} yang sudah memiliki keputusan dan alasan? Setiap evaluasi yang siap dikunci dan menghasilkan satu snapshot. Nilai tidak dapat diedit setelah ini.`}
+app/dashboard/evaluasi/page.tsx:1440: Finalisasi semua evaluasi gabungan pada kegiatan ini yang
+app/dashboard/evaluasi/page.tsx:1446: Finalisasi semua evaluasi gabungan yang siap
+app/dashboard/kegiatan/actions.ts:92: throw new Error("Kegiatan sudah diarsipkan. Pulihkan terlebih dahulu.");
+app/dashboard/kegiatan/actions.ts:198: throw new Error("Hanya Admin Sistem yang dapat mengarsipkan kegiatan.");
+app/dashboard/kegiatan/actions.ts:210: archived ? "Kegiatan gagal diarsipkan." : "Kegiatan gagal dipulihkan.",
+app/dashboard/kegiatan/page.tsx:113: {showArchived ? "← Kegiatan aktif" : "Lihat kegiatan diarsipkan"}
+app/dashboard/kegiatan/page.tsx:337: mengubah nama kegiatan atau mengarsipkannya. Mengarsipkan hanya
+app/dashboard/laporan/actions.ts:54: throw new Error("Kegiatan sudah diarsipkan. Pulihkan terlebih dahulu.");
+app/dashboard/observasi/page.tsx:296: <strong>Materi ini diarsipkan.</strong> Data penilaian lama tetap
+app/dashboard/observasi/submission-controls.tsx:57: Kirim penilaian peserta ini
+app/dashboard/pengajuan/page.tsx:113: <p>Kirim profil peserta dan berkas untuk seleksi kegiatan.</p>
+app/dashboard/pengaturan-pengingat/page.tsx:178: message={`Hapus aturan pengingat "${rule.title}"? Aturan akan hilang dari pengaturan dan tidak dapat dipulihkan.`}
+app/dashboard/pengaturan-pengingat/page.tsx:183: Hapus aturan
+app/dashboard/pengguna/page.tsx:309: <option value="approved">Setujui</option>
+app/dashboard/penilaian/page.tsx:708: : "Lihat materi yang diarsipkan"}
+app/dashboard/penilaian/page.tsx:898: <strong>Materi ini diarsipkan.</strong>{" "}
+app/dashboard/penilaian/rubric-actions.ts:203: "Materi sudah diarsipkan. Pulihkan terlebih dahulu.",
+app/dashboard/penilaian/rubric-actions.ts:451: "Rubrik sumber tidak ditemukan atau masih berupa draf. Pilih versi resmi atau arsip.",
+app/dashboard/penilaian/rubric-actions.ts:483: "Ada materi tujuan yang diarsipkan. Pulihkan terlebih dahulu.",
+app/dashboard/penilaian/rubric-actions.ts:595: throw new Error("Hanya Admin Sistem yang dapat mengarsipkan materi.");
+app/dashboard/penilaian/rubric-actions.ts:611: redirect(penilaianErrorUrl("Perubahan arsip materi gagal.", formData));
+app/dashboard/penilaian/rubric-actions.ts:616: ? "Materi sudah diarsipkan atau tidak ditemukan."
+app/dashboard/penilaian/rubric-actions.ts:617: : "Materi belum diarsipkan atau tidak ditemukan.",
+app/dashboard/penilaian/rubric-actions.ts:649: penilaianErrorUrl("Hanya versi aktif yang dapat diarsipkan.", formData),
+app/dashboard/penilaian/rubric-actions.ts:657: redirect(penilaianErrorUrl("Versi aktif gagal diarsipkan.", formData));
+app/dashboard/penilaian/rubric-actions.ts:687: "Materi sudah diarsipkan. Pulihkan terlebih dahulu.",
+app/dashboard/penilaian/rubric-actions.ts:700: "Materi ini sudah memiliki rubrik aktif/arsip. Buat materi baru agar riwayat mapping tidak berubah.",
+app/dashboard/penilaian/rubric-actions.ts:1187: throw new Error("Materi sudah diarsipkan. Pulihkan terlebih dahulu.");
+app/dashboard/penilaian/rubric-actions.ts:1567: if (archiveError) throw new Error("Versi aktif sebelumnya gagal diarsipkan.");
+app/dashboard/peserta/page.tsx:347: message={`Hapus ${person.display_name} dan foto profilnya secara permanen? Tindakan ini tidak dapat dibatalkan.`}
+app/dashboard/peserta/page.tsx:358: aria-label={`Hapus ${person.display_name}`}
+app/dashboard/peserta/page.tsx:360: Hapus
+app/dashboard/seleksi-komisariat/page.tsx:261: message={`Terbitkan ${decisions.length} keputusan hasil administrasi ${eventName} kepada Komisariat? Hasil yang sudah diterbitkan tidak dapat diedit kembali.`}
+app/dashboard/seleksi-komisariat/page.tsx:274: Terbitkan hasil administrasi
+components/evaluation-decision-form.tsx:224: confirmMessage="Finalisasi evaluasi ini? Nilai akan dikunci dan snapshot dibuat. Nilai tidak dapat diedit setelah ini."
+components/evaluation-decision-form.tsx:225: reason={`Finalisasi belum tersedia sampai cakupan setiap aspek minimal ${policy?.minimum_coverage ?? 80}% dan semua indikator yang kurang dinilai sudah dilengkapi.`}
+components/evaluation-decision-form.tsx:228: Finalisasi dan simpan snapshot
+components/evaluation-decision-form.tsx:235: message="Terbitkan rapor ini? Penilaian akan difinalisasi dan dikunci, lalu rapor dapat diunduh oleh akun yang berwenang. Rapor yang sudah terunduh tidak dapat ditarik kembali."
+components/evaluation-decision-form.tsx:237: Setujui, finalisasi, terbitkan, dan unduh rapor
+components/phase7-dashboard-home.tsx:43: <small>Kiriman asesmen</small>
+components/phase7-report-table.tsx:224: reason="PDF rapor belum tersedia karena snapshot final belum diterbitkan. Tekan 'Terbitkan rapor' untuk mengaktifkannya."
+components/phase7-report-table.tsx:242: message="Terbitkan rapor ini? Statusnya menjadi Diterbitkan dan PDF dapat diunduh akun yang berwenang."
+components/phase7-report-table.tsx:244: Terbitkan rapor
+components/phase7-report-table.tsx:262: Batalkan terbit
+components/phase7-report-workspace.tsx:1368: message={`Terbitkan rapor ${selectedRow.display_name}? Rapor resmi dan unduhan PDF akan tersedia setelah diterbitkan.`}
+components/phase7-report-workspace.tsx:1375: <button type="submit">Terbitkan rapor ini</button>
+components/rubric-version-card.tsx:93: ? "Diarsipkan"
+components/rubric-version-card.tsx:199: <summary>Hapus aspek dari draf</summary>
+components/rubric-version-card.tsx:204: dihapus dari draf. Versi aktif/arsip tidak terpengaruh.
+components/rubric-version-card.tsx:207: Hapus aspek ini
+components/rubric-version-card.tsx:395: Hapus indikator dari aspek ini
+components/submission-card.tsx:256: message={`Hapus ${person.display_name} dari draf pengajuan? Data peserta ini akan dihapus.`}
+components/submission-card.tsx:265: Hapus dari draf
+components/submission-card.tsx:285: message={`Kirim pengajuan ${event?.name ?? "ini"}? Profil ${submission.participants.length} peserta terkunci sampai Observer mulai meninjau.`}
+components/submission-card.tsx:295: Kirim pengajuan
+lib/authorization.ts:51: throw new Error("Kegiatan sudah diarsipkan. Pulihkan terlebih dahulu.");
+lib/auto-competency.ts:49: * agregasi penilaian terkini dan ditandai provisional. Materi yang diarsipkan
+lib/autosave-announcer.ts:5: /** Kirim satu pengumuman status ke wilayah live global. */

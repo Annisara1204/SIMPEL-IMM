@@ -1,0 +1,226 @@
+Lewati ke konten
+Dashboard / Laporan & Rapor
+QA
+Keluar
+Yang perlu ditindaklanjuti
+
+Data belum muncul karena ada langkah yang belum selesai. Pengingat ini tidak menghalangi pekerjaan lain.
+
+Ada rapor final yang belum diterbitkan
+
+Snapshot final belum diterbitkan, sehingga PDF rapor belum tersedia untuk diunduh.
+
+Buka laporan
+Tutup
+
+LAPORAN, RAPOR & EKSPOR
+
+Laporan & Rapor
+
+Hasil resmi berasal dari snapshot final. Rapor web ini ringkas; PDF tetap lengkap.
+
+Pilih kegiatan
+DAD PK IMM FEB 2026 · 2026-11-13
+DAD PK IMM FEB 2026
+
+Tema belum diisi · Penyelenggara belum diisi · SMA Muhammadiyah 4 Bandung · 2026-11-13 — 2026-11-15
+
+Filter kelompok
+Semua kelompok
+Filter status
+Semua status
+Sementara
+Final
+Diterbitkan
+Peserta terfilter
+35
+Asesmen final
+3
+Rata-rata final
+50.3
+Keputusan
+1 / 1 / 1
+Lulus / tidak lulus / pembahasan
+
+Masih provisional: 32 peserta.
+
+Rata-rata aspek
+Disiplin & tanggung jawab · 20%
+3.4/5
+Komunikasi & kerja sama · 20%
+2.3/5
+Partisipasi & inisiatif · 20%
+1.8/5
+Pemahaman & refleksi materi · 20%
+2.2/5
+Sikap & etika berorganisasi · 20%
+2.9/5
+Peta kompetensi peserta
+Peserta	Disiplin & tanggung jawab
+Bobot 20%
+	Komunikasi & kerja sama
+Bobot 20%
+	Partisipasi & inisiatif
+Bobot 20%
+	Pemahaman & refleksi materi
+Bobot 20%
+	Sikap & etika berorganisasi
+Bobot 20%
+	Nilai akhir	Keputusan
+Albian Nagata Putra Dhafiro	2.3	1.0	1.3	1.5	1.8	31.0	Perlu Pembahasan Lanjutan
+Angga Wahyudin	4.0	3.0	2.0	3.3	3.5	63.0	Lulus
+Fadilla Marta Kusuma	4.0	3.0	2.0	1.8	3.5	57.0	Tidak Lulus
+Indikator yang perlu perhatian
+
+Tidak ada indikator yang ditandai perlu review pada snapshot final.
+
+Progres penilaian
+
+Cukup satu peran yang mengisi, Observer atau Instruktur. Satu materi peserta dihitung sekali bila sudah ada nilai dari penilai mana pun yang ditugaskan.
+
+Penilaian peserta	Target	Draft	Terkirim	Final	Belum mulai	Progres kiriman
+4 penilai ditugaskan	210	0	197	0	13	94%
+Peserta dan status rapor
+
+35 baris sesuai filter. Draft/Submitted tidak dihitung sebagai hasil resmi.
+
+Centang rapor Published untuk memilih. Tanpa pilihan, tombol ZIP mengunduh semua rapor Published.
+
+Unduh semua rapor (1) (ZIP)
+Peserta	Kelompok / Komisariat	Skor / Coverage	Keputusan	Status	Aksi	
+Albian Nagata Putra Dhafiro
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	31.0/100 · Coverage 100.0%	Perlu Pembahasan Lanjutan	Diterbitkan	PDF
+Batalkan terbit
+	
+Aliyya Maulida Fajrin
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Angga Wahyudin
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	63.0/100 · Coverage 100.0%	Lulus	Final	PDF
+Terbitkan rapor
+	
+Azra Nur Chaerunnisa
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Elvando Hadi
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Fadilla Marta Kusuma
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	57.0/100 · Coverage 100.0%	Tidak Lulus	Final	PDF
+Terbitkan rapor
+	
+Fitra Abdul Aziz
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Ghina Rahmi Azzahra
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Hafiy Muhammad Fhaza R
+NIM tidak tersedia
+	— · PK IMM SOSHUM UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Hikmal Yoga Firmansyah
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Karima Silma Mumtaza
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Khoerul umam
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Maulana Ismail R
+NIM tidak tersedia
+	— · PK IMM HKI UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Miftahul Hasyim
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Mohammed Andhika Sapoetra
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Muhammad Hanif Saepulloh Assyahid
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+MUHAMMAD RAYHAN RAFI AR-RIZQY
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Muhammad Shofwan Haris
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Muhammad Zahril Raziq Abrar Mubarok
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Naufal Faris Afery
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Neng Ina Naratul Huda
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Novia Wulandari
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Rayhan Syahrudin
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Raziq irsyad jaballah
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Rifky Firmansyah
+NIM tidak tersedia
+	— · PK IMM SOSHUM UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Rizky Saputra
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Salsa Bila NurAzizah
+NIM tidak tersedia
+	— · PK IMM UPI	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Siti Nurlela
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Sopar Abdul Rozaq
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Taufikah Agela
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Thoriq Husna T
+NIM tidak tersedia
+	— · PK IMM HKI UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Wildan Firdaus
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Yuliana Pratiwi
+NIM tidak tersedia
+	— · PK IMM SOSHUM UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Zibran Achmad Fauzan
+NIM tidak tersedia
+	— · PK IMM SOSHUM UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Zidan Afif Sajrie
+NIM tidak tersedia
+	— · PK IMM FEB UM Bandung	Belum final · Coverage belum tersedia	Belum ditetapkan	Sementara		
+Ekspor dan laporan
+
+REKAP PESERTA
+
+Unduh Excel rekap peserta
+Materi/sesi
+Semua sesi
+AIK
+Menumbuhkan Rasa Memiliki dan Menciptakan Komitmen Dalam Organisasi
+Unduh Excel rekap per materi
+
+DATA INTERNAL OBSERVER
+
+Observer
+Semua Observer
+Haidar
+Salma
+Unduh Excel internal Observer
+
+HASIL AKHIR
+
+Unduh Excel evaluasi akhir
+Unduh PDF laporan kegiatan
+
+Excel internal hanya mencakup sumber penilaian pada snapshot final, dan hanya tersedia bagi Admin Sistem/koordinator. PDF massal hanya berisi rapor Published.

@@ -1,0 +1,72 @@
+Lewati ke konten
+i
+•
+IMM Observer
+KOTA BANDUNG
+KEGIATAN AKTIF
+Kegiatan DAD
+
+MENU UTAMA
+
+Dashboard
+
+KEGIATAN
+
+Kegiatan DAD
+Peserta
+Seleksi Komisariat
+
+PENILAIAN
+
+Kerangka DAD
+Observasi
+
+LAPORAN
+
+Peringkat Peserta
+
+INFORMASI
+
+Profil Instruktur
+
+AKUN
+
+Profil saya
+Butuh bantuan?
+Hubungi Admin atau panitia kegiatan
+Dashboard / Observasi
+QA
+QA Prod Observer A
+Observer
+Keluar
+
+PENILAIAN OBSERVER
+
+Observasi
+
+Pilih kegiatan, tahap, dan jenis penilaian. Setiap observer memiliki skor dan bukti sendiri; perubahan tersimpan otomatis. Riwayat perubahan tersimpan pada basis data.
+
+AKSES BERDASARKAN PENUGASAN
+← Pilih kegiatan lain
+← Pilih tahap lain
+DAD PK IMM FEB 2026 · Pelatihan
+
+Pilih materi yang akan dinilai.
+
+Ke-IMM-an
+→
+Islamic Technopreneur
+→
+Character Building
+→
+Menumbuhkan Rasa Memiliki dan Menciptakan Komitmen Dalam Organisasi
+→
+IMM
+→
+AIK
+→
+Skala penilaian observer
+
+1 = Sangat Kurang · 2 = Kurang · 3 = Cukup · 4 = Baik · 5 = Sangat Baik · N/O = Tidak teramati dan bukan skor 0. Ringkasan skor pada workspace ini hanya pratinjau penilaian Anda. Nilai kolektif dan hasil resmi dihitung di halaman Evaluasi Kolektif.
+
+Skor, bukti, riwayat perubahan, dan catatan hanya dapat dibaca oleh Admin Sistem serta Observer dan Instruktur yang ditugaskan pada kegiatan. Aturan akses di sistem memisahkan penilaian tiap penilai.

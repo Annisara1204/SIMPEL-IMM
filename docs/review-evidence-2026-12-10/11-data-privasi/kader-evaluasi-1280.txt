@@ -1,0 +1,103 @@
+Lewati ke konten
+i
+•
+IMM Observer
+KOTA BANDUNG
+KEGIATAN AKTIF
+Kegiatan DAD
+
+MENU UTAMA
+
+Dashboard
+
+PENILAIAN
+
+Kerangka DAD
+Pengaturan Penilaian
+Evaluasi Kolektif
+
+LAPORAN
+
+Analitik & Rekap
+Laporan & Rapor
+
+INFORMASI
+
+Profil Instruktur
+
+AKUN
+
+Profil saya
+Butuh bantuan?
+Hubungi Admin atau panitia kegiatan
+Dashboard / Evaluasi Kolektif
+QA
+QA Prod Kader
+Bidang Kader
+Keluar
+
+EVALUASI KOLEKTIF
+
+Evaluasi Kolektif
+
+Agregasi skor Observer terpisah dari nilai sumber; keputusan kelulusan tetap ditetapkan melalui pembahasan kolektif.
+
+← Pilih kegiatan lain
+DAD PK IMM FEB 2026
+Peta kompetensi
+Rekap penilaian pelatihan
+Peta kompetensi otomatis
+
+Semua peserta tampil. Status Final memakai nilai dari rapor; status Sementara memakai penilaian terkini. Nilai sementara dihitung per versi rubrik lalu digabung dengan rata-rata sederhana, tanpa normalisasi bobot lintas versi. Materi terarsipkan tidak ikut dalam nilai sementara.
+
+Peserta	Disiplin & tanggung jawab
+Bobot 20%
+	Intelektualitas
+Bobot 25%
+	Komitmen dan Tindak Lanjut
+Bobot 10%
+	Komunikasi & kerja sama
+Bobot 20%
+	Partisipasi & inisiatif
+Bobot 20%
+	Pemahaman & refleksi materi
+Bobot 20%
+	Sikap & etika berorganisasi
+Bobot 20%
+	Nilai akhir	Status
+Albian Nagata Putra Dhafiro	2.3	3.0	3.0	3.3	3.0	3.0	2.8	55.3	Sementara
+Aliyya Maulida Fajrin	3.0	3.5	3.0	3.0	4.0	3.0	3.0	63.8	Sementara
+Angga Wahyudin	4.3	3.5	3.0	3.0	3.3	3.0	3.0	66.6	Sementara
+Azra Nur Chaerunnisa	3.5	4.5	4.0	3.0	4.0	4.0	3.5	67.0	Sementara
+Elvando Hadi	4.0	3.0	3.0	3.3	3.0	3.0	4.0	66.8	Sementara
+Fadilla Marta Kusuma	2.8	3.0	3.0	3.0	1.0	3.0	3.0	59.8	Sementara
+Fitra Abdul Aziz	3.5	3.0	3.0	3.0	3.8	3.0	3.0	67.6	Sementara
+Ghina Rahmi Azzahra	3.0	3.0	3.0	3.0	3.0	3.0	4.0	58.7	Sementara
+Hafiy Muhammad Fhaza R	3.3	3.0	3.0	3.0	3.0	3.0	3.8	65.0	Sementara
+Hikmal Yoga Firmansyah	3.0	3.0	3.0	3.0	3.0	3.0	3.8	63.2	Sementara
+Karima Silma Mumtaza	4.0	3.5	3.0	3.0	3.0	3.0	3.3	69.3	Sementara
+Khoerul umam	2.5	3.0	3.0	3.3	3.0	3.0	2.8	56.0	Sementara
+Maulana Ismail R	—	—	—	—	—	—	—	—	Sementara
+Miftahul Hasyim	3.0	3.5	4.0	3.0	3.0	3.0	4.0	61.2	Sementara
+Mohammed Andhika Sapoetra	4.0	3.0	3.0	3.0	3.0	3.0	3.5	70.3	Sementara
+Muhammad Hanif Saepulloh Assyahid	4.0	3.0	2.0	3.0	3.0	3.0	3.0	69.2	Sementara
+MUHAMMAD RAYHAN RAFI AR-RIZQY	4.0	3.5	3.0	3.0	3.0	3.0	4.0	69.8	Sementara
+Muhammad Shofwan Haris	4.0	3.5	2.0	3.0	3.3	3.0	3.5	68.9	Sementara
+Muhammad Zahril Raziq Abrar Mubarok	4.0	3.5	4.0	3.5	4.5	3.0	3.0	68.6	Sementara
+Naufal Faris Afery	2.0	3.5	2.0	3.0	4.5	3.0	2.5	55.2	Sementara
+Neng Ina Naratul Huda	4.0	3.0	3.0	3.3	3.0	3.0	3.0	67.0	Sementara
+Novia Wulandari	4.0	3.0	3.0	3.0	3.0	3.0	3.5	73.0	Sementara
+Rayhan Syahrudin	3.0	3.0	3.0	3.0	5.0	4.0	2.8	62.2	Sementara
+Raziq irsyad jaballah	3.5	—	—	3.0	3.0	3.0	3.8	70.8	Sementara
+Rifky Firmansyah	4.0	3.0	3.0	3.0	3.0	3.0	4.0	69.6	Sementara
+Rizky Saputra	4.0	3.0	3.0	3.0	3.0	3.0	4.0	64.7	Sementara
+Salsa Bila NurAzizah	3.8	3.0	3.0	3.0	3.3	3.0	4.0	69.8	Sementara
+Siti Nurlela	4.0	3.0	3.0	3.0	3.0	3.0	3.0	69.0	Sementara
+Sopar Abdul Rozaq	4.0	3.0	3.0	3.0	3.0	3.0	3.0	68.0	Sementara
+Taufikah Agela	4.0	3.5	3.0	3.0	3.0	3.0	3.3	65.8	Sementara
+Thoriq Husna T	—	—	—	—	—	—	—	—	Sementara
+Wildan Firdaus	3.0	3.5	2.0	3.0	3.5	3.0	3.5	62.7	Sementara
+Yuliana Pratiwi	3.0	3.0	3.0	3.0	3.0	3.0	4.0	59.1	Sementara
+Zibran Achmad Fauzan	4.0	3.0	3.0	3.0	3.0	3.0	3.8	68.7	Sementara
+Zidan Afif Sajrie	2.5	4.0	4.0	3.0	4.0	3.5	4.0	62.6	Sementara
+Pilih peserta (35)

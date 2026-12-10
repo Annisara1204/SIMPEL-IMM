@@ -346,7 +346,7 @@
 @media (max-width: 760px) {
   .evaluation-notes-grid,
   .evaluation-decision-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .evaluation-actions-row .btn {
     width: 100%;

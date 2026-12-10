@@ -1264,6 +1264,10 @@
   margin-bottom: 8px;
 }
 
+.event-manage-card .observation-participant {
+  padding-top: 8px;
+}
+
 .observation-participant summary {
   display: flex;
   align-items: center;

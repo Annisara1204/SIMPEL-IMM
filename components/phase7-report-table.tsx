@@ -169,6 +169,7 @@ export function Phase7ReportTable({
                   </th>
                   <td>
                     {row.group_name ?? "—"}
+                    {" · "}
                     <small>{row.commissariat}</small>
                   </td>
                   <td>

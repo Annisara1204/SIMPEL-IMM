@@ -359,6 +359,10 @@
   .evaluation-actions-row .btn {
     width: 100%;
   }
+  .evaluation-action-form .btn {
+    white-space: normal;
+    text-align: center;
+  }
 }
 
 @media (min-width: 761px) and (max-width: 980px) {

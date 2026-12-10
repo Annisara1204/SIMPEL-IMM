@@ -1,6 +1,6 @@
 # Handover — IMM Observer
 
-**Terakhir diperbarui:** 10 Desember 2026 (pengusutan angka 0% di Evaluasi Kolektif/Laporan: bobot dan coverage kosong, rekap materi gabungan, rumus progres)
+**Terakhir diperbarui:** 10 Desember 2026 (revamp istilah eRapor SMK Batch 0 dan 2, commit `c78699e`, deploy ditunda; pengusutan angka 0% di Evaluasi Kolektif/Laporan)
 **Lokasi proyek:** `C:\Users\Lenovo\Documents\project` (dev Windows); salinan kerja sesi ini: `/home/ibaysander/Documents/Freelance/SIMPEL-IMM` (Linux)
 
 Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi lama tersimpan verbatim di `docs/archive/`:
@@ -11,6 +11,18 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
 
 Alur lengkap proses rapor HKI sampai 5 Desember 2026 ada di `docs/ALUR-PROSES-RAPOR-HKI-DESEMBER-2026.md`.
+
+## Sesi 10 Desember 2026 — Revamp istilah eRapor SMK (Batch 0 dan 2, deploy ditunda)
+
+- Kajian bahan mentah selesai: PDF Panduan Lengkap eRapor SMK (URL Kemendikdasmen) diunduh, 267 halaman (`pdfinfo`), SHA-256 `9ef4abed...49`. Teks per halaman (`pdftotext -layout`) dan hash disimpan di `docs/revamp-kajian-erapor-sms/`; PDF biner dan PNG tidak disimpan di repo atas keputusan pemilik (cukup teks ringkas + hash, cara unduh ulang tertulis di `sha256.txt` folder itu). Halaman cetak PDF = halaman PDF − 14.
+- Hasil pemetaan 10 subagent + pemeriksaan ulang: 52 istilah operasional eRapor diperiksa; 1 sama persis (ejaan `rapor`), 23 dekat tapi beda arti, 26 hanya di eRapor, 2 tidak ada padanan. Tidak ada role yang sama persis. `KKM`/remedial/`Kompetensi Dasar`/bobot/moderasi/snapshot 0 kemunculan di teks PDF. Matriks lengkap, konflik K1–K9, dan rencana batch ada di `docs/RENCANA-REVAMP-ISTILAH-ERAPOR-SMK.md`.
+- Keputusan pemilik 10 Desember 2026: (1) ejaan `rapor`; (2) IoT = *Imam of Training*; (3) label `follow_up` dipertahankan dua bentuknya; (4) label Admin Sistem/Observer/Materi/Tahap/Peserta/Indikator/Batalkan terbit dipertahankan (Batch 1 kosong); (5) bahan mentah cukup teks ringkas + hash; (6) rekomendasi tidak membuka Batch 3 skema disetujui. Dicatat di `BLUEPRINT.md` (Phase 7) dan `docs/GLOSARIUM.md`.
+- Diubah dan ter-commit sebagai `c78699e` (push ke `origin main`): judul PDF `lib/phase7-files.ts` `RAPOT` → `RAPOR` + tes `tests/phase7-files.test.ts`; `docs/GLOSARIUM.md` (IoT, ejaan tunggal `rapor`, subbagian false friend e-Rapor); `docs/MATRIKS-RPC-AKSES.md` (definisi akhir `publish_assessment_report` ke migrasi `20261205090000`); dokumen rencana dan folder ekstraksi. Tidak ada perubahan skema/RLS/RPC/snapshot. `npm run check` exit 0 (153 tes) dan `npm run build` exit 0 di Linux; fixture PDF: judul baru muncul, `RAPOT PERKEMBANGAN` 0, skor 80.0 dan status tidak berubah. **Deploy produksi ditunda atas keputusan pemilik**; baris baseline PDF produksi baru ditambah pada ekspor nyata pertama sesudah deploy.
+- Catatan penutup: keputusan ejaan `rapor` dicatat di `BLUEPRINT.md` (Phase 7, keputusan 10 Desember 2026). Pengukuran UX tiga tugas utama dijalankan read-only di produksi `http://43.173.33.195:8080/` dengan akun QA produksi (agent-browser, sesi khusus; tanpa mengisi skor, tanpa klik Kirim/terbit/simpan apa pun):
+  - **Observasi** (Observer QA, kegiatan FEB 2026, Pelatihan → Ke-IMM-an → Observasi Rubrik aktif, 35 peserta): klik nyata 5 sampai grid tampil (sidebar Observasi, kegiatan, tahap, materi, jenis) + 1 membuka kartu peserta pertama; definisi dalam halaman sama dengan hitungan kode (4 navigasi + 1 kartu). Tinggi 1280×800: grid tertutup 3.034 px, kartu pertama terbuka 4.436 px. Tinggi 390×844: 3.264 px dan 5.438 px. `scrollWidth == clientWidth` pada kedua viewport (tidak ada overflow horizontal).
+  - **Evaluasi Kolektif** (Instruktur QA, kegiatan yang sama, peserta pertama dari daftar 35): klik nyata 4 sampai formulir peserta tampil (sidebar Evaluasi, kegiatan, buka “Pilih peserta”, peserta); tinggi 1280×800: daftar kegiatan tanpa peserta terpilih 1.984 px, formulir peserta tampil 2.504 px; 390×844: formulir 3.513 px. Tanpa overflow horizontal. Berhenti sebelum memilih keputusan/mengirim apa pun.
+  - **Penilaian (Admin mengatur rubrik)**: **tidak terukur**. URL langsung sebagai Instruktur dialihkan ke dashboard; akun Admin QA produksi tidak tersedia (akun Admin produksi bukan akun QA) dan stack lokal tidak berjalan di mesin ini (Supabase `127.0.0.1:54321` dan Next `3100`/`3000` refused, CLI supabase tidak ada di PATH). Baseline klik Admin dari kode tetap yang sebelumnya: Pelatihan 4 klik sampai kartu rubrik bila draf sudah ada, 5 bila belum. Ukur ulang tugas ini nanti bila stack lokal jalan atau akun Admin QA tersedia, dengan metode sama.
+  - Angka lama 29 Nov (Evaluasi FEB 2.581 px) dan 4 Des (`docs/RENCANA-PERAPIAN-VISUAL-UIUX.md`) tidak dipakai sebagai pengganti: konteks data/viewport berbeda. Hasil ukur di atas adalah baseline “sebelum” yang berlaku untuk data produksi saat pengukuran.
 
 ## Sesi 10 Desember 2026 — Deploy 4 perbaikan awal dan dua perbaikan lanjutan dari chat owner
 

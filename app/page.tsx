@@ -118,6 +118,31 @@ export default async function Home() {
           </div>
         </section>
       </div>
+      <div className="section-heading role-heading">
+        <div>
+          <h2>Profil Instruktur</h2>
+          <p>Profil nyata menyusul setelah persetujuan instruktur</p>
+        </div>
+      </div>
+      <div className="role-grid public-grid">
+        {[0, 1].map((index) => (
+          <section className="panel" key={index}>
+            <div className="user-role-list">
+              <div>
+                <span className="avatar" aria-hidden="true">
+                  I
+                </span>
+                <span>Nama Instruktur (simulasi)</span>
+                <b>Placeholder tampilan</b>
+              </div>
+            </div>
+            <div className="data-caption">
+              Contoh tampilan profil. Foto, nama asli, dan media sosial
+              instruktur hanya ditampilkan setelah instruktur menyetujui.
+            </div>
+          </section>
+        ))}
+      </div>
       <footer className="page-footer">
         <span>
           IMM Observer <b>·</b> Tahap uji coba

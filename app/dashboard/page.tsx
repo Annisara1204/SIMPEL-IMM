@@ -59,7 +59,7 @@ export default async function DashboardPage({
   if (!userId) redirect(await sessionLoginUrl());
   const { data: profile, error } = await supabase
     .from("profiles")
-    .select("display_name, role, account_type")
+    .select("display_name, role, account_type, commissariat_id")
     .eq("id", userId)
     .maybeSingle();
   if (error) redirect("/login?reason=session");
@@ -141,6 +141,116 @@ export default async function DashboardPage({
   const isModeratorInstructor =
     profile.role === "instruktur" &&
     instructorAssignmentRows.some((item) => isModeratorPosition(item.position));
+
+  // Dashboard Komisariat dari data nyata: kegiatan yang punya peserta
+  // komisariat akun ini + rekap agregat RPC yang sudah ada (tanpa identitas).
+  type CommissariatBucket = {
+    key: string;
+    count: number;
+    average_score: number | null;
+  };
+  type CommissariatEventRow = {
+    id: string;
+    name: string;
+    location: string | null;
+    startsOn: string | null;
+    endsOn: string | null;
+    status: string | null;
+    totalParticipants: number | null;
+    averageScore: number | null;
+    distribution: CommissariatBucket[] | null;
+    summaryUnavailable: boolean;
+  };
+  let commissariatName: string | null = null;
+  let commissariatEvents: CommissariatEventRow[] = [];
+  if (profile.role === "komisariat" && profile.commissariat_id) {
+    const { data: commissariat } = await supabase
+      .from("commissariats")
+      .select("name")
+      .eq("id", profile.commissariat_id)
+      .maybeSingle();
+    commissariatName = commissariat?.name ?? null;
+    const { data: participantRows } = await supabase
+      .from("participants")
+      .select("event_id")
+      .eq("commissariat_id", profile.commissariat_id);
+    // RLS peserta tidak memberi baca ke peran Komisariat, jadi sumber
+    // penemuan kegiatan hanya daftar peserta tidak cukup. Pengajuan milik
+    // komisariat sendiri (commissariat_submissions) memang boleh dibaca
+    // perannya (dipakai halaman Pengajuan) — gabungkan kedua sumber event_id.
+    const { data: submissionRows } = await supabase
+      .from("commissariat_submissions")
+      .select("event_id")
+      .eq("commissariat_id", profile.commissariat_id);
+    const eventIds = [
+      ...new Set([
+        ...((participantRows ?? []) as { event_id?: string | null }[])
+          .map((row) => row.event_id)
+          .filter((id): id is string => typeof id === "string"),
+        ...((submissionRows ?? []) as { event_id?: string | null }[])
+          .map((row) => row.event_id)
+          .filter((id): id is string => typeof id === "string"),
+      ]),
+    ];
+    if (eventIds.length) {
+      const { data: eventRows } = await supabase
+        .from("events")
+        .select("id,name,location,starts_on,ends_on,status")
+        .in("id", eventIds)
+        .is("archived_at", null)
+        .order("starts_on", { ascending: false });
+      commissariatEvents = await Promise.all(
+        (
+          (eventRows ?? []) as {
+            id: string;
+            name: string;
+            location: string | null;
+            starts_on: string | null;
+            ends_on: string | null;
+            status: string | null;
+          }[]
+        ).map(async (event) => {
+          const { data: summary, error: summaryError } = await supabase.rpc(
+            "get_commissariat_event_summary",
+            { target_event_id: event.id },
+          );
+          const row = (summary?.[0] ?? null) as {
+            total_participants?: number | null;
+            average_score?: number | null;
+            distribution?: CommissariatBucket[] | string | null;
+          } | null;
+          let distribution: CommissariatBucket[] | null = null;
+          if (Array.isArray(row?.distribution)) {
+            distribution = row.distribution;
+          } else if (typeof row?.distribution === "string") {
+            try {
+              const parsed = JSON.parse(row.distribution);
+              distribution = Array.isArray(parsed) ? parsed : null;
+            } catch {
+              distribution = null;
+            }
+          }
+          return {
+            id: event.id,
+            name: event.name,
+            location: event.location,
+            startsOn: event.starts_on,
+            endsOn: event.ends_on,
+            status: event.status,
+            totalParticipants: row?.total_participants ?? null,
+            averageScore:
+              typeof row?.average_score === "number"
+                ? row.average_score
+                : row?.average_score != null
+                  ? Number(row.average_score)
+                  : null,
+            distribution,
+            summaryUnavailable: !!summaryError,
+          };
+        }),
+      );
+    }
+  }
   const assessmentData =
     phase7Home && !isModeratorInstructor
       ? null
@@ -224,6 +334,74 @@ export default async function DashboardPage({
       )}
       {phase7Home ? (
         <Phase7DashboardHome data={phase7Home} />
+      ) : role === "komisariat" ? (
+        <section className="event-manage-card">
+          <div className="panel-heading">
+            <div>
+              <h2>Kegiatan komisariat Anda</h2>
+              <p>
+                {commissariatName
+                  ? `Rekap agregat untuk ${commissariatName}.`
+                  : "Akun ini belum tertaut ke komisariat. Hubungi Admin Sistem."}
+              </p>
+            </div>
+          </div>
+          {commissariatEvents.length ? (
+            commissariatEvents.map((event) => (
+              <article
+                className="assignment-row monitoring-event-row"
+                key={event.id}
+              >
+                <div className="monitoring-event-info">
+                  <strong>{event.name}</strong>
+                  <div className="monitoring-pills">
+                    <span className="badge badge--neutral">
+                      {event.startsOn ?? "tanggal belum tercatat"}
+                      {event.endsOn ? ` — ${event.endsOn}` : ""}
+                    </span>
+                    {event.location && (
+                      <span className="badge badge--neutral">
+                        {event.location}
+                      </span>
+                    )}
+                  </div>
+                  {event.summaryUnavailable ? (
+                    <small>
+                      Rekap agregat belum tersedia untuk kegiatan ini.
+                    </small>
+                  ) : (
+                    <small>
+                      Peserta terbit: {event.totalParticipants ?? 0}
+                      {" · "}
+                      Rata-rata:{" "}
+                      {event.averageScore === null
+                        ? "belum tersedia"
+                        : event.averageScore.toFixed(1)}
+                    </small>
+                  )}
+                  {event.distribution && event.distribution.length > 0 && (
+                    <small>
+                      Distribusi:{" "}
+                      {event.distribution
+                        .map(
+                          (bucket) =>
+                            `${bucket.key} ${bucket.count} peserta (rata-rata ${bucket.average_score?.toFixed(1) ?? "—"})`,
+                        )
+                        .join(" · ")}
+                    </small>
+                  )}
+                </div>
+              </article>
+            ))
+          ) : (
+            <p>Belum ada kegiatan yang terhubung dengan komisariat Anda.</p>
+          )}
+          <div className="privacy-note">
+            Nilai individu dan catatan observasi pribadi tidak ditampilkan di
+            sini. Rekap hanya memuat agregat peserta yang rapornya sudah
+            diterbitkan.
+          </div>
+        </section>
       ) : (
         <>
           <DashboardContent
@@ -239,7 +417,7 @@ export default async function DashboardPage({
         <span>
           IMM Observer <b>·</b> Tahap uji coba
         </span>
-        {!phase7Home && (
+        {!phase7Home && role !== "komisariat" && (
           <span>Seluruh data pada fase ini bersifat simulasi</span>
         )}
       </footer>

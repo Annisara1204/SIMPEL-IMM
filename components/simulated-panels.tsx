@@ -8,7 +8,7 @@
  * sesuai BLUEPRINT.md sebelum pemakaian resmi.
  */
 import Link from "next/link";
-import { CalendarDays, ClipboardList, FileText, Sparkles } from "lucide-react";
+import { CalendarDays, ClipboardList, Sparkles } from "lucide-react";
 import { instructorPositionLabel } from "@/lib/instructor-roles";
 import type { AppRole } from "@/lib/roles";
 import type { InstructorAssignment } from "./instructor-duty-dashboard";
@@ -196,59 +196,6 @@ export function DashboardContent({
             </div>
             <div className="data-caption">
               Angka hanya untuk simulasi antarmuka
-            </div>
-          </section>
-        </div>
-      </>
-    );
-
-  if (role === "komisariat")
-    return (
-      <>
-        <div className="section-heading role-heading">
-          <div>
-            <h2>Kegiatan komisariat Anda</h2>
-            <p>Informasi dan laporan sesuai akses Komisariat FEB</p>
-          </div>
-          <SampleTag />
-        </div>
-        <div className="role-grid">
-          <section className="panel">
-            <div className="activity-row">
-              <div className="assigned-icon">
-                <CalendarDays size={20} aria-hidden="true" />
-              </div>
-              <div className="activity-copy">
-                <small>24–26 Oktober 2026</small>
-                <h3>Darul Arqam Dasar</h3>
-                <p>Komisariat FEB · 8 materi</p>
-              </div>
-              <span className="badge badge--warning">Berlangsung</span>
-            </div>
-            <div className="data-caption">
-              Hanya kegiatan yang terhubung dengan komisariat Anda.
-            </div>
-          </section>
-          <section className="panel">
-            <div className="panel-heading">
-              <div>
-                <h2>Rekap dan laporan</h2>
-                <p>Dokumen yang boleh diakses komisariat</p>
-              </div>
-            </div>
-            <div className="report-row">
-              <span className="report-icon">
-                <FileText size={20} aria-hidden="true" />
-              </span>
-              <div>
-                <strong>Rekap kegiatan DAD</strong>
-                <small>Ringkasan umum · belum diterbitkan</small>
-              </div>
-              <span className="badge badge--neutral">Belum tersedia</span>
-            </div>
-            <div className="privacy-note">
-              Nilai individu dan catatan observasi pribadi tidak ditampilkan di
-              sini.
             </div>
           </section>
         </div>

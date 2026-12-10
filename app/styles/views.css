@@ -3411,6 +3411,7 @@
 /* Bagian 2 dan 3 Evaluasi Kolektif: catatan, keputusan, tindak lanjut. */
 .evaluation-notes-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   margin: 16px 0;
 }

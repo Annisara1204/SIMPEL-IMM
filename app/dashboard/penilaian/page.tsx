@@ -461,8 +461,10 @@ export default async function AssessmentSettingsPage({
                   </span>
                 </div>
                 {canManageRubric && (
-                  <div className="assignment-box">
-                    <h3>Observer yang ditugaskan</h3>
+                  <details className="assignment-box">
+                    <summary>
+                      Observer yang ditugaskan ({eventAssignments.length})
+                    </summary>
                     {eventAssignments.map((assignment) => (
                       <div className="assignment-row" key={assignment.id}>
                         <span>
@@ -537,11 +539,14 @@ export default async function AssessmentSettingsPage({
                       Observer yang ditugaskan dapat membuka kegiatan ini
                       melalui menu Observasi.
                     </p>
-                  </div>
+                  </details>
                 )}
                 {canManageRubric && (
-                  <div className="assignment-box">
-                    <h3>Penugasan Instruktur per kegiatan</h3>
+                  <details className="assignment-box">
+                    <summary>
+                      Penugasan Instruktur per kegiatan (
+                      {eventInstructorAssignments.length})
+                    </summary>
                     {eventInstructorAssignments.map((assignment) => (
                       <div className="assignment-row" key={assignment.id}>
                         <span>
@@ -628,7 +633,7 @@ export default async function AssessmentSettingsPage({
                       Instruktur hanya melihat data kegiatan tugasnya; tidak
                       dapat membuka catatan privat Observer.
                     </p>
-                  </div>
+                  </details>
                 )}
                 {!selectedStage && (
                   <div className="event-manage-card">

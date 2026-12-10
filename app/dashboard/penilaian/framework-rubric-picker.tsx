@@ -74,7 +74,7 @@ export function FrameworkRubricPicker({
   };
   if (!aspects.length) return <DataUnavailable />;
   return (
-    <details className="framework-rubric-picker" open>
+    <details className="framework-rubric-picker">
       <summary>Pilih aspek dan indikator dari Kerangka DAD</summary>
       <p>
         Pilihan ini berlaku untuk draf rubrik <strong>{materialName}</strong>{" "}

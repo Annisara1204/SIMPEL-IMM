@@ -1049,13 +1049,13 @@ export default async function CollectiveEvaluationPage({
               </div>
             </details>
             {isModerator && (
-              <>
-                <h4>
+              <details className="evaluation-moderation-group">
+                <summary>
                   Moderasi
                   {reviewItems.length > 0
                     ? ` (${reviewItems.length} indikator perlu ditinjau)`
                     : ""}
-                </h4>
+                </summary>
                 {reviewItems.length > 0 ? (
                   <div className="evaluation-moderation-list">
                     {reviewItems.map((item) => {
@@ -1286,7 +1286,7 @@ export default async function CollectiveEvaluationPage({
                     moderasi.
                   </p>
                 )}
-              </>
+              </details>
             )}
             {isModerator && (
               <>

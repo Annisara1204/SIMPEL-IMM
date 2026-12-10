@@ -10,6 +10,7 @@ import {
   validateRubricForActivation,
 } from "@/lib/rubric-weights";
 import { nextVersionsByMaterial } from "@/lib/rubric-copy";
+import { assessmentTypeAppliesToMaterial } from "@/lib/assessment-type-scope";
 import type {
   CompetencyMaterialAspectLink,
   CompetencyMaterialIndicatorLink,
@@ -172,12 +173,22 @@ async function createRubricVersionImpl(formData: FormData) {
     );
   const { data: type } = await supabase
     .from("rubric_assessment_types")
-    .select("id")
+    .select("id, material_id")
     .eq("id", assessmentTypeId)
     .eq("event_id", eventId)
     .eq("stage", stage)
     .maybeSingle();
   if (!type) throw new Error("Jenis penilaian tidak ditemukan pada tahap ini.");
+  if (
+    !assessmentTypeAppliesToMaterial(
+      type,
+      stage,
+      stage === "training" ? materialId : null,
+    )
+  )
+    throw new Error(
+      "Jenis penilaian ini hanya berlaku untuk materi lain pada kegiatan ini.",
+    );
   if (stage === "training") {
     const { data: material } = await supabase
       .from("rubric_materials")
@@ -448,6 +459,17 @@ async function copyRubricToMaterialsImpl(formData: FormData) {
   );
   if (!sourceAspects.length)
     throw new Error("Rubrik sumber belum memiliki aspek untuk disalin.");
+  const { data: sourceType } = await supabase
+    .from("rubric_assessment_types")
+    .select("material_id")
+    .eq("id", assessmentTypeId)
+    .eq("event_id", eventId)
+    .eq("stage", stage)
+    .maybeSingle();
+  if (sourceType?.material_id)
+    throw new Error(
+      "Jenis penilaian ini hanya untuk satu materi sehingga rubriknya tidak dapat disalin ke materi lain.",
+    );
 
   const { data: targets, error: targetsError } = await supabase
     .from("rubric_materials")
@@ -1138,13 +1160,32 @@ async function createAssessmentTypeImpl(formData: FormData) {
   const eventId = String(formData.get("eventId") ?? "");
   const stage = String(formData.get("stage") ?? "");
   const name = String(formData.get("name") ?? "").trim();
+  const materialId = String(formData.get("materialId") ?? "");
+  const allMaterials = formData.get("allMaterials") != null;
   if (
     !uuidPattern.test(eventId) ||
     !["screening", "training", "follow_up"].includes(stage) ||
     name.length < 2 ||
-    name.length > 80
+    name.length > 80 ||
+    (materialId !== "" && !uuidPattern.test(materialId)) ||
+    (stage !== "training" && materialId !== "")
   )
     throw new Error("Nama jenis penilaian atau tahap tidak valid.");
+  const scopedMaterialId =
+    stage === "training" && materialId !== "" && !allMaterials
+      ? materialId
+      : null;
+  if (scopedMaterialId) {
+    const { data: material } = await supabase
+      .from("rubric_materials")
+      .select("id, archived_at")
+      .eq("id", scopedMaterialId)
+      .eq("event_id", eventId)
+      .maybeSingle();
+    if (!material) throw new Error("Materi tidak ditemukan pada kegiatan ini.");
+    if (material.archived_at)
+      throw new Error("Materi sudah diarsipkan. Pulihkan terlebih dahulu.");
+  }
   const { data: previous } = await supabase
     .from("rubric_assessment_types")
     .select("position")
@@ -1156,6 +1197,7 @@ async function createAssessmentTypeImpl(formData: FormData) {
     event_id: eventId,
     stage,
     name,
+    material_id: scopedMaterialId,
     position: (previous?.[0]?.position ?? -1) + 1,
   });
   if (error)

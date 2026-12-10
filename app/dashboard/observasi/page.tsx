@@ -9,6 +9,7 @@ import { AutosaveStatusRegion } from "@/components/autosave-status-region";
 import { stageOrder } from "@/lib/stage-labels";
 import { calculateWeightedScore, type ScoringAspect } from "@/lib/scoring";
 import { DataUnavailable } from "@/components/data-unavailable";
+import { assessmentTypeAppliesToMaterial } from "@/lib/assessment-type-scope";
 
 type ObservationsPageProps = {
   searchParams: Promise<{
@@ -123,11 +124,11 @@ export default async function ObservationsPage({
     (requestedEventId
       ? supabase
           .from("rubric_assessment_types")
-          .select("id, event_id, stage, name, position")
+          .select("id, event_id, stage, name, position, material_id")
           .eq("event_id", requestedEventId)
       : supabase
           .from("rubric_assessment_types")
-          .select("id, event_id, stage, name, position")
+          .select("id, event_id, stage, name, position, material_id")
           .in("event_id", assignedEventIds)
     ).order("position"),
     (requestedEventId
@@ -160,7 +161,13 @@ export default async function ObservationsPage({
     null;
   const eventTypes = (types ?? []).filter(
     (type) =>
-      type.event_id === selectedEvent?.id && type.stage === selectedStage,
+      type.event_id === selectedEvent?.id &&
+      type.stage === selectedStage &&
+      assessmentTypeAppliesToMaterial(
+        type,
+        selectedStage ?? "",
+        selectedStage === "training" ? (selectedMaterial?.id ?? null) : null,
+      ),
   );
   const selectedType =
     eventTypes.find((type) => type.id === selectedTypeId) ?? null;

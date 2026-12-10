@@ -23,6 +23,7 @@ files=(
   supabase/tests/unpublish_report_rls.sql
   supabase/tests/readiness_notice_rules_rls.sql
   supabase/tests/combined_training_report.sql
+  supabase/tests/assessment_type_material_scope.sql
 )
 
 failed=0

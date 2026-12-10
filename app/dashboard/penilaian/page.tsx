@@ -25,6 +25,7 @@ import {
 import { DataUnavailable } from "@/components/data-unavailable";
 import { RubricVersionCard } from "@/components/rubric-version-card";
 import { statusBadgeClass } from "@/lib/badge-class";
+import { assessmentTypeAppliesToMaterial } from "@/lib/assessment-type-scope";
 
 type AssessmentSettingsPageProps = {
   searchParams: Promise<{
@@ -115,7 +116,7 @@ export default async function AssessmentSettingsPage({
       .order("version", { ascending: false }),
     supabase
       .from("rubric_assessment_types")
-      .select("id, event_id, stage, name, position")
+      .select("id, event_id, stage, name, position, material_id")
       .order("position"),
     supabase
       .from("rubric_materials")
@@ -333,7 +334,13 @@ export default async function AssessmentSettingsPage({
           {[selectedEvent].map((event) => {
             const eventTypes = (assessmentTypes ?? []).filter(
               (type) =>
-                type.event_id === event.id && type.stage === selectedStage,
+                type.event_id === event.id &&
+                type.stage === selectedStage &&
+                assessmentTypeAppliesToMaterial(
+                  type,
+                  selectedStage ?? "",
+                  selectedStage === "training" ? selectedMaterialId : null,
+                ),
             );
             const eventMaterials = (materials ?? []).filter(
               (material) =>
@@ -901,6 +908,11 @@ export default async function AssessmentSettingsPage({
                                   href={`/dashboard/penilaian?eventId=${event.id}&stage=${selectedStage}${selectedStage === "training" ? `&materialId=${selectedMaterialId}` : ""}&typeId=${type.id}`}
                                 >
                                   <strong>{type.name}</strong>
+                                  {type.material_id ? (
+                                    <span className="badge">
+                                      Materi ini saja
+                                    </span>
+                                  ) : null}
                                   <span className="assessment-event-arrow">
                                     →
                                   </span>
@@ -922,6 +934,13 @@ export default async function AssessmentSettingsPage({
                                       name="stage"
                                       value={selectedStage}
                                     />
+                                    {selectedStage === "training" && (
+                                      <input
+                                        type="hidden"
+                                        name="materialId"
+                                        value={selectedMaterialId ?? ""}
+                                      />
+                                    )}
                                     <label>
                                       Tambah jenis penilaian
                                       <input
@@ -932,6 +951,15 @@ export default async function AssessmentSettingsPage({
                                         placeholder="Contoh: Observasi"
                                       />
                                     </label>
+                                    {selectedStage === "training" && (
+                                      <label>
+                                        <input
+                                          type="checkbox"
+                                          name="allMaterials"
+                                        />{" "}
+                                        Untuk semua materi
+                                      </label>
+                                    )}
                                     <button type="submit">Tambah jenis</button>
                                   </form>
                                 )}
@@ -1007,6 +1035,8 @@ export default async function AssessmentSettingsPage({
                         )}
                       {selectedStage === "training" &&
                         canManageRubric &&
+                        !eventTypes.find((type) => type.id === selectedTypeId)
+                          ?.material_id &&
                         eventVersions.some(
                           (version) => version.status !== "draft",
                         ) &&

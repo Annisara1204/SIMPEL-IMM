@@ -788,8 +788,9 @@ function reportRows(report: ReportFileData): DrawRow[] {
   if (report.eventSummary) {
     heading("RINGKASAN ASPEK");
     for (const aspect of aspects) {
+      const aspectScore = score100Of(aspect);
       text(
-        `${aspect.aspectName ?? aspect.aspect_name ?? "Aspek"} - bobot ${aspect.weight == null ? "Belum tercatat" : `${Number(aspect.weight)}%`}`,
+        `${aspect.aspectName ?? aspect.aspect_name ?? "Aspek"} - ${aspectScore === null ? "-" : `${aspectScore.toFixed(1)}/100`} · bobot ${aspect.weight == null ? "Belum tercatat" : `${Number(aspect.weight)}%`}`,
         9,
         INK,
       );

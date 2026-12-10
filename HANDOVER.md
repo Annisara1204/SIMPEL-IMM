@@ -12,6 +12,11 @@ Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMP
 
 Alur lengkap proses rapor HKI sampai 5 Desember 2026 ada di `docs/ALUR-PROSES-RAPOR-HKI-DESEMBER-2026.md`.
 
+## Sesi 10 Desember 2026 — Deploy 4 perbaikan awal dan dua perbaikan lanjutan dari chat owner
+
+- Koreksi catatan di bawah: empat commit awal sudah terdeploy ke produksi sebagai `0db28b9` (ruang lingkup Setoran Hafalan, migrasi `20261210120000` terpasang sebelum kode), `1236d39` (nama materi asli), `129a795` (angka 0%), dan `50e4b01` (ringkasan bukti). Tulisan “Belum deploy dan belum commit” pada seksi-seksi di bawah adalah keadaan saat sesi awal menulisnya, bukan status terkini; otoritas status adalah `git log` dan HEAD server.
+- Dari export chat owner 10 Desember 2026 (65 pesan, 9 foto), dua bug sisa terbukti dan tidak membutuhkan keputusan produk baru: daftar RINGKASAN ASPEK pada PDF laporan kegiatan tidak menampilkan skor (diperbaiki pada `lib/phase7-files.ts` dengan tes regresi), dan sel Kelompok/Komisariat pada tabel Laporan menempel tanpa pemisah (diperbaiki pada `components/phase7-report-table.tsx`). Keduanya tanpa migrasi. Kandidat lain dari chat berhenti pada keputusan owner atau spesifikasi yang belum ada, dicatat pada laporan sesi triase.
+
 ## Sesi 10 Desember 2026 — Ringkasan bukti observasi: dari dinding teks menjadi poin anggaran final
 
 - Gejala dari screenshot pemilik: bagian `RINGKASAN BUKTI OBSERVASI (DISETUJUI)` menjadi satu blok panjang berisi draf yang sama berulang per materi, lengkap dengan penanda `[DRAF OTOMATIS]` dan kalimat "Teks ini belum disetujui...". Keputusan baru dicatat di `BLUEPRINT.md` (anggaran final per peserta lintas materi). Tetap deterministik tanpa AI, hanya teks `approved` yang masuk snapshot, akses tetap Admin Sistem/koordinator, snapshot Published lama di basis data tidak diubah.

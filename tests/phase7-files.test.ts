@@ -613,6 +613,38 @@ test("PDF meringkas rekomendasi otomatis dan menghapus duplikatnya", async () =>
   assert.equal(content.split("Latihan refleksi bersama.").length - 1, 1);
 });
 
+test("PDF laporan kegiatan menampilkan skor pada RINGKASAN ASPEK", async () => {
+  const eventReport = {
+    ...sample,
+    eventSummary: true,
+    snapshotData: {
+      ...sample.snapshotData,
+      aspects: [
+        {
+          aspectName: "Intelektualitas",
+          weight: 25,
+          score: 4,
+          scoreOutOf100: 80,
+        },
+        {
+          aspectName: "Disiplin & tanggung jawab",
+          score: 3.5,
+          scoreOutOf100: 70,
+        },
+      ],
+    },
+  };
+  const content = new TextDecoder().decode(
+    new Uint8Array(await createReportPdf(eventReport).arrayBuffer()),
+  );
+  assert.ok(content.includes("RINGKASAN ASPEK"));
+  assert.ok(content.includes("Intelektualitas - 80.0/100"));
+  assert.ok(content.includes("Disiplin & tanggung jawab - 70.0/100"));
+  assert.ok(content.includes("bobot 25%"));
+  assert.ok(content.includes("Belum tercatat"));
+  assert.ok(!content.includes("bobot 0%"));
+});
+
 test("ZIP bulk memakai signature ZIP dan berisi nama PDF", async () => {
   const pdf = new Uint8Array(await createReportPdf(sample).arrayBuffer());
   const zip = new Uint8Array(

@@ -603,6 +603,11 @@ function reportRows(report: ReportFileData): DrawRow[] {
   const materialChart = (report.materialHistory ?? []).filter(
     (item) => item.score !== null,
   );
+  const publishedCombined =
+    report.snapshotData?.aggregationMode === "material_average" &&
+    Boolean(report.publishedAt);
+  const hasMaterialRecap =
+    !report.eventSummary && Boolean(report.materialRecap?.length);
   if (materialChart.length >= 2 && !report.eventSummary) {
     rows.push({ kind: "pageBreak" });
     heading("LAMPIRAN — GRAFIK DAN REKAP MATERI");
@@ -625,55 +630,57 @@ function reportRows(report: ReportFileData): DrawRow[] {
     );
     rows.push({ kind: "space", height: 10 });
 
-    heading("RINGKASAN PER MATERI");
-    rows.push({
-      kind: "tableHead",
-      cols: [
-        { x: 46, lines: ["MATERI"] },
-        { x: 455, lines: ["NILAI"], align: "right" },
-        { x: 549, lines: ["PERUBAHAN"], align: "right" },
-      ],
-      keepWithNext: true,
-      repeatable: true,
-    });
-    materialChart.forEach((item, index) => {
-      const previous = materialChart[index - 1];
-      const delta =
-        index === 0 || item.score === null || previous?.score == null
-          ? null
-          : Number(item.score) - Number(previous.score);
+    if (!hasMaterialRecap) {
+      heading("RINGKASAN PER MATERI");
       rows.push({
-        kind: "tableRow",
-        zebra: index % 2 === 1,
+        kind: "tableHead",
         cols: [
-          cell(`M${index + 1} - ${item.label}`, 320, 46, 2),
-          {
-            x: 455,
-            align: "right",
-            bold: item.score !== null,
-            color: item.score === null ? MUTED : INK,
-            lines: [
-              item.score === null
-                ? "Belum tersedia"
-                : `${Number(item.score).toFixed(1)}/100`,
-            ],
-          },
-          {
-            x: 549,
-            align: "right",
-            bold: delta !== null,
-            color: delta === null ? MUTED : delta >= 0 ? PASS_TEXT : MAROON,
-            lines: [
-              delta === null
-                ? "-"
-                : `${delta >= 0 ? "+" : ""}${delta.toFixed(1)}`,
-            ],
-          },
+          { x: 46, lines: ["MATERI"] },
+          { x: 455, lines: ["NILAI"], align: "right" },
+          { x: 549, lines: ["PERUBAHAN"], align: "right" },
         ],
+        keepWithNext: true,
+        repeatable: true,
       });
-    });
-    rows.push({ kind: "space", height: 12 });
-  } else if ((report.materialHistory ?? []).length === 1) {
+      materialChart.forEach((item, index) => {
+        const previous = materialChart[index - 1];
+        const delta =
+          index === 0 || item.score === null || previous?.score == null
+            ? null
+            : Number(item.score) - Number(previous.score);
+        rows.push({
+          kind: "tableRow",
+          zebra: index % 2 === 1,
+          cols: [
+            cell(`M${index + 1} - ${item.label}`, 320, 46, 2),
+            {
+              x: 455,
+              align: "right",
+              bold: item.score !== null,
+              color: item.score === null ? MUTED : INK,
+              lines: [
+                item.score === null
+                  ? "Belum tersedia"
+                  : `${Number(item.score).toFixed(1)}/100`,
+              ],
+            },
+            {
+              x: 549,
+              align: "right",
+              bold: delta !== null,
+              color: delta === null ? MUTED : delta >= 0 ? PASS_TEXT : MAROON,
+              lines: [
+                delta === null
+                  ? "-"
+                  : `${delta >= 0 ? "+" : ""}${delta.toFixed(1)}`,
+              ],
+            },
+          ],
+        });
+      });
+      rows.push({ kind: "space", height: 12 });
+    }
+  } else if ((report.materialHistory ?? []).length === 1 && hasMaterialRecap) {
     wrapWidth(
       "Grafik rata-rata per materi belum tersedia karena hanya satu materi yang diterbitkan. Lihat REKAP NILAI PER MATERI di bawah.",
       CONTENT_W,
@@ -683,32 +690,35 @@ function reportRows(report: ReportFileData): DrawRow[] {
     rows.push({ kind: "space", height: 8 });
   }
 
-  const publishedCombined =
-    report.snapshotData?.aggregationMode === "material_average" &&
-    Boolean(report.publishedAt);
-
   if (!report.eventSummary && report.materialRecap?.length) {
     heading("REKAP NILAI PER MATERI");
     rows.push({
       kind: "tableHead",
       cols: [
         { x: 46, lines: ["MATERI"] },
-        { x: 230, lines: ["NILAI (0-100)"] },
-        { x: 314, lines: ["STATUS"] },
-        { x: 388, lines: ["ASPEK"] },
+        { x: 194, lines: ["NILAI (0-100)"] },
+        { x: 264, lines: ["PERUBAHAN"] },
+        { x: 326, lines: ["STATUS"] },
+        { x: 390, lines: ["ASPEK"] },
       ],
       keepWithNext: true,
       repeatable: true,
     });
+    let previousRecapScore: number | null = null;
     report.materialRecap.forEach((item, index) => {
       const statusFinal = publishedCombined || item.status === "final";
+      const delta =
+        item.score === null || previousRecapScore === null
+          ? null
+          : item.score - previousRecapScore;
+      if (item.score !== null) previousRecapScore = item.score;
       rows.push({
         kind: "tableRow",
         zebra: index % 2 === 1,
         cols: [
-          cell(item.label, 174, 46, 2),
+          cell(item.label, 140, 46, 3),
           {
-            x: 230,
+            x: 194,
             bold: item.score !== null,
             color: item.score === null ? MUTED : INK,
             lines: [
@@ -718,7 +728,17 @@ function reportRows(report: ReportFileData): DrawRow[] {
             ],
           },
           {
-            x: 314,
+            x: 264,
+            bold: delta !== null,
+            color: delta === null ? MUTED : delta >= 0 ? PASS_TEXT : MAROON,
+            lines: [
+              delta === null
+                ? "-"
+                : `${delta >= 0 ? "+" : ""}${delta.toFixed(1)}`,
+            ],
+          },
+          {
+            x: 326,
             lines: [statusFinal ? "Final" : "Sementara"],
             pill: {
               text: statusFinal ? "Final" : "Sementara",
@@ -726,7 +746,7 @@ function reportRows(report: ReportFileData): DrawRow[] {
             },
           },
           {
-            x: 388,
+            x: 390,
             lines: item.aspects.length
               ? item.aspects
                   .slice(0, 2)
@@ -737,7 +757,7 @@ function reportRows(report: ReportFileData): DrawRow[] {
                           ? "-"
                           : `${aspect.score.toFixed(1)}/100`
                       }`,
-                      161,
+                      159,
                       8,
                       false,
                     ),
@@ -748,13 +768,14 @@ function reportRows(report: ReportFileData): DrawRow[] {
       });
     });
     rows.push({ kind: "space", height: 4 });
-    text(
+    wrapWidth(
       publishedCombined
-        ? "Rekap ini berasal dari snapshot gabungan yang sudah diterbitkan; snapshot tetap tidak diubah."
-        : "Nilai sementara dihitung dari penilaian terkini; bukan hasil resmi dan tidak mengubah snapshot.",
+        ? "Rekap ini berasal dari snapshot gabungan yang sudah diterbitkan; snapshot tetap tidak diubah. Perubahan adalah selisih terhadap materi sebelumnya yang memiliki nilai."
+        : "Nilai sementara dihitung dari penilaian terkini; bukan hasil resmi dan tidak mengubah snapshot. Perubahan adalah selisih terhadap materi sebelumnya yang memiliki nilai.",
+      CONTENT_W,
       8,
-      MUTED,
-    );
+      false,
+    ).forEach((line) => text(line, 8, MUTED));
     rows.push({ kind: "space", height: 12 });
   }
 

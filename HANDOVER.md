@@ -1,6 +1,6 @@
 # Handover — IMM Observer
 
-**Terakhir diperbarui:** 5 Desember 2026 (peningkatan visual UI/UX pada shell, form, dashboard, login, dan halaman kerja)
+**Terakhir diperbarui:** 10 Desember 2026 (penggabungan tabel materi di lampiran rapor menjadi satu tabel)
 **Lokasi proyek:** `C:\Users\Lenovo\Documents\project` (dev Windows); salinan kerja sesi ini: `/home/ibaysander/Documents/Freelance/SIMPEL-IMM` (Linux)
 
 Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi lama tersimpan verbatim di `docs/archive/`:
@@ -11,6 +11,14 @@ Dokumen ini hanya mencatat kondisi terkini. Riwayat sesi dan bukti verifikasi la
 Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMPLEMENTATION_PLAN.md`. Dokumen di root proyek: `AGENTS.md` (aturan kerja), `README.md` (cara menjalankan), `docs/QA_PHASE8_TEST_PLAN.md` (rencana uji), `docs/TRIAL_DAD_COMPETENCY_FRAMEWORK.md` (spesifikasi trial).
 
 Alur lengkap proses rapor HKI sampai 5 Desember 2026 ada di `docs/ALUR-PROSES-RAPOR-HKI-DESEMBER-2026.md`.
+
+## Sesi 10 Desember 2026 — Satu tabel materi di lampiran rapor
+
+- Masukan pemilik dari screenshot PDF: bagian `RINGKASAN PER MATERI` dan `REKAP NILAI PER MATERI` terasa tidak ada bedanya. Pemeriksaan kode membenarkan: keduanya menampilkan daftar nilai per materi yang sama; bedanya hanya kolom Perubahan pada tabel pertama dan kolom Status/Aspek pada tabel kedua. Sumbernya juga sama untuk snapshot gabungan (`combinedMaterialData` mengisi `materialHistory` dan `materialRecap` dari `materialScores` yang sama).
+- Diubah: `lib/phase7-files.ts` dan `tests/phase7-files.test.ts` (satu tes baru). Bila rekap materi tersedia, lampiran hanya menampilkan grafik dan satu tabel `REKAP NILAI PER MATERI` dengan kolom Materi, Nilai (0-100), Perubahan, Status, dan Aspek. Perubahan adalah selisih terhadap materi sebelumnya yang memiliki nilai, mengikuti arti kolom lama. Tabel `RINGKASAN PER MATERI` lama tetap dipakai hanya bila rekap materi tidak tersedia (misalnya laporan kegiatan). Catatan kaki rekap kini dibungkus teks (`wrapWidth`) karena kalimat penjelasan Perubahan membuatnya melewati tepi halaman sebagai satu baris.
+- Ukuran hasil: PDF contoh simulasi delapan materi sebelum perubahan 3 halaman dengan rekap terpotong (5 baris di halaman 2, 3 baris di halaman 3); sesudah perubahan tetap 3 halaman, tetapi rekap delapan materi kini utuh di halaman 2 dan nilai Perubahan sama dengan tabel lama (+14.0, -7.0, +8.0, +10.0, -8.0, +0.0, -10.0 pada contoh). Halaman 2 dan 3 dirender ke PNG dan diperiksa visual: tidak ada teks terpotong atau tumpang tindih kolom.
+- Verifikasi: `npm run check` exit 0 (134 tes lolos: 14 + 23 + 55 + 42). Tidak ada migrasi, perubahan snapshot, atau data produksi. Keputusan dicatat di `BLUEPRINT.md`.
+- **Belum ada deploy ke produksi.** Cara uji lokal (PowerShell): `npm run check`, `npm run build`, `npm run dev`, lalu unduh PDF satu peserta dari Laporan & Rapor dan periksa halaman 2: hanya satu tabel materi berisi Nilai, Perubahan, Status, dan Aspek.
 
 ## Sesi 5 Desember 2026 — Peningkatan visual UI/UX (berdasarkan audit live)
 

@@ -310,6 +310,54 @@ test("PDF memuat rekap semua materi berlabel status", async () => {
     assert.ok(content.includes(section), `Bagian tidak ditemukan: ${section}`);
 });
 
+test("PDF menggabung perubahan ke rekap materi bila rekap tersedia", async () => {
+  const merged = {
+    ...sample,
+    materialHistory: [
+      { label: "AIK", score: 62, aspects: [] },
+      { label: "IMM", score: 74, aspects: [] },
+    ],
+    materialRecap: [
+      {
+        versionId: "aik",
+        label: "Pelatihan v1 · AIK",
+        score: 62,
+        status: "final" as const,
+        ready: true,
+        aspects: [{ name: "Disiplin & tanggung jawab", score: 70 }],
+      },
+      {
+        versionId: "imm",
+        label: "Pelatihan v1 · IMM",
+        score: 74,
+        status: "provisional" as const,
+        ready: true,
+        aspects: [{ name: "Disiplin & tanggung jawab", score: 80 }],
+      },
+    ],
+  };
+  const content = new TextDecoder().decode(
+    new Uint8Array(await createReportPdf(merged).arrayBuffer()),
+  );
+  for (const section of [
+    "GRAFIK RATA-RATA NILAI PER MATERI",
+    "REKAP NILAI PER MATERI",
+    "PERUBAHAN",
+    "+12.0",
+    "Final",
+    "Sementara",
+  ])
+    assert.ok(content.includes(section), `Bagian tidak ditemukan: ${section}`);
+  assert.ok(
+    !content.includes("RINGKASAN PER MATERI"),
+    "Ringkasan per materi tidak boleh tampil bila rekap tersedia",
+  );
+  assert.ok(
+    content.indexOf("GRAFIK RATA-RATA NILAI PER MATERI") <
+      content.indexOf("REKAP NILAI PER MATERI"),
+  );
+});
+
 test("PDF snapshot gabungan Published menandai rekap materi sebagai Final", async () => {
   const withCombined = {
     ...sample,

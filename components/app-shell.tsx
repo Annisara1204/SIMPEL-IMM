@@ -6,7 +6,6 @@
  * publik (/). Semua item menu adalah tautan nyata — tidak ada tombol mati.
  */
 import {
-  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -339,9 +338,15 @@ export function AppShell({
               <Menu size={19} aria-hidden="true" />
             </button>
             <div className="breadcrumb">
-              {isPublic ? "Publik" : "Dashboard"}{" "}
-              <span aria-hidden="true">/</span>{" "}
-              <b>{breadcrumbLabel(pathname)}</b>
+              {pathname === "/dashboard" && !isPublic ? (
+                <b>Dashboard</b>
+              ) : (
+                <>
+                  {isPublic ? "Publik" : "Dashboard"}{" "}
+                  <span aria-hidden="true">/</span>{" "}
+                  <b>{breadcrumbLabel(pathname)}</b>
+                </>
+              )}
             </div>
           </div>
           <div className="topbar-right">

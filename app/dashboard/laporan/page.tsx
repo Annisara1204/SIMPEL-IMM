@@ -10,7 +10,6 @@ import {
   unpublishReport,
 } from "./actions";
 import { asRow, asRows, firstRelated, relatedRows } from "@/lib/relations";
-import { stageLabel } from "@/lib/stage-labels";
 import { isEventModerator } from "@/lib/moderation-access";
 import { isEventReportRow } from "@/lib/supabase-rows";
 import type {
@@ -238,9 +237,8 @@ export default async function ReportingPage({ searchParams }: Props) {
       const version = versionList.find((item) => item.id === rubricId);
       if (version) {
         const item = firstRelated(version.rubric_materials);
-        const stage = stageLabel(version.stage);
         labels.push(
-          `${stage} v${version.version}${item?.name ? ` · ${item.name}` : ""}`,
+          cleanMaterialLabel(item?.name) || "Nama materi belum tercatat",
         );
       }
     }

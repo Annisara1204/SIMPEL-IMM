@@ -225,8 +225,11 @@ export default async function CompetencyFrameworkPage() {
       <header className="users-heading">
         <div>
           <p className="login-eyebrow">KERANGKA DAD</p>
-          <h1>{framework.name}</h1>
-          <p>{framework.description}</p>
+          <h1>Kerangka DAD</h1>
+          <p>
+            {framework.name}
+            {framework.description ? ` — ${framework.description}` : ""}
+          </p>
         </div>
         <span className="badge badge--neutral">
           v{frameworkVersion.version} · {frameworkVersion.status} ·{" "}

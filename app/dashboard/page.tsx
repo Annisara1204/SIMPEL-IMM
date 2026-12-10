@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { AppRole } from "@/lib/roles";
 import { HomeHero } from "@/components/home-hero";
 import { Phase7DashboardHome } from "@/components/phase7-dashboard-home";
-import { DashboardContent } from "@/components/simulated-panels";
 import { DashboardAssessmentResults } from "@/components/dashboard-assessment-results";
 import { createClient } from "@/lib/supabase/server";
 import { asRows } from "@/lib/relations";
@@ -402,24 +401,11 @@ export default async function DashboardPage({
             diterbitkan.
           </div>
         </section>
-      ) : (
-        <>
-          <DashboardContent
-            role={role}
-            instructorAssignments={instructorAssignments}
-          />
-          {assessmentData && (
-            <DashboardAssessmentResults data={assessmentData} />
-          )}
-        </>
-      )}
+      ) : null}
       <footer className="page-footer">
         <span>
           IMM Observer <b>·</b> Tahap uji coba
         </span>
-        {!phase7Home && role !== "komisariat" && (
-          <span>Seluruh data pada fase ini bersifat simulasi</span>
-        )}
       </footer>
     </>
   );

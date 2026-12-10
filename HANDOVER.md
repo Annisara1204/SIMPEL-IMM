@@ -12,6 +12,13 @@ Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMP
 
 Alur lengkap proses rapor HKI sampai 5 Desember 2026 ada di `docs/ALUR-PROSES-RAPOR-HKI-DESEMBER-2026.md`.
 
+## Sesi 11 Desember 2026 — Batch CSS-2B: hapus cabang simulasi dashboard (commit lokal terpisah)
+
+- Keputusan terpisah dari Batch CSS-1, dikerjakan sesudah bukti keterjangkauan dibaca ulang dan disetujui pemeriksa independen. Perubahan: `components/simulated-panels.tsx` dihapus, impor dan cabang else simulasi di `app/dashboard/page.tsx` menjadi `: null`, span footer simulasi dihapus (cabang komisariat tidak berubah), dan CSS kelas yang hanya dipakai komponen itu dibersihkan secara bedah di `views.css`, `primitives.css` (`.mini-bar` dari grup `.bar-track`), dan `responsive.css`, dengan kelas hidup bersama (`.privacy-note`, `.user-role-list`, `.instructor-photo`, `.metric-row`, `.data-caption`, `.temporary-pill`, `.role-grid`, `.role-heading`) dipertahankan. `views.css` menyusut 263 baris pada blok simulasi ini. Inventaris: 311 kelas sebelum pembersihan CSS, 292 sesudah, kandidat mati 0; kelas dinamis `.badge--*`, `.score-category.*`, `.heat-*` tetap hidup; `.schedule-dot` hilang bersama satu-satunya pemakainya.
+- Bukti di `docs/implementation-evidence-2026-12-11/batch-css-2b-simulasi/`: dashboard lokal Observer B, Vice MoT, Kader, dan Komisariat identik piksel (MD5 sama) dan computed diff total 0 sebelum/sesudah. Pemeriksa independen X1-X6 TERBUKTI dengan koreksi rumusan: cabang komisariat terjangkau dan dipertahankan utuh, yang tidak terjangkau adalah cabang simulasi dan syarat footernya. `npm run check` exit 0 (153 tes, tanpa ubah assertion), `npm run build` exit 0, `lib/phase7-files.ts` tidak disentuh.
+- Belum teruji apa adanya: dashboard lokal admin_system dan peserta pada batch ini tidak ditangkap hidup (perlindungan mereka bukti kode yang sama untuk keenam peran); route selain dashboard tidak disentuh. Rollback: `git revert <hash commit Batch CSS-2B>`.
+- Lanjut otomatis ke Batch CSS-3 sesuai izin bersyarat pemilik.
+
 ## Sesi 11 Desember 2026 — Batch CSS-2: cascade tombol terblokir (commit lokal terpisah, lanjut otomatis berikutnya)
 
 - Pemilik memberi izin lanjut otomatis antar-batch hanya bila gerbang batch sebelumnya lulus dan vonis pemeriksa independen tertulis TERBUKTI; tetap satu batch satu commit lokal, tanpa push/deploy. Batch CSS-1 lulus gerbang itu.

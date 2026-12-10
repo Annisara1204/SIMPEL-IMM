@@ -123,28 +123,8 @@
   .role-grid {
     gap: 10px;
   }
-  .assigned-card,
-  .activity-row {
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-  .assigned-copy,
-  .activity-copy {
-    min-width: calc(100% - 55px);
-  }
-  .assigned-card > .btn--quiet,
-  .activity-row > .btn--quiet {
-    margin-left: auto;
-  }
   .metric-row {
     gap: 4px;
-  }
-  .schedule-row strong {
-    font-size: 9px;
-  }
-  .participant-score .tag {
-    right: 10px;
-    bottom: 10px;
   }
   .role-heading {
     align-items: flex-start;

@@ -1,0 +1,98 @@
+{
+  "css_files": {
+    "tokens.css": {
+      "classes_defined": 0
+    },
+    "base.css": {
+      "classes_defined": 1
+    },
+    "primitives.css": {
+      "classes_defined": 37
+    },
+    "shell.css": {
+      "classes_defined": 32
+    },
+    "views.css": {
+      "classes_defined": 252
+    },
+    "responsive.css": {
+      "classes_defined": 80
+    }
+  },
+  "total_defined_unique": 311,
+  "class_tokens_total": 1087,
+  "class_tokens_unique": 285,
+  "dead_candidates": {
+    "activity-copy": {
+      "views.css": [34, 40, 49, 56],
+      "responsive.css": [131]
+    },
+    "activity-foot": {
+      "views.css": [128, 139]
+    },
+    "activity-row": {
+      "views.css": [16],
+      "responsive.css": [126, 135]
+    },
+    "assigned-card": {
+      "views.css": [16],
+      "responsive.css": [126, 135]
+    },
+    "assigned-copy": {
+      "views.css": [34, 40, 49, 56],
+      "responsive.css": [131]
+    },
+    "assigned-foot": {
+      "views.css": [61, 69]
+    },
+    "assigned-icon": {
+      "views.css": [22]
+    },
+    "config-row": {
+      "views.css": [267, 284]
+    },
+    "date-chip": {
+      "views.css": [74]
+    },
+    "development-note": {
+      "views.css": [246, 255, 259]
+    },
+    "instructor-row": {
+      "views.css": [311, 337, 343, 348, 348, 353, 358]
+    },
+    "mini-bar": {
+      "primitives.css": [388, 397],
+      "views.css": [3283]
+    },
+    "participant-score": {
+      "views.css": [197, 207, 212, 218, 227, 234, 240],
+      "responsive.css": [145]
+    },
+    "public-event": {
+      "views.css": [292, 301, 306]
+    },
+    "schedule-dot": {
+      "views.css": [108, 116, 120, 124]
+    },
+    "schedule-row": {
+      "views.css": [83, 91, 98, 103],
+      "responsive.css": [142]
+    }
+  },
+  "dead_dynamic_alive_note": {
+    "development": "lib/scoring.ts category id",
+    "adequate": "lib/scoring.ts category id",
+    "good": "lib/scoring.ts category id",
+    "excellent": "lib/scoring.ts category id",
+    "done": "components/simulated-panels.tsx schedule color",
+    "live": "components/simulated-panels.tsx schedule color",
+    "next": "components/simulated-panels.tsx schedule color"
+  },
+  "undefined_in_tsx": [
+    "assessment-rating-cell",
+    "competency-rubric-card-details",
+    "draft-text",
+    "metric-card",
+    "rubric-edit"
+  ]
+}

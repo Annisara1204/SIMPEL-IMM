@@ -384,8 +384,7 @@
 
 /* ---------- Bilah progres dan skala panas ---------- */
 
-.bar-track,
-.mini-bar {
+.bar-track {
   height: 5px;
   border-radius: 9px;
   background: var(--color-border-soft);
@@ -393,8 +392,7 @@
   margin-top: 9px;
 }
 
-.bar-track i,
-.mini-bar i {
+.bar-track i {
   display: block;
   height: 100%;
   background: var(--color-primary);

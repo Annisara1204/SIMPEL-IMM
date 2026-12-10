@@ -12,135 +12,6 @@
   min-width: 0;
 }
 
-.assigned-card,
-.activity-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.assigned-icon {
-  height: 38px;
-  min-width: 38px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
-  font-size: 18px;
-}
-
-.assigned-copy,
-.activity-copy {
-  flex: 1;
-  min-width: 0;
-}
-
-.assigned-copy h3,
-.activity-copy h3 {
-  font:
-    700 15px var(--font-manrope),
-    sans-serif;
-  margin: 4px 0;
-  color: var(--ink-strong);
-}
-
-.assigned-copy p,
-.activity-copy p {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 0 0 5px;
-}
-
-.assigned-copy small,
-.activity-copy small {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.assigned-foot {
-  border-top: 1px solid var(--color-border-soft);
-  margin-top: 15px;
-  padding-top: 12px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.assigned-foot strong {
-  float: right;
-  color: var(--ink-soft);
-}
-
-.date-chip {
-  border-radius: 6px;
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 6px 8px;
-}
-
-.schedule-row {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 10px 0;
-  border-top: 1px solid var(--color-border-soft);
-}
-
-.schedule-row > div {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.schedule-row small {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.schedule-row strong {
-  font-size: 13px;
-  color: var(--ink-strong);
-}
-
-.schedule-dot {
-  height: 7px;
-  width: 7px;
-  min-width: 7px;
-  border-radius: 50%;
-  background: var(--color-border-strong);
-}
-
-.schedule-dot.done {
-  background: var(--color-success);
-}
-
-.schedule-dot.live {
-  background: var(--color-warning);
-}
-
-.schedule-dot.next {
-  background: var(--color-border-strong);
-}
-
-.activity-foot {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 15px;
-  padding-top: 12px;
-  border-top: 1px solid var(--color-border-soft);
-  font-size: 9px;
-  color: var(--muted);
-}
-
-.activity-foot b {
-  font-size: 10px;
-  color: var(--ink-strong);
-}
-
 .metric-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -194,77 +65,7 @@
   letter-spacing: 0.3px;
 }
 
-.participant-score {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(
-    120deg,
-    var(--color-surface),
-    var(--color-primary-wash)
-  );
-}
-
-.participant-score > div:first-child {
-  position: relative;
-  z-index: 1;
-}
-
-.participant-score small {
-  font-size: 9px;
-  color: var(--muted);
-  letter-spacing: 0.7px;
-}
-
-.participant-score strong {
-  display: block;
-  font:
-    800 34px var(--font-manrope),
-    sans-serif;
-  color: var(--color-primary);
-  margin: 9px 0 4px;
-}
-
-.participant-score strong span {
-  font:
-    500 15px var(--font-dm-sans),
-    sans-serif;
-  color: var(--muted);
-}
-
-.participant-score p {
-  font-size: 10px;
-  color: var(--muted);
-  margin: 0;
-}
-
-.participant-score .tag {
-  position: absolute;
-  right: 15px;
-  bottom: 14px;
-}
-
-.development-note {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  background: var(--canvas);
-  border-radius: 8px;
-  padding: 12px;
-}
-
-.development-note span {
-  color: var(--color-primary);
-}
-
-.development-note p {
-  font-size: 10px;
-  line-height: 1.6;
-  color: var(--ink-soft);
-  margin: 0;
-}
-
-.user-role-list > div,
-.config-row {
+.user-role-list > div {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -281,39 +82,8 @@
   color: var(--ink-strong);
 }
 
-.config-row {
-  gap: 8px;
-}
-
 .public-grid {
   grid-template-columns: 1.12fr 0.88fr;
-}
-
-.public-event {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  border-top: 1px solid var(--color-border-soft);
-  padding: 11px 0;
-}
-
-.public-event strong {
-  font-size: 10px;
-  color: var(--ink-strong);
-}
-
-.public-event small {
-  font-size: 9px;
-  color: var(--muted);
-}
-
-.instructor-row {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  padding: 10px 0;
-  border-top: 1px solid var(--color-border-soft);
 }
 
 .instructor-photo {
@@ -332,31 +102,6 @@
 .instructor-photo.alt {
   background: var(--color-surface-soft);
   color: var(--color-warning-ink);
-}
-
-.instructor-row > div:last-child {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.instructor-row strong {
-  font-size: 10px;
-}
-
-.instructor-row small,
-.instructor-row a {
-  font-size: 9px;
-  color: var(--muted);
-}
-
-.instructor-row a {
-  text-decoration: none;
-  color: var(--color-primary);
-}
-
-.instructor-row a:hover {
-  text-decoration: underline;
 }
 
 .users-page {
@@ -3277,12 +3022,6 @@
 
 .rubric-add-form button:not(:disabled):hover {
   background: var(--color-primary-dark);
-}
-
-/* Bilah mini mengisi sisa ruang pada ringkasan aktivitas. */
-.mini-bar {
-  flex: 1;
-  margin: 0;
 }
 
 /* ---------- Rekap dan moderasi ringkas Evaluasi Kolektif ---------- */

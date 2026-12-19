@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { saveAssessmentRating } from "../penilaian/assessment-actions";
 import { SCORE_SCALE_LABELS } from "@/lib/scoring";
 import { canScheduleAutosave } from "@/lib/autosave-policy";
-import { submissionStatusLabel } from "@/lib/submission-status";
+import { observationSubmissionStatusLabel } from "@/lib/observation-summary";
 import { announceSave } from "@/lib/autosave-announcer";
 
 type ResponseStatus = "unrated" | "scored" | "not_observed";
@@ -314,50 +314,59 @@ export function AssessmentRatingCell(props: Props) {
       className="observation-cell assessment-rating-cell"
       aria-busy={pending}
     >
-      <label className="obs-score-field">
-        {props.readOnly ? "Nilai Anda" : "Penilaian Anda"}
-        <span className="sr-only"> — {props.indicatorName}</span>
-        <select
-          value={
-            value.response_status === "not_observed"
-              ? "no"
-              : (value.score?.toString() ?? "")
-          }
-          onChange={(event) => chooseScore(event.target.value)}
-          disabled={props.readOnly || props.locked || !!conflict}
-        >
-          <option value="">Belum dinilai</option>
-          <option value="no">N/O · Tidak teramati</option>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <option key={n} value={n}>
-              {n} · {SCORE_SCALE_LABELS[n]}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="obs-evidence-field">
-        Bukti observasi
-        <textarea
-          value={value.evidence}
-          maxLength={3000}
-          rows={2}
-          onChange={(event) => {
-            setSaveFailed(false);
-            setValue((current) => ({
-              ...current,
-              evidence: event.target.value,
-            }));
-          }}
-          disabled={props.readOnly || props.locked || !!conflict}
-          readOnly={pending}
-          placeholder="Tuliskan perilaku atau bukti konkret yang Anda amati."
-        />
-      </label>
-      {value.score && (
-        <p className="rubric-selected-description">
-          <strong>Anchor skor {value.score}:</strong>{" "}
-          {props.descriptors[String(value.score)]}
+      {props.readOnly ? (
+        <p className="assessment-readonly-note">
+          Admin Sistem hanya meninjau. Penilaian dan bukti diisi oleh Observer
+          atau Instruktur yang ditugaskan.
         </p>
+      ) : (
+        <>
+          <label className="obs-score-field">
+            Penilaian Anda
+            <span className="sr-only"> — {props.indicatorName}</span>
+            <select
+              value={
+                value.response_status === "not_observed"
+                  ? "no"
+                  : (value.score?.toString() ?? "")
+              }
+              onChange={(event) => chooseScore(event.target.value)}
+              disabled={props.locked || !!conflict}
+            >
+              <option value="">Belum dinilai</option>
+              <option value="no">N/O · Tidak teramati</option>
+              {[1, 2, 3, 4, 5].map((n) => (
+                <option key={n} value={n}>
+                  {n} · {SCORE_SCALE_LABELS[n]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="obs-evidence-field">
+            Bukti observasi
+            <textarea
+              value={value.evidence}
+              maxLength={3000}
+              rows={2}
+              onChange={(event) => {
+                setSaveFailed(false);
+                setValue((current) => ({
+                  ...current,
+                  evidence: event.target.value,
+                }));
+              }}
+              disabled={props.locked || !!conflict}
+              readOnly={pending}
+              placeholder="Tuliskan perilaku atau bukti konkret yang Anda amati."
+            />
+          </label>
+          {value.score && (
+            <p className="rubric-selected-description">
+              <strong>Anchor skor {value.score}:</strong>{" "}
+              {props.descriptors[String(value.score)]}
+            </p>
+          )}
+        </>
       )}
       {props.guidance && (
         <p className="rubric-selected-description">
@@ -375,46 +384,48 @@ export function AssessmentRatingCell(props: Props) {
           </p>
         ))}
       </details>
-      {/* Status simpan per sel hanya teks visual; pengumuman tunggal lewat
-          wilayah global autosave (announceSave), bukan role=status per sel. */}
-      <small className="assessment-save-status">{status}</small>
-      {saveFailed && !conflict && (
-        <button
-          type="button"
-          className="btn btn--quiet btn--sm"
-          onClick={() => {
-            setSaveFailed(false);
-            setStatus("Menyimpan ulang…");
-          }}
-        >
-          Coba lagi
-        </button>
+      {!props.readOnly && (
+        <>
+          {/* Status simpan per sel hanya teks visual; pengumuman tunggal lewat
+              wilayah global autosave (announceSave), bukan role=status per sel. */}
+          <small className="assessment-save-status">{status}</small>
+          {saveFailed && !conflict && (
+            <button
+              type="button"
+              className="btn btn--quiet btn--sm"
+              onClick={() => {
+                setSaveFailed(false);
+                setStatus("Menyimpan ulang…");
+              }}
+            >
+              Coba lagi
+            </button>
+          )}
+        </>
       )}
       {visiblePeers.length > 0 && (
         <details className="rubric-score-guide">
           <summary>
             {props.readOnly
-              ? `Penilaian observer (${visiblePeers.length})`
-              : `Penilaian observer lain (${visiblePeers.length})`}
+              ? `Rincian penilaian penilai (${visiblePeers.length})`
+              : `Penilaian penilai lain (${visiblePeers.length})`}
           </summary>
           {visiblePeers.map((item) => {
             const submissionStatus = props.peerStatuses?.[item.observer_id];
-            const statusLabel = submissionStatusLabel(submissionStatus ?? null);
             return (
               <article key={item.observer_id}>
-                <strong>{item.observer_name}</strong>
-                {submissionStatus && (
-                  <span className="peer-submission-status">
-                    {" "}
-                    · {statusLabel}
-                  </span>
-                )}
+                <strong>{item.observer_name}</strong>{" "}
+                <span className="peer-submission-status">
+                  {observationSubmissionStatusLabel(submissionStatus ?? null)}
+                </span>
                 <p>
                   {item.response_status === "scored"
                     ? `Skor ${item.score}`
                     : item.response_status === "not_observed"
                       ? "N/O · Tidak teramati"
-                      : "Belum dinilai"}
+                      : (item.evidence ?? "").trim()
+                        ? "Bukti tanpa skor"
+                        : "Belum diisi"}
                 </p>
                 {item.evidence && <p>{item.evidence}</p>}
               </article>
@@ -422,7 +433,7 @@ export function AssessmentRatingCell(props: Props) {
           })}
         </details>
       )}
-      {conflict && (
+      {!props.readOnly && conflict && (
         <div className="observation-conflict" role="alert">
           <strong>Konflik di perangkat Anda</strong>
           <p>

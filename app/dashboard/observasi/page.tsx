@@ -7,9 +7,16 @@ import { firstRelated } from "@/lib/relations";
 import { AssessmentRealtime } from "./assessment-realtime";
 import { AutosaveStatusRegion } from "@/components/autosave-status-region";
 import { stageOrder } from "@/lib/stage-labels";
-import { calculateWeightedScore, type ScoringAspect } from "@/lib/scoring";
+import type { ScoringAspect } from "@/lib/scoring";
 import { DataUnavailable } from "@/components/data-unavailable";
 import { assessmentTypeAppliesToMaterial } from "@/lib/assessment-type-scope";
+import { isEventModerator } from "@/lib/moderation-access";
+import {
+  normalizeObservationSubmissionStatus,
+  observationPeerAccess,
+  startedAssessorNames,
+  type ObservationSubmissionDisplayStatus,
+} from "@/lib/observation-summary";
 
 type ObservationsPageProps = {
   searchParams: Promise<{
@@ -80,6 +87,7 @@ export default async function ObservationsPage({
     { data: events, error: eventsError },
     { data: versions, error: versionsError },
     { data: assignments },
+    { data: instructorAssignments },
     { data: types, error: typesError },
     { data: materials, error: materialsError },
   ] = await Promise.all([
@@ -120,6 +128,10 @@ export default async function ObservationsPage({
     supabase
       .from("observer_assignments")
       .select("id, event_id, observer_id")
+      .in("event_id", requestedEventId ? [requestedEventId] : assignedEventIds),
+    supabase
+      .from("instructor_event_assignments")
+      .select("id, event_id, instructor_id, position")
       .in("event_id", requestedEventId ? [requestedEventId] : assignedEventIds),
     (requestedEventId
       ? supabase
@@ -216,6 +228,9 @@ export default async function ObservationsPage({
   const eventAssignments = (assignments ?? []).filter(
     (assignment) => assignment.event_id === selectedEvent?.id,
   );
+  const eventInstructorAssignments = (instructorAssignments ?? []).filter(
+    (assignment) => assignment.event_id === selectedEvent?.id,
+  );
   const [
     { data: ratings, error: ratingError },
     { data: submissions, error: submissionError },
@@ -246,6 +261,49 @@ export default async function ObservationsPage({
         { data: [], error: null },
         { data: [], error: null },
       ];
+  const isModerator =
+    profile.role === "admin_system" ||
+    (profile.role === "instruktur" && selectedEvent
+      ? await isEventModerator(supabase, selectedEvent.id)
+      : false);
+  // can_review_observation (Admin/koordinator) dan can_read_observation_peer
+  // (Observer) memberi baca rekan; Instruktur non-koordinator tidak.
+  const peerAccess = observationPeerAccess({
+    role: profile.role,
+    isEventModerator: isModerator,
+  });
+  const canReadPeerRatings = peerAccess.canReadPeerRatings;
+  const assignmentCoverage = peerAccess.assignmentCoverage;
+  const knownNames: Record<string, string> = {};
+  const assessorProfileIds = [
+    ...new Set([
+      ...eventAssignments.map((assignment) => assignment.observer_id),
+      ...eventInstructorAssignments.map(
+        (assignment) => assignment.instructor_id,
+      ),
+      ...(ratings ?? []).map((rating) => rating.observer_id),
+      ...(submissions ?? []).map((submission) => submission.observer_id),
+    ]),
+  ].filter(Boolean);
+  const { data: assessorProfiles, error: assessorProfilesError } =
+    assessorProfileIds.length
+      ? await supabase
+          .from("profiles")
+          .select("id, display_name")
+          .in("id", assessorProfileIds)
+      : { data: [], error: null };
+  for (const assessorProfile of assessorProfiles ?? []) {
+    if (assessorProfile.id && assessorProfile.display_name?.trim())
+      knownNames[assessorProfile.id] = assessorProfile.display_name.trim();
+  }
+  for (const rating of ratings ?? []) {
+    if (
+      rating.observer_id &&
+      !knownNames[rating.observer_id] &&
+      rating.observer_name?.trim()
+    )
+      knownNames[rating.observer_id] = rating.observer_name.trim();
+  }
   const observationMap = new Map(
     (ratings ?? [])
       .filter((item) => item.observer_id === userId)
@@ -264,6 +322,29 @@ export default async function ObservationsPage({
     byObserver[item.observer_id] = item.status;
     submissionStatusByObserver.set(item.participant_id, byObserver);
   }
+  const scoringAspects = activeVersion
+    ? (activeVersion.rubric_aspects
+        .map((aspect) => ({
+          id: aspect.id,
+          weight: aspect.weight,
+          rubric_indicators: (aspect.rubric_indicator_aspects ?? []).flatMap(
+            (mapping) => {
+              const indicator = firstRelated(mapping.rubric_indicators);
+              return indicator &&
+                (!hasMaterialMapping ||
+                  mappedIndicators.has(indicator.competency_indicator_id))
+                ? [{ id: indicator.id, weight: mapping.weight }]
+                : [];
+            },
+          ),
+        }))
+        .filter((aspect) => aspect.rubric_indicators.length) as ScoringAspect[])
+    : ([] as ScoringAspect[]);
+  const allIndicatorIds = new Set(
+    scoringAspects.flatMap((aspect) =>
+      aspect.rubric_indicators.map((indicator) => indicator.id),
+    ),
+  );
   const stageLabel = stageOrder.find(
     (stage) => stage.id === selectedStage,
   )?.label;
@@ -292,7 +373,8 @@ export default async function ObservationsPage({
         ratingError ||
         submissionError ||
         notesError ||
-        mappingError) && <DataUnavailable />}
+        mappingError ||
+        assessorProfilesError) && <DataUnavailable />}
       {selectedMaterial?.archived_at && (
         <p className="notice" role="status">
           <strong>Materi ini diarsipkan.</strong> Data penilaian lama tetap
@@ -530,20 +612,19 @@ export default async function ObservationsPage({
                             ).toLocaleDateString("id-ID", { dateStyle: "long" })
                           : "Tanggal belum diatur"}{" "}
                         · {selectedEvent.participants.length} peserta ·
-                        kelompok: Semua peserta · {eventAssignments.length}{" "}
-                        Observer ditugaskan
+                        kelompok: Semua peserta ·{" "}
+                        {profile.role === "observer"
+                          ? "penugasan Anda sebagai Observer"
+                          : `${eventAssignments.length} Observer ditugaskan`}
                       </p>
                       <p>
-                        Observer yang sudah mengisi:{" "}
-                        {[
-                          ...new Set(
-                            (ratings ?? []).map(
-                              (rating) => rating.observer_name,
-                            ),
-                          ),
-                        ]
-                          .filter(Boolean)
-                          .join(", ") || "belum ada"}
+                        {canReadPeerRatings
+                          ? "Penilai yang sudah mengisi"
+                          : "Pengisian yang dapat Anda baca (bukan seluruh penilai)"}
+                        :{" "}
+                        {startedAssessorNames(ratings ?? [], knownNames).join(
+                          ", ",
+                        ) || "belum ada"}
                       </p>
                     </div>
                     <div className="observation-header-badges">
@@ -563,94 +644,36 @@ export default async function ObservationsPage({
                     </p>
                   ) : (
                     selectedEvent.participants.map((participant) => {
-                      const scoringAspects = activeVersion.rubric_aspects
-                        .map((aspect) => ({
-                          id: aspect.id,
-                          weight: aspect.weight,
-                          rubric_indicators: (
-                            aspect.rubric_indicator_aspects ?? []
-                          ).flatMap((mapping) => {
-                            const indicator = firstRelated(
-                              mapping.rubric_indicators,
-                            );
-                            return indicator &&
-                              (!hasMaterialMapping ||
-                                mappedIndicators.has(
-                                  indicator.competency_indicator_id,
-                                ))
-                              ? [{ id: indicator.id, weight: mapping.weight }]
-                              : [];
-                          }),
-                        }))
-                        .filter(
-                          (aspect) => aspect.rubric_indicators.length,
-                        ) as ScoringAspect[];
-                      const allIndicatorIds = new Set(
-                        scoringAspects.flatMap((aspect) =>
-                          aspect.rubric_indicators.map(
-                            (indicator) => indicator.id,
-                          ),
-                        ),
-                      );
-                      const participantObservations = (ratings ?? []).filter(
-                        (item) =>
-                          item.participant_id === participant.id &&
-                          item.observer_id === userId &&
-                          allIndicatorIds.has(item.indicator_id),
-                      );
-                      const participantScores = new Map(
-                        participantObservations
-                          .filter((item) => item.response_status === "scored")
-                          .map((item) => [
-                            item.indicator_id,
-                            { score: item.score },
-                          ]),
-                      );
-                      const calculated = calculateWeightedScore(
-                        scoringAspects,
-                        participantScores,
-                      );
-                      const mySubmission = mySubmissions.get(participant.id);
-                      const participantSubmissions = (submissions ?? []).filter(
-                        (item) => item.participant_id === participant.id,
-                      );
-                      const submittedCount = participantSubmissions.filter(
-                        (item) =>
-                          item.status === "submitted" ||
-                          item.status === "finalized",
-                      ).length;
-                      const finalizedCount = participantSubmissions.filter(
-                        (item) => item.status === "finalized",
-                      ).length;
-                      const status =
+                      const ownSubmission = mySubmissions.get(participant.id);
+                      const ownStatus: ObservationSubmissionDisplayStatus | null =
                         profile.role === "admin_system"
-                          ? finalizedCount === eventAssignments.length &&
-                            eventAssignments.length > 0
-                            ? "finalized"
-                            : submittedCount > 0
-                              ? "submitted"
-                              : "draft"
-                          : (mySubmission?.status ?? "draft");
+                          ? null
+                          : normalizeObservationSubmissionStatus(
+                              ownSubmission?.status ?? null,
+                            );
                       return (
                         <ObservationParticipantCard
                           key={participant.id}
                           participant={participant}
-                          status={status}
-                          calculated={calculated}
-                          participantObservations={participantObservations}
+                          ownStatus={ownStatus}
+                          scoringAspects={scoringAspects}
                           allIndicatorIds={allIndicatorIds}
                           activeVersion={activeVersion}
                           hasMaterialMapping={hasMaterialMapping}
                           mappedIndicators={mappedIndicators}
                           observationMap={observationMap}
                           ratings={ratings ?? []}
+                          submissions={submissions ?? []}
                           eventAssignments={eventAssignments}
+                          instructorAssignments={eventInstructorAssignments}
                           observerNotes={observerNotes ?? []}
                           profile={profile}
                           submissionStatusByObserver={
                             submissionStatusByObserver
                           }
-                          submittedCount={submittedCount}
+                          canReadPeerRatings={canReadPeerRatings}
+                          assignmentCoverage={assignmentCoverage}
+                          knownNames={knownNames}
                           userId={userId}
                         />
                       );
@@ -666,15 +689,18 @@ export default async function ObservationsPage({
         <strong>Skala penilaian observer</strong>
         <p>
           1 = Sangat Kurang · 2 = Kurang · 3 = Cukup · 4 = Baik · 5 = Sangat
-          Baik · N/O = Tidak teramati dan bukan skor 0. Ringkasan skor pada
-          workspace ini hanya pratinjau penilaian Anda. Nilai kolektif dan hasil
-          resmi dihitung di halaman Evaluasi Kolektif.
+          Baik · N/O = Tidak teramati dan bukan skor 0. Ringkasan skor per
+          penilai dan bukti di halaman ini adalah pratinjau masing-masing
+          penilai; nilai kolektif dan hasil resmi dihitung di halaman Evaluasi
+          Kolektif.
         </p>
       </div>
       <p className="privacy-note">
-        Skor, bukti, riwayat perubahan, dan catatan hanya dapat dibaca oleh
-        Admin Sistem serta Observer dan Instruktur yang ditugaskan pada
-        kegiatan. Aturan akses di sistem memisahkan penilaian tiap penilai.
+        Skor, bukti, riwayat perubahan, dan catatan hanya dapat dibaca sesuai
+        hak akses. Admin Sistem dan koordinator kegiatan meninjau seluruh baris;
+        Observer dapat membaca penilaian rekan pada kegiatan yang ditugaskan;
+        Instruktur non-koordinator hanya membaca barisnya sendiri, sehingga
+        subrole IoT dan Vice IoT tidak melihat penilaian rekan.
       </p>
     </div>
   );

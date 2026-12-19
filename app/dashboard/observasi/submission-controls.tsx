@@ -3,22 +3,25 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { setAssessmentSubmissionStatus } from "../penilaian/assessment-actions";
-import { submissionStatusLabel } from "@/lib/submission-status";
+import {
+  observationSubmissionStatusLabel,
+  type ObservationSubmissionDisplayStatus,
+} from "@/lib/observation-summary";
 
 export function SubmissionControls({
   participantId,
   rubricVersionId,
-  status,
+  ownStatus,
   role,
-  submittedCount,
-  assignedCount,
+  progressLabel,
+  progressNote,
 }: {
   participantId: string;
   rubricVersionId: string;
-  status: string;
+  ownStatus: ObservationSubmissionDisplayStatus | null;
   role: string;
-  submittedCount: number;
-  assignedCount: number;
+  progressLabel: string;
+  progressNote: string | null;
 }) {
   const router = useRouter();
   const [message, setMessage] = useState("");
@@ -39,15 +42,28 @@ export function SubmissionControls({
       );
       if (result.ok) router.refresh();
     });
+  const canSubmit = ownStatus === "draft" || ownStatus === "not_started";
+  const canReopen = ownStatus === "submitted" && role !== "admin_system";
   return (
     <div className="observer-completion" aria-busy={pending}>
       <p>
-        Status Anda untuk peserta ini:{" "}
-        <strong>{submissionStatusLabel(status)}</strong>. {submittedCount} dari{" "}
-        {assignedCount} observer mengirim penilaian (informasi; tidak
-        menghalangi finalisasi).
+        {ownStatus === null ? (
+          <>
+            <strong>Ringkasan kiriman:</strong> {progressLabel}.
+          </>
+        ) : (
+          <>
+            Status Anda untuk peserta ini:{" "}
+            <strong>{observationSubmissionStatusLabel(ownStatus)}</strong>.{" "}
+            {progressLabel}.
+          </>
+        )}{" "}
+        Informasi ini tidak menghalangi finalisasi.
       </p>
-      {status === "draft" && (
+      {progressNote && (
+        <small className="observer-completion-note">{progressNote}</small>
+      )}
+      {ownStatus !== null && canSubmit && (
         <button
           className="btn btn--primary btn--lg"
           type="button"
@@ -57,7 +73,7 @@ export function SubmissionControls({
           Kirim penilaian peserta ini
         </button>
       )}
-      {status === "submitted" && role !== "admin_system" && (
+      {canReopen && (
         <button
           className="btn btn--outline btn--sm"
           type="button"

@@ -12,6 +12,13 @@ Keputusan produk tetap di `BLUEPRINT.md`; urutan fase dan ketergantungan di `IMP
 
 Alur lengkap proses rapor HKI sampai 5 Desember 2026 ada di `docs/ALUR-PROSES-RAPOR-HKI-DESEMBER-2026.md`.
 
+## Sesi 19 Desember 2026 — Ubah nama jenis penilaian dari daftar jenis (deploy `72dbb9f`)
+
+- Permintaan pemilik saat demo: fitur cepat untuk mengubah nama jenis penilaian. Ditambahkan form `<details>` "Ubah nama jenis" pada tiap baris jenis di halaman Pengaturan Penilaian (khusus Admin Sistem, tersembunyi bila materi terarsip), aksi server `editAssessmentType` di `app/dashboard/penilaian/rubric-actions.ts` dengan validasi UUID kegiatan/jenis, tahap sah, dan nama 2–80 karakter. Aksi memperbarui `rubric_assessment_types.name` berdasarkan id; ruang lingkup materi dan relasi versi rubrik tidak berubah karena semua tampilan membaca nama lewat join id. Bila nama bentrok dengan index unik parsial per ruang lingkup, muncul pesan inline lewat `runPenilaianAction`. Revalidasi: penilaian, observasi, evaluasi, laporan. Kelas CSS baru `.assessment-type-row` di `app/styles/views.css`.
+- Verifikasi: typecheck, lint, format, seluruh suite tes, build lokal (Windows, Node 24) dan build server lolos; deploy di `/home/ubuntu/imm-app` pull ff-only `2e07953` → `72dbb9f` (juga memuat commit dokumen `81fc50b`), `npm ci` dilewati karena rentang itu tidak mengubah `package.json`/`package-lock.json`, `pm2 restart imm --update-env` restart ke-108 online, smoke 7 rute via 8080 (termasuk `/dashboard/penilaian` dan `/dashboard/observasi`) semuanya 200, teks form terbukti ada di chunk server. Tidak ada migrasi basis data.
+- Belum teruji hidup: klik form di produksi perlu akun Admin Sistem (kredensial produksi tidak tersedia di sesi ini); tidak ada tes otomatis khusus untuk server action ini. Snapshot/evaluasi lama tetap memakai nama yang tersimpan saat finalisasi dan tidak diubah oleh rename.
+- Rollback: `git revert 72dbb9f` lalu push, pull di server, build, restart; tidak menyentuh basis data.
+
 ## Sesi 11 Desember 2026 — Stack lokal imm-local tidak autostart lagi di laptop sesi ini
 
 - Atas permintaan pemilik, `restart` 12 container proyek `imm-local` diubah `unless-stopped` → `no` dengan `docker update --restart=no` (filter label `com.docker.compose.project=imm-local`). Service Docker dan container `portainer` (`restart=always`) tidak disentuh. Verifikasi sesudah: 12/12 `restart=no`, 11 container yang sedang jalan tetap `running` pada saat itu. Jadi saat laptop dinyalakan berikutnya, Docker + Portainer nyala ringan tetapi stack Supabase lokal tidak ikut nyala. Sesudahnya pada hari yang sama pemilik meminta stack yang sedang jalan dimatikan juga; 11 container di-stop berurutan (database terakhir) dan terverifikasi 0 yang jalan, Portainer tetap `running`.

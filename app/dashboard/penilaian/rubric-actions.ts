@@ -1369,6 +1369,44 @@ async function createAssessmentTypeImpl(formData: FormData) {
   revalidatePath("/dashboard/penilaian");
 }
 
+async function editAssessmentTypeImpl(formData: FormData) {
+  const { supabase } = await staffClient(["admin_system"]);
+  const eventId = String(formData.get("eventId") ?? "");
+  const stage = String(formData.get("stage") ?? "");
+  const typeId = String(formData.get("typeId") ?? "");
+  const name = String(formData.get("name") ?? "").trim();
+  if (
+    !uuidPattern.test(eventId) ||
+    !["screening", "training", "follow_up"].includes(stage) ||
+    !uuidPattern.test(typeId) ||
+    name.length < 2 ||
+    name.length > 80
+  )
+    throw new Error("Nama jenis penilaian tidak valid.");
+  const { data: type } = await supabase
+    .from("rubric_assessment_types")
+    .select("id, name")
+    .eq("id", typeId)
+    .eq("event_id", eventId)
+    .eq("stage", stage)
+    .maybeSingle();
+  if (!type) throw new Error("Jenis penilaian tidak ditemukan pada tahap ini.");
+  if (type.name !== name) {
+    const { error } = await supabase
+      .from("rubric_assessment_types")
+      .update({ name })
+      .eq("id", typeId);
+    if (error)
+      throw new Error(
+        "Nama jenis penilaian gagal diubah. Periksa apakah nama sudah dipakai jenis lain pada tahap ini.",
+      );
+  }
+  revalidatePath("/dashboard/penilaian");
+  revalidatePath("/dashboard/observasi");
+  revalidatePath("/dashboard/evaluasi");
+  revalidatePath("/dashboard/laporan");
+}
+
 async function addAspectImpl(formData: FormData) {
   const { supabase } = await staffClient(["admin_system"]);
   const versionId = String(formData.get("versionId") ?? "");
@@ -1767,6 +1805,10 @@ export async function applyFrameworkRubricSelection(formData: FormData) {
 }
 export async function createAssessmentType(formData: FormData) {
   await runPenilaianAction(formData, createAssessmentTypeImpl);
+}
+
+export async function editAssessmentType(formData: FormData) {
+  await runPenilaianAction(formData, editAssessmentTypeImpl);
 }
 export async function addAspect(formData: FormData) {
   await runPenilaianAction(formData, addAspectImpl);

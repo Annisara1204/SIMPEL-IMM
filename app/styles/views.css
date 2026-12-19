@@ -2632,6 +2632,16 @@
   border-radius: var(--radius-9);
 }
 
+.assessment-type-row {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.assessment-type-row .assessment-event-option {
+  margin: 0;
+}
+
 .assessment-material-row .assessment-event-option {
   margin: 0;
 }

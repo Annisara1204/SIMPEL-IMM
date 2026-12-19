@@ -9,6 +9,7 @@ import {
   copyRubricToMaterials,
   createRubricVersion,
   createTrainingMaterial,
+  editAssessmentType,
   restoreMaterial,
   setTrainingMaterialFramework,
 } from "./rubric-actions";
@@ -921,22 +922,75 @@ export default async function AssessmentSettingsPage({
                                 Pilih jenis penilaian atau tambahkan jenis baru.
                               </p>
                               {eventTypes.map((type) => (
-                                <Link
-                                  prefetch={false}
-                                  className="assessment-event-option"
+                                <div
+                                  className="assessment-type-row"
                                   key={type.id}
-                                  href={`/dashboard/penilaian?eventId=${event.id}&stage=${selectedStage}${selectedStage === "training" ? `&materialId=${selectedMaterialId}` : ""}&typeId=${type.id}`}
                                 >
-                                  <strong>{type.name}</strong>
-                                  {type.material_id ? (
-                                    <span className="badge badge--neutral">
-                                      Materi ini saja
+                                  <Link
+                                    prefetch={false}
+                                    className="assessment-event-option"
+                                    href={`/dashboard/penilaian?eventId=${event.id}&stage=${selectedStage}${selectedStage === "training" ? `&materialId=${selectedMaterialId}` : ""}&typeId=${type.id}`}
+                                  >
+                                    <strong>{type.name}</strong>
+                                    {type.material_id ? (
+                                      <span className="badge badge--neutral">
+                                        Materi ini saja
+                                      </span>
+                                    ) : null}
+                                    <span className="assessment-event-arrow">
+                                      →
                                     </span>
-                                  ) : null}
-                                  <span className="assessment-event-arrow">
-                                    →
-                                  </span>
-                                </Link>
+                                  </Link>
+                                  {canManageRubric &&
+                                    !selectedMaterial?.archived_at && (
+                                      <details className="rubric-edit">
+                                        <summary>Ubah nama jenis</summary>
+                                        <form
+                                          action={editAssessmentType}
+                                          className="rubric-add-form"
+                                        >
+                                          <input
+                                            type="hidden"
+                                            name="eventId"
+                                            value={event.id}
+                                          />
+                                          <input
+                                            type="hidden"
+                                            name="stage"
+                                            value={selectedStage}
+                                          />
+                                          {selectedStage === "training" && (
+                                            <input
+                                              type="hidden"
+                                              name="materialId"
+                                              value={selectedMaterialId ?? ""}
+                                            />
+                                          )}
+                                          <input
+                                            type="hidden"
+                                            name="typeId"
+                                            value={type.id}
+                                          />
+                                          <label>
+                                            Nama jenis penilaian
+                                            <input
+                                              required
+                                              minLength={2}
+                                              maxLength={80}
+                                              name="name"
+                                              defaultValue={type.name}
+                                            />
+                                          </label>
+                                          <button
+                                            type="submit"
+                                            className="btn btn--primary btn--sm"
+                                          >
+                                            Simpan nama
+                                          </button>
+                                        </form>
+                                      </details>
+                                    )}
+                                </div>
                               ))}
                               {canManageRubric &&
                                 !selectedMaterial?.archived_at && (
